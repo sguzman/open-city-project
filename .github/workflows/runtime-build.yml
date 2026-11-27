@@ -1,4 +1,4 @@
-name: Native runtime compile
+name: Native runtime compile and smoke
 on:
   push:
     branches: [main]
@@ -28,3 +28,26 @@ jobs:
             cargo build --locked
             ls -lh target/debug/open-city-runtime-smoke
           '
+      - name: Execute graphical smoke with software renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          nix develop .#runtime --no-write-lock-file -c bash -euc '
+            set -o pipefail
+            export LIBGL_ALWAYS_SOFTWARE=1 WGPU_BACKEND=vulkan
+            export XDG_RUNTIME_DIR=$(mktemp -d)
+            chmod 700 "$XDG_RUNTIME_DIR"
+            trap "rmdir \"$XDG_RUNTIME_DIR\" 2>/dev/null || true" EXIT
+            cd experiments/runtime-smoke
+            timeout 90s xvfb-run -a target/debug/open-city-runtime-smoke --smoke-exit 2>&1 | tee "$RUNNER_TEMP/native-smoke.log"
+            grep -F OCP_SMOKE_SCENE_CREATED "$RUNNER_TEMP/native-smoke.log"
+            grep -F OCP_SMOKE_FIXED_TICKS=120 "$RUNNER_TEMP/native-smoke.log"
+            grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
+          ' 
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-smoke-log
+          path: ${{ runner.temp }}/native-smoke.log
+          if-no-files-found: ignore

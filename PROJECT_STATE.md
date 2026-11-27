@@ -25,3 +25,7 @@ A09.road.04 spec-draft: public sidewalk reference matrix, synthetic module param
 ## Human scale fixture
 
 P-HUMAN-01 specification, original SVG, JSON Schema and relational validation with two negative fixtures added. Preliminary modular human ontology outlined; no production body/rig. C05-01, C05-02 and M01-03 in progress, not complete. Five representative production branches remain spec-draft. Native compile 46083609473 still running; latest sidewalk Pages deployment 46084113875 succeeded, specification CI pending at last check. Next: verify runtime and new specification checks; implement controlled native smoke after current build completes, and refine representative constraints. README unchanged.
+
+## Native compilation passed
+
+Run 46083609473 completed successfully, Cargo locked build 6m00s, 229M unoptimized executable, native cache saved. Updated smoke source with 60 Hz fixed-step counter, --smoke-exit after 120 ticks, and CI Xvfb/software Vulkan execution with timeout and required markers. C11-03 in progress; new execution path not yet verified. Native cache key retained. Latest human spec CI pending at initial check; dashboard attempt failed again; next registry update retries. Next check execution and actual errors, prepare WASM build separately, resume asset parameter refinements. No production geometry or visual QA.

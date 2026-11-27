@@ -301,7 +301,7 @@
         {
           "id": "C11-03",
           "title": "Prove native and WASM smoke demo",
-          "status": "pending"
+          "status": "in-progress"
         }
       ]
     },
