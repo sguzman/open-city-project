@@ -45,3 +45,7 @@ Expanded geometry CI 46085089794 passed. First browser execution 46085162380 run
 ## Original browser execution passed
 
 T03 baseline [46085162380](https://github.com/sguzman/open-city-project/actions/runs/46085162380) passed: package integrity, Chrome 158.0.8127.36, nested URL, actual scene creation and 120 tick console markers. T01 pin complete (C11-02), T02 passed, T03 baseline WebGL candidate smoke passed; WebGPU separate, hardware/visual QA pending. New native T06 run 46085235229 and WASM packaging 46085235250 in progress at initial check. Browser execution now automatically follows successful main-branch same-repo package run via workflow_run; requires GLB marker if artifact includes directional.glb. If event missed due to workflow update timing, dispatch exact package run manually through connector. No dependency/cache change. Next check new builds and import markers, then T07 integer seed parity. Do not confuse old browser smoke with new GLB acceptance.
+
+## T07 standalone seed parity probe
+
+Native T06 run 46085235229 and WASM package 46085235250 still in progress at initial check; geometry 46085235221 passed. Added separate dependency-free native/wasm rustc build importing exact geometry seed implementation and browser execution of three fixed integer vectors; no Bevy source, lock, or cache change. New CI pending. Browser uses hosted Chrome and static HTTP as prior harness. Next inspect T06 and T07 results, then T04 data reload. No cross-platform physics determinism claim.

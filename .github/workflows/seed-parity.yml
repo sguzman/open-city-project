@@ -1,0 +1,40 @@
+name: Integer seed target parity
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/seed-parity/**','.github/workflows/seed-parity.yml','experiments/geometry-fixtures/src/lib.rs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Build same source for native and wasm
+        run: nix develop .#runtime --no-write-lock-file -c bash experiments/seed-parity/build.sh "$RUNNER_TEMP/seed-parity"
+      - name: Execute wasm in actual browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/seed-parity"
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$browser" --version
+          python3 -m http.server 8766 --bind 127.0.0.1 >http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8766/ >/dev/null; then break; fi
+            sleep 1
+          done
+          timeout 60s "$browser" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=10000 --dump-dom http://127.0.0.1:8766/ >browser.html 2>browser.log
+          grep -F '<pre id="result">OCP_SEED_PARITY_PASSED' browser.html
+          for expected in $(cat native.txt); do grep -F "$expected" browser.html; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed-parity-evidence
+          path: ${{ runner.temp }}/seed-parity
+          if-no-files-found: ignore

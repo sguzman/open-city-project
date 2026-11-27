@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>OCP seed parity fixture</title>
+<pre id="result">Pending</pre>
+<script type="module">
+const expected = ["cfeebc80688e99ca","51ec10f3c1125323","d2f57808076b6259"];
+try {
+  const {instance} = await WebAssembly.instantiateStreaming(fetch("./seed.wasm"), {});
+  const actual = expected.map((_, i) => BigInt.asUintN(64, instance.exports.seed_vector(i)).toString(16).padStart(16,"0"));
+  if (actual.some((v,i)=>v!==expected[i])) throw new Error("Seed mismatch: "+actual);
+  document.querySelector("#result").textContent = "OCP_SEED_PARITY_PASSED\n"+actual.join("\n");
+} catch (error) {
+  document.querySelector("#result").textContent = "OCP_SEED_PARITY_FAILED: "+error;
+}
+</script>
