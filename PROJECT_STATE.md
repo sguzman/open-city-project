@@ -15,3 +15,7 @@ Resolution CI 46083346131 succeeded with rustc/Cargo 1.95.0 and WASM_STD_PRESENT
 ## Parallel asset study
 
 A06.palm advanced to spec-draft: research-backed fan palm anatomy, source matrix, conceptual SVG, parameters and generator candidates. No readiness claim; age/size correlations, full numeric constraints, art direction and LOD budgets open. C04-05 and M01-06 in progress. Rerun 46083456319 still running at last check; retrieve Bevy 0.19.1 lock when ready. Pages run 46083416334 failed at artifact metadata retrieval again after successful upload; new registry change triggers retry. Investigate repeated artifact metadata issues without assuming user settings are wrong.
+
+## T01 lock and native compilation
+
+Revised resolution run 46083456319 succeeded. Extracted exact 139580-character Cargo.lock from generated lock markers in job 140787517970; Bevy 0.19.1 and root package verified, no ANSI escape sequences. Persisted lock, added Nix runtime shell for native libraries and cache-preserving locked native compilation workflow. CI has not run at commit creation; shell evaluation and compilation are unverified. Next: inspect native compile, fix actual issues, add fixed-step controlled-exit execution, then WASM packaging. No production code or asset readiness claim.

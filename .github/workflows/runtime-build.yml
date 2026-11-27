@@ -1,0 +1,30 @@
+name: Native runtime compile
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/runtime-smoke/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            experiments/runtime-smoke/target
+          key: runtime-native-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+      - name: Compile locked native fixture
+        run: |
+          nix develop .#runtime --no-write-lock-file -c bash -euc '
+            rustc --version
+            cd experiments/runtime-smoke
+            cargo build --locked
+            ls -lh target/debug/open-city-runtime-smoke
+          '

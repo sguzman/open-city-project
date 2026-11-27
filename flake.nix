@@ -1,5 +1,5 @@
 {
-  description = "Open City Project specification development environment";
+  description = "Open City Project development environment";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   outputs = { self, nixpkgs }: let
     systems = [ "x86_64-linux" "aarch64-linux" ];
@@ -8,6 +8,11 @@
     devShells = eachSystem (pkgs: {
       default = pkgs.mkShell {
         packages = with pkgs; [ bash jq yq-go check-jsonschema rustc cargo rustfmt clippy ];
+      };
+      runtime = pkgs.mkShell {
+        packages = with pkgs; [ rustc cargo rustfmt clippy pkg-config clang lld ];
+        buildInputs = with pkgs; [ udev wayland libxkbcommon vulkan-loader mesa libGL xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr xorg.libxcb ];
+        LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (with pkgs; [ udev wayland libxkbcommon vulkan-loader mesa libGL xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr xorg.libxcb ]);
       };
     });
     checks = eachSystem (pkgs: {
