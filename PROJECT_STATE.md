@@ -29,3 +29,7 @@ C06-01 written baseline complete; C06-02 workflow rights evaluation in progress.
 ## Isolated geometry fixture implementation
 
 Palm CI 46084885845 passed, all five study parameter contracts validated. Added dependency-free Rust cube fixture, finite/index/area/edge/volume checks, malformed fixtures and initial domain-separated integer seed function (8 tests). Dedicated Nix CI; no local Rust execution available, CI pending. C03-02, C03-03, M01-04 in progress. Not production modeling. Audio CI 46084954138 and browser 46084463002 still running at last check. Next inspect actual CI, add known seed vectors, original GLB and attachment fixture, verify runtime import separately. No cache resets or changes to existing builds.
+
+## Directional GLB fixture
+
+Audio specification CI 46084954138 passed. Added fixed-layout original GLB export (body, green +Z front, red -X right, normals, materials, indices), deterministic byte/container checks, independent integer seed vectors, translated mating edge test. New geometry CI exports artifact and hash. First geometry CI 46085026618 and browser 46084463002 in progress at initial check; no test or GLB import success claimed. T06/T07 parity still pending. Dashboard 46085026627 failed, previous 46084954244 passed. Next verify fixture CI and browser result, then integrate import using pinned Bevy API. No production modeling.

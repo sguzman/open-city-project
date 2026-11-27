@@ -15,3 +15,15 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Test isolated geometry fixture
         run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path experiments/geometry-fixtures/Cargo.toml
+      - name: Export original directional GLB
+        run: |
+          mkdir -p "$RUNNER_TEMP/geometry-fixtures"
+          nix develop --no-write-lock-file -c cargo run --locked --manifest-path experiments/geometry-fixtures/Cargo.toml --bin export -- "$RUNNER_TEMP/geometry-fixtures/directional.glb"
+          cd "$RUNNER_TEMP/geometry-fixtures"
+          sha256sum directional.glb > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directional-glb-fixture
+          path: ${{ runner.temp }}/geometry-fixtures
+          if-no-files-found: error
