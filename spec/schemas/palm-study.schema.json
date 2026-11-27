@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fan palm study parameters",
+  "description": "Synthetic engineering bounds for a tall fictional fan palm; not a fitted biological model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "type_id",
+    "units",
+    "stem_height",
+    "base_radius",
+    "upper_radius",
+    "flare_height",
+    "crown_depth",
+    "frond_count",
+    "petiole_length",
+    "blade_span",
+    "blade_radial_length",
+    "segment_count",
+    "fan_opening_deg",
+    "pleat_amplitude",
+    "droop",
+    "scar_spacing",
+    "maintenance",
+    "skirt_depth"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "study-only"
+    },
+    "type_id": {
+      "const": "A06.palm.01"
+    },
+    "units": {
+      "const": "m"
+    },
+    "stem_height": {
+      "type": "number",
+      "minimum": 12,
+      "maximum": 28
+    },
+    "base_radius": {
+      "type": "number",
+      "minimum": 0.16,
+      "maximum": 0.55
+    },
+    "upper_radius": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.32
+    },
+    "flare_height": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 2
+    },
+    "crown_depth": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 1.4
+    },
+    "frond_count": {
+      "type": "integer",
+      "minimum": 12,
+      "maximum": 48
+    },
+    "petiole_length": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.1
+    },
+    "blade_span": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.4
+    },
+    "blade_radial_length": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.1
+    },
+    "segment_count": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 60
+    },
+    "fan_opening_deg": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 170
+    },
+    "pleat_amplitude": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.06
+    },
+    "droop": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+    },
+    "scar_spacing": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.2
+    },
+    "maintenance": {
+      "enum": [
+        "trimmed",
+        "retained-skirt"
+      ]
+    },
+    "skirt_depth": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+    }
+  }
+}

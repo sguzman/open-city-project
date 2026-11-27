@@ -145,3 +145,22 @@ for fixture in '.length=4.9' '.front_track=1.69' '.wheelbase=2.6 | .front_overha
   fi
   grep -E 'longitudinal partition mismatch|nominal tire envelope exceeds body width|wheelbase proportion outside study' "$tmp/sedan-error.log"
 done
+
+# Fan palm study: analytical trunk and crown parameters, no generated meshes.
+palm=spec/assets/families/A06/palm/parameters.json
+palm_schema="$schemas/palm-study.schema.json"
+check-jsonschema --schemafile "$palm_schema" "$palm"
+jq -e -f tools/validate-palm-study.jq "$palm" > "$tmp/palm-report.json"
+jq -e '(.frond_anchors|length)==24 and (.stem_profile|length)==4 and .crown==[0,20,0] and all(.frond_anchors[];.azimuth_deg>=0 and .azimuth_deg<360)' "$tmp/palm-report.json" >/dev/null
+jq '{crown,stem_profile,crown_radial_bound_m,frond_count:(.frond_anchors|length)}' "$tmp/palm-report.json"
+for fixture in '.base_radius=0.16 | .upper_radius=0.25' '.blade_radial_length=0.5 | .blade_span=1.4' '.skirt_depth=1'; do
+  jq "$fixture" "$palm" > "$tmp/invalid-palm.json"
+  check-jsonschema --schemafile "$palm_schema" "$tmp/invalid-palm.json"
+  if jq -e -f tools/validate-palm-study.jq "$tmp/invalid-palm.json" > "$tmp/palm-error.log" 2>&1; then
+    echo "Invalid palm envelope accepted: $fixture" >&2; exit 1
+  fi
+  grep -E 'invalid taper envelope|invalid blade envelope|maintenance and skirt mismatch' "$tmp/palm-error.log"
+done
+jq '.maintenance="retained-skirt" | .skirt_depth=1.2' "$palm" > "$tmp/skirt-palm.json"
+check-jsonschema --schemafile "$palm_schema" "$tmp/skirt-palm.json"
+jq -e -f tools/validate-palm-study.jq "$tmp/skirt-palm.json" >/dev/null

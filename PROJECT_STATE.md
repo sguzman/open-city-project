@@ -17,3 +17,7 @@ Sidewalk CI 46084522266 failed because tools/ paths are not allowed in readiness
 ## Sedan envelope refinement
 
 Corrected sidewalk/bench/storefront specification CI 46084679298 passed. Native smoke rerun 46084594791 passed. Sedan revision 03 now includes typed synthetic parameter domain, longitudinal partition and nominal tire-envelope checks, four wheel and two axle centers, three negative fixtures. No steering/suspension or mesh tested. New CI pending; browser retry 46084463002 still running at last check. Next verify new CI, refine palm, then audio ontology and technical fixtures. No production readiness promotion.
+
+## Fan palm parameter refinement
+
+Sedan specification CI 46084801293 passed. Palm revision 02 defines typed synthetic study parameters, analytical stem profile and deterministic crown attachment references, three negative fixtures and retained-skirt positive fixture. Five selected M01 families now have formal study parameter contracts; palm CI pending, no spec-ready or production geometry. Browser retry 46084463002 running at last check. Next inspect CI, work on C06 audio ontology and isolated technical fixtures; no widening M01.

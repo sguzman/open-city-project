@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 1,
+  "revision": 2,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -39,9 +39,11 @@
     "parameters": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A06/palm/README.md"
+        "spec/assets/families/A06/palm/README.md",
+        "spec/assets/families/A06/palm/parameters.json",
+        "spec/schemas/palm-study.schema.json"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Provisional synthetic bounds, correlated trunk/crown constraints; biological distributions and geometry still unverified."
     },
     "appearance": {
       "status": "draft",
@@ -69,7 +71,7 @@
       "evidence": [
         "spec/assets/families/A06/palm/README.md"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Analytical attachment distribution and negative fixtures in tools/validate-palm-study.jq; no mesh, wind or LOD test."
     }
   },
   "blockers": [
@@ -85,7 +87,7 @@
     },
     {
       "id": "B03",
-      "description": "Generator parameter schema, wind/LOD budgets and test tolerances remain unvalidated.",
+      "description": "Wind, LOD budgets, actual geometry tolerances and generator behavior remain unvalidated; initial parameter schema now defined.",
       "status": "open"
     }
   ],

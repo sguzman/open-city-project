@@ -1,6 +1,6 @@
 # A06.palm — Fan palms
 
-Status: research-backed specification draft 01. Scope candidate: A06.palm.01, a fictional tall fan palm inspired by Washingtonia robusta in coastal California. Feather and short ornamental palms are separate later research leaves. This is not a recommendation to plant a real invasive species. [Reference matrix](../../../../../campaigns/C04-assets/research/A06/palm/references.md) · [Manifest](manifest.json).
+Status: research-backed specification draft 02. Scope candidate: A06.palm.01, a fictional tall fan palm inspired by Washingtonia robusta in coastal California. Feather and short ornamental palms are separate later research leaves. This is not a recommendation to plant a real invasive species. [Reference matrix](../../../../../campaigns/C04-assets/research/A06/palm/references.md) · [Manifest](manifest.json).
 
 ![Original conceptual anatomy diagram](schematics/anatomy.svg)
 
@@ -30,3 +30,7 @@ Runtime follows [shared geometry contract](../../../geometry-contract.md): metre
 ## Acceptance draft
 
 Check scale, attachment frames, radius profile, finite vertices, valid indices/normals, plausible silhouette, no detached fronds, intentional open leaf surfaces, stable seeded variant output, crown bounds and collision footprint. Compare original schematic to rights-reviewed factual reference observations. Inspect a tall specimen and trimmed/untrimmed variants in the M01 lab. This remains a draft; no generator or mesh implemented.
+
+## Parameter refinement
+
+[Study parameters](parameters.json) and [schema](../../../../schemas/palm-study.schema.json) define a synthetic tall-palm domain, not fitted biological distributions. Stem height is measured to the crown anchor, distinct from total canopy height. The nominal stem is 20 m, base radius 0.32 m, upper radius 0.16 m; 24 frond attachment references are distributed over a 0.6 m vertical band using a deterministic 137.507764° angular increment. This is an engineering arrangement candidate, not measured phyllotaxis for this species. Each attachment record has an azimuth and height; final position and orientation on the stem profile are to be derived by the generator. The conservative horizontal crown radius is upper stem radius + petiole length + blade radial length for the nominal straight stem; future leaning trunks require an updated bound. Blade span and radial length are distinct; span cannot exceed twice the radial length. Trunk taper and flare, blade envelope, crown-to-stem size, and retained-skirt consistency are checked in `tools/validate-palm-study.jq`. The retained-skirt alternative has a positive fixture and trimmed/retained states are explicit. Actual pleated mesh, frond collision/attachment transforms, wind, variation, material choices and measured LOD budgets remain open. No production readiness claimed.

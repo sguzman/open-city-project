@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "study-only",
+  "type_id": "A06.palm.01",
+  "units": "m",
+  "stem_height": 20,
+  "base_radius": 0.32,
+  "upper_radius": 0.16,
+  "flare_height": 1.2,
+  "crown_depth": 0.6,
+  "frond_count": 24,
+  "petiole_length": 0.65,
+  "blade_span": 1.1,
+  "blade_radial_length": 0.8,
+  "segment_count": 32,
+  "fan_opening_deg": 140,
+  "pleat_amplitude": 0.025,
+  "droop": 0.3,
+  "scar_spacing": 0.08,
+  "maintenance": "trimmed",
+  "skirt_depth": 0
+}
