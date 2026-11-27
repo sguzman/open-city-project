@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 1,
+  "revision": 2,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -40,9 +40,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/commercial/parameters.json",
-        "spec/assets/families/A08/commercial/README.md"
+        "spec/assets/families/A08/commercial/README.md",
+        "spec/schemas/storefront-study.schema.json"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Provisional study bounds and correlated facade constraints; CI pending."
     },
     "appearance": {
       "status": "draft",
@@ -70,7 +71,7 @@
       "evidence": [
         "spec/assets/families/A08/commercial/README.md"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Analytical five-bay partition and aperture checks in tools/validate-storefront-study.jq; actual mesh validation pending."
     }
   },
   "blockers": [

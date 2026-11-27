@@ -1,6 +1,6 @@
 # A08.commercial — Storefront module
 
-Status: specification draft 01; A08.commercial.01 candidate for M01. Exterior single-story neutral commercial shell and reusable frontage. Cafe, restaurant and market programs may later share interfaces but are distinct leaves. No real premises, brands or production interior commitment. [Reference matrix](../../../../../campaigns/C04-assets/research/A08/commercial/references.md) · [Study parameters](parameters.json) · [Manifest](manifest.json).
+Status: specification draft 02; A08.commercial.01 candidate for M01. Exterior single-story neutral commercial shell and reusable frontage. Cafe, restaurant and market programs may later share interfaces but are distinct leaves. No real premises, brands or production interior commitment. [Reference matrix](../../../../../campaigns/C04-assets/research/A08/commercial/references.md) · [Study parameters](parameters.json) · [Manifest](manifest.json).
 
 ![Original elevation and plan](schematics/storefront.svg)
 
@@ -34,3 +34,7 @@ Use partitioned facade rectangles and explicit aperture boundaries instead of co
 ## Acceptance draft
 
 Validate dimensional partition, nonnegative apertures, no panel intersections, aligned edge joints, orientation, ground pivot and shell bounds; compare elevation and plan to shared parameters. Test repeated facade adjacency and consistent material references; verify native/browser import. Actual GLB, collision and visual tests remain pending. No production modeling before G1.
+
+## Parameter refinement
+
+[Study schema](../../../../schemas/storefront-study.schema.json) and `tools/validate-storefront-study.jq` define a provisional two-display-bay investigation domain, including width partition, entrance clearance target, non-overlapping vertical bands and shell wall thickness. Compute bay extents from the left boundary; never independently place openings. A centered threshold is an inspection reference, not a final door frame. Negative fixtures reject mismatched width, oversized clear opening and sign/parapet overlap. These bounds are synthetic; actual mesh, collision, art direction and regional calibration remain pending.

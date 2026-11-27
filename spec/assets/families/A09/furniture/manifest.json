@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 2,
+  "revision": 3,
   "stage": "spec-draft",
   "selected_types": [
     "A09.furniture.02"
@@ -41,8 +41,7 @@
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
         "spec/assets/families/A09/furniture/parameters.json",
-        "spec/schemas/bench-study.schema.json",
-        "tools/validate-bench-study.jq"
+        "spec/schemas/bench-study.schema.json"
       ],
       "note": "Provisional ranges and relational checks; no production calibration."
     },
@@ -70,8 +69,7 @@
     "acceptance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/furniture/README.md",
-        "tools/validate-bench-study.jq"
+        "spec/assets/families/A09/furniture/README.md"
       ],
       "note": "Analytical assembly fixture and negative cases; mesh, collision and runtime checks pending."
     }

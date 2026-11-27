@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storefront study parameters",
+  "description": "Provisional two-display-bay exterior module; not building code or production calibration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "type_id",
+    "units",
+    "width",
+    "height",
+    "depth",
+    "wall_thickness",
+    "parapet_height",
+    "facade",
+    "note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "study-only"
+    },
+    "type_id": {
+      "const": "A08.commercial.01"
+    },
+    "units": {
+      "const": "m"
+    },
+    "width": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10
+    },
+    "height": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 6
+    },
+    "depth": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 15
+    },
+    "wall_thickness": {
+      "type": "number",
+      "minimum": 0.12,
+      "maximum": 0.5
+    },
+    "parapet_height": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 0.9
+    },
+    "facade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pier_width",
+        "window_width",
+        "entrance_bay_width",
+        "door_clear_target",
+        "door_height",
+        "bulkhead_height",
+        "glazing_top",
+        "sign_band_bottom",
+        "sign_band_top"
+      ],
+      "properties": {
+        "pier_width": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.8
+        },
+        "window_width": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 3.5
+        },
+        "entrance_bay_width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2.5
+        },
+        "door_clear_target": {
+          "type": "number",
+          "minimum": 0.815,
+          "maximum": 1.5
+        },
+        "door_height": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 2.8
+        },
+        "bulkhead_height": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.9
+        },
+        "glazing_top": {
+          "type": "number",
+          "minimum": 2.2,
+          "maximum": 4
+        },
+        "sign_band_bottom": {
+          "type": "number",
+          "minimum": 2.4,
+          "maximum": 4.5
+        },
+        "sign_band_top": {
+          "type": "number",
+          "minimum": 2.6,
+          "maximum": 5
+        }
+      }
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

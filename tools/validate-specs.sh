@@ -113,3 +113,19 @@ for fixture in '.slat_count=7' '.support_offset=0.85' '.anchor_count=4 | .anchor
   fi
   grep -E 'slat partition mismatch|support outside seat envelope|anchor outside seat envelope' "$tmp/bench-error.log"
 done
+
+# Storefront study: analytic facade partition and aperture envelopes.
+storefront=spec/assets/families/A08/commercial/parameters.json
+storefront_schema="$schemas/storefront-study.schema.json"
+check-jsonschema --schemafile "$storefront_schema" "$storefront"
+jq -e -f tools/validate-storefront-study.jq "$storefront" > "$tmp/storefront-report.json"
+jq -e '(.bays|length)==5 and .threshold==[0,0,0] and (.bays[4].x_max-3|fabs)<1e-9' "$tmp/storefront-report.json" >/dev/null
+cat "$tmp/storefront-report.json"
+for fixture in '.width=7' '.facade.door_clear_target=1.4' '.facade.sign_band_top=4'; do
+  jq "$fixture" "$storefront" > "$tmp/invalid-storefront.json"
+  check-jsonschema --schemafile "$storefront_schema" "$tmp/invalid-storefront.json"
+  if jq -e -f tools/validate-storefront-study.jq "$tmp/invalid-storefront.json" > "$tmp/storefront-error.log" 2>&1; then
+    echo "Invalid facade accepted: $fixture" >&2; exit 1
+  fi
+  grep -E 'facade partition mismatch|door envelope mismatch|vertical band mismatch' "$tmp/storefront-error.log"
+done
