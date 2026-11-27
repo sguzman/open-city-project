@@ -11,3 +11,7 @@ Parallel M01 work: C03-01 shared geometry contract defined in spec/assets/geomet
 ## T01 compatibility decision
 
 Resolution CI 46083346131 succeeded with rustc/Cargo 1.95.0 and WASM_STD_PRESENT. Bevy 0.20.1 requires 1.97.1; do not adopt its candidate lock. Pin Bevy 0.19.1 (upstream manifest MSRV 1.95.0), retaining stable Nix pin. This is a provisional engineering choice, not a successful compile. New dependency resolution pending. Retrieve and commit new lock before build. Geometry contract committed and verified on main; C03-01 written contract complete, importer tests pending. No human action needed.
+
+## Parallel asset study
+
+A06.palm advanced to spec-draft: research-backed fan palm anatomy, source matrix, conceptual SVG, parameters and generator candidates. No readiness claim; age/size correlations, full numeric constraints, art direction and LOD budgets open. C04-05 and M01-06 in progress. Rerun 46083456319 still running at last check; retrieve Bevy 0.19.1 lock when ready. Pages run 46083416334 failed at artifact metadata retrieval again after successful upload; new registry change triggers retry. Investigate repeated artifact metadata issues without assuming user settings are wrong.

@@ -145,7 +145,7 @@
         {
           "id": "C04-05",
           "title": "Develop research-backed family specifications and schematics for M01 representatives",
-          "status": "pending"
+          "status": "in-progress"
         }
       ]
     },
@@ -468,7 +468,7 @@
         {
           "id": "M01-06",
           "title": "Verify representative family specifications and diagrams before production modeling",
-          "status": "pending"
+          "status": "in-progress"
         }
       ]
     },
@@ -921,7 +921,7 @@
           {
             "id": "A06.palm",
             "title": "Palms",
-            "status": "unscoped",
+            "status": "spec-draft",
             "typeCount": 3
           },
           {

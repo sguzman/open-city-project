@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "branch_id": "A06.palm",
+  "revision": 1,
+  "stage": "spec-draft",
+  "selected_types": [
+    "A06.palm.01"
+  ],
+  "target_milestone": "M01",
+  "sections": {
+    "scope": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/README.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "references": {
+      "status": "draft",
+      "evidence": [
+        "campaigns/C04-assets/research/A06/palm/references.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "ontology": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/README.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "schematics": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/schematics/anatomy.svg"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "parameters": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/README.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "appearance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/README.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "runtime": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/README.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "generator": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/README.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    },
+    "acceptance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A06/palm/README.md"
+      ],
+      "note": "Initial research-backed draft; no readiness or final range approval."
+    }
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "description": "Quantitative age/size/crown correlations and frond count remain unsupported; refine reference sampling.",
+      "status": "open"
+    },
+    {
+      "id": "B02",
+      "description": "Art direction, era and visual target unresolved; research can proceed but production appearance cannot be approved.",
+      "status": "open"
+    },
+    {
+      "id": "B03",
+      "description": "Generator parameter schema, wind/LOD budgets and test tolerances remain unvalidated.",
+      "status": "open"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "evidence": [],
+    "note": "No production readiness or aesthetic approval."
+  }
+}

@@ -766,7 +766,7 @@
         {
           "id": "A06.palm",
           "title": "Palms",
-          "status": "unscoped",
+          "status": "spec-draft",
           "types": [
             {
               "id": "A06.palm.01",
