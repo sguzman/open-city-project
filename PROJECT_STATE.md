@@ -9,3 +9,7 @@ Next: validate formal schemas and registry, establish region graph/geometry vali
 ## Asset program update
 
 Owner requires rich asset mini-campaigns and specification-first production. Added 13 candidate families, 47 branches and 238 types with stable IDs, shared campaign links, pre-model readiness gate and a draft passenger car structural example. One-off catalog uniqueness and campaign reference checks passed. No family is spec-ready; research, dimensioned diagrams, reusable validation and generator prototypes remain pending. M00 next remains schema/validation and technical feasibility; M01 requires selected family contracts before production generators. Do not treat catalog breadth as scope. Use Continue Axx.branch for directed research.
+
+## Specification validation implementation
+
+Added four JSON Schema contracts, a jq cross-document validator and negative fixtures, a pinned Nix shell/check (stable nixos-26.05 lock copied from Aevral), and public GitHub Actions validation. CI has not yet executed at commit creation; do not mark C00-02, C12-02 or M00-02 complete until verified. Scope is the current baseline, not family readiness or full spatial validation. Next: inspect CI, repair actual failures, then extend family specification contract/schema and establish technical feasibility plan. README unchanged.

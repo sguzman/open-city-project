@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+schemas=spec/schemas
+registry=project/registry.json
+catalog=spec/assets/catalog.json
+region=spec/world/regions/R01/region.json
+yq -o=json '.' spec/ontology/world.yaml > "$tmp/world.json"
+check-jsonschema --schemafile "$schemas/registry.schema.json" "$registry"
+check-jsonschema --schemafile "$schemas/asset-catalog.schema.json" "$catalog"
+check-jsonschema --schemafile "$schemas/region.schema.json" "$region"
+check-jsonschema --schemafile "$schemas/world-ontology.schema.json" "$tmp/world.json"
+check_cross() {
+  jq -en --slurpfile registry "$1" --slurpfile catalog "$2" \
+    --slurpfile region "$3" --slurpfile ontology "$tmp/world.json" \
+    -f tools/validate-invariants.jq
+}
+check_cross "$registry" "$catalog" "$region"
+# Negative fixtures are derived without editing tracked files.
+expect_fail() {
+  if check_cross "$1" "$2" "$3" > "$tmp/rejected.log" 2>&1; then
+    echo "Expected invalid fixture to fail: $4" >&2; exit 1
+  fi
+  if ! grep -F "$4" "$tmp/rejected.log" >/dev/null; then
+    cat "$tmp/rejected.log" >&2; echo "Wrong rejection reason" >&2; exit 1
+  fi
+}
+jq '.roads[0].to="N99"' "$region" > "$tmp/bad-region.json"
+expect_fail "$registry" "$catalog" "$tmp/bad-region.json" "invalid road endpoint"
+jq '.parcels[0].bounds[0]=0' "$region" > "$tmp/bad-region.json"
+expect_fail "$registry" "$catalog" "$tmp/bad-region.json" "overlapping zone/parcel"
+jq '.assetProgram.families[0].branches[0].typeCount+=1' "$registry" > "$tmp/bad-registry.json"
+expect_fail "$tmp/bad-registry.json" "$catalog" "$region" "dashboard asset projection differs"
+jq '.milestones[0].dependencies += ["C99"]' "$registry" > "$tmp/bad-registry.json"
+expect_fail "$tmp/bad-registry.json" "$catalog" "$region" "unknown campaign dependency"
+jq '.nodes[0].x=-1' "$region" > "$tmp/bad-schema.json"
+if check-jsonschema --schemafile "$schemas/region.schema.json" "$tmp/bad-schema.json" > "$tmp/schema.log" 2>&1; then
+  echo "Expected schema rejection" >&2; exit 1
+fi
+echo "Negative fixtures rejected"

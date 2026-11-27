@@ -1,0 +1,17 @@
+name: Specification validation
+on:
+  push:
+    branches: [main]
+    paths: ['spec/**','project/**','tools/**','flake.nix','flake.lock','.github/workflows/specifications.yml']
+  pull_request:
+    paths: ['spec/**','project/**','tools/**','flake.nix','flake.lock','.github/workflows/specifications.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix flake check --print-build-logs --no-write-lock-file

@@ -16,7 +16,7 @@
         {
           "id": "C00-02",
           "title": "Validate core schemas",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C00-03",
@@ -313,7 +313,7 @@
         {
           "id": "C12-02",
           "title": "Validate progress registry",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C12-03",
@@ -393,7 +393,7 @@
         {
           "id": "M00-02",
           "title": "Validate ontology and schemas",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "M00-03",
