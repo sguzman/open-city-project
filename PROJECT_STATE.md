@@ -13,3 +13,7 @@ C03-01 shared geometry contract written; C04-01 baseline acceptance contract now
 ## Verification
 
 M00 final CI and dashboard passed. Latest completed spec CI [46083831107](https://github.com/sguzman/open-city-project/actions/runs/46083831107) and Pages [46083831072](https://github.com/sguzman/open-city-project/actions/runs/46083831072) passed, covering bench draft. New acceptance and representative documents not yet CI-verified; proposed IDs checked against catalog. Prior transient Pages artifact errors recovered. No human action required until applicable creative gates or consolidated QA.
+
+## Storefront study
+
+A08.commercial.01 spec-draft: four public reference sources, original elevation/plan, typed study parameters, checked facade width partition, component ontology and construction alternatives. No readiness claim; regional samples, interfaces, art and interior choices remain open. Previous spec CI 46083932869 and Pages 46083932759 passed. Native compile 46083609473 still running at last check; do not restart. Next: verify native compile and research sidewalk slab, then deepen selected family constraints. Public README unchanged.

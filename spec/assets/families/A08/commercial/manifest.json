@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "branch_id": "A08.commercial",
+  "revision": 1,
+  "stage": "spec-draft",
+  "selected_types": [
+    "A08.commercial.01"
+  ],
+  "target_milestone": "M01",
+  "sections": {
+    "scope": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/README.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "references": {
+      "status": "draft",
+      "evidence": [
+        "campaigns/C04-assets/research/A08/commercial/references.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "ontology": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/README.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "schematics": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/schematics/storefront.svg"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "parameters": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/parameters.json",
+        "spec/assets/families/A08/commercial/README.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "appearance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/README.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "runtime": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/README.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "generator": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/README.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    },
+    "acceptance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/commercial/README.md"
+      ],
+      "note": "Initial study; not a production readiness claim."
+    }
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "description": "Regional sample and correlated variant ranges incomplete.",
+      "status": "open"
+    },
+    {
+      "id": "B02",
+      "description": "Art direction, era and interior access not approved.",
+      "status": "open"
+    },
+    {
+      "id": "B03",
+      "description": "Wall and aperture interfaces, numerical tolerances and target budgets not validated.",
+      "status": "open"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "evidence": [],
+    "note": "No production readiness or visual approval."
+  }
+}

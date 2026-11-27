@@ -1005,7 +1005,7 @@
         {
           "id": "A08.commercial",
           "title": "Commercial",
-          "status": "unscoped",
+          "status": "spec-draft",
           "types": [
             {
               "id": "A08.commercial.01",
