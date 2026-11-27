@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 1,
+  "revision": 2,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -16,28 +16,35 @@
       "note": "Sedan study candidate only; other types not authorized by this manifest."
     },
     "references": {
-      "status": "pending",
-      "evidence": [],
-      "note": "Research and evidence not yet complete."
+      "status": "draft",
+      "evidence": [
+        "campaigns/C04-assets/research/A02/car/references.md",
+        "spec/assets/families/A02/car/measurements.json"
+      ],
+      "note": "Three official paired dimensional samples; image rights not granted."
     },
     "ontology": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A02/car/README.md"
+        "spec/assets/families/A02/car/README.md",
+        "spec/assets/families/A02/car/dimensions.md"
       ],
-      "note": "Conceptual part hierarchy; component interface IDs not yet specified."
+      "note": "Expanded component and interface vocabulary."
     },
     "schematics": {
-      "status": "pending",
-      "evidence": [],
-      "note": "Research and evidence not yet complete."
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/schematics/envelope.svg",
+        "spec/assets/families/A02/car/dimensions.md"
+      ],
+      "note": "Original conceptual side and plan views; not fully dimensioned orthographic geometry."
     },
     "parameters": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A02/car/README.md"
+        "spec/assets/families/A02/car/dimensions.md"
       ],
-      "note": "Candidate dimensions and invariants; no researched ranges."
+      "note": "Synthetic envelope and axle invariants; family ranges and clearances unresolved."
     },
     "appearance": {
       "status": "pending",
@@ -63,7 +70,7 @@
   "blockers": [
     {
       "id": "B01",
-      "description": "Rights-reviewed references and supported dimensional ranges missing.",
+      "description": "Reference dimensions gathered; wider sampling, specific shape/clearance evidence and final correlated ranges remain missing.",
       "status": "open"
     },
     {

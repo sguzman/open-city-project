@@ -36,3 +36,7 @@ flowchart TD
 wheelbase, track, length, width, height, wheel radius, front/rear overhang, ride height, hood/cabin/rear volume proportions, roof curve, door topology, glazing outline, wheel arch clearance, paint and trim slots. Use metres and explicit coordinate conventions. Candidate invariants: axle spacing positive; length equals wheelbase plus overhangs under consistent measurement convention; wheels fit visual envelopes; body and interior modules declare compatible attachment IDs; derived surfaces must not self-intersect. Numeric ranges, hard points, orthographic references and materials are intentionally unresolved until evidence is gathered. Geometry generation must not begin from this draft.
 
 Next: gather rights-reviewed generic reference examples, prepare dimensioned side/front/top and attachment diagrams, define a typed parametric contract, compare body construction methods, document failure cases and approve a bounded M01 representative. No real vehicle brand or exact production model is mandated.
+
+## Dimensional study 02
+
+See [dimensional study](dimensions.md) and [measurements](measurements.json) for paired source measurements, synthetic envelope, component interfaces and original side/plan schematic. This remains spec-draft.

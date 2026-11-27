@@ -19,3 +19,7 @@ A06.palm advanced to spec-draft: research-backed fan palm anatomy, source matrix
 ## T01 lock and native compilation
 
 Revised resolution run 46083456319 succeeded. Extracted exact 139580-character Cargo.lock from generated lock markers in job 140787517970; Bevy 0.19.1 and root package verified, no ANSI escape sequences. Persisted lock, added Nix runtime shell for native libraries and cache-preserving locked native compilation workflow. CI has not run at commit creation; shell evaluation and compilation are unverified. Next: inspect native compile, fix actual issues, add fixed-step controlled-exit execution, then WASM packaging. No production code or asset readiness claim.
+
+## Sedan study 02
+
+A02.car draft now has three manufacturer dimensional samples, normalized paired measurements, original synthetic envelope, attachment vocabulary, side/plan schematic and generator alternatives. Reference sources linked; no images/brands reused. No production readiness: era/style, detailed body and interfaces, ranges, LOD, tolerances still open. Native compile 46083609473 was running; palm schema validation 46083558517 and dashboard 46083558476 succeeded. Next check native compile, then continue T02 and family readiness research. No README changes.
