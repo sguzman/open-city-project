@@ -8,7 +8,7 @@ Specifications define the game independently of its implementation. Drafts are p
 | Architecture | [Runtime architecture](architecture.md) · [Technical feasibility plan](../campaigns/C11-runtime/feasibility.md) | Plan complete; implementation pending |
 | Ontology | [World classes](ontology/world.yaml) | Preliminary |
 | Asset ontology | [Asset families and modeling readiness](assets/README.md) | Draft taxonomy / baseline process |
-| Validation | [Schema and invariant checks](schemas/README.md) | Baseline verified; family extension pending CI |
+| Validation | [Schema and invariant checks](schemas/README.md) | Baseline and family extension verified |
 | Provenance | [Source and asset policy](provenance.md) | Baseline |
 | Map | [World and regions](world/README.md) | Baseline |
 | R01 | [Coastal district](world/regions/R01/README.md) | Planning draft |

@@ -1,6 +1,6 @@
 # Family specification and modeling readiness contract
 
-Status: baseline process approved in principle by owner instruction; machine-readable manifest schema and validation are implemented; expanded CI verification pending. No production model is ready by virtue of appearing in the catalog.
+Status: baseline process approved in principle by owner instruction; machine-readable manifest schema and validation are implemented; expanded CI verified in [run 46083211833](https://github.com/sguzman/open-city-project/actions/runs/46083211833). No production model is ready by virtue of appearing in the catalog.
 
 ## Required pre-model package
 

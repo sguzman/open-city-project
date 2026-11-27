@@ -1,0 +1,5 @@
+# Runtime smoke fixture
+
+T01/T02 candidate only. Bevy 0.20.1 has Rust 1.97.1 MSRV, verified against [tagged Cargo.toml](https://github.com/bevyengine/bevy/blob/v0.20.1/Cargo.toml). Its [feature list](https://github.com/bevyengine/bevy/blob/v0.20.1/docs/cargo_features.md) documents the 3D profile, which excludes the separate audio profile. Initial code uses ordinary ECS spawning; not yet compiled. No production model, fixed-step verification or controlled exit yet. The resolution workflow generates a candidate Cargo.lock artifact and prints the lock to logs for retrieval and commit; subsequent builds must use --locked. No lock claimed until committed and verified. Probe the pinned Nix compiler and wasm standard library first; if the compiler is too old or target missing, select a pinned Nix-compatible toolchain rather than changing the owner's system or abandoning WASM.
+
+Next: retrieve candidate lock if resolution succeeds, configure native dependencies and controlled exit, compile then execute T02. Add WASM target and matching bindgen packaging for T03. See [plan](../../campaigns/C11-runtime/feasibility.md). No human action needed.

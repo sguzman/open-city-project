@@ -22,7 +22,8 @@
         {
           "id": "C00-03",
           "title": "Approve M00",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "milestones/M00-foundation/README.md"
         }
       ]
     },
@@ -293,7 +294,7 @@
         {
           "id": "C11-02",
           "title": "Pin tools and dependencies",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C11-03",
@@ -441,7 +442,7 @@
         {
           "id": "M01-01",
           "title": "Native and browser smoke build",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "M01-02",

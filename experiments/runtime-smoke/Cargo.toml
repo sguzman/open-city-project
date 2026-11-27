@@ -1,0 +1,13 @@
+[package]
+name = "open-city-runtime-smoke"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+license-file = "../../LICENSE"
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["3d"] }
+
+[profile.dev]
+debug = 0
