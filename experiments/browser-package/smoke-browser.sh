@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$1/webroot"
+evidence="$1/browser-evidence"
+mkdir -p "$evidence"
+(cd "$root/open-city-project/demo" && sha256sum -c SHA256SUMS) | tee "$evidence/integrity.log"
+browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+"$browser" --version | tee "$evidence/browser-version.log"
+# Use the hosted runner's preinstalled static HTTP utility and browser.
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "$root" >"$evidence/http.log" 2>&1 &
+server_pid=$!
+browser_pid=""
+cleanup() {
+  if [[ -n "$browser_pid" ]]; then kill "$browser_pid" 2>/dev/null || true; wait "$browser_pid" 2>/dev/null || true; fi
+  kill "$server_pid" 2>/dev/null || true
+  wait "$server_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+url=http://127.0.0.1:8765/open-city-project/demo/
+for i in {1..30}; do
+  if curl -fsS "$url" >/dev/null; then break; fi
+  sleep 1
+done
+curl -fsSI "$url" >"$evidence/http-headers.log"
+curl -fsSI "${url}smoke_bg.wasm" >>"$evidence/http-headers.log"
+"$browser" --headless --no-sandbox --disable-dev-shm-usage --no-first-run \
+  --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader \
+  --enable-logging=stderr --user-data-dir="$1/chrome-ocp-smoke" \
+  --window-size=1024,768 "$url" >"$evidence/browser.log" 2>&1 &
+browser_pid=$!
+for i in {1..150}; do
+  if grep -Fq OCP_SMOKE_SCENE_CREATED "$evidence/browser.log" &&
+     grep -Fq OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"; then
+    grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
+    grep -F OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"
+    echo "OCP_BROWSER_SMOKE_PASSED"
+    exit 0
+  fi
+  if ! kill -0 "$browser_pid" 2>/dev/null; then break; fi
+  sleep 1
+done
+tail -n 100 "$evidence/browser.log"
+echo "Browser smoke markers missing" >&2
+exit 1

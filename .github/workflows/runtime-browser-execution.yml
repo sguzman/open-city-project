@@ -1,0 +1,34 @@
+name: Browser execution smoke
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/runtime-browser-execution.yml','experiments/browser-package/smoke-browser.sh']
+  workflow_dispatch:
+    inputs:
+      package_run:
+        description: Successful browser packaging run ID
+        required: true
+        default: '46084463002'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-browser-smoke
+          run-id: ${{ inputs.package_run || '46084463002' }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/webroot/open-city-project/demo
+      - name: Verify package integrity and execute browser
+        run: bash experiments/browser-package/smoke-browser.sh "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-execution-logs
+          path: ${{ runner.temp }}/browser-evidence
+          if-no-files-found: ignore

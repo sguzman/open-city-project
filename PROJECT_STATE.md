@@ -33,3 +33,7 @@ Palm CI 46084885845 passed, all five study parameter contracts validated. Added 
 ## Directional GLB fixture
 
 Audio specification CI 46084954138 passed. Added fixed-layout original GLB export (body, green +Z front, red -X right, normals, materials, indices), deterministic byte/container checks, independent integer seed vectors, translated mating edge test. New geometry CI exports artifact and hash. First geometry CI 46085026618 and browser 46084463002 in progress at initial check; no test or GLB import success claimed. T06/T07 parity still pending. Dashboard 46085026627 failed, previous 46084954244 passed. Next verify fixture CI and browser result, then integrate import using pinned Bevy API. No production modeling.
+
+## WASM package succeeded; browser execution harness
+
+T03 package 46084463002 passed (wasm-bindgen 0.2.130; Cargo debug build 4m09s; WASM 138394030 B, JS 109587 B, total 138504542 B, artifact ZIP 25096777 B; cache saved). Added separate browser execution workflow using exact successful artifact, checksum check, nested URL and software Chrome WebGL with scene/tick log checks. No rebuild or cache changes; browser execution pending. Initial geometry 46085026618 passed eight tests; expanded GLB CI 46085089794 pending at initial check. Specification 46085026656 passed. Next verify browser execution and expanded geometry CI, then integrate GLB import in shared runtime; no production modeling. Large debug WASM package requires later size optimization, not final target budget.
