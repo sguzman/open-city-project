@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "branch_id": "A09.road",
+  "revision": 1,
+  "stage": "spec-draft",
+  "selected_types": [
+    "A09.road.04"
+  ],
+  "target_milestone": "M01",
+  "sections": {
+    "scope": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/README.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "references": {
+      "status": "draft",
+      "evidence": [
+        "campaigns/C04-assets/research/A09/road/references.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "ontology": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/README.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "schematics": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/schematics/sidewalk.svg"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "parameters": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/parameters.json",
+        "spec/assets/families/A09/road/README.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "appearance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/README.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "runtime": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/README.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "generator": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/README.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    },
+    "acceptance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/road/README.md"
+      ],
+      "note": "Initial study; no production readiness claim."
+    }
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "description": "Reference sampling, final module dimensions and joint/material treatment unresolved.",
+      "status": "open"
+    },
+    {
+      "id": "B02",
+      "description": "Art direction and era unresolved; finish not approved.",
+      "status": "open"
+    },
+    {
+      "id": "B03",
+      "description": "Seam, collision and target performance tests not implemented.",
+      "status": "open"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "evidence": [],
+    "note": "No production readiness or visual approval."
+  }
+}

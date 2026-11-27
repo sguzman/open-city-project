@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "study-only",
+  "type_id": "A09.road.04",
+  "units": "m",
+  "length": 1.5,
+  "width": 1.8,
+  "thickness": 0.1,
+  "cross_slope": 0.015,
+  "joint_visual_width": 0.005,
+  "joint_visual_depth": 0.002,
+  "modules_per_fixture": 4,
+  "coordinate_convention": "local +Z along route, +X toward nominated downhill side, +Y up",
+  "note": "Synthetic game study dimensions, not public works construction guidance."
+}

@@ -17,3 +17,7 @@ M00 final CI and dashboard passed. Latest completed spec CI [46083831107](https:
 ## Storefront study
 
 A08.commercial.01 spec-draft: four public reference sources, original elevation/plan, typed study parameters, checked facade width partition, component ontology and construction alternatives. No readiness claim; regional samples, interfaces, art and interior choices remain open. Previous spec CI 46083932869 and Pages 46083932759 passed. Native compile 46083609473 still running at last check; do not restart. Next: verify native compile and research sidewalk slab, then deepen selected family constraints. Public README unchanged.
+
+## Sidewalk study
+
+A09.road.04 spec-draft: public sidewalk reference matrix, synthetic module parameters, original plan and cross-section, edge assembly contract, collision continuity and validation design. Five of five proposed M01 representative branches now have draft manifests; zero spec-ready. Next deepen selected contracts rather than add families; human placeholder and audio separate. Native compile 46083609473 still running at last check; storefront CI pending and Pages 46084030497 failed (cause not yet checked). New registry change triggers redeployment. README unchanged.
