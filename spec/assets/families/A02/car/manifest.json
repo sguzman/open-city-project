@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 2,
+  "revision": 3,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -42,29 +42,39 @@
     "parameters": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A02/car/dimensions.md"
+        "spec/assets/families/A02/car/dimensions.md",
+        "spec/assets/families/A02/car/parameters.json",
+        "spec/schemas/sedan-study.schema.json"
       ],
-      "note": "Synthetic envelope and axle invariants; family ranges and clearances unresolved."
+      "note": "Nominal paired dimensional study and correlated static envelope; steering, suspension, clearance and final production ranges pending."
     },
     "appearance": {
-      "status": "pending",
-      "evidence": [],
-      "note": "Research and evidence not yet complete."
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/dimensions.md"
+      ],
+      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
     },
     "runtime": {
-      "status": "pending",
-      "evidence": [],
-      "note": "Research and evidence not yet complete."
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/dimensions.md"
+      ],
+      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
     },
     "generator": {
-      "status": "pending",
-      "evidence": [],
-      "note": "Research and evidence not yet complete."
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/dimensions.md"
+      ],
+      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
     },
     "acceptance": {
-      "status": "pending",
-      "evidence": [],
-      "note": "Research and evidence not yet complete."
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/dimensions.md"
+      ],
+      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
     }
   },
   "blockers": [

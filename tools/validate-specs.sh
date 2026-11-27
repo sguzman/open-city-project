@@ -129,3 +129,19 @@ for fixture in '.width=7' '.facade.door_clear_target=1.4' '.facade.sign_band_top
   fi
   grep -E 'facade partition mismatch|door envelope mismatch|vertical band mismatch' "$tmp/storefront-error.log"
 done
+
+# Sedan study: nominal static wheel and body envelopes, not vehicle dynamics.
+sedan=spec/assets/families/A02/car/parameters.json
+sedan_schema="$schemas/sedan-study.schema.json"
+check-jsonschema --schemafile "$sedan_schema" "$sedan"
+jq -e -f tools/validate-sedan-study.jq "$sedan" > "$tmp/sedan-report.json"
+jq -e '(.wheels|length)==4 and (.axle_centers|length)==2 and ((.bounds.z[1]-.bounds.z[0]-4.8)|fabs)<1e-9' "$tmp/sedan-report.json" >/dev/null
+cat "$tmp/sedan-report.json"
+for fixture in '.length=4.9' '.front_track=1.69' '.wheelbase=2.6 | .front_overhang=1.17 | .rear_overhang=1.08 | .length=4.85'; do
+  jq "$fixture" "$sedan" > "$tmp/invalid-sedan.json"
+  check-jsonschema --schemafile "$sedan_schema" "$tmp/invalid-sedan.json"
+  if jq -e -f tools/validate-sedan-study.jq "$tmp/invalid-sedan.json" > "$tmp/sedan-error.log" 2>&1; then
+    echo "Invalid sedan envelope accepted: $fixture" >&2; exit 1
+  fi
+  grep -E 'longitudinal partition mismatch|nominal tire envelope exceeds body width|wheelbase proportion outside study' "$tmp/sedan-error.log"
+done

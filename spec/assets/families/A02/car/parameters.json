@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "study-only",
+  "type_id": "A02.car.01",
+  "units": "m",
+  "length": 4.8,
+  "width": 1.82,
+  "height": 1.43,
+  "wheelbase": 2.78,
+  "front_overhang": 0.94,
+  "rear_overhang": 1.08,
+  "front_track": 1.57,
+  "rear_track": 1.59,
+  "wheel_radius": 0.32,
+  "tire_width": 0.215,
+  "ground_clearance": 0.14
+}

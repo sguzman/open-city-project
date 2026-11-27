@@ -13,3 +13,7 @@ Five selected draft families: sedan, fan palm, bench, storefront, sidewalk; no s
 ## Storefront refinement and CI correction
 
 Sidewalk CI 46084522266 failed because tools/ paths are not allowed in readiness evidence. Corrected sidewalk and bench manifests without weakening schema; validator paths documented in family README. Storefront revision 02 added typed provisional bounds, analytical bay partition and aperture checks, three negative cases. New spec CI pending. Browser retry 46084463002 running at last check; native 46084433414 passed as recorded. Next verify all three parameter fixtures and browser result, refine sedan and palm. No production readiness promotion.
+
+## Sedan envelope refinement
+
+Corrected sidewalk/bench/storefront specification CI 46084679298 passed. Native smoke rerun 46084594791 passed. Sedan revision 03 now includes typed synthetic parameter domain, longitudinal partition and nominal tire-envelope checks, four wheel and two axle centers, three negative fixtures. No steering/suspension or mesh tested. New CI pending; browser retry 46084463002 still running at last check. Next verify new CI, refine palm, then audio ontology and technical fixtures. No production readiness promotion.
