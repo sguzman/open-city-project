@@ -2,7 +2,7 @@
 
 Status: active. First consolidated executable demo; native and WASM.
 
-The laboratory is an inspection scene, not the R01 production map. It must exercise representative assets selected from the R01 place requirements and keep placeholder humans explicitly labeled. No obligation to build all taxonomy leaves. T01 begins with the [runtime smoke fixture](../../experiments/runtime-smoke/README.md). Select and approve a bounded representative set during M01; the asset family manifest must be spec-ready before any production generator. Isolated primitive smoke tests are exempt, labeled as feasibility only.
+The laboratory is an inspection scene, not the R01 production map. It must exercise representative assets selected from the R01 place requirements and keep placeholder humans explicitly labeled. No obligation to build all taxonomy leaves. T01 begins with the [runtime smoke fixture](../../experiments/runtime-smoke/README.md). See the [proposed bounded representative set](representatives.md); applicable creative decisions and readiness are still required; the asset family manifest must be spec-ready before any production generator. Isolated primitive smoke tests are exempt, labeled as feasibility only.
 
 ## Evidence gates
 

@@ -124,7 +124,8 @@
         {
           "id": "C04-01",
           "title": "Define asset acceptance",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "spec/assets/acceptance.md"
         },
         {
           "id": "C04-02",

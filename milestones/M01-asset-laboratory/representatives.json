@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "proposed-engineering-scope",
+  "milestone": "M01",
+  "production_candidates": [
+    {
+      "type_id": "A02.car.01",
+      "label": "sedan",
+      "purpose": "Vehicle proportions, assemblies, glazing and wheel interfaces"
+    },
+    {
+      "type_id": "A06.palm.01",
+      "label": "fan palm",
+      "purpose": "Organic sweeping, branching, open leaf surfaces and wind"
+    },
+    {
+      "type_id": "A09.furniture.02",
+      "label": "bench",
+      "purpose": "Modular assembly, timber/metal material separation, interaction anchors"
+    },
+    {
+      "type_id": "A08.commercial.01",
+      "label": "storefront",
+      "purpose": "Architectural modules, openings, facade and surface material"
+    },
+    {
+      "type_id": "A09.road.04",
+      "label": "sidewalk slab",
+      "purpose": "Repeatable modular surface and seam/placement interface"
+    }
+  ],
+  "placeholder": {
+    "id": "P-HUMAN-01",
+    "purpose": "Scale and inspection anchor; no production human mesh or rig",
+    "status": "planned"
+  },
+  "technical_fixtures": [
+    "directional arrow",
+    "unit cube",
+    "attachment pair",
+    "invalid parameters",
+    "seed repeatability",
+    "malformed mesh"
+  ],
+  "out_of_scope": [
+    "Full R01 map",
+    "Full asset taxonomy",
+    "Detailed human rig",
+    "Gameplay or weapons",
+    "Additional variants unless justified by acceptance"
+  ]
+}
