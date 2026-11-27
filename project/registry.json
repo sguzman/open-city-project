@@ -105,6 +105,11 @@
           "id": "C03-03",
           "title": "Validate repeatability",
           "status": "pending"
+        },
+        {
+          "id": "C03-04",
+          "title": "Define and validate family generator contracts before production geometry",
+          "status": "pending"
         }
       ]
     },
@@ -126,6 +131,17 @@
         {
           "id": "C04-03",
           "title": "Audit visual and runtime quality",
+          "status": "pending"
+        },
+        {
+          "id": "C04-04",
+          "title": "Establish hierarchical asset mini-campaign taxonomy and pre-model specification gate",
+          "status": "complete",
+          "evidence": "spec/assets/README.md"
+        },
+        {
+          "id": "C04-05",
+          "title": "Develop research-backed family specifications and schematics for M01 representatives",
           "status": "pending"
         }
       ]
@@ -365,7 +381,8 @@
         "C11",
         "C12",
         "C13",
-        "C14"
+        "C14",
+        "C04"
       ],
       "tasks": [
         {
@@ -393,6 +410,12 @@
           "title": "Verify dashboard deployment",
           "status": "complete",
           "evidence": "https://github.com/sguzman/open-city-project/actions/runs/46080231249"
+        },
+        {
+          "id": "M00-06",
+          "title": "Establish asset taxonomy, family specification format and readiness gate",
+          "status": "complete",
+          "evidence": "spec/assets/README.md"
         }
       ]
     },
@@ -431,6 +454,11 @@
         {
           "id": "M01-05",
           "title": "Consolidated visual QA",
+          "status": "pending"
+        },
+        {
+          "id": "M01-06",
+          "title": "Verify representative family specifications and diagrams before production modeling",
           "status": "pending"
         }
       ]
@@ -686,5 +714,437 @@
   "demo": {
     "status": "not-built",
     "path": null
+  },
+  "assetProgram": {
+    "catalog": "spec/assets/catalog.json",
+    "status": "draft-taxonomy",
+    "families": [
+      {
+        "id": "A01",
+        "title": "Humans",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C05"
+        ],
+        "branches": [
+          {
+            "id": "A01.body",
+            "title": "Body geometry",
+            "status": "unscoped",
+            "typeCount": 5
+          },
+          {
+            "id": "A01.head",
+            "title": "Head and face",
+            "status": "unscoped",
+            "typeCount": 7
+          },
+          {
+            "id": "A01.hair",
+            "title": "Hair",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A01.clothing",
+            "title": "Clothing",
+            "status": "unscoped",
+            "typeCount": 8
+          },
+          {
+            "id": "A01.accessory",
+            "title": "Accessories",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A01.rig",
+            "title": "Rig and animation",
+            "status": "unscoped",
+            "typeCount": 6
+          }
+        ]
+      },
+      {
+        "id": "A02",
+        "title": "Road vehicles",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C08"
+        ],
+        "branches": [
+          {
+            "id": "A02.car",
+            "title": "Passenger cars",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A02.utility",
+            "title": "Utility passenger vehicles",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A02.truck",
+            "title": "Commercial trucks",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A02.bus",
+            "title": "Public transport vehicles",
+            "status": "unscoped",
+            "typeCount": 3
+          },
+          {
+            "id": "A02.parts",
+            "title": "Reusable visual modules",
+            "status": "unscoped",
+            "typeCount": 8
+          }
+        ]
+      },
+      {
+        "id": "A03",
+        "title": "Two-wheel and small mobility",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C08"
+        ],
+        "branches": [
+          {
+            "id": "A03.motorcycle",
+            "title": "Motorcycles",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A03.cycle",
+            "title": "Bicycles",
+            "status": "unscoped",
+            "typeCount": 5
+          },
+          {
+            "id": "A03.small",
+            "title": "Small mobility",
+            "status": "unscoped",
+            "typeCount": 5
+          }
+        ]
+      },
+      {
+        "id": "A04",
+        "title": "Birds",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C09"
+        ],
+        "branches": [
+          {
+            "id": "A04.coastal",
+            "title": "Coastal birds",
+            "status": "unscoped",
+            "typeCount": 3
+          },
+          {
+            "id": "A04.urban",
+            "title": "Urban birds",
+            "status": "unscoped",
+            "typeCount": 3
+          },
+          {
+            "id": "A04.parts",
+            "title": "Anatomy and motion",
+            "status": "unscoped",
+            "typeCount": 8
+          }
+        ]
+      },
+      {
+        "id": "A05",
+        "title": "Other animals",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C09"
+        ],
+        "branches": [
+          {
+            "id": "A05.dog",
+            "title": "Dogs",
+            "status": "unscoped",
+            "typeCount": 5
+          },
+          {
+            "id": "A05.cat",
+            "title": "Cats",
+            "status": "unscoped",
+            "typeCount": 2
+          },
+          {
+            "id": "A05.other",
+            "title": "Other fauna",
+            "status": "unscoped",
+            "typeCount": 3
+          },
+          {
+            "id": "A05.parts",
+            "title": "Animal systems",
+            "status": "unscoped",
+            "typeCount": 5
+          }
+        ]
+      },
+      {
+        "id": "A06",
+        "title": "Trees",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C07"
+        ],
+        "branches": [
+          {
+            "id": "A06.palm",
+            "title": "Palms",
+            "status": "unscoped",
+            "typeCount": 3
+          },
+          {
+            "id": "A06.broadleaf",
+            "title": "Broadleaf trees",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A06.conifer",
+            "title": "Conifers",
+            "status": "unscoped",
+            "typeCount": 2
+          },
+          {
+            "id": "A06.parts",
+            "title": "Growth and variation",
+            "status": "unscoped",
+            "typeCount": 7
+          }
+        ]
+      },
+      {
+        "id": "A07",
+        "title": "Other vegetation",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C07"
+        ],
+        "branches": [
+          {
+            "id": "A07.shrub",
+            "title": "Shrubs",
+            "status": "unscoped",
+            "typeCount": 3
+          },
+          {
+            "id": "A07.ground",
+            "title": "Ground cover",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A07.garden",
+            "title": "Garden plants",
+            "status": "unscoped",
+            "typeCount": 4
+          }
+        ]
+      },
+      {
+        "id": "A08",
+        "title": "Architecture",
+        "campaigns": [
+          "C01",
+          "C03",
+          "C04",
+          "C14"
+        ],
+        "branches": [
+          {
+            "id": "A08.residential",
+            "title": "Residential",
+            "status": "unscoped",
+            "typeCount": 5
+          },
+          {
+            "id": "A08.commercial",
+            "title": "Commercial",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A08.civic",
+            "title": "Civic and industrial",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A08.parts",
+            "title": "Building components",
+            "status": "unscoped",
+            "typeCount": 8
+          },
+          {
+            "id": "A08.interior",
+            "title": "Interior modules",
+            "status": "unscoped",
+            "typeCount": 6
+          }
+        ]
+      },
+      {
+        "id": "A09",
+        "title": "Street infrastructure",
+        "campaigns": [
+          "C01",
+          "C03",
+          "C04",
+          "C08"
+        ],
+        "branches": [
+          {
+            "id": "A09.road",
+            "title": "Road and sidewalk",
+            "status": "unscoped",
+            "typeCount": 7
+          },
+          {
+            "id": "A09.control",
+            "title": "Traffic control",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A09.furniture",
+            "title": "Street furniture",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A09.utility",
+            "title": "Utilities",
+            "status": "unscoped",
+            "typeCount": 5
+          }
+        ]
+      },
+      {
+        "id": "A10",
+        "title": "Terrain and water",
+        "campaigns": [
+          "C01",
+          "C03",
+          "C04",
+          "C07"
+        ],
+        "branches": [
+          {
+            "id": "A10.land",
+            "title": "Terrain",
+            "status": "unscoped",
+            "typeCount": 7
+          },
+          {
+            "id": "A10.water",
+            "title": "Water boundaries",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A10.surface",
+            "title": "Ground material",
+            "status": "unscoped",
+            "typeCount": 5
+          }
+        ]
+      },
+      {
+        "id": "A11",
+        "title": "Everyday objects",
+        "campaigns": [
+          "C03",
+          "C04"
+        ],
+        "branches": [
+          {
+            "id": "A11.furniture",
+            "title": "Furniture",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A11.food",
+            "title": "Food and drink",
+            "status": "unscoped",
+            "typeCount": 7
+          },
+          {
+            "id": "A11.retail",
+            "title": "Retail and household",
+            "status": "unscoped",
+            "typeCount": 6
+          },
+          {
+            "id": "A11.recreation",
+            "title": "Recreation",
+            "status": "unscoped",
+            "typeCount": 5
+          }
+        ]
+      },
+      {
+        "id": "A12",
+        "title": "Fictional weapons and equipment",
+        "campaigns": [
+          "C03",
+          "C04",
+          "C10"
+        ],
+        "branches": [
+          {
+            "id": "A12.props",
+            "title": "Visual prop families",
+            "status": "unscoped",
+            "typeCount": 3
+          }
+        ]
+      },
+      {
+        "id": "A13",
+        "title": "Atmospheric visual assets",
+        "campaigns": [
+          "C04",
+          "C07"
+        ],
+        "branches": [
+          {
+            "id": "A13.cloud",
+            "title": "Cloud forms",
+            "status": "unscoped",
+            "typeCount": 4
+          },
+          {
+            "id": "A13.weather",
+            "title": "Weather effects",
+            "status": "unscoped",
+            "typeCount": 5
+          }
+        ]
+      }
+    ]
   }
 }

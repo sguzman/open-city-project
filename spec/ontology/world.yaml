@@ -24,6 +24,9 @@ classes:
     children: [sunlight, cloud, wind, rain, fog, dust, surface_wetness]
   - id: simulation.event
     children: [perception, interaction, traffic_phase, weather_transition]
+asset_taxonomy:
+  catalog: ../assets/catalog.json
+  note: candidate manufacturing and research families; not strict world-class inheritance
 relationships:
   - contains
   - located_in
@@ -32,3 +35,9 @@ relationships:
   - interacts_with
   - sourced_from
   - generated_by
+  - is_a
+  - part_of
+  - attaches_to
+  - compatible_with
+  - material_of
+  - variant_of

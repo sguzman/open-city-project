@@ -1,0 +1,1679 @@
+{
+  "schema_version": 1,
+  "status": "draft-taxonomy",
+  "scope": "Candidate asset research taxonomy; inclusion is not a commitment to produce or enable gameplay.",
+  "stages": [
+    "unscoped",
+    "research",
+    "spec-draft",
+    "spec-ready",
+    "prototype",
+    "validated",
+    "accepted"
+  ],
+  "families": [
+    {
+      "id": "A01",
+      "title": "Humans",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "branches": [
+        {
+          "id": "A01.body",
+          "title": "Body geometry",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A01.body.01",
+              "label": "adult base bodies",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.body.02",
+              "label": "age-appropriate fictional body variations",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.body.03",
+              "label": "body proportions",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.body.04",
+              "label": "hands",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.body.05",
+              "label": "feet",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A01.head",
+          "title": "Head and face",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A01.head.01",
+              "label": "head shapes",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.head.02",
+              "label": "eyes",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.head.03",
+              "label": "ears",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.head.04",
+              "label": "nose",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.head.05",
+              "label": "mouth",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.head.06",
+              "label": "teeth",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.head.07",
+              "label": "facial hair",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A01.hair",
+          "title": "Hair",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A01.hair.01",
+              "label": "short",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.hair.02",
+              "label": "long",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.hair.03",
+              "label": "curly",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.hair.04",
+              "label": "coiled",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.hair.05",
+              "label": "straight",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.hair.06",
+              "label": "updos",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A01.clothing",
+          "title": "Clothing",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A01.clothing.01",
+              "label": "tops",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.clothing.02",
+              "label": "trousers",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.clothing.03",
+              "label": "skirts",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.clothing.04",
+              "label": "dresses",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.clothing.05",
+              "label": "outerwear",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.clothing.06",
+              "label": "swimwear",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.clothing.07",
+              "label": "footwear",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.clothing.08",
+              "label": "headwear",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A01.accessory",
+          "title": "Accessories",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A01.accessory.01",
+              "label": "glasses",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.accessory.02",
+              "label": "bags",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.accessory.03",
+              "label": "jewelry",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.accessory.04",
+              "label": "watches",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A01.rig",
+          "title": "Rig and animation",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A01.rig.01",
+              "label": "skeleton",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.rig.02",
+              "label": "skin weights",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.rig.03",
+              "label": "locomotion",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.rig.04",
+              "label": "gestures",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.rig.05",
+              "label": "expressions",
+              "status": "unscoped"
+            },
+            {
+              "id": "A01.rig.06",
+              "label": "seated poses",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "Road vehicles",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C08"
+      ],
+      "branches": [
+        {
+          "id": "A02.car",
+          "title": "Passenger cars",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A02.car.01",
+              "label": "sedan",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.car.02",
+              "label": "hatchback",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.car.03",
+              "label": "coupe",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.car.04",
+              "label": "wagon",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.car.05",
+              "label": "convertible",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.car.06",
+              "label": "sports car",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A02.utility",
+          "title": "Utility passenger vehicles",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A02.utility.01",
+              "label": "SUV",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.utility.02",
+              "label": "crossover",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.utility.03",
+              "label": "minivan",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.utility.04",
+              "label": "pickup",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A02.truck",
+          "title": "Commercial trucks",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A02.truck.01",
+              "label": "delivery van",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.truck.02",
+              "label": "box truck",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.truck.03",
+              "label": "tractor cab",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.truck.04",
+              "label": "trailer",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.truck.05",
+              "label": "flatbed",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.truck.06",
+              "label": "service truck",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A02.bus",
+          "title": "Public transport vehicles",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A02.bus.01",
+              "label": "city bus",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.bus.02",
+              "label": "shuttle",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.bus.03",
+              "label": "coach",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A02.parts",
+          "title": "Reusable visual modules",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A02.parts.01",
+              "label": "wheels",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.parts.02",
+              "label": "tires",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.parts.03",
+              "label": "glass",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.parts.04",
+              "label": "lights",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.parts.05",
+              "label": "seats",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.parts.06",
+              "label": "dashboard",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.parts.07",
+              "label": "mirrors",
+              "status": "unscoped"
+            },
+            {
+              "id": "A02.parts.08",
+              "label": "body trim",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "Two-wheel and small mobility",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C08"
+      ],
+      "branches": [
+        {
+          "id": "A03.motorcycle",
+          "title": "Motorcycles",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A03.motorcycle.01",
+              "label": "standard",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.motorcycle.02",
+              "label": "cruiser",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.motorcycle.03",
+              "label": "sport",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.motorcycle.04",
+              "label": "touring",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.motorcycle.05",
+              "label": "dual sport",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.motorcycle.06",
+              "label": "scooter",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A03.cycle",
+          "title": "Bicycles",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A03.cycle.01",
+              "label": "road",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.cycle.02",
+              "label": "city",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.cycle.03",
+              "label": "mountain",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.cycle.04",
+              "label": "cargo",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.cycle.05",
+              "label": "BMX",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A03.small",
+          "title": "Small mobility",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A03.small.01",
+              "label": "skateboard",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.small.02",
+              "label": "longboard",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.small.03",
+              "label": "kick scooter",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.small.04",
+              "label": "roller skates",
+              "status": "unscoped"
+            },
+            {
+              "id": "A03.small.05",
+              "label": "wheelchair",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "title": "Birds",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C09"
+      ],
+      "branches": [
+        {
+          "id": "A04.coastal",
+          "title": "Coastal birds",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A04.coastal.01",
+              "label": "gull-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.coastal.02",
+              "label": "pelican-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.coastal.03",
+              "label": "shorebird-like",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A04.urban",
+          "title": "Urban birds",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A04.urban.01",
+              "label": "pigeon-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.urban.02",
+              "label": "crow-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.urban.03",
+              "label": "sparrow-like",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A04.parts",
+          "title": "Anatomy and motion",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A04.parts.01",
+              "label": "wing",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.parts.02",
+              "label": "tail",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.parts.03",
+              "label": "beak",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.parts.04",
+              "label": "feet",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.parts.05",
+              "label": "feather surface",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.parts.06",
+              "label": "perching",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.parts.07",
+              "label": "flight",
+              "status": "unscoped"
+            },
+            {
+              "id": "A04.parts.08",
+              "label": "ground locomotion",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "title": "Other animals",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C09"
+      ],
+      "branches": [
+        {
+          "id": "A05.dog",
+          "title": "Dogs",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A05.dog.01",
+              "label": "small",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.dog.02",
+              "label": "medium",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.dog.03",
+              "label": "large",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.dog.04",
+              "label": "short-haired",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.dog.05",
+              "label": "long-haired",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A05.cat",
+          "title": "Cats",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A05.cat.01",
+              "label": "short-haired",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.cat.02",
+              "label": "long-haired",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A05.other",
+          "title": "Other fauna",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A05.other.01",
+              "label": "squirrel-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.other.02",
+              "label": "rabbit-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.other.03",
+              "label": "insect-like",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A05.parts",
+          "title": "Animal systems",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A05.parts.01",
+              "label": "quadruped rig",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.parts.02",
+              "label": "fur",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.parts.03",
+              "label": "tail",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.parts.04",
+              "label": "ears",
+              "status": "unscoped"
+            },
+            {
+              "id": "A05.parts.05",
+              "label": "locomotion",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "title": "Trees",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C07"
+      ],
+      "branches": [
+        {
+          "id": "A06.palm",
+          "title": "Palms",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A06.palm.01",
+              "label": "fan palm",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.palm.02",
+              "label": "feather palm",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.palm.03",
+              "label": "short ornamental palm",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A06.broadleaf",
+          "title": "Broadleaf trees",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A06.broadleaf.01",
+              "label": "street shade tree",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.broadleaf.02",
+              "label": "oak-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.broadleaf.03",
+              "label": "fig-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.broadleaf.04",
+              "label": "flowering ornamental",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A06.conifer",
+          "title": "Conifers",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A06.conifer.01",
+              "label": "pine-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.conifer.02",
+              "label": "cypress-like",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A06.parts",
+          "title": "Growth and variation",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A06.parts.01",
+              "label": "trunk",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.parts.02",
+              "label": "branch",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.parts.03",
+              "label": "crown",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.parts.04",
+              "label": "leaf",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.parts.05",
+              "label": "bark",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.parts.06",
+              "label": "age",
+              "status": "unscoped"
+            },
+            {
+              "id": "A06.parts.07",
+              "label": "wind response",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "title": "Other vegetation",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C07"
+      ],
+      "branches": [
+        {
+          "id": "A07.shrub",
+          "title": "Shrubs",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A07.shrub.01",
+              "label": "hedge",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.shrub.02",
+              "label": "flowering shrub",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.shrub.03",
+              "label": "coastal scrub",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A07.ground",
+          "title": "Ground cover",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A07.ground.01",
+              "label": "grass",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.ground.02",
+              "label": "dune grass",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.ground.03",
+              "label": "creeping cover",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.ground.04",
+              "label": "weeds",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A07.garden",
+          "title": "Garden plants",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A07.garden.01",
+              "label": "flowers",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.garden.02",
+              "label": "succulents",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.garden.03",
+              "label": "vines",
+              "status": "unscoped"
+            },
+            {
+              "id": "A07.garden.04",
+              "label": "potted plants",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "title": "Architecture",
+      "campaigns": [
+        "C01",
+        "C03",
+        "C04",
+        "C14"
+      ],
+      "branches": [
+        {
+          "id": "A08.residential",
+          "title": "Residential",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A08.residential.01",
+              "label": "bungalow",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.residential.02",
+              "label": "duplex",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.residential.03",
+              "label": "courtyard apartment",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.residential.04",
+              "label": "low-rise apartment",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.residential.05",
+              "label": "tower",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A08.commercial",
+          "title": "Commercial",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A08.commercial.01",
+              "label": "storefront",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.commercial.02",
+              "label": "cafe",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.commercial.03",
+              "label": "restaurant",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.commercial.04",
+              "label": "market",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.commercial.05",
+              "label": "office",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.commercial.06",
+              "label": "hotel",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A08.civic",
+          "title": "Civic and industrial",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A08.civic.01",
+              "label": "public restroom",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.civic.02",
+              "label": "community building",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.civic.03",
+              "label": "warehouse",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.civic.04",
+              "label": "parking structure",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A08.parts",
+          "title": "Building components",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A08.parts.01",
+              "label": "wall",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.parts.02",
+              "label": "roof",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.parts.03",
+              "label": "window",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.parts.04",
+              "label": "door",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.parts.05",
+              "label": "balcony",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.parts.06",
+              "label": "stair",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.parts.07",
+              "label": "awning",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.parts.08",
+              "label": "foundation",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A08.interior",
+          "title": "Interior modules",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A08.interior.01",
+              "label": "room",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.interior.02",
+              "label": "corridor",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.interior.03",
+              "label": "floor",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.interior.04",
+              "label": "ceiling",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.interior.05",
+              "label": "partition",
+              "status": "unscoped"
+            },
+            {
+              "id": "A08.interior.06",
+              "label": "fixtures",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "title": "Street infrastructure",
+      "campaigns": [
+        "C01",
+        "C03",
+        "C04",
+        "C08"
+      ],
+      "branches": [
+        {
+          "id": "A09.road",
+          "title": "Road and sidewalk",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A09.road.01",
+              "label": "asphalt surface",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.road.02",
+              "label": "lane marking",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.road.03",
+              "label": "curb",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.road.04",
+              "label": "sidewalk slab",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.road.05",
+              "label": "crosswalk",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.road.06",
+              "label": "bike lane",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.road.07",
+              "label": "alley",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A09.control",
+          "title": "Traffic control",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A09.control.01",
+              "label": "traffic light",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.control.02",
+              "label": "road sign",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.control.03",
+              "label": "bollard",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.control.04",
+              "label": "barrier",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A09.furniture",
+          "title": "Street furniture",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A09.furniture.01",
+              "label": "lamp post",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.furniture.02",
+              "label": "bench",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.furniture.03",
+              "label": "bin",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.furniture.04",
+              "label": "bike rack",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.furniture.05",
+              "label": "planter",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.furniture.06",
+              "label": "bus shelter",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A09.utility",
+          "title": "Utilities",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A09.utility.01",
+              "label": "utility pole",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.utility.02",
+              "label": "drain",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.utility.03",
+              "label": "manhole",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.utility.04",
+              "label": "hydrant",
+              "status": "unscoped"
+            },
+            {
+              "id": "A09.utility.05",
+              "label": "cabinet",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Terrain and water",
+      "campaigns": [
+        "C01",
+        "C03",
+        "C04",
+        "C07"
+      ],
+      "branches": [
+        {
+          "id": "A10.land",
+          "title": "Terrain",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A10.land.01",
+              "label": "sand",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.land.02",
+              "label": "dirt",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.land.03",
+              "label": "rock",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.land.04",
+              "label": "mountain",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.land.05",
+              "label": "hill",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.land.06",
+              "label": "cliff",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.land.07",
+              "label": "dune",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A10.water",
+          "title": "Water boundaries",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A10.water.01",
+              "label": "ocean",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.water.02",
+              "label": "shoreline",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.water.03",
+              "label": "canal candidate",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.water.04",
+              "label": "puddle",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A10.surface",
+          "title": "Ground material",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A10.surface.01",
+              "label": "gravel",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.surface.02",
+              "label": "concrete",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.surface.03",
+              "label": "soil",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.surface.04",
+              "label": "grass surface",
+              "status": "unscoped"
+            },
+            {
+              "id": "A10.surface.05",
+              "label": "wet asphalt",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "Everyday objects",
+      "campaigns": [
+        "C03",
+        "C04"
+      ],
+      "branches": [
+        {
+          "id": "A11.furniture",
+          "title": "Furniture",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A11.furniture.01",
+              "label": "chair",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.furniture.02",
+              "label": "table",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.furniture.03",
+              "label": "sofa",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.furniture.04",
+              "label": "bed",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.furniture.05",
+              "label": "shelf",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.furniture.06",
+              "label": "cabinet",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A11.food",
+          "title": "Food and drink",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A11.food.01",
+              "label": "fruit",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.food.02",
+              "label": "vegetable",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.food.03",
+              "label": "sandwich",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.food.04",
+              "label": "prepared meal",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.food.05",
+              "label": "cup",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.food.06",
+              "label": "bottle",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.food.07",
+              "label": "plate",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A11.retail",
+          "title": "Retail and household",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A11.retail.01",
+              "label": "packaging",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.retail.02",
+              "label": "bag",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.retail.03",
+              "label": "appliance",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.retail.04",
+              "label": "electronics",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.retail.05",
+              "label": "books",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.retail.06",
+              "label": "containers",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A11.recreation",
+          "title": "Recreation",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A11.recreation.01",
+              "label": "beach umbrella",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.recreation.02",
+              "label": "towel",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.recreation.03",
+              "label": "surfboard",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.recreation.04",
+              "label": "sports ball",
+              "status": "unscoped"
+            },
+            {
+              "id": "A11.recreation.05",
+              "label": "exercise equipment",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "title": "Fictional weapons and equipment",
+      "campaigns": [
+        "C03",
+        "C04",
+        "C10"
+      ],
+      "branches": [
+        {
+          "id": "A12.props",
+          "title": "Visual prop families",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A12.props.01",
+              "label": "fictional melee prop",
+              "status": "unscoped"
+            },
+            {
+              "id": "A12.props.02",
+              "label": "fictional ranged prop",
+              "status": "unscoped"
+            },
+            {
+              "id": "A12.props.03",
+              "label": "protective equipment",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "title": "Atmospheric visual assets",
+      "campaigns": [
+        "C04",
+        "C07"
+      ],
+      "branches": [
+        {
+          "id": "A13.cloud",
+          "title": "Cloud forms",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A13.cloud.01",
+              "label": "marine layer",
+              "status": "unscoped"
+            },
+            {
+              "id": "A13.cloud.02",
+              "label": "stratus-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A13.cloud.03",
+              "label": "cumulus-like",
+              "status": "unscoped"
+            },
+            {
+              "id": "A13.cloud.04",
+              "label": "cirrus-like",
+              "status": "unscoped"
+            }
+          ]
+        },
+        {
+          "id": "A13.weather",
+          "title": "Weather effects",
+          "status": "unscoped",
+          "types": [
+            {
+              "id": "A13.weather.01",
+              "label": "rain",
+              "status": "unscoped"
+            },
+            {
+              "id": "A13.weather.02",
+              "label": "mist",
+              "status": "unscoped"
+            },
+            {
+              "id": "A13.weather.03",
+              "label": "spray",
+              "status": "unscoped"
+            },
+            {
+              "id": "A13.weather.04",
+              "label": "dust",
+              "status": "unscoped"
+            },
+            {
+              "id": "A13.weather.05",
+              "label": "wet surface",
+              "status": "unscoped"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

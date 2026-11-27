@@ -7,3 +7,7 @@ Status registry: project/registry.json is authoritative; dashboard is generated 
 ## Repository hygiene
 
 Follow CONTRIBUTING.md. README is a concise, professional public introduction; no agent logs or status dumps. Maintain the specification index and stable IDs; separate normative specs from campaign research and site source. Keep documents and schematics synchronized with their authoritative data. Check links, status, evidence and naming for touched files in each change. Do not add decorative badges or duplicated progress text. Hygiene is a standing acceptance criterion, not a campaign.
+
+## Asset mini-campaigns
+
+Read spec/assets/README.md and family-contract.md before model work. Continue Axx or Axx.branch targets a shared asset family/branch. Record rich domain ontology, source-backed structural schematics, variant and compatibility rules, parametric contracts and acceptance tests before procedural production. Do not invent model design in generator code; return new design issues to specs. Only explicitly labeled placeholder/feasibility spikes may bypass spec-ready. Taxonomy membership is not production scope; select milestone representatives. Preserve human placeholder policy and deferred gameplay decisions.

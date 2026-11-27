@@ -19,3 +19,5 @@ Keep one authoritative location for each definition. Use relative links, stable 
 ## Change acceptance
 
 Check links, schema validity, diagram consistency, naming, rights and verification evidence for every touched area. Review the public README only when its public contract changes; avoid churn. Do not mark a check complete without actual evidence. Native and browser QA are milestone gates, not claims inferred from source code. The owner reviews creative choices and consolidated playable releases. Repository hygiene is a cross-cutting requirement of every campaign, not another campaign.
+
+Asset family documents follow [the pre-model specification gate](spec/assets/family-contract.md). Keep research, normative contracts and generated outputs distinct. A taxonomy leaf is not a completed specification or an authorized production task.

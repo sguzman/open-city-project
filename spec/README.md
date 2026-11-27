@@ -7,6 +7,7 @@ Specifications define the game independently of its implementation. Drafts are p
 | Creative direction | [Decision register](creative-decisions.md) | Mixed |
 | Architecture | [Runtime architecture](architecture.md) | Baseline draft |
 | Ontology | [World classes](ontology/world.yaml) | Preliminary |
+| Asset ontology | [Asset families and modeling readiness](assets/README.md) | Draft taxonomy / baseline process |
 | Provenance | [Source and asset policy](provenance.md) | Baseline |
 | Map | [World and regions](world/README.md) | Baseline |
 | R01 | [Coastal district](world/regions/R01/README.md) | Planning draft |
