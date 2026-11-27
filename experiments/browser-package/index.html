@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open City Project — Runtime smoke</title>
+<style>
+html,body { margin:0; min-height:100%; background:#1c2328; color:#e9edef; font:14px system-ui,sans-serif; }
+header { padding:12px 16px; } canvas { display:block; max-width:100%; } #status { color:#b6cad0; }
+</style>
+</head>
+<body>
+<header><strong>Open City Project — Runtime smoke</strong>
+<div id="status" role="status">Loading experimental WebGL2 scene…</div></header>
+<script type="module">
+import init from "./smoke.js";
+const status = document.getElementById("status");
+try {
+  await init();
+  status.textContent = "WASM initialized; check runtime logs for scene and fixed-step evidence.";
+} catch (error) {
+  status.textContent = "Initialization error: " + String(error);
+  console.error(error);
+}
+</script>
+</body>
+</html>

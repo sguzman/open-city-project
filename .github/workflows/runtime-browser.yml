@@ -1,0 +1,30 @@
+name: Browser runtime compile and package
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/browser-package/**','.github/workflows/runtime-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/open-city/wasm-bindgen-0.2.130
+            experiments/runtime-smoke/target
+          key: runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+      - name: Build and package locked WebGL2 candidate
+        run: nix develop .#runtime --no-write-lock-file -c bash experiments/browser-package/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-browser-smoke
+          path: experiments/browser-package/dist
+          if-no-files-found: error

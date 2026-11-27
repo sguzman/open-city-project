@@ -29,3 +29,7 @@ P-HUMAN-01 specification, original SVG, JSON Schema and relational validation wi
 ## Native compilation passed
 
 Run 46083609473 completed successfully, Cargo locked build 6m00s, 229M unoptimized executable, native cache saved. Updated smoke source with 60 Hz fixed-step counter, --smoke-exit after 120 ticks, and CI Xvfb/software Vulkan execution with timeout and required markers. C11-03 in progress; new execution path not yet verified. Native cache key retained. Latest human spec CI pending at initial check; dashboard attempt failed again; next registry update retries. Next check execution and actual errors, prepare WASM build separately, resume asset parameter refinements. No production geometry or visual QA.
+
+## T03 browser packaging
+
+Pinned WASM dependency version 0.2.130 extracted from committed Cargo.lock. Added separate browser packaging workflow and static relative-path shell under experiments/browser-package; CLI installed with exact version and --locked in existing Nix runtime shell, cached separately. Native build workflow and source unchanged, no restart. Browser CLI compatibility, wasm compile, packaging and execution all pending. Native execution 46084276647 still in progress at last check; dashboard 46084276604 succeeded. Next inspect both actual CI results and fix failures, then run browser under nested path. Resume selected parameter contracts independently. README unchanged.
