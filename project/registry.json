@@ -287,7 +287,8 @@
         {
           "id": "C11-01",
           "title": "Specify target contracts",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "campaigns/C11-runtime/feasibility.md"
         },
         {
           "id": "C11-02",
@@ -309,7 +310,8 @@
         {
           "id": "C12-01",
           "title": "Define milestone evidence",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "milestones/M01-asset-laboratory/README.md"
         },
         {
           "id": "C12-02",
@@ -407,7 +409,8 @@
         {
           "id": "M00-04",
           "title": "Establish technical feasibility plan",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "campaigns/C11-runtime/feasibility.md"
         },
         {
           "id": "M00-05",

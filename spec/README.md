@@ -5,7 +5,7 @@ Specifications define the game independently of its implementation. Drafts are p
 | Area | Document | Status |
 | --- | --- | --- |
 | Creative direction | [Decision register](creative-decisions.md) | Mixed |
-| Architecture | [Runtime architecture](architecture.md) | Baseline draft |
+| Architecture | [Runtime architecture](architecture.md) · [Technical feasibility plan](../campaigns/C11-runtime/feasibility.md) | Plan complete; implementation pending |
 | Ontology | [World classes](ontology/world.yaml) | Preliminary |
 | Asset ontology | [Asset families and modeling readiness](assets/README.md) | Draft taxonomy / baseline process |
 | Validation | [Schema and invariant checks](schemas/README.md) | Baseline verified; family extension pending CI |

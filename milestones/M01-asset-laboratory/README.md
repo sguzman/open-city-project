@@ -1,0 +1,21 @@
+# M01 — Asset laboratory
+
+Status: planned. First consolidated executable demo; native and WASM.
+
+The laboratory is an inspection scene, not the R01 production map. It must exercise representative assets selected from the R01 place requirements and keep placeholder humans explicitly labeled. No obligation to build all taxonomy leaves. Select and approve a bounded representative set during M01; the asset family manifest must be spec-ready before any production generator. Isolated primitive smoke tests are exempt, labeled as feasibility only.
+
+## Evidence gates
+
+| Gate | Evidence |
+| --- | --- |
+| Runtime | C11 T01–T09 evidence, native build and execution, browser execution, target limitations |
+| Asset specifications | Selected IDs, rights-reviewed references, ontology, dimensioned diagrams, parameter/generator contracts, validated readiness manifests |
+| Asset outputs | Generator revision and seed, GLB/material files, structural checks, provenance, deterministic fixture evidence |
+| Human placeholder | Clearly labeled inspectable placeholder with scale and basic interaction contract |
+| Inspection | Camera, scale references, asset labels, variant controls as applicable; visual comparisons and documented budgets |
+| Release | Commit-linked native artifact, browser URL, package hash/size, CI evidence, known issues |
+| Owner QA | One consolidated checklist covering appearance, proportions, controls and browser/native experience; record explicit outcome |
+
+A passing build is not aesthetic approval. A manifest passing schema validation is not research quality approval. If a gate is incomplete, record pending or blocked rather than silently redefining scope.
+
+The milestone registry is authoritative for progress. See [technical plan](../../campaigns/C11-runtime/feasibility.md) and [asset gate](../../spec/assets/family-contract.md).
