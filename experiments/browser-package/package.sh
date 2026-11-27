@@ -8,7 +8,13 @@ cli_root="${OCP_BINDGEN_ROOT:-$HOME/.cache/open-city/wasm-bindgen-0.2.130}"
 expected=$(awk '/^name = "wasm-bindgen"$/ { getline; gsub(/"/, "", $3); print $3; exit }' "$crate/Cargo.lock")
 test "$expected" = "0.2.130"
 target_dir=$(rustc --print target-libdir --target wasm32-unknown-unknown)
-compgen -G "$target_dir/libstd-*.rlib" >/dev/null
+shopt -s nullglob
+wasm_std=( "$target_dir"/libstd-*.rlib )
+if (( ${#wasm_std[@]} == 0 )); then
+  echo "WASM standard library missing: $target_dir" >&2
+  exit 1
+fi
+shopt -u nullglob
 if ! test -x "$cli_root/bin/wasm-bindgen" || ! "$cli_root/bin/wasm-bindgen" --version | grep -Fx "wasm-bindgen $expected"; then
   cargo install wasm-bindgen-cli --version "=$expected" --locked --root "$cli_root"
 fi

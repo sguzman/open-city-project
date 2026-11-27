@@ -37,3 +37,5 @@ Pinned WASM dependency version 0.2.130 extracted from committed Cargo.lock. Adde
 ## Native execution failure and fix
 
 CI 46084276647: cache restored, locked rebuild 20.61s; graphical execution failed before scene initialization (Vulkan loader found no drivers, exit 101). Nix Mesa package provides Vulkan ICD files; runtime shell now exposes its exact store path, CI locates exactly one lavapipe manifest and explicitly sets VK_DRIVER_FILES and VK_ICD_FILENAMES. No game source or lock changed; native cache key retained. Browser CI 46084349857 running; unchanged source and lock, no need to restart. New native run pending; inspect actual logs. Sidebar parameter refinement next independent task. Dashboard and specification CI for c32e525 passed.
+
+Browser CI 46084349857 failed before CLI installation/compilation because `compgen` unavailable in shell. Replace with nullglob array check, trigger browser-only rerun. Native retry 46084433414 queued at last check. No asset parameter refinement in this iteration because both runtime failures were actionable; next resume sidebar parameter validation while retries run.
