@@ -1,0 +1,23 @@
+name: Data reload fixture
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/data-reload/**','.github/workflows/data-reload.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Verify parser and native process reload
+        run: nix develop --no-write-lock-file -c bash experiments/data-reload/test.sh "$RUNNER_TEMP/data-reload"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: data-reload-evidence
+          path: ${{ runner.temp }}/data-reload
+          if-no-files-found: ignore

@@ -49,3 +49,7 @@ T03 baseline [46085162380](https://github.com/sguzman/open-city-project/actions/
 ## T07 standalone seed parity probe
 
 Native T06 run 46085235229 and WASM package 46085235250 still in progress at initial check; geometry 46085235221 passed. Added separate dependency-free native/wasm rustc build importing exact geometry seed implementation and browser execution of three fixed integer vectors; no Bevy source, lock, or cache change. New CI pending. Browser uses hosted Chrome and static HTTP as prior harness. Next inspect T06 and T07 results, then T04 data reload. No cross-platform physics determinism claim.
+
+## T04 transactional data reload probe
+
+Integrated WASM package 46085235250 passed; automated browser execution 46085328037 and native import 46085235229 running at initial check. T07 seed parity 46085350409 running. Spec and Pages for d0fa6f2 passed. Added isolated strict data parser, atomic validate/commit semantics, persistent native process with valid/invalid edits and binary checksum check. No runtime integration or browser reload yet, no general YAML parser; production YAML contract unchanged. CI pending. Next inspect import, seed and reload evidence, then integrate visible data reload. No cache or active runtime source changes.
