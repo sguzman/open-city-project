@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-27",
+  "workingTitle": "Open City Project",
+  "campaigns": [
+    {
+      "id": "C00",
+      "title": "Foundation",
+      "description": "Ontology, schemas, invariants, schematics, decisions and governance",
+      "tasks": [
+        {
+          "id": "C00-01",
+          "title": "Bootstrap records",
+          "status": "complete"
+        },
+        {
+          "id": "C00-02",
+          "title": "Validate core schemas",
+          "status": "pending"
+        },
+        {
+          "id": "C00-03",
+          "title": "Approve M00",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "title": "Geography",
+      "description": "Coverage, boundary, scale, GIS, terrain, landmark fidelity",
+      "tasks": [
+        {
+          "id": "C01-01",
+          "title": "Compare map strategies",
+          "status": "pending"
+        },
+        {
+          "id": "C01-02",
+          "title": "Audit source rights",
+          "status": "pending"
+        },
+        {
+          "id": "C01-03",
+          "title": "Reconstruct pilot area",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Intelligence",
+      "description": "Perception, memory, navigation, utility AI, reactions and routines",
+      "tasks": [
+        {
+          "id": "C02-01",
+          "title": "Specify behavior contracts",
+          "status": "pending"
+        },
+        {
+          "id": "C02-02",
+          "title": "Evaluate Lua runtimes",
+          "status": "pending"
+        },
+        {
+          "id": "C02-03",
+          "title": "Test scenario harness",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Procedural geometry",
+      "description": "Parameterized mesh generation and asset manufacturing",
+      "tasks": [
+        {
+          "id": "C03-01",
+          "title": "Define geometry contract",
+          "status": "pending"
+        },
+        {
+          "id": "C03-02",
+          "title": "Prototype generators",
+          "status": "pending"
+        },
+        {
+          "id": "C03-03",
+          "title": "Validate repeatability",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Asset production",
+      "description": "Cars, buildings, roads, street furniture, vegetation, food, props, terrain",
+      "tasks": [
+        {
+          "id": "C04-01",
+          "title": "Define asset acceptance",
+          "status": "pending"
+        },
+        {
+          "id": "C04-02",
+          "title": "Produce reference asset families",
+          "status": "pending"
+        },
+        {
+          "id": "C04-03",
+          "title": "Audit visual and runtime quality",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Humans",
+      "description": "Anatomy, rigging, clothing, faces, animation and diverse fictional populations",
+      "tasks": [
+        {
+          "id": "C05-01",
+          "title": "Define modular human schema",
+          "status": "pending"
+        },
+        {
+          "id": "C05-02",
+          "title": "Integrate placeholders",
+          "status": "pending"
+        },
+        {
+          "id": "C05-03",
+          "title": "Evaluate detailed rigs",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Audio",
+      "description": "ComfyUI sound generation, provenance, spatial mixing, ambience",
+      "tasks": [
+        {
+          "id": "C06-01",
+          "title": "Define sound ontology",
+          "status": "pending"
+        },
+        {
+          "id": "C06-02",
+          "title": "Evaluate licensed workflows",
+          "status": "pending"
+        },
+        {
+          "id": "C06-03",
+          "title": "Assemble soundscape",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "Atmosphere",
+      "description": "Clouds, weather, climatology, sky, wind, lighting and precipitation",
+      "tasks": [
+        {
+          "id": "C07-01",
+          "title": "Define weather state model",
+          "status": "pending"
+        },
+        {
+          "id": "C07-02",
+          "title": "Compare cloud methods",
+          "status": "pending"
+        },
+        {
+          "id": "C07-03",
+          "title": "Render weather demo",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "Transportation",
+      "description": "Vehicles, roads, traffic signals, driving and movement",
+      "tasks": [
+        {
+          "id": "C08-01",
+          "title": "Specify road and vehicle contracts",
+          "status": "pending"
+        },
+        {
+          "id": "C08-02",
+          "title": "Prototype driving",
+          "status": "pending"
+        },
+        {
+          "id": "C08-03",
+          "title": "Test intersections",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "World simulation",
+      "description": "Time, persistence, interactions, seeded generation and simulation budgets",
+      "tasks": [
+        {
+          "id": "C09-01",
+          "title": "Specify seed contract",
+          "status": "pending"
+        },
+        {
+          "id": "C09-02",
+          "title": "Define world state",
+          "status": "pending"
+        },
+        {
+          "id": "C09-03",
+          "title": "Test determinism",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "Gameplay",
+      "description": "Player verbs, camera, interaction, activities; narrative deferred",
+      "tasks": [
+        {
+          "id": "C10-01",
+          "title": "Register creative choices",
+          "status": "pending"
+        },
+        {
+          "id": "C10-02",
+          "title": "Compare prototype verbs",
+          "status": "pending"
+        },
+        {
+          "id": "C10-03",
+          "title": "Evaluate gameplay sandbox",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "Runtime engineering",
+      "description": "Bevy, Rust, Lua, WGSL, Nix, native and browser runtime",
+      "tasks": [
+        {
+          "id": "C11-01",
+          "title": "Specify target contracts",
+          "status": "pending"
+        },
+        {
+          "id": "C11-02",
+          "title": "Pin tools and dependencies",
+          "status": "pending"
+        },
+        {
+          "id": "C11-03",
+          "title": "Prove native and WASM smoke demo",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "Integration and QA",
+      "description": "Milestone manifests, tests, reproducible builds and consolidated demos",
+      "tasks": [
+        {
+          "id": "C12-01",
+          "title": "Define milestone evidence",
+          "status": "pending"
+        },
+        {
+          "id": "C12-02",
+          "title": "Validate progress registry",
+          "status": "pending"
+        },
+        {
+          "id": "C12-03",
+          "title": "Integrate M01",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "Public development",
+      "description": "Public site, demos, footage, support and releases",
+      "tasks": [
+        {
+          "id": "C13-01",
+          "title": "Create dashboard source",
+          "status": "complete"
+        },
+        {
+          "id": "C13-02",
+          "title": "Verify Pages deployment",
+          "status": "pending"
+        },
+        {
+          "id": "C13-03",
+          "title": "Publish playable demo",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "title": "Neighborhood fidelity",
+      "description": "Mood, culture, architecture, land use, streetscape, demographics and regional character",
+      "tasks": [
+        {
+          "id": "C14-01",
+          "title": "Define neighborhood profile",
+          "status": "pending"
+        },
+        {
+          "id": "C14-02",
+          "title": "Audit public aggregate data",
+          "status": "pending"
+        },
+        {
+          "id": "C14-03",
+          "title": "Review pilot neighborhood",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M00",
+      "title": "Foundation",
+      "dependencies": [
+        "C00",
+        "C01",
+        "C03",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "tasks": [
+        {
+          "id": "M00-01",
+          "title": "Bootstrap repository",
+          "status": "complete"
+        },
+        {
+          "id": "M00-02",
+          "title": "Validate ontology and schemas",
+          "status": "pending"
+        },
+        {
+          "id": "M00-03",
+          "title": "Document source and license policy",
+          "status": "pending"
+        },
+        {
+          "id": "M00-04",
+          "title": "Establish technical feasibility plan",
+          "status": "pending"
+        },
+        {
+          "id": "M00-05",
+          "title": "Verify dashboard deployment",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "title": "Asset laboratory",
+      "dependencies": [
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C11",
+        "C12"
+      ],
+      "tasks": [
+        {
+          "id": "M01-01",
+          "title": "Native and browser smoke build",
+          "status": "pending"
+        },
+        {
+          "id": "M01-02",
+          "title": "Inspectable reference asset families",
+          "status": "pending"
+        },
+        {
+          "id": "M01-03",
+          "title": "Placeholder human",
+          "status": "pending"
+        },
+        {
+          "id": "M01-04",
+          "title": "Automated asset validation",
+          "status": "pending"
+        },
+        {
+          "id": "M01-05",
+          "title": "Consolidated visual QA",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Beautiful city block",
+      "dependencies": [
+        "C01",
+        "C04",
+        "C06",
+        "C07",
+        "C08",
+        "C11",
+        "C14"
+      ],
+      "tasks": [
+        {
+          "id": "M02-01",
+          "title": "Approved pilot geography",
+          "status": "pending"
+        },
+        {
+          "id": "M02-02",
+          "title": "Licensed geographic inputs",
+          "status": "pending"
+        },
+        {
+          "id": "M02-03",
+          "title": "Neighborhood profile",
+          "status": "pending"
+        },
+        {
+          "id": "M02-04",
+          "title": "Integrated environment and weather",
+          "status": "pending"
+        },
+        {
+          "id": "M02-05",
+          "title": "Consolidated visual QA",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Living city",
+      "dependencies": [
+        "C02",
+        "C05",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "tasks": [
+        {
+          "id": "M03-01",
+          "title": "Pedestrian routines",
+          "status": "pending"
+        },
+        {
+          "id": "M03-02",
+          "title": "Traffic and driving",
+          "status": "pending"
+        },
+        {
+          "id": "M03-03",
+          "title": "Seeded repeatable scene",
+          "status": "pending"
+        },
+        {
+          "id": "M03-04",
+          "title": "Player interaction",
+          "status": "pending"
+        },
+        {
+          "id": "M03-05",
+          "title": "Browser and native QA",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Human showcase",
+      "dependencies": [
+        "C03",
+        "C04",
+        "C05",
+        "C11",
+        "C12"
+      ],
+      "tasks": [
+        {
+          "id": "M04-01",
+          "title": "Modular characters",
+          "status": "pending"
+        },
+        {
+          "id": "M04-02",
+          "title": "Rig and animation tests",
+          "status": "pending"
+        },
+        {
+          "id": "M04-03",
+          "title": "Population variety",
+          "status": "pending"
+        },
+        {
+          "id": "M04-04",
+          "title": "Performance and visual QA",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Gameplay laboratory",
+      "dependencies": [
+        "C02",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "tasks": [
+        {
+          "id": "M05-01",
+          "title": "Approved player verbs",
+          "status": "pending"
+        },
+        {
+          "id": "M05-02",
+          "title": "Playable sandbox",
+          "status": "pending"
+        },
+        {
+          "id": "M05-03",
+          "title": "Measured performance",
+          "status": "pending"
+        },
+        {
+          "id": "M05-04",
+          "title": "Creative review",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "creativeDecisions": [
+    {
+      "id": "D01",
+      "title": "Playable footprint",
+      "status": "open",
+      "question": "Choose initial district(s), final coverage within LA city limits, and out-of-bounds treatment.",
+      "gate": "Before M02"
+    },
+    {
+      "id": "D02",
+      "title": "Map fidelity",
+      "status": "open",
+      "question": "Faithful 1:1 vs compressed geographically faithful vs impressionistic; separate road, landmark and facade fidelity.",
+      "gate": "Before M02"
+    },
+    {
+      "id": "D03",
+      "title": "Era",
+      "status": "open",
+      "question": "Present day, historical year, or fictional contemporary baseline; affects data, vehicles, clothing, signs and culture.",
+      "gate": "Before production assets"
+    },
+    {
+      "id": "D04",
+      "title": "Art direction",
+      "status": "open",
+      "question": "Photoreal, stylized realism, painterly, or another consistent style; visual targets and palette.",
+      "gate": "Before M01 final visual QA"
+    },
+    {
+      "id": "D05",
+      "title": "Camera and controls",
+      "status": "open",
+      "question": "Third person, first person or switchable; keyboard/controller; movement feel.",
+      "gate": "Before M03"
+    },
+    {
+      "id": "D06",
+      "title": "Player activities",
+      "status": "open",
+      "question": "Driving, walking, exploration, social interaction, jobs, combat or other sandbox verbs; none assumed.",
+      "gate": "Before M05"
+    },
+    {
+      "id": "D07",
+      "title": "Simulation realism",
+      "status": "open",
+      "question": "Arcade vs realistic driving, NPC reactions, consequences, time scale, persistence and destruction.",
+      "gate": "Before M03/M05"
+    },
+    {
+      "id": "D08",
+      "title": "Building access",
+      "status": "open",
+      "question": "Exterior only, selected interiors, or systematic accessible interiors; fidelity tiers.",
+      "gate": "Before M02 expansion"
+    },
+    {
+      "id": "D09",
+      "title": "Cultural representation",
+      "status": "open",
+      "question": "Real vs fictional brands, languages, signs, music, neighborhood tone and depiction guidelines.",
+      "gate": "Before C14 visual approval"
+    },
+    {
+      "id": "D10",
+      "title": "World variation",
+      "status": "open",
+      "question": "Canonical seed value, configurable seeds, fixed geography vs seeded details, customization and save behavior.",
+      "gate": "Before M03"
+    },
+    {
+      "id": "D11",
+      "title": "Tone and content",
+      "status": "open",
+      "question": "Everyday life, drama, satire, crime, peaceful exploration, or mixed; violence and content boundaries.",
+      "gate": "Before M05"
+    },
+    {
+      "id": "D12",
+      "title": "Narrative and title",
+      "status": "deferred",
+      "question": "Characters, missions, story and final title; explicitly not current scope.",
+      "gate": "After gameplay laboratory"
+    },
+    {
+      "id": "D13",
+      "title": "Performance targets",
+      "status": "open",
+      "question": "Browser and desktop hardware targets, visual tiers, download and frame budget; technical recommendation for approval.",
+      "gate": "Before M01"
+    },
+    {
+      "id": "D14",
+      "title": "Support model",
+      "status": "open",
+      "question": "Voluntary support mechanism and placement; no paid access requirement.",
+      "gate": "Before support launch"
+    }
+  ],
+  "demo": {
+    "status": "not-built",
+    "path": null
+  }
+}

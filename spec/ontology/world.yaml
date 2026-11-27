@@ -1,0 +1,34 @@
+schema_version: 1
+status: preliminary
+units:
+  length: metre
+  time: second
+classes:
+  - id: geography.region
+    children: [district, neighborhood, parcel, terrain, water]
+  - id: infrastructure.network
+    children: [road, lane, sidewalk, intersection, bridge, rail, utility]
+  - id: architecture.structure
+    children: [residential, commercial, industrial, civic, landmark, interior]
+  - id: vegetation.organism
+    children: [tree, shrub, grass, flower]
+  - id: vehicle.transport
+    children: [car, truck, bus, bicycle, motorcycle]
+  - id: living.entity
+    children: [human, animal]
+  - id: object.public
+    children: [streetlight, traffic_signal, bench, sign, waste_bin]
+  - id: object.personal
+    children: [furniture, clothing, appliance, food, tool, electronics]
+  - id: environment.phenomenon
+    children: [sunlight, cloud, wind, rain, fog, dust, surface_wetness]
+  - id: simulation.event
+    children: [perception, interaction, traffic_phase, weather_transition]
+relationships:
+  - contains
+  - located_in
+  - connects
+  - composed_of
+  - interacts_with
+  - sourced_from
+  - generated_by
