@@ -257,7 +257,7 @@
         {
           "id": "A02.car",
           "title": "Passenger cars",
-          "status": "unscoped",
+          "status": "spec-draft",
           "types": [
             {
               "id": "A02.car.01",

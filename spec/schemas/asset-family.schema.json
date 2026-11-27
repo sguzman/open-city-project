@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset family readiness manifest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "branch_id": {
+      "type": "string",
+      "pattern": "^A[0-9]{2}\\.[a-z][a-z0-9_]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stage": {
+      "enum": [
+        "research",
+        "spec-draft",
+        "spec-ready",
+        "prototype",
+        "validated",
+        "accepted"
+      ]
+    },
+    "selected_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^A[0-9]{2}\\.[a-z][a-z0-9_]*\\.[0-9]{2,}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "target_milestone": {
+      "type": "string",
+      "pattern": "^M[0-9]{2}$"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "references": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "ontology": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "schematics": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "runtime": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "generator": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "acceptance": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "draft",
+                "verified",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "scope",
+        "references",
+        "ontology",
+        "schematics",
+        "parameters",
+        "appearance",
+        "runtime",
+        "generator",
+        "acceptance"
+      ],
+      "additionalProperties": false
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^B[0-9]{2,}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "passed"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(spec|campaigns|tests)/[A-Za-z0-9._/-]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "evidence",
+        "note"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "branch_id",
+    "revision",
+    "stage",
+    "selected_types",
+    "target_milestone",
+    "sections",
+    "blockers",
+    "review"
+  ],
+  "additionalProperties": false
+}

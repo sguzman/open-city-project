@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "branch_id": "A02.car",
+  "revision": 1,
+  "stage": "spec-draft",
+  "selected_types": [
+    "A02.car.01"
+  ],
+  "target_milestone": "M01",
+  "sections": {
+    "scope": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/README.md"
+      ],
+      "note": "Sedan study candidate only; other types not authorized by this manifest."
+    },
+    "references": {
+      "status": "pending",
+      "evidence": [],
+      "note": "Research and evidence not yet complete."
+    },
+    "ontology": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/README.md"
+      ],
+      "note": "Conceptual part hierarchy; component interface IDs not yet specified."
+    },
+    "schematics": {
+      "status": "pending",
+      "evidence": [],
+      "note": "Research and evidence not yet complete."
+    },
+    "parameters": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A02/car/README.md"
+      ],
+      "note": "Candidate dimensions and invariants; no researched ranges."
+    },
+    "appearance": {
+      "status": "pending",
+      "evidence": [],
+      "note": "Research and evidence not yet complete."
+    },
+    "runtime": {
+      "status": "pending",
+      "evidence": [],
+      "note": "Research and evidence not yet complete."
+    },
+    "generator": {
+      "status": "pending",
+      "evidence": [],
+      "note": "Research and evidence not yet complete."
+    },
+    "acceptance": {
+      "status": "pending",
+      "evidence": [],
+      "note": "Research and evidence not yet complete."
+    }
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "description": "Rights-reviewed references and supported dimensional ranges missing.",
+      "status": "open"
+    },
+    {
+      "id": "B02",
+      "description": "Coordinate, attachment and geometric construction contracts unresolved.",
+      "status": "open"
+    },
+    {
+      "id": "B03",
+      "description": "Art style and era unresolved; no production appearance approved.",
+      "status": "open"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "evidence": [],
+    "note": "Draft example; no approval or readiness claim."
+  }
+}

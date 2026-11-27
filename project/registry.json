@@ -16,7 +16,8 @@
         {
           "id": "C00-02",
           "title": "Validate core schemas",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "https://github.com/sguzman/open-city-project/actions/runs/46083025401"
         },
         {
           "id": "C00-03",
@@ -109,7 +110,7 @@
         {
           "id": "C03-04",
           "title": "Define and validate family generator contracts before production geometry",
-          "status": "pending"
+          "status": "in-progress"
         }
       ]
     },
@@ -313,7 +314,8 @@
         {
           "id": "C12-02",
           "title": "Validate progress registry",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "https://github.com/sguzman/open-city-project/actions/runs/46083025401"
         },
         {
           "id": "C12-03",
@@ -393,12 +395,14 @@
         {
           "id": "M00-02",
           "title": "Validate ontology and schemas",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "https://github.com/sguzman/open-city-project/actions/runs/46083025401"
         },
         {
           "id": "M00-03",
           "title": "Document source and license policy",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "spec/provenance.md"
         },
         {
           "id": "M00-04",
@@ -778,7 +782,7 @@
           {
             "id": "A02.car",
             "title": "Passenger cars",
-            "status": "unscoped",
+            "status": "spec-draft",
             "typeCount": 6
           },
           {

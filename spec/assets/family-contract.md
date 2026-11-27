@@ -1,6 +1,6 @@
 # Family specification and modeling readiness contract
 
-Status: baseline process approved in principle by owner instruction; exact schema and validators remain to be developed. No production model is ready by virtue of appearing in the catalog.
+Status: baseline process approved in principle by owner instruction; machine-readable manifest schema and validation are implemented; expanded CI verification pending. No production model is ready by virtue of appearing in the catalog.
 
 ## Required pre-model package
 
@@ -25,3 +25,7 @@ Separate class (what an object is), composition (what parts it has), variant (on
 ## Schematics
 
 Choose view types by family: vehicles use side/front/top silhouettes, assembly, attachment and wheel envelopes; humans/animals use anatomy, joint hierarchy, proportion and clothing/skin interfaces; trees use growth architecture, branching and canopy; architecture uses plan/elevation/section and modular interfaces; infrastructure uses placement, section and attachment; everyday props use dimensions, construction and contact surfaces. SVG/Mermaid are preferred where appropriate. Store schematic source and links next to the spec; later automated rendering must consume the same data rather than duplicate facts.
+
+## Readiness manifest
+
+Every branch advanced beyond unscoped must have `manifest.json` at its canonical family/branch path. The [JSON Schema](../schemas/asset-family.schema.json) covers scope, evidence, blockers, review and the nine required package sections. The [sedan example](families/A02/car/manifest.json) is deliberately incomplete. Automated validation checks stage agreement, catalog membership, evidence file existence and readiness prerequisites; it cannot judge the scientific quality of research or aesthetic merit. Those require explicit review. Scope, ontology, parameters, generator and acceptance cannot be marked not-applicable. No automatic promotion from a passing schema.

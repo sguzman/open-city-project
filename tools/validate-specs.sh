@@ -40,3 +40,28 @@ if check-jsonschema --schemafile "$schemas/region.schema.json" "$tmp/bad-schema.
   echo "Expected schema rejection" >&2; exit 1
 fi
 echo "Negative fixtures rejected"
+
+# Every active family must have a matching manifest; no unscoped placeholder counts.
+check_family() {
+  check-jsonschema --schemafile "$schemas/asset-family.schema.json" "$1" &&
+    jq -en --slurpfile manifest "$1" --slurpfile catalog "$2" \
+      --slurpfile registry "$registry" -f tools/validate-family.jq
+}
+while IFS= read -r branch_id; do
+  family_id="${branch_id%%.*}"
+  branch_key="${branch_id#*.}"
+  manifest="spec/assets/families/$family_id/$branch_key/manifest.json"
+  check_family "$manifest" "$catalog"
+  test "$(jq -r '.branch_id' "$manifest")" = "$branch_id"
+  while IFS= read -r evidence; do
+    case "$evidence" in *..*) echo "Unsafe evidence path" >&2; exit 1;; esac
+    test -f "$evidence" || { echo "Missing evidence: $evidence" >&2; exit 1; }
+  done < <(jq -r '[.sections[].evidence[], .review.evidence[]] | unique[]' "$manifest")
+done < <(jq -r '.families[].branches[] | select(.status!="unscoped") | .id' "$catalog")
+draft=spec/assets/families/A02/car/manifest.json
+jq '.stage="spec-ready"' "$draft" > "$tmp/premature.json"
+jq '(.families[].branches[]|select(.id=="A02.car")|.status)="spec-ready"' "$catalog" > "$tmp/ready-catalog.json"
+if check_family "$tmp/premature.json" "$tmp/ready-catalog.json" > "$tmp/family.log" 2>&1; then
+  echo "Premature family readiness accepted" >&2; exit 1
+fi
+grep -F "premature readiness" "$tmp/family.log"
