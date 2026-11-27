@@ -2,7 +2,7 @@ name: Native runtime compile and smoke
 on:
   push:
     branches: [main]
-    paths: ['experiments/runtime-smoke/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
+    paths: ['experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','experiments/geometry-fixtures/src/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,7 @@ jobs:
         run: |
           nix develop .#runtime --no-write-lock-file -c bash -euc '
             rustc --version
+            bash experiments/runtime-smoke/prepare-fixture.sh
             cd experiments/runtime-smoke
             cargo build --locked
             ls -lh target/debug/open-city-runtime-smoke
@@ -49,6 +50,7 @@ jobs:
             timeout 90s xvfb-run -a target/debug/open-city-runtime-smoke --smoke-exit 2>&1 | tee "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_SCENE_CREATED "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_FIXED_TICKS=120 "$RUNNER_TEMP/native-smoke.log"
+            grep -F OCP_GLB_DIRECTION_VERIFIED "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
           ' 
       - uses: actions/upload-artifact@v4

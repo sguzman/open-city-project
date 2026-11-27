@@ -19,12 +19,15 @@ if ! test -x "$cli_root/bin/wasm-bindgen" || ! "$cli_root/bin/wasm-bindgen" --ve
   cargo install wasm-bindgen-cli --version "=$expected" --locked --root "$cli_root"
 fi
 "$cli_root/bin/wasm-bindgen" --version | grep -Fx "wasm-bindgen $expected"
+bash "$crate/prepare-fixture.sh"
 cd "$crate"
 cargo build --locked --target wasm32-unknown-unknown
 mkdir -p "$output"
 "$cli_root/bin/wasm-bindgen" --target web --out-dir "$output" --out-name smoke target/wasm32-unknown-unknown/debug/open-city-runtime-smoke.wasm
 cp "$root/experiments/browser-package/index.html" "$output/index.html"
+mkdir -p "$output/assets"
+cp "$crate/assets/directional.glb" "$output/assets/directional.glb"
 cd "$output"
 test -s smoke.js && test -s smoke_bg.wasm
-sha256sum index.html smoke.js smoke_bg.wasm > SHA256SUMS
+sha256sum index.html smoke.js smoke_bg.wasm assets/directional.glb > SHA256SUMS
 wc -c index.html smoke.js smoke_bg.wasm

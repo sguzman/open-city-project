@@ -1,4 +1,4 @@
-//! Isolated T01/T02 feasibility fixture, not production game code.
+//! Isolated T01/T02/T06 feasibility fixture, not production game code.
 use bevy::{app::AppExit, prelude::*};
 
 #[derive(Resource, Default)]
@@ -6,6 +6,9 @@ struct SmokeTicks(u32);
 
 #[derive(Resource)]
 struct AutoExit(bool);
+
+#[derive(Resource, Default)]
+struct ImportVerified(bool);
 
 fn main() {
     #[cfg(not(target_arch = "wasm32"))]
@@ -16,15 +19,17 @@ fn main() {
         .add_plugins(DefaultPlugins)
         .insert_resource(AutoExit(auto_exit))
         .init_resource::<SmokeTicks>()
+        .init_resource::<ImportVerified>()
         .insert_resource(Time::<Fixed>::from_hz(60.0))
         .add_systems(Startup, setup)
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, finish_smoke)
+        .add_systems(Update, (verify_import, finish_smoke).chain())
         .run();
 }
 
 fn setup(
     mut commands: Commands,
+    asset_server: Res<AssetServer>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
@@ -42,6 +47,11 @@ fn setup(
         MeshMaterial3d(materials.add(Color::srgb(0.65, 0.65, 0.65))),
     ));
     commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 4.0)));
+    // v0.19.1 GltfConvertCoordinates defaults to false/false; rotate once here.
+    commands.spawn((
+        WorldAssetRoot(asset_server.load(GltfAssetLabel::Scene(0).from_asset("directional.glb"))),
+        Transform::from_xyz(2.0, 0.0, 0.0).with_rotation(Quat::from_rotation_y(std::f32::consts::PI)),
+    ));
     info!("OCP_SMOKE_SCENE_CREATED");
 }
 
@@ -54,12 +64,39 @@ fn count_ticks(mut ticks: ResMut<SmokeTicks>) {
     }
 }
 
+fn verify_import(
+    nodes: Query<(&Name, &GlobalTransform)>,
+    mut verified: ResMut<ImportVerified>,
+) {
+    if verified.0 { return; }
+    let mut front = None;
+    let mut right = None;
+    let mut body = None;
+    for (name, transform) in &nodes {
+        match name.as_str() {
+            "front-plus-z" => front = Some(transform.translation()),
+            "right-minus-x" => right = Some(transform.translation()),
+            "body" => body = Some(transform.translation()),
+            _ => {}
+        }
+    }
+    if let (Some(f), Some(r), Some(b)) = (front, right, body) {
+        if f.distance(Vec3::new(2.0, 0.25, -0.6)) < 1e-4
+            && r.distance(Vec3::new(2.65, 0.25, 0.0)) < 1e-4
+            && b.distance(Vec3::new(2.0, 0.0, 0.0)) < 1e-4 {
+            verified.0 = true;
+            info!("OCP_GLB_DIRECTION_VERIFIED");
+        }
+    }
+}
+
 fn finish_smoke(
     ticks: Res<SmokeTicks>,
     auto_exit: Res<AutoExit>,
+    verified: Res<ImportVerified>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if auto_exit.0 && ticks.0 == 120 {
+    if auto_exit.0 && ticks.0 == 120 && verified.0 {
         info!("OCP_SMOKE_CONTROLLED_EXIT");
         exit.write(AppExit::Success);
     }
