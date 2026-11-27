@@ -1,6 +1,6 @@
 # Asset ontology and mini-campaigns
 
-The asset program is shared across C03 (procedural methods), C04 (art and asset production) and domain campaigns. It is hierarchical and individually addressable, not a flat list of meshes. [Catalog](catalog.json) defines stable candidate IDs and branches. [Specification contract](family-contract.md) defines the readiness gate. [Passenger car study](families/A02/car/README.md) illustrates the intended level of structural planning.
+The asset program is shared across C03 (procedural methods), C04 (art and asset production) and domain campaigns. It is hierarchical and individually addressable, not a flat list of meshes. [Catalog](catalog.json) defines stable candidate IDs and branches. [Specification contract](family-contract.md) defines the readiness gate. [Shared geometry contract](geometry-contract.md) defines coordinate, assembly and export conventions. [Passenger car study](families/A02/car/README.md) illustrates the intended level of structural planning.
 
 | ID | Family | Branches | Candidate types | Campaigns |
 | --- | --- | ---: | ---: | --- |

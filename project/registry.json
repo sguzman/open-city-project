@@ -96,7 +96,8 @@
         {
           "id": "C03-01",
           "title": "Define geometry contract",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "spec/assets/geometry-contract.md"
         },
         {
           "id": "C03-02",
