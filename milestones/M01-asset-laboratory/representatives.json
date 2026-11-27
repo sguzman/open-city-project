@@ -32,7 +32,8 @@
   "placeholder": {
     "id": "P-HUMAN-01",
     "purpose": "Scale and inspection anchor; no production human mesh or rig",
-    "status": "planned"
+    "status": "specified",
+    "contract": "spec/humans/placeholder.json"
   },
   "technical_fixtures": [
     "directional arrow",

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M01 human inspection placeholder",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "units",
+    "height",
+    "radius",
+    "pivot",
+    "forward",
+    "collision",
+    "rig",
+    "label",
+    "anchors",
+    "note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "const": "P-HUMAN-01"
+    },
+    "kind": {
+      "const": "inspection-placeholder"
+    },
+    "units": {
+      "const": "m"
+    },
+    "height": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "radius": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "pivot": {
+      "const": "ground-center"
+    },
+    "forward": {
+      "const": "+Z"
+    },
+    "collision": {
+      "const": "disabled"
+    },
+    "rig": {
+      "const": "none"
+    },
+    "label": {
+      "const": "HUMAN SCALE PLACEHOLDER"
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ground",
+        "center",
+        "eye_reference",
+        "facing_reference"
+      ],
+      "properties": {
+        "ground": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "center": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "eye_reference": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "facing_reference": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

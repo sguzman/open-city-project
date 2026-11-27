@@ -65,3 +65,17 @@ if check_family "$tmp/premature.json" "$tmp/ready-catalog.json" > "$tmp/family.l
   echo "Premature family readiness accepted" >&2; exit 1
 fi
 grep -F "premature readiness" "$tmp/family.log"
+
+# Human scale fixture: specification only, not a production asset.
+placeholder=spec/humans/placeholder.json
+check-jsonschema --schemafile "$schemas/human-placeholder.schema.json" "$placeholder"
+jq -e -f tools/validate-placeholder.jq "$placeholder" >/dev/null
+jq '.radius=1.0' "$placeholder" > "$tmp/invalid-placeholder.json"
+if jq -e -f tools/validate-placeholder.jq "$tmp/invalid-placeholder.json" >/dev/null; then
+  echo "Invalid capsule dimensions accepted" >&2; exit 1
+fi
+jq '.anchors.ground=[0,1,0]' "$placeholder" > "$tmp/invalid-placeholder.json"
+if jq -e -f tools/validate-placeholder.jq "$tmp/invalid-placeholder.json" >/dev/null; then
+  echo "Invalid ground pivot accepted" >&2; exit 1
+fi
+echo "Human placeholder specification and negative fixtures checked"

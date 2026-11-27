@@ -158,12 +158,12 @@
         {
           "id": "C05-01",
           "title": "Define modular human schema",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C05-02",
           "title": "Integrate placeholders",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C05-03",
@@ -454,7 +454,7 @@
         {
           "id": "M01-03",
           "title": "Placeholder human",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "M01-04",

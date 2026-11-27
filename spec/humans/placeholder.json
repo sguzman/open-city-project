@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "P-HUMAN-01",
+  "kind": "inspection-placeholder",
+  "units": "m",
+  "height": 1.75,
+  "radius": 0.25,
+  "pivot": "ground-center",
+  "forward": "+Z",
+  "collision": "disabled",
+  "rig": "none",
+  "label": "HUMAN SCALE PLACEHOLDER",
+  "anchors": {
+    "ground": [
+      0,
+      0,
+      0
+    ],
+    "center": [
+      0,
+      0.875,
+      0
+    ],
+    "eye_reference": [
+      0,
+      1.62,
+      0
+    ],
+    "facing_reference": [
+      0,
+      0.875,
+      0.25
+    ]
+  },
+  "note": "Synthetic scale reference, not population data, anthropometric claim, production rig, or character design."
+}

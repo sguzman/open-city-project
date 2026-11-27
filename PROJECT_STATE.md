@@ -21,3 +21,7 @@ A08.commercial.01 spec-draft: four public reference sources, original elevation/
 ## Sidewalk study
 
 A09.road.04 spec-draft: public sidewalk reference matrix, synthetic module parameters, original plan and cross-section, edge assembly contract, collision continuity and validation design. Five of five proposed M01 representative branches now have draft manifests; zero spec-ready. Next deepen selected contracts rather than add families; human placeholder and audio separate. Native compile 46083609473 still running at last check; storefront CI pending and Pages 46084030497 failed (cause not yet checked). New registry change triggers redeployment. README unchanged.
+
+## Human scale fixture
+
+P-HUMAN-01 specification, original SVG, JSON Schema and relational validation with two negative fixtures added. Preliminary modular human ontology outlined; no production body/rig. C05-01, C05-02 and M01-03 in progress, not complete. Five representative production branches remain spec-draft. Native compile 46083609473 still running; latest sidewalk Pages deployment 46084113875 succeeded, specification CI pending at last check. Next: verify runtime and new specification checks; implement controlled native smoke after current build completes, and refine representative constraints. README unchanged.
