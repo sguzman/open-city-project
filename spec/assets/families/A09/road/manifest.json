@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 1,
+  "revision": 2,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"
@@ -40,9 +40,11 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A09/road/parameters.json",
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "spec/schemas/sidewalk-study.schema.json",
+        "tools/validate-sidewalk-study.jq"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Typed provisional study domain and correlated joint constraint; CI and final production ranges pending."
     },
     "appearance": {
       "status": "draft",
@@ -68,9 +70,10 @@
     "acceptance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "tools/validate-sidewalk-study.jq"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Analytical seam-profile fixture specified; actual mesh, collision and runtime validation pending."
     }
   },
   "blockers": [

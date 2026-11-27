@@ -79,3 +79,21 @@ if jq -e -f tools/validate-placeholder.jq "$tmp/invalid-placeholder.json" >/dev/
   echo "Invalid ground pivot accepted" >&2; exit 1
 fi
 echo "Human placeholder specification and negative fixtures checked"
+
+# Sidewalk study: typed input domain and analytical seam fixture; no mesh generated.
+sidewalk=spec/assets/families/A09/road/parameters.json
+sidewalk_schema="$schemas/sidewalk-study.schema.json"
+check-jsonschema --schemafile "$sidewalk_schema" "$sidewalk"
+jq -e -f tools/validate-sidewalk-study.jq "$sidewalk" > "$tmp/sidewalk-report.json"
+jq -e '.join_count == 3 and .fixture_modules == 4 and .run_length_m == 6' "$tmp/sidewalk-report.json" >/dev/null
+cat "$tmp/sidewalk-report.json"
+jq '.cross_slope=0.04' "$sidewalk" > "$tmp/invalid-sidewalk.json"
+if check-jsonschema --schemafile "$sidewalk_schema" "$tmp/invalid-sidewalk.json" >/dev/null 2>&1; then
+  echo "Excess cross slope accepted" >&2; exit 1
+fi
+jq '.joint_visual_width=0' "$sidewalk" > "$tmp/invalid-sidewalk.json"
+check-jsonschema --schemafile "$sidewalk_schema" "$tmp/invalid-sidewalk.json"
+if jq -e -f tools/validate-sidewalk-study.jq "$tmp/invalid-sidewalk.json" > "$tmp/sidewalk-error.log" 2>&1; then
+  echo "Inconsistent visual joint accepted" >&2; exit 1
+fi
+grep -F "inconsistent visual joint" "$tmp/sidewalk-error.log"
