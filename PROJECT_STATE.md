@@ -33,3 +33,7 @@ Run 46083609473 completed successfully, Cargo locked build 6m00s, 229M unoptimiz
 ## T03 browser packaging
 
 Pinned WASM dependency version 0.2.130 extracted from committed Cargo.lock. Added separate browser packaging workflow and static relative-path shell under experiments/browser-package; CLI installed with exact version and --locked in existing Nix runtime shell, cached separately. Native build workflow and source unchanged, no restart. Browser CLI compatibility, wasm compile, packaging and execution all pending. Native execution 46084276647 still in progress at last check; dashboard 46084276604 succeeded. Next inspect both actual CI results and fix failures, then run browser under nested path. Resume selected parameter contracts independently. README unchanged.
+
+## Native execution failure and fix
+
+CI 46084276647: cache restored, locked rebuild 20.61s; graphical execution failed before scene initialization (Vulkan loader found no drivers, exit 101). Nix Mesa package provides Vulkan ICD files; runtime shell now exposes its exact store path, CI locates exactly one lavapipe manifest and explicitly sets VK_DRIVER_FILES and VK_ICD_FILENAMES. No game source or lock changed; native cache key retained. Browser CI 46084349857 running; unchanged source and lock, no need to restart. New native run pending; inspect actual logs. Sidebar parameter refinement next independent task. Dashboard and specification CI for c32e525 passed.

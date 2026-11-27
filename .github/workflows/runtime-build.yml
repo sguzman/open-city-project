@@ -36,6 +36,12 @@ jobs:
           nix develop .#runtime --no-write-lock-file -c bash -euc '
             set -o pipefail
             export LIBGL_ALWAYS_SOFTWARE=1 WGPU_BACKEND=vulkan
+            mesa_path="$OCP_MESA_PATH"
+            mapfile -t icds < <(find "$mesa_path/share/vulkan/icd.d" -name "lvp_icd*.json" -type f)
+            test "${#icds[@]}" -eq 1
+            export VK_DRIVER_FILES="${icds[0]}" VK_ICD_FILENAMES="${icds[0]}"
+            echo "Software Vulkan ICD: $VK_DRIVER_FILES"
+            cat "$VK_DRIVER_FILES"
             export XDG_RUNTIME_DIR=$(mktemp -d)
             chmod 700 "$XDG_RUNTIME_DIR"
             trap "rmdir \"$XDG_RUNTIME_DIR\" 2>/dev/null || true" EXIT
