@@ -9,6 +9,7 @@ Specifications define the game independently of its implementation. Drafts are p
 | Ontology | [World classes](ontology/world.yaml) | Preliminary |
 | Asset ontology | [Asset families and modeling readiness](assets/README.md) · [Geometry contract](assets/geometry-contract.md) · [Asset acceptance](assets/acceptance.md) | Baseline contracts; implementation pending |
 | Humans | [Modular architecture and scale fixture](humans/README.md) | Preliminary; fixture specified |
+| Audio | [Sound ontology and cue plan](audio/README.md) | Baseline; no audio artifacts |
 | Validation | [Schema and invariant checks](schemas/README.md) | Baseline and family extension verified |
 | Provenance | [Source and asset policy](provenance.md) | Baseline |
 | Map | [World and regions](world/README.md) | Baseline |

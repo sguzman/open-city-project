@@ -180,12 +180,13 @@
         {
           "id": "C06-01",
           "title": "Define sound ontology",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "spec/audio/README.md"
         },
         {
           "id": "C06-02",
           "title": "Evaluate licensed workflows",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C06-03",

@@ -21,3 +21,7 @@ Corrected sidewalk/bench/storefront specification CI 46084679298 passed. Native 
 ## Fan palm parameter refinement
 
 Sedan specification CI 46084801293 passed. Palm revision 02 defines typed synthetic study parameters, analytical stem profile and deterministic crown attachment references, three negative fixtures and retained-skirt positive fixture. Five selected M01 families now have formal study parameter contracts; palm CI pending, no spec-ready or production geometry. Browser retry 46084463002 running at last check. Next inspect CI, work on C06 audio ontology and isolated technical fixtures; no widening M01.
+
+## Audio ontology
+
+C06-01 written baseline complete; C06-02 workflow rights evaluation in progress. Eight planned cues, bounded representative soundscape, audio domain model, provenance and validation requirements, schema and negative fixture (unreviewed artifact). No clips, model selection, license clearance or audio execution. CI pending. Native smoke passed; browser retry 46084463002 running and palm CI 46084885845 in progress at last check. Next verify runs and develop isolated technical geometry fixtures; preserve caches. No production readiness promotion.

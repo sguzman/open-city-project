@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M01 planned audio cues",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scope",
+    "sounds"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scope": {
+      "const": "M01"
+    },
+    "sounds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "bus",
+          "spatial",
+          "playback",
+          "context",
+          "status",
+          "rights",
+          "artifact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SND-[0-9]{3}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bus": {
+            "enum": [
+              "ambience",
+              "environment",
+              "foley",
+              "vehicle"
+            ]
+          },
+          "spatial": {
+            "enum": [
+              "zone",
+              "point",
+              "listener"
+            ]
+          },
+          "playback": {
+            "enum": [
+              "loop",
+              "one-shot"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^(R|Z|P)[0-9]{2}$"
+          },
+          "status": {
+            "const": "planned"
+          },
+          "rights": {
+            "const": "unreviewed"
+          },
+          "artifact": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  }
+}

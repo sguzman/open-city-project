@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scope": "M01",
+  "sounds": [
+    {
+      "id": "SND-001",
+      "label": "waves",
+      "bus": "ambience",
+      "spatial": "zone",
+      "playback": "loop",
+      "context": "Z01",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    },
+    {
+      "id": "SND-002",
+      "label": "wind",
+      "bus": "ambience",
+      "spatial": "zone",
+      "playback": "loop",
+      "context": "Z02",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    },
+    {
+      "id": "SND-003",
+      "label": "distant traffic",
+      "bus": "ambience",
+      "spatial": "zone",
+      "playback": "loop",
+      "context": "R01",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    },
+    {
+      "id": "SND-004",
+      "label": "bird call",
+      "bus": "environment",
+      "spatial": "point",
+      "playback": "one-shot",
+      "context": "Z01",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    },
+    {
+      "id": "SND-005",
+      "label": "concrete footsteps",
+      "bus": "foley",
+      "spatial": "point",
+      "playback": "one-shot",
+      "context": "Z02",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    },
+    {
+      "id": "SND-006",
+      "label": "bench contact",
+      "bus": "foley",
+      "spatial": "point",
+      "playback": "one-shot",
+      "context": "P04",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    },
+    {
+      "id": "SND-007",
+      "label": "storefront room tone",
+      "bus": "ambience",
+      "spatial": "point",
+      "playback": "loop",
+      "context": "P01",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    },
+    {
+      "id": "SND-008",
+      "label": "vehicle idle",
+      "bus": "vehicle",
+      "spatial": "point",
+      "playback": "loop",
+      "context": "R01",
+      "status": "planned",
+      "rights": "unreviewed",
+      "artifact": null
+    }
+  ]
+}

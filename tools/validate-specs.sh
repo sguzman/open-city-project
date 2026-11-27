@@ -164,3 +164,15 @@ done
 jq '.maintenance="retained-skirt" | .skirt_depth=1.2' "$palm" > "$tmp/skirt-palm.json"
 check-jsonschema --schemafile "$palm_schema" "$tmp/skirt-palm.json"
 jq -e -f tools/validate-palm-study.jq "$tmp/skirt-palm.json" >/dev/null
+
+# Planned audio records remain artifact-free until rights review.
+audio=spec/audio/catalog.json
+check-jsonschema --schemafile "$schemas/audio-plan.schema.json" "$audio"
+jq -e --slurpfile region "$region" '
+  (.sounds|map(.id)|length)==(.sounds|map(.id)|unique|length) and
+  all(.sounds[]; .context as $ctx | ($ctx=="R01" or any($region[0].parcels[]; .id==$ctx) or any($region[0].zones[]; .id==$ctx)))' "$audio" >/dev/null
+jq '.sounds[0].artifact="unreviewed.wav"' "$audio" > "$tmp/invalid-audio.json"
+if check-jsonschema --schemafile "$schemas/audio-plan.schema.json" "$tmp/invalid-audio.json" >/dev/null 2>&1; then
+  echo "Unreviewed audio artifact accepted" >&2; exit 1
+fi
+echo "Audio plan validated; no artifacts authorized"
