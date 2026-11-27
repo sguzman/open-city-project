@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bench study parameters",
+  "description": "Synthetic study bounds only, not structural design or production calibration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "type_id",
+    "units",
+    "width",
+    "seat_height",
+    "seat_depth",
+    "slat_count",
+    "slat_width",
+    "slat_gap",
+    "slat_thickness",
+    "support_offset",
+    "support_width",
+    "back_height",
+    "back_reach",
+    "anchor_count",
+    "anchor_spacing"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "study-only"
+    },
+    "type_id": {
+      "const": "A09.furniture.02"
+    },
+    "units": {
+      "const": "m"
+    },
+    "width": {
+      "type": "number",
+      "minimum": 1.1,
+      "maximum": 2.4
+    },
+    "seat_height": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.52
+    },
+    "seat_depth": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.65
+    },
+    "slat_count": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 12
+    },
+    "slat_width": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.18
+    },
+    "slat_gap": {
+      "type": "number",
+      "minimum": 0.002,
+      "maximum": 0.03
+    },
+    "slat_thickness": {
+      "type": "number",
+      "minimum": 0.015,
+      "maximum": 0.06
+    },
+    "support_offset": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.1
+    },
+    "support_width": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.12
+    },
+    "back_height": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.1
+    },
+    "back_reach": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.55
+    },
+    "anchor_count": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4
+    },
+    "anchor_spacing": {
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 0.65
+    }
+  }
+}

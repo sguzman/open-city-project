@@ -97,3 +97,19 @@ if jq -e -f tools/validate-sidewalk-study.jq "$tmp/invalid-sidewalk.json" > "$tm
   echo "Inconsistent visual joint accepted" >&2; exit 1
 fi
 grep -F "inconsistent visual joint" "$tmp/sidewalk-error.log"
+
+# Bench study: analytic component positions, not generated geometry.
+bench=spec/assets/families/A09/furniture/parameters.json
+bench_schema="$schemas/bench-study.schema.json"
+check-jsonschema --schemafile "$bench_schema" "$bench"
+jq -e -f tools/validate-bench-study.jq "$bench" > "$tmp/bench-report.json"
+jq -e '(.slats|length)==6 and (.anchors|length)==3 and .supports==[-0.63,0.63]' "$tmp/bench-report.json" >/dev/null
+cat "$tmp/bench-report.json"
+for fixture in '.slat_count=7' '.support_offset=0.85' '.anchor_count=4 | .anchor_spacing=0.65'; do
+  jq "$fixture" "$bench" > "$tmp/invalid-bench.json"
+  check-jsonschema --schemafile "$bench_schema" "$tmp/invalid-bench.json"
+  if jq -e -f tools/validate-bench-study.jq "$tmp/invalid-bench.json" > "$tmp/bench-error.log" 2>&1; then
+    echo "Invalid bench assembly accepted: $fixture" >&2; exit 1
+  fi
+  grep -E 'slat partition mismatch|support outside seat envelope|anchor outside seat envelope' "$tmp/bench-error.log"
+done

@@ -1,6 +1,6 @@
 # A09.furniture — Public bench
 
-Status: specification draft 01. Candidate A09.furniture.02 for M01 and R01. Start with one generic timber-slat, metal-frame bench with backrest; backless variant is a later optional extension. No commitment to other street furniture types. [References](../../../../../campaigns/C04-assets/research/A09/furniture/references.md) · [Readiness manifest](manifest.json).
+Status: specification draft 02. Candidate A09.furniture.02 for M01 and R01. Start with one generic timber-slat, metal-frame bench with backrest; backless variant is a later optional extension. No commitment to other street furniture types. [References](../../../../../campaigns/C04-assets/research/A09/furniture/references.md) · [Readiness manifest](manifest.json).
 
 ![Original dimensional assembly schematic](schematics/bench.svg)
 
@@ -34,3 +34,7 @@ All values are study inputs, not structural engineering specifications or approv
 5. Export GLB plus metadata; test correct pivot, scale, attachment alignment, dimensions, no floating parts, no visible unintended intersections, valid material slots, repeatability, and native/browser import.
 
 Propose two or three seat anchor positions, but human rig/animation and wheelchair approach are unresolved. Keep accessible adjacent approach space in region placement; do not claim ADA compliance from geometry alone. Materials, bevel dimensions, wear, LOD budgets and visual acceptance need art direction and measured target performance. No generator implementation before readiness gate.
+
+## Parameter refinement
+
+[Study parameters](parameters.json) and [schema](../../../../schemas/bench-study.schema.json) formalize the initial envelope. Six seat slat centers are derived from seat depth, count, slat width and gap, not independently sampled. Supports at ±0.63 m with proposed 0.06 m width must remain within the seat envelope and distinct. Three proposed seat anchors at x=-0.48, 0, +0.48 m, y=0.45 m, z=0 are inspection references, not rigged seating poses. Analytical checks reject incompatible partitions, misplaced supports and out-of-envelope anchors. Study bounds are original engineering choices and not structural or accessibility certification. Backrest geometry, final attachment frames, appearance, LOD and runtime acceptance remain open.

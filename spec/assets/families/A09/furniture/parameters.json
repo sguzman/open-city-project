@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "study-only",
+  "type_id": "A09.furniture.02",
+  "units": "m",
+  "width": 1.7,
+  "seat_height": 0.45,
+  "seat_depth": 0.54,
+  "slat_count": 6,
+  "slat_width": 0.08,
+  "slat_gap": 0.012,
+  "slat_thickness": 0.035,
+  "support_offset": 0.63,
+  "support_width": 0.06,
+  "back_height": 0.92,
+  "back_reach": 0.37,
+  "anchor_count": 3,
+  "anchor_spacing": 0.48
+}
