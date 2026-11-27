@@ -297,7 +297,8 @@
         {
           "id": "C11-02",
           "title": "Pin tools and dependencies",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "https://github.com/sguzman/open-city-project/actions/runs/46084463002"
         },
         {
           "id": "C11-03",

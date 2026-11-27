@@ -1,8 +1,9 @@
 name: Browser execution smoke
 on:
-  push:
+  workflow_run:
+    workflows: ['Browser runtime compile and package']
     branches: [main]
-    paths: ['.github/workflows/runtime-browser-execution.yml','experiments/browser-package/smoke-browser.sh']
+    types: [completed]
   workflow_dispatch:
     inputs:
       package_run:
@@ -14,6 +15,7 @@ permissions:
   actions: read
 jobs:
   execute:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -21,7 +23,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: runtime-browser-smoke
-          run-id: ${{ inputs.package_run || '46084463002' }}
+          run-id: ${{ github.event.workflow_run.id || inputs.package_run }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/webroot/open-city-project/demo
       - name: Verify package integrity and execute browser

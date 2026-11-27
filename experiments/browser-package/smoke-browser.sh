@@ -17,6 +17,10 @@ cleanup() {
 }
 trap cleanup EXIT
 url=http://127.0.0.1:8765/open-city-project/demo/
+require_import=false
+if [[ -f "$root/open-city-project/demo/assets/directional.glb" ]]; then
+  require_import=true
+fi
 for i in {1..30}; do
   if curl -fsS "$url" >/dev/null; then break; fi
   sleep 1
@@ -30,9 +34,13 @@ curl -fsSI "${url}smoke_bg.wasm" >>"$evidence/http-headers.log"
 browser_pid=$!
 for i in {1..150}; do
   if grep -Fq OCP_SMOKE_SCENE_CREATED "$evidence/browser.log" &&
-     grep -Fq OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"; then
+     grep -Fq OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log" &&
+     { [[ "$require_import" == false ]] || grep -Fq OCP_GLB_DIRECTION_VERIFIED "$evidence/browser.log"; }; then
     grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
     grep -F OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"
+    if [[ "$require_import" == true ]]; then
+      grep -F OCP_GLB_DIRECTION_VERIFIED "$evidence/browser.log"
+    fi
     echo "OCP_BROWSER_SMOKE_PASSED"
     exit 0
   fi
