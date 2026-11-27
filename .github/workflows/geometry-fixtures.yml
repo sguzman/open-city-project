@@ -1,0 +1,17 @@
+name: Geometry fixture tests
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/geometry-fixtures/**','.github/workflows/geometry-fixtures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Test isolated geometry fixture
+        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path experiments/geometry-fixtures/Cargo.toml

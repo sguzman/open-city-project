@@ -25,3 +25,7 @@ Sedan specification CI 46084801293 passed. Palm revision 02 defines typed synthe
 ## Audio ontology
 
 C06-01 written baseline complete; C06-02 workflow rights evaluation in progress. Eight planned cues, bounded representative soundscape, audio domain model, provenance and validation requirements, schema and negative fixture (unreviewed artifact). No clips, model selection, license clearance or audio execution. CI pending. Native smoke passed; browser retry 46084463002 running and palm CI 46084885845 in progress at last check. Next verify runs and develop isolated technical geometry fixtures; preserve caches. No production readiness promotion.
+
+## Isolated geometry fixture implementation
+
+Palm CI 46084885845 passed, all five study parameter contracts validated. Added dependency-free Rust cube fixture, finite/index/area/edge/volume checks, malformed fixtures and initial domain-separated integer seed function (8 tests). Dedicated Nix CI; no local Rust execution available, CI pending. C03-02, C03-03, M01-04 in progress. Not production modeling. Audio CI 46084954138 and browser 46084463002 still running at last check. Next inspect actual CI, add known seed vectors, original GLB and attachment fixture, verify runtime import separately. No cache resets or changes to existing builds.
