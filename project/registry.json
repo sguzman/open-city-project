@@ -569,14 +569,14 @@
       "id": "D01",
       "title": "Playable footprint",
       "status": "open",
-      "question": "Choose initial district(s), final coverage within LA city limits, and out-of-bounds treatment.",
+      "question": "Choose initial district(s), final coverage within LA city limits, and out-of-bounds treatment. Recommended pilot: one Venice Beach-inspired coastal block within the LA reference scope; not approved. Santa Monica is a separate municipality and is not included by default.",
       "gate": "Before M02"
     },
     {
       "id": "D02",
       "title": "Map fidelity",
       "status": "open",
-      "question": "Faithful 1:1 vs compressed geographically faithful vs impressionistic; separate road, landmark and facade fidelity.",
+      "question": "Faithful 1:1 vs compressed geographically faithful vs impressionistic; separate road, landmark and facade fidelity. Recommended: fictionalized, compressed LA with faithful neighborhood character and selected landmark anchors; not approved.",
       "gate": "Before M02"
     },
     {

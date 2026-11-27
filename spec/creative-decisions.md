@@ -20,3 +20,7 @@ Approved: LA city limits are ceiling, not mandatory full coverage; faithful neig
 | D14 | Support model | open | Voluntary support mechanism and placement; no paid access requirement. | Before support launch |
 
 Open choices must not be silently converted to commitments. Compare options with evidence and ask for owner approval at the gate. The owner may answer incrementally; no need to block unrelated campaigns.
+
+## Map decision recommendation (2026-11-27)
+
+D01/D02 remain open. See [map fidelity proposal](../campaigns/C01-geography/map-fidelity-proposal.md) for the recommended hybrid and Venice-inspired pilot. Santa Monica is outside the current LA municipal scope. Do not silently expand the boundary.
