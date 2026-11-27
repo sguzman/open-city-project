@@ -1234,7 +1234,7 @@
         {
           "id": "A09.furniture",
           "title": "Street furniture",
-          "status": "unscoped",
+          "status": "spec-draft",
           "types": [
             {
               "id": "A09.furniture.01",

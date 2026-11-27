@@ -23,3 +23,7 @@ Revised resolution run 46083456319 succeeded. Extracted exact 139580-character C
 ## Sedan study 02
 
 A02.car draft now has three manufacturer dimensional samples, normalized paired measurements, original synthetic envelope, attachment vocabulary, side/plan schematic and generator alternatives. Reference sources linked; no images/brands reused. No production readiness: era/style, detailed body and interfaces, ranges, LOD, tolerances still open. Native compile 46083609473 was running; palm schema validation 46083558517 and dashboard 46083558476 succeeded. Next check native compile, then continue T02 and family readiness research. No README changes.
+
+## Street furniture study
+
+A09.furniture.02 bench advanced to spec-draft: five reviewed public/manufacturer references, original schematic, component ontology, correlated slat parameters, assembly and acceptance plan. No readiness claim. Native build 46083609473 in progress; sedan validation 46083697480 passed. Next: inspect native result, then continue technical feasibility and bounded representative asset research. README unchanged.

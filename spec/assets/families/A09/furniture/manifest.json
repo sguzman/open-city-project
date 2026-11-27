@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "branch_id": "A09.furniture",
+  "revision": 1,
+  "stage": "spec-draft",
+  "selected_types": [
+    "A09.furniture.02"
+  ],
+  "target_milestone": "M01",
+  "sections": {
+    "scope": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/README.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "references": {
+      "status": "draft",
+      "evidence": [
+        "campaigns/C04-assets/research/A09/furniture/references.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "ontology": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/README.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "schematics": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/schematics/bench.svg"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "parameters": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/README.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "appearance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/README.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "runtime": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/README.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "generator": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/README.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    },
+    "acceptance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A09/furniture/README.md"
+      ],
+      "note": "Initial candidate; evidence and constraints remain subject to review."
+    }
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "description": "Detailed frame and backrest geometry, attachment frames and clearance tolerances not finalized.",
+      "status": "open"
+    },
+    {
+      "id": "B02",
+      "description": "Art direction, era and material/finish constraints unresolved.",
+      "status": "open"
+    },
+    {
+      "id": "B03",
+      "description": "Runtime interaction, LOD and mesh budget require test evidence.",
+      "status": "open"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "evidence": [],
+    "note": "No production readiness or visual approval."
+  }
+}
