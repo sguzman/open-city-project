@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "id": "R01",
+  "working_name": "Coastal district",
+  "status": "draft",
+  "coordinate_system": {
+    "unit": "m",
+    "origin": "northwest",
+    "x": "east",
+    "y": "south",
+    "extent": [
+      300,
+      340
+    ],
+    "note": "Provisional schematic units; not approved production dimensions."
+  },
+  "zones": [
+    {
+      "id": "Z01",
+      "type": "beach",
+      "bounds": [
+        0,
+        0,
+        49,
+        340
+      ]
+    },
+    {
+      "id": "Z02",
+      "type": "promenade",
+      "bounds": [
+        49,
+        0,
+        29,
+        340
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N01",
+      "x": 92,
+      "y": 78
+    },
+    {
+      "id": "N02",
+      "x": 180,
+      "y": 78
+    },
+    {
+      "id": "N03",
+      "x": 270,
+      "y": 78
+    },
+    {
+      "id": "N04",
+      "x": 92,
+      "y": 150
+    },
+    {
+      "id": "N05",
+      "x": 180,
+      "y": 150
+    },
+    {
+      "id": "N06",
+      "x": 270,
+      "y": 150
+    },
+    {
+      "id": "N07",
+      "x": 92,
+      "y": 230
+    },
+    {
+      "id": "N08",
+      "x": 180,
+      "y": 230
+    },
+    {
+      "id": "N09",
+      "x": 270,
+      "y": 230
+    },
+    {
+      "id": "N10",
+      "x": 92,
+      "y": 300
+    },
+    {
+      "id": "N11",
+      "x": 180,
+      "y": 300
+    },
+    {
+      "id": "N12",
+      "x": 270,
+      "y": 300
+    }
+  ],
+  "roads": [
+    {
+      "id": "RD01",
+      "from": "N01",
+      "to": "N04",
+      "kind": "coastal_local"
+    },
+    {
+      "id": "RD02",
+      "from": "N04",
+      "to": "N07",
+      "kind": "coastal_local"
+    },
+    {
+      "id": "RD03",
+      "from": "N07",
+      "to": "N10",
+      "kind": "coastal_local"
+    },
+    {
+      "id": "RD04",
+      "from": "N02",
+      "to": "N05",
+      "kind": "collector"
+    },
+    {
+      "id": "RD05",
+      "from": "N05",
+      "to": "N08",
+      "kind": "collector"
+    },
+    {
+      "id": "RD06",
+      "from": "N08",
+      "to": "N11",
+      "kind": "collector"
+    },
+    {
+      "id": "RD07",
+      "from": "N03",
+      "to": "N06",
+      "kind": "local"
+    },
+    {
+      "id": "RD08",
+      "from": "N06",
+      "to": "N09",
+      "kind": "local"
+    },
+    {
+      "id": "RD09",
+      "from": "N09",
+      "to": "N12",
+      "kind": "local"
+    },
+    {
+      "id": "RD10",
+      "from": "N01",
+      "to": "N02",
+      "kind": "local"
+    },
+    {
+      "id": "RD11",
+      "from": "N02",
+      "to": "N03",
+      "kind": "local"
+    },
+    {
+      "id": "RD12",
+      "from": "N04",
+      "to": "N05",
+      "kind": "local"
+    },
+    {
+      "id": "RD13",
+      "from": "N05",
+      "to": "N06",
+      "kind": "local"
+    },
+    {
+      "id": "RD14",
+      "from": "N07",
+      "to": "N08",
+      "kind": "local"
+    },
+    {
+      "id": "RD15",
+      "from": "N08",
+      "to": "N09",
+      "kind": "local"
+    },
+    {
+      "id": "RD16",
+      "from": "N10",
+      "to": "N11",
+      "kind": "local"
+    },
+    {
+      "id": "RD17",
+      "from": "N11",
+      "to": "N12",
+      "kind": "local"
+    }
+  ],
+  "parcels": [
+    {
+      "id": "P01",
+      "bounds": [
+        104,
+        90,
+        64,
+        48
+      ],
+      "use": "mixed_use",
+      "label": "Cafe and corner shop"
+    },
+    {
+      "id": "P02",
+      "bounds": [
+        192,
+        90,
+        66,
+        48
+      ],
+      "use": "residential",
+      "label": "Courtyard apartments"
+    },
+    {
+      "id": "P03",
+      "bounds": [
+        104,
+        162,
+        64,
+        56
+      ],
+      "use": "mixed_use",
+      "label": "Restaurant and bicycle rental"
+    },
+    {
+      "id": "P04",
+      "bounds": [
+        192,
+        162,
+        66,
+        56
+      ],
+      "use": "civic",
+      "label": "Pocket park and public toilets"
+    },
+    {
+      "id": "P05",
+      "bounds": [
+        104,
+        242,
+        64,
+        46
+      ],
+      "use": "commercial",
+      "label": "Market and small shops"
+    },
+    {
+      "id": "P06",
+      "bounds": [
+        192,
+        242,
+        66,
+        46
+      ],
+      "use": "residential",
+      "label": "Bungalows and apartments"
+    }
+  ],
+  "places": [
+    {
+      "id": "PL01",
+      "container": "P01",
+      "kind": "cafe",
+      "label": "Cafe"
+    },
+    {
+      "id": "PL02",
+      "container": "P01",
+      "kind": "convenience",
+      "label": "Corner shop"
+    },
+    {
+      "id": "PL03",
+      "container": "P02",
+      "kind": "housing",
+      "label": "Courtyard apartments"
+    },
+    {
+      "id": "PL04",
+      "container": "P03",
+      "kind": "restaurant",
+      "label": "Restaurant"
+    },
+    {
+      "id": "PL05",
+      "container": "P03",
+      "kind": "bike_rental",
+      "label": "Bicycle rental"
+    },
+    {
+      "id": "PL06",
+      "container": "P04",
+      "kind": "park",
+      "label": "Pocket park"
+    },
+    {
+      "id": "PL07",
+      "container": "P04",
+      "kind": "public_restroom",
+      "label": "Public toilets"
+    },
+    {
+      "id": "PL08",
+      "container": "P05",
+      "kind": "market",
+      "label": "Neighborhood market"
+    },
+    {
+      "id": "PL09",
+      "container": "P05",
+      "kind": "retail",
+      "label": "Small shops"
+    },
+    {
+      "id": "PL10",
+      "container": "P06",
+      "kind": "housing",
+      "label": "Bungalows and apartments"
+    },
+    {
+      "id": "PL11",
+      "container": "Z01",
+      "kind": "recreation",
+      "label": "Beach gathering area"
+    },
+    {
+      "id": "PL12",
+      "container": "Z02",
+      "kind": "recreation",
+      "label": "Promenade"
+    }
+  ],
+  "expansion_ports": [
+    {
+      "id": "E01",
+      "node": "N02",
+      "direction": "north"
+    },
+    {
+      "id": "E02",
+      "node": "N06",
+      "direction": "east"
+    },
+    {
+      "id": "E03",
+      "node": "N11",
+      "direction": "south"
+    }
+  ],
+  "open_decisions": [
+    "exact extent",
+    "street widths and lane allocations",
+    "canal inclusion",
+    "landmark names",
+    "art style and era",
+    "interior access"
+  ],
+  "excluded": [
+    "real addresses",
+    "real business names",
+    "mandatory canal",
+    "story content"
+  ]
+}

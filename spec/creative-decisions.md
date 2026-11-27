@@ -1,11 +1,11 @@
 # Creative decision register
 
-Approved: LA city limits are ceiling, not mandatory full coverage; faithful neighborhood identity is desired; fixed geography can coexist with seeded population and details; free access, voluntary support, public source, PCL, campaign-based development, specification first; placeholder humans allowed; current focus engine, presentation and gameplay, not narrative. Technical stack approved; exact versions and Lua implementation pending.
+Approved: Original fictional LA-inspired city, not a literal municipal reconstruction; LA is the inspiration ceiling, not mandatory coverage; R01 Venice-inspired coastal district is first; faithful neighborhood identity is desired; fixed fictional geography can coexist with seeded population and details; free access, voluntary support, public source, PCL, campaign-based development, specification first; placeholder humans allowed; current focus engine, presentation and gameplay, not narrative. Technical stack approved; exact versions and Lua implementation pending.
 
 | ID | Choice | Status | Question | Decision gate |
 |---|---|---|---|---|
-| D01 | Playable footprint | open | Choose initial district(s), final coverage within LA city limits, and out-of-bounds treatment. | Before M02 |
-| D02 | Map fidelity | open | Faithful 1:1 vs compressed geographically faithful vs impressionistic; separate road, landmark and facade fidelity. | Before M02 |
+| D01 | Playable footprint | partially decided | R01 coastal district approved; exact footprint, later regions and boundaries remain open. | R01 layout review before M02 |
+| D02 | Map fidelity | decided | Original fictional LA-inspired city; neighborhood identity over coordinate fidelity. | Apply throughout |
 | D03 | Era | open | Present day, historical year, or fictional contemporary baseline; affects data, vehicles, clothing, signs and culture. | Before production assets |
 | D04 | Art direction | open | Photoreal, stylized realism, painterly, or another consistent style; visual targets and palette. | Before M01 final visual QA |
 | D05 | Camera and controls | open | Third person, first person or switchable; keyboard/controller; movement feel. | Before M03 |
@@ -21,6 +21,6 @@ Approved: LA city limits are ceiling, not mandatory full coverage; faithful neig
 
 Open choices must not be silently converted to commitments. Compare options with evidence and ask for owner approval at the gate. The owner may answer incrementally; no need to block unrelated campaigns.
 
-## Map decision recommendation (2026-11-27)
+## Approved map direction — 2026-11-27
 
-D01/D02 remain open. See [map fidelity proposal](../campaigns/C01-geography/map-fidelity-proposal.md) for the recommended hybrid and Venice-inspired pilot. Santa Monica is outside the current LA municipal scope. Do not silently expand the boundary.
+No literal reconstruction. Invent the map and its extensions; use Venice as inspiration for the first region. No automatic commitment to later regions. The R01 layout and scale are draft engineering/design proposals, not approved production geometry. See [R01](world/regions/R01/README.md).

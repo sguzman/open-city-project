@@ -1,14 +1,28 @@
 # Open City Project
 
-Working title for a free-to-play, source-available, ambitious open-world game set within the City of Los Angeles. The final title, genre and story are not decided. Development is public and voluntary support is the intended funding model.
+An open-world game in development, set in an original fictional city inspired by Los Angeles.
 
-- [Project state](PROJECT_STATE.md)
-- [Campaigns and milestones](project/registry.json)
-- [Creative decision register](spec/creative-decisions.md)
-- [Architecture](spec/architecture.md)
-- [Neighborhood fidelity](campaigns/C14-neighborhood-fidelity/README.md)
-- [Public dashboard source](docs/index.html)
+[Development dashboard](https://sguzman.github.io/open-city-project/) · [Project documentation](spec/README.md) · [License](LICENSE)
 
-Approved stack: Rust, Bevy, Lua, YAML, JSON Schema, WGSL, glTF/GLB, SVG/Mermaid, Nix, WASM and GitHub Pages. No npm. Native and browser targets from the outset. No story production until later authorization.
+## The project
 
-License: PCL 1.0 Draft 2, copied from the owner's math-channel repository. PCL restricts certain commercial redistribution and is source-available, not OSI open source. Third-party licenses remain independent. See LICENSE and spec/provenance.md.
+Open City Project explores how a living urban world can be built through procedural geometry, expressive environments, and systemic simulation. Development is public, with free access to playable releases and voluntary financial support.
+
+The first region is a Venice-inspired coastal district. Its layout is original; its architecture, atmosphere, and street life draw from coastal Los Angeles. Further districts will be developed incrementally.
+
+## Development
+
+The project is organized into research and production campaigns, integrated through testable milestones. World definitions and system specifications precede implementation.
+
+| Area | Reference |
+| --- | --- |
+| Design and architecture | [Specification index](spec/README.md) |
+| First district | [Region R01](spec/world/regions/R01/README.md) |
+| Campaigns and milestones | [Dashboard](https://sguzman.github.io/open-city-project/) |
+| Contributor workflow | [Documentation guide](CONTRIBUTING.md) |
+
+The runtime targets Rust and Bevy, with Lua behavior scripting, WGSL shaders, glTF assets, and reproducible Nix tooling. Native and WebAssembly demos are planned. The project is currently in its foundation phase; no playable build is available yet.
+
+## License
+
+Project-authored material is available under the [Permissive Commercial License, version 1.0 Draft 2](LICENSE). Third-party materials retain their respective terms.

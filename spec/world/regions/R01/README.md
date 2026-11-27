@@ -1,0 +1,19 @@
+# R01 — Coastal district
+
+**Status:** planning draft 01. Theme approved; exact layout and scale not approved. Original fictional environment inspired by Venice, Los Angeles. First shared integration region; no other district required.
+
+![Region planning schematic](schematics/plan.svg)
+
+[Machine-readable planning draft](region.json) · [Mobility and expansion](schematics/mobility.md) · [Place and asset requirements](places.md)
+
+## Intent
+
+A pedestrian-friendly beach and promenade beside an active commercial strip and quieter residential blocks. The district should support visual, audio, weather, walking, vehicle and NPC experiments without story dependencies. No real addresses or real businesses. Draft extent 300 × 340 m (excluding visual ocean horizon), six conceptual parcels, twelve road nodes and three reserved expansion connections. These are proposed test dimensions, not approved production scale. Canal inclusion, street profiles, era, style, and interior accessibility remain open.
+
+## Acceptance gates
+
+M01: representative assets and placeholder humans can be inspected independently. M02: approve layout and scale; validate spatial and graph references, mobility and placement constraints; integrate visually coherent region, weather and sound in native and browser profiles; batch owner review. M03: traffic, pedestrians and interaction scenarios. No production map generation before the layout gate. No requirement to complete all future city extensions.
+
+## Evidence
+
+The draft JSON and SVG are authored together from the same node/parcel table; a one-off structural check verified uniqueness, road endpoints, place containers, port nodes and connectedness. A repeatable generator, formal schema, polygon/clearance checks, navigation and runtime validation remain pending. Diagram shows conceptual parcels and roads, not building footprints or actual lane widths.

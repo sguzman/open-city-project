@@ -1,11 +1,7 @@
 # Continuation checkpoint — 2026-11-27
 
-Active: M00 foundation. This bootstrap establishes project governance, campaign/milestone/decision registry, initial ontology, architecture and a static dashboard. No engine source, executable, asset generation, CI result, Nix lock or public deployment has been verified yet.
+Active milestone: M00 foundation. Owner approved original fictional LA-inspired geography and R01 Venice-inspired coastal region. Exact layout, dimensions and later districts remain open. Current focus: engine, presentation and gameplay; story deferred.
 
-Evidence: README, AGENTS, LICENSE, project/registry.json, spec/, campaigns/C14-neighborhood-fidelity/README.md and docs/index.html. Bootstrap tasks C00-01, C13-01 and M00-01 refer only to these committed files. Site deployment is pending and not counted complete.
+Verified: initial bootstrap and PCL Draft 2 committed; Pages workflow run [46080231249](https://github.com/sguzman/open-city-project/actions/runs/46080231249) succeeded (public HTTP response not independently tested). R01 planning draft, map campaign and documentation conventions added; see spec/README.md. A one-off structural check of the R01 draft verified unique IDs, valid road/place/port references and connected road graph. Reusable validation, schemas, visual review and full geometry checks remain pending. No playable build, engine code, Nix lock or asset production verified.
 
-Next: schema validation and formal ontology refinement; pin Nix toolchain and evaluate Bevy+Lua native/browser constraints; prepare dashboard deployment and confirm Pages settings. Do not wait for creative decisions to investigate reversible technical questions. No human action required for research; Pages settings may require owner action. Creative approvals remain open in spec/creative-decisions.md.
-
-## 2026-11-27 follow-up
-
-Owner enabled GitHub Actions Pages publishing. Initial run 46078626850 failed at configure-pages; timing relative to enablement is unverified. A registry update will trigger another deployment attempt. Public URL remains unverified. D01/D02 recommendation recorded in campaigns/C01-geography/map-fidelity-proposal.md; owner approval pending. Continue M00 schema work independently; no production geography until approval.
+Next: validate formal schemas and registry, establish region graph/geometry validator and refine R01 schematics, then pin native/WASM toolchain and feasibility plan. M00 remains active; R01 planning may progress alongside it. No production layout without owner review at M02 gate. Keep campaign and milestone status authoritative in project/registry.json. Follow CONTRIBUTING.md hygiene policy.

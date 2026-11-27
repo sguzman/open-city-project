@@ -1,0 +1,14 @@
+# Specification index
+
+Specifications define the game independently of its implementation. Drafts are proposals until approved; verification is recorded separately.
+
+| Area | Document | Status |
+| --- | --- | --- |
+| Creative direction | [Decision register](creative-decisions.md) | Mixed |
+| Architecture | [Runtime architecture](architecture.md) | Baseline draft |
+| Ontology | [World classes](ontology/world.yaml) | Preliminary |
+| Provenance | [Source and asset policy](provenance.md) | Baseline |
+| Map | [World and regions](world/README.md) | Baseline |
+| R01 | [Coastal district](world/regions/R01/README.md) | Planning draft |
+
+Campaign research is under [campaigns](../campaigns/); progress is in the [registry](../project/registry.json). Do not duplicate normative specifications in those locations.

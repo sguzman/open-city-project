@@ -27,13 +27,14 @@
     },
     {
       "id": "C01",
-      "title": "Geography",
-      "description": "Coverage, boundary, scale, GIS, terrain, landmark fidelity",
+      "title": "Map and geography",
+      "description": "Original district planning, road networks, places, fictional city expansion, geography and regional inspiration",
       "tasks": [
         {
           "id": "C01-01",
-          "title": "Compare map strategies",
-          "status": "pending"
+          "title": "Select map fidelity strategy",
+          "status": "complete",
+          "evidence": "spec/creative-decisions.md"
         },
         {
           "id": "C01-02",
@@ -42,7 +43,23 @@
         },
         {
           "id": "C01-03",
-          "title": "Reconstruct pilot area",
+          "title": "Design and integrate Region 01",
+          "status": "pending"
+        },
+        {
+          "id": "C01-04",
+          "title": "Draft Region 01 planning spec and schematics",
+          "status": "complete",
+          "evidence": "spec/world/regions/R01/README.md"
+        },
+        {
+          "id": "C01-05",
+          "title": "Approve Region 01 layout and scale",
+          "status": "pending"
+        },
+        {
+          "id": "C01-06",
+          "title": "Validate map graph, geometry and expansion contracts",
           "status": "pending"
         }
       ]
@@ -302,7 +319,8 @@
         {
           "id": "C13-02",
           "title": "Verify Pages deployment",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "https://github.com/sguzman/open-city-project/actions/runs/46080231249"
         },
         {
           "id": "C13-03",
@@ -373,7 +391,8 @@
         {
           "id": "M00-05",
           "title": "Verify dashboard deployment",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "https://github.com/sguzman/open-city-project/actions/runs/46080231249"
         }
       ]
     },
@@ -418,7 +437,7 @@
     },
     {
       "id": "M02",
-      "title": "Beautiful city block",
+      "title": "Coastal district",
       "dependencies": [
         "C01",
         "C04",
@@ -431,12 +450,12 @@
       "tasks": [
         {
           "id": "M02-01",
-          "title": "Approved pilot geography",
+          "title": "Approve Region 01 planning schematic and exact test footprint",
           "status": "pending"
         },
         {
           "id": "M02-02",
-          "title": "Licensed geographic inputs",
+          "title": "Rights-cleared regional references and original map data",
           "status": "pending"
         },
         {
@@ -568,16 +587,16 @@
     {
       "id": "D01",
       "title": "Playable footprint",
-      "status": "open",
-      "question": "Choose initial district(s), final coverage within LA city limits, and out-of-bounds treatment. Recommended pilot: one Venice Beach-inspired coastal block within the LA reference scope; not approved. Santa Monica is a separate municipality and is not included by default.",
-      "gate": "Before M02"
+      "status": "partially-decided",
+      "question": "Approved: Region R01 is a fictional Venice-inspired coastal district, first playable region. Final city coverage, exact district footprint and later regions remain open. New regions require explicit scope approval.",
+      "gate": "R01 schematic approval before implementation; later expansions individually"
     },
     {
       "id": "D02",
       "title": "Map fidelity",
-      "status": "open",
-      "question": "Faithful 1:1 vs compressed geographically faithful vs impressionistic; separate road, landmark and facade fidelity. Recommended: fictionalized, compressed LA with faithful neighborhood character and selected landmark anchors; not approved.",
-      "gate": "Before M02"
+      "status": "decided",
+      "question": "Approved: original fictional LA-inspired city; no 1:1 reconstruction. Preserve regional character; invent roads and parcels, selectively reference landmarks. Real-world LA is the inspiration ceiling, not a mandatory polygon or coverage target.",
+      "gate": "Apply throughout map design"
     },
     {
       "id": "D03",
