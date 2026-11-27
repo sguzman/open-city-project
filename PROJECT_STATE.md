@@ -53,3 +53,7 @@ Native T06 run 46085235229 and WASM package 46085235250 still in progress at ini
 ## T04 transactional data reload probe
 
 Integrated WASM package 46085235250 passed; automated browser execution 46085328037 and native import 46085235229 running at initial check. T07 seed parity 46085350409 running. Spec and Pages for d0fa6f2 passed. Added isolated strict data parser, atomic validate/commit semantics, persistent native process with valid/invalid edits and binary checksum check. No runtime integration or browser reload yet, no general YAML parser; production YAML contract unchanged. CI pending. Next inspect import, seed and reload evidence, then integrate visible data reload. No cache or active runtime source changes.
+
+## T06 browser import and T07 parity passed
+
+Browser import 46085328037 passed checksum, direction and 120 ticks, automation worked. Native 46085235229 failed because Bevy searched target/debug/assets rather than generated crate assets; compiled and ticked, exit 124 timeout. Set explicit BEVY_ASSET_ROOT to crate root based on tagged file reader API, check file exists; retry only native, preserve cache. T07 seed parity 46085350409 passed, T04 isolated persistent process reload 46085404696 passed. Next verify native retry and implement Bevy-visible reload using tagged custom AssetLoader example, reader and explicit asset requests; avoid unnecessary overlapping builds. No actual visual inspection, hardware performance or production assets.

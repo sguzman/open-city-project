@@ -47,6 +47,8 @@ jobs:
             chmod 700 "$XDG_RUNTIME_DIR"
             trap "rmdir \"$XDG_RUNTIME_DIR\" 2>/dev/null || true" EXIT
             cd experiments/runtime-smoke
+            export BEVY_ASSET_ROOT="$PWD"
+            test -s "$BEVY_ASSET_ROOT/assets/directional.glb"
             timeout 90s xvfb-run -a target/debug/open-city-runtime-smoke --smoke-exit 2>&1 | tee "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_SCENE_CREATED "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_FIXED_TICKS=120 "$RUNNER_TEMP/native-smoke.log"

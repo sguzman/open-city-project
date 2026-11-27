@@ -1,3 +1,5 @@
 # T07 — Integer seed target parity
 
 Standalone technical fixture imports the same Rust seed implementation as the geometry tests. No new Cargo dependencies, no npm. Compile directly with pinned Nix rustc for native and wasm32-unknown-unknown; native prints three fixed hexadecimal vectors, browser instantiates the same Rust code via WebAssembly and checks them, treating the i64 ABI result as unsigned with BigInt.asUintN. Hosted HTTP and Chromium are CI-only tools. The fixed vectors are independently calculated and were verified in native geometry unit tests. Actual new parity workflow pending. This proves only these integer seed vectors, not floating-point simulation determinism or general collision resistance. The browser test does not modify the Bevy runtime or restart its active builds.
+
+T07 target parity [46085350409](https://github.com/sguzman/open-city-project/actions/runs/46085350409) passed: native and actual browser WASM matched all three fixed vectors. No physics determinism claim.
