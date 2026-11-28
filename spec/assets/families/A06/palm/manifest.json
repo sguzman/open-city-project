@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 2,
+  "revision": 3,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -48,30 +48,34 @@
     "appearance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A06/palm/README.md"
+        "spec/assets/families/A06/palm/README.md",
+        "spec/assets/families/A06/palm/generator-contract.md"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
     },
     "runtime": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A06/palm/README.md"
+        "spec/assets/families/A06/palm/README.md",
+        "spec/assets/families/A06/palm/generator-contract.md"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
     },
     "generator": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A06/palm/README.md"
+        "spec/assets/families/A06/palm/README.md",
+        "spec/assets/families/A06/palm/generator-contract.md"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A06/palm/README.md"
+        "spec/assets/families/A06/palm/README.md",
+        "spec/assets/families/A06/palm/generator-contract.md"
       ],
-      "note": "Analytical attachment distribution and negative fixtures in tools/validate-palm-study.jq; no mesh, wind or LOD test."
+      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
     }
   },
   "blockers": [
