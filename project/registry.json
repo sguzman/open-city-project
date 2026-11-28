@@ -654,6 +654,46 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "M06",
+      "title": "Open-world sandbox benchmark",
+      "dependencies": [
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C14"
+      ],
+      "tasks": [
+        {
+          "id": "M06-01",
+          "title": "Approve San Andreas experiential benchmark matrix and bounded scope",
+          "status": "pending"
+        },
+        {
+          "id": "M06-02",
+          "title": "Integrate approved gameplay and living-world systems",
+          "status": "pending"
+        },
+        {
+          "id": "M06-03",
+          "title": "Verify sandbox scenarios and agreed performance targets",
+          "status": "pending"
+        },
+        {
+          "id": "M06-04",
+          "title": "Consolidated owner playtesting and benchmark acceptance",
+          "status": "pending"
+        }
+      ]
     }
   ],
   "creativeDecisions": [
