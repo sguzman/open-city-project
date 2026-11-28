@@ -1,7 +1,7 @@
 name: Integrated browser dependency notices
 on:
   pull_request:
-    paths: ['.github/workflows/integrated-notices.yml','experiments/browser-package/collect-notices.sh','experiments/browser-package/collect-upstream-notices.sh','experiments/browser-package/prepare-notice-exceptions.mjs','experiments/browser-package/notices/integrated-selection.json','experiments/browser-package/audit-embedded-material.mjs','experiments/browser-package/verify-review-package.sh']
+    paths: ['.github/workflows/integrated-notices.yml','experiments/browser-package/collect-notices.sh','experiments/browser-package/collect-upstream-notices.sh','experiments/browser-package/prepare-notice-exceptions.mjs','experiments/browser-package/notices/integrated-selection.json','experiments/browser-package/audit-embedded-material.mjs','experiments/browser-package/verify-review-package.sh','experiments/browser-package/assemble-review-notices.sh','experiments/browser-package/notices/material-texts/**','experiments/browser-package/notices/material-provenance.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -52,6 +52,10 @@ jobs:
         run: |
           cd review-tools
           bash experiments/browser-package/verify-review-package.sh "$RUNNER_TEMP/package-audit"
+      - name: Assemble checksummed review-only notices
+        run: |
+          cd review-tools
+          bash experiments/browser-package/assemble-review-notices.sh "$RUNNER_TEMP/integrated-notices" "$RUNNER_TEMP/integrated-upstream" "$RUNNER_TEMP/embedded-audit" "$RUNNER_TEMP/package-audit" "$RUNNER_TEMP/notice-candidate"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,4 +67,5 @@ jobs:
             ${{ runner.temp }}/package-audit/*.json
             ${{ runner.temp }}/package-audit/*.log
             ${{ runner.temp }}/package-audit/*.tsv
+            ${{ runner.temp }}/notice-candidate
           if-no-files-found: error
