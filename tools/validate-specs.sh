@@ -147,6 +147,11 @@ for fixture in '.width=7' '.facade.door_clear_target=1.4' '.facade.sign_band_top
   grep -E 'facade partition mismatch|door envelope mismatch|vertical band mismatch|frame aperture mismatch|frame depth mismatch|shell section mismatch' "$tmp/storefront-error.log"
 done
 
+# Storefront face adjacency and conforming material partition.
+node tests/storefront-surface-study.mjs "$storefront" "$tmp/storefront-boxes.json" > "$tmp/storefront-surface.json"
+jq -e '.component_count==32 and .pairs==496 and .face_adjacencies==86 and .connected_components==1 and .facade_section.cells==130 and ((.facade_section.area_m2-25.92)|fabs)<1e-9 and ((.contact_area_m2-25.4398)|fabs)<1e-9 and .material_splits==6 and .logical_vertices==280 and .logical_triangles==432 and .roles=={opaque_wall:230,roof:18,trim:132,glazing:24,door:12,base_panel:4,sign_backing:12} and .negative_tests==["missing glazing strip"]' "$tmp/storefront-surface.json" >/dev/null
+jq 'del(.items,.adj)' "$tmp/storefront-surface.json"
+
 # Sedan study: nominal static wheel and body envelopes, not vehicle dynamics.
 sedan=spec/assets/families/A02/car/parameters.json
 sedan_schema="$schemas/sedan-study.schema.json"
