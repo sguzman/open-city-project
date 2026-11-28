@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-27",
+  "asOf": "2026-11-28",
   "workingTitle": "Open City Project",
   "campaigns": [
     {
@@ -641,15 +641,15 @@
     {
       "id": "D03",
       "title": "Era",
-      "status": "open",
-      "question": "Present day, historical year, or fictional contemporary baseline; affects data, vehicles, clothing, signs and culture.",
-      "gate": "Before production assets"
+      "status": "partially-decided",
+      "question": "E1 fictional contemporary accepted provisionally for M01; final city-wide era open.",
+      "gate": "Before broader production"
     },
     {
       "id": "D04",
       "title": "Art direction",
-      "status": "open",
-      "question": "Photoreal, stylized realism, painterly, or another consistent style; visual targets and palette.",
+      "status": "partially-decided",
+      "question": "V1 grounded stylized realism accepted provisionally; owner uncertain of final style and wants more colorful expression or capability. Final palette remains open.",
       "gate": "Before M01 final visual QA"
     },
     {
@@ -790,7 +790,7 @@
           {
             "id": "A02.car",
             "title": "Passenger cars",
-            "status": "spec-draft",
+            "status": "spec-ready",
             "typeCount": 6
           },
           {
@@ -924,7 +924,7 @@
           {
             "id": "A06.palm",
             "title": "Palms",
-            "status": "spec-draft",
+            "status": "spec-ready",
             "typeCount": 3
           },
           {
@@ -995,7 +995,7 @@
           {
             "id": "A08.commercial",
             "title": "Commercial",
-            "status": "spec-draft",
+            "status": "spec-ready",
             "typeCount": 6
           },
           {
@@ -1031,7 +1031,7 @@
           {
             "id": "A09.road",
             "title": "Road and sidewalk",
-            "status": "spec-draft",
+            "status": "spec-ready",
             "typeCount": 7
           },
           {
@@ -1043,7 +1043,7 @@
           {
             "id": "A09.furniture",
             "title": "Street furniture",
-            "status": "spec-draft",
+            "status": "spec-ready",
             "typeCount": 6
           },
           {
