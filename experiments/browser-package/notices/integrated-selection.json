@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "review-only",
+  "source_revision": "2214b5169f8494281d0eb10c5d5d548682ae619d",
+  "merge_commit": "7aa374c88e251946face368be88fcc8f4d5bb5fe",
+  "package_run": 46173990912,
+  "package_job": 141068453072,
+  "browser_job": 141071741810,
+  "artifact_id": 15275251848,
+  "artifact_sha256": "6adcef699cff2a239e31e8f286a350139251c90d1484d3b83630be193eca5cbe",
+  "profile": "size-webgl2-candidate",
+  "wasm_bytes": 78248841,
+  "archive_bytes": 16139884
+}
