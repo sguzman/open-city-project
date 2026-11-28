@@ -186,6 +186,11 @@ for fixture in '.length=4.9' '.front_track=1.69' '.wheelbase=2.6 | .front_overha
   grep -E 'longitudinal partition mismatch|nominal tire envelope exceeds body width|wheelbase proportion outside study|body station order mismatch|body axle station mismatch|body section envelope mismatch' "$tmp/sedan-error.log"
 done
 
+# Isolated sedan clipping feasibility: nominal partition, not production geometry.
+node tests/sedan-partition-feasibility.mjs "$sedan" > "$tmp/sedan-partition.json"
+cat "$tmp/sedan-partition.json"
+jq -e '.input_tetrahedra==72 and .input_boundary_triangles==80 and .pairwise_sat_checks==2556 and .fragments==594 and .retained==528 and .removed==66 and .singleton_faces_checked==330 and .fan_triangles=={body:1112,wheelhouse:412} and .boundary_topology=={vertices:357,edges:762,faces:407,euler:2,bad_vertex_links:0,connected:true} and (.negative_tests|length)==4' "$tmp/sedan-partition.json" >/dev/null
+
 # Fan palm study: analytical trunk and crown parameters, no generated meshes.
 palm=spec/assets/families/A06/palm/parameters.json
 palm_schema="$schemas/palm-study.schema.json"
