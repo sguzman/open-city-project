@@ -1,46 +1,53 @@
 # M01 representative readiness — consolidated review
 
-Snapshot: 2026-11-28 UTC; reviewed source 45cfb65a98a0fdb0ee1868218a2174965d682273. Specification CI [46089574222](https://github.com/sguzman/open-city-project/actions/runs/46089574222) passed, including fuller-crown comparison. Supersedes the initial gap snapshot in [readiness-review.md](readiness-review.md), which remains historical evidence. All five manifests remain spec-draft, all nine required sections remain draft; no G1 promotion. The following is an assessment of repository evidence, not an independent field survey or legal opinion.
+Snapshot: 2026-11-28 UTC, incorporating the isolated analytical work through 6fb5377. The preceding verified specification CI [46089574222](https://github.com/sguzman/open-city-project/actions/runs/46089574222) passed, including the fuller-crown comparison. Newer fixtures executed in the agent JavaScript runtime; their Nix CI integration is committed but standalone execution has not been verified. Earlier review in [readiness-review.md](readiness-review.md) remains historical evidence. All five manifests remain spec-draft, all nine required sections remain draft; no G1 promotion.
 
-| Type | Verified analytical evidence | Remaining bounded pre-model work |
+| Type | Nominal analytical evidence (not production mesh) | Remaining review / limitations |
 | --- | --- | --- |
-| A09.road.04 sidewalk | Seam/datum contract 46086273526; dimensioned drawing regeneration 46087897692 | Final joint material rule and fixture placement; specify testable UV/LOD/collision proxy and seed contract |
-| A09.furniture.02 bench | Rear rail/upright interfaces 46087045826; lower-back comparison 46087630333; diagrams 46087897692 | Select comparative backrest, specify bevel treatment and material/interaction proxy, define variant seeds |
-| A08.commercial.01 storefront | 32 boxes and 496 pair checks 46088461537; drawing 46088623540 | Define face ownership/material splits and adjacency fixture, choose closed glazing treatment; no interior geometry |
-| A02.car.01 sedan | Wheel/cutout 46088826844; polygon checks 46088910750; drawing 46089008279 | Specify bounded clipping and cap triangulation, choose static arch treatment, define wheel/contact and export checks; moving clearance deferred |
-| A06.palm.01 fan palm | Incidence 46089186399; projected areas/reach 46089279145; drawing 46089382817; comparative variant 46089574222 | Explicit crown placement/pitch, attachment frame validation and comparative projection; wind/skirt deferred |
+| A09.road.04 sidewalk | 20/36 visual vertices/triangles; 8/12 continuous prism proxy, 9 seam samples, 3 material joints; [shared contract](../../spec/assets/static-lab-contract.md) | Nominal joint and palette review; actual UV, collision, import and traversal follow G1 |
+| A09.furniture.02 bench | Both variants 144/216; ten proxy boxes, 45 pair checks each; four feet and three seat anchors unchanged; [shared contract](../../spec/assets/static-lab-contract.md) | Lower-back preference and zero-bevel scope; actual contact/winding, UV and proxy import follow G1 |
+| A08.commercial.01 storefront | 32 boxes, 86 face adjacencies, 130 section cells, 280/432 after six material cuts; [surface study](../../spec/assets/families/A08/commercial/surface-study.md) | Opaque closed insert and seven material roles; actual topology/UV, facade appearance and proxy import follow G1 |
+| A02.car.01 sedan | 72 tetrahedra, 2556 SAT checks, 594 fragments, 330 attributed singleton faces, closed connected nominal body, 1524 body + 3072 wheel triangles; [clipping study](../../spec/assets/families/A02/car/wheelhouse-clipping.md) | Rectangular static wheelhouse and simplified silhouette review; exact edge provenance, variant robustness, export and static wheel/body validation; dynamic clearance deferred |
+| A06.palm.01 fan palm | 24/32 fronds, frame and cap checks, 49408 petiole interval pairs; no detected fuller-crown cross-frond triangle contact vs 205 baseline blade contacts; [crown study](../../spec/assets/families/A06/palm/crown-mount-study.md) | Fuller crown preference, provisional pitch, static contact policy; same-frond self-intersection, solid containment and production checks; wind/skirt deferred |
 
-Source matrices document factual references and limitations, including no reused source imagery. Existing synthetic parameter ranges do not establish population distributions, site-specific building compliance, roadworthiness or botanical health. The scope is a representative static laboratory asset per type, not the entire family. Retain the documented baseline and alternatives.
+Source matrices document factual references and limitations, including no reused source imagery. Existing synthetic dimensions do not establish population distributions, site-specific building compliance, roadworthiness or botanical health. The requested gate is only the five bounded original fictional laboratory representatives, not the whole families. No arbitrary sampling from schema domains is authorized.
 
 ## Nine-section gate assessment
 
 | Section | Evidence available | Required closure |
 | --- | --- | --- |
-| Scope | Five selected type IDs and exclusions | Explicit per-type initial inspection scope, not whole-family coverage |
-| References | Matrices, recorded source rechecks and paired facts where available | Record limited reference sufficiency for a fictional candidate; no unlicensed visual assets; distinguish unresolved field sampling |
-| Ontology | Part hierarchies and named roles | Confirm multiplicities and compatibility against selected assemblies |
-| Schematics | All five baseline SVG regeneration checks passed | Review missing attachment/section views where they affect construction; compare alternatives |
-| Parameters | Typed schemas, correlated positive/negative fixtures | Pin selected nominal study; document permitted variant domain and independent seed keys |
-| Appearance | Shared E1/V1 proposal and material role vocabulary | Owner review of era, fidelity and material/variant choices |
-| Runtime | Shared coordinate contract and candidate proxies | Define per-type collision/interaction/LOD contract and provisional inspection limits |
-| Generator | Bounded analytical construction studies | Explicit assembly order, failure behavior and inputs/outputs, especially sedan clipping and palm frames |
-| Acceptance | Candidate tolerances, counts, analytical CI | Set measurable G2/G3 checks and inspection budgets; actual asset results follow G1 |
+| Scope | Five selected type IDs, static inspection and exclusions | Confirm bounded review scope and deferred features |
+| References | Matrices, recorded source rechecks and paired facts where available | Review sufficiency for named fictional nominal candidates only; broader calibration remains future work |
+| Ontology | Part hierarchies, multiplicities and named roles | Verify consistency with the selected nominal variants |
+| Schematics | Baseline drawings previously regenerated in CI; added sedan clipped sections and palm comparison | Review the new geometry-derived drawings and reproduce standalone |
+| Parameters | Typed schemas, correlated fixtures, preserved bench/palm alternatives | Select nominal comparison variants; no arbitrary independent parameter variation |
+| Appearance | E1/V1 candidate, original swatches, material roles and static simplifications | Owner decision on era, style and nominal treatment |
+| Runtime | Shared coordinate convention, conservative per-type proxies, LOD0 and seed contract | Review candidate proxies and limits; actual imports/physics and measured budgets follow G1 |
+| Generator | Bounded algorithms, counts, analytical fixtures and staged failure behavior | Review exact provenance and contact handling for production design; no silent geometry repair |
+| Acceptance | Candidate tolerances, negative fixtures, nominal ceilings and G2/G3 matrix | Verify the committed Nix suite, complete technical section review, record remaining test obligations |
 
-G1 does not require fabricated future GLB or target measurements; it requires a sufficiently specified and testable plan. Actual geometry/collision/import/pixel and performance evidence belong to G2/G3. Keep every existing manifest blocker open until the relevant prerequisite is reviewed; do not automatically promote on CI success.
+G1 does not require future GLB or target measurements. It requires sufficiently specified and testable designs and closure of actual blocking shape/interface decisions. G2/G3 require actual geometry, collision, import, pixel and performance evidence. A CI success alone does not grant G1.
 
-## Consolidated owner decisions (prepared, not yet requested)
+## Consolidated owner decision batch
 
-Use [visual direction options](visual-direction-options.md) as the common basis. Recommend E1 fictional contemporary and V1 grounded stylized realism for this initial scope. Prefer lower-back bench for comparison with prior reference dimensions, and fuller palm crown for comparison with botanical descriptions; neither is selected until review. Maintain exterior-only storefront and stationary sedan for M01, independent of future city-wide access/driving policy. Proposed material palette and no-brand/no-source-texture treatment remain reversible. No requirement to approve city-wide interiors, story, precise map, or final hardware targets here.
+See [visual direction options](visual-direction-options.md) and the [shared static manufacturing and inspection contract](../../spec/assets/static-lab-contract.md).
 
-## Next finite work batch
+Recommend approval of this **bounded M01 inspection direction** as a bundle or with explicit exceptions:
 
-1. Complete one shared static manufacturing/inspection contract with per-type scope, seed streams, failure semantics, material rules, provisional component/triangle limits, collision/LOD/interaction cases and G2/G3 evidence matrix. Use existing dimensions, not new arbitrary ranges.
-2. Close the specific sedan clipping/cap and palm attachment/projection design gaps above. Add only necessary schematics or fixtures, preserving all baselines.
-3. Present the consolidated owner choices when technical options are ready; record decision and review nine sections per family before promoting any type. Stop asset-production work at unapproved G1. Independent Lua/runtime and human placeholder work may proceed as isolated technical fixtures.
-4. Browser redistribution remains separate: optimized package and staging passed, upstream notice collection still pending at this check. Do not deploy until review.
+1. **D03 E1 fictional contemporary**: approximately present-day everyday technology, no fixed calendar year.
+2. **D04 V1 grounded stylized realism**: recognizable silhouettes, clean geometry, restrained original materials and wear; use the eight candidate swatches as a starting palette, not final calibrated colors.
+3. **Bench:** lower-back variant (50 mm gap vs 105 mm baseline); original retained; no bevel or hardware in first static pass.
+4. **Palm:** fuller crown (32 fronds, 1.25 m petiole; higher coverage and zero detected cross-frond contacts in the nominal analytical study); preserve baseline. Static only, provisional pitch and seated roots, no wind or dry skirt.
+5. **First-pass simplifications:** material-only sidewalk joints; closed exterior storefront with neutral opaque glazing and unbranded sign; stationary closed sedan with rectangular static wheelhouse, no copied vehicle styling; conservative proxies and LOD0 for all five. These are inspection-only choices, not city-wide policy.
+6. **Performance review scope:** accept the provisional logical ceilings and measurement protocol for this laboratory pass; record native/browser bytes, initialization, load and frame measurements and environment. No arbitrary FPS or device target; D13 final hardware targets remain open before M01 completion.
+
+No commitment to full interiors, exact map, final city-wide cultural representation, player controls, story, final LOD distances, or final hardware budget. D08/D09/D13 remain open beyond this bounded decision. Owner can approve the bundle or amend an item. Record any decision in the creative register and update selected variant review records; do not treat silence or a technical pass as approval.
+
+## Next actions after the decision
+
+- Verify standalone specification CI and record exact run evidence or failure, preserving analytical-vs-CI distinction. Review references, manifests and nine sections per selected type; do not close blockers merely by rewording them.
+- Resolve any blocking shape/interface issue identified in review, including sedan provenance and palm containment/contact policy, before spec-ready promotion. Do not fabricate future asset checks.
+- Once individual G1 is explicitly satisfied, proceed to G2 isolated static generation, then G3 target imports/visual QA. Preserve previous accepted artifacts and baseline variants.
+- Browser redistribution, runtime Lua integration, WebGPU, human placeholder and audio are independent; no public deployment before notices review.
 
 No M01 acceptance, production generation, owner approval or public demo claimed.
-
-## Shared contract follow-up
-
-[Static manufacturing and inspection contract](../../spec/assets/static-lab-contract.md) now records the common pipeline, seed isolation, failure semantics, per-type collision/interaction scope, analytical budgets and G2/G3 matrix. Sedan clipping and storefront split ceilings deliberately remain unresolved; no approval or actual geometry. Next: bounded clipping/cap and crown attachment/projection design.
