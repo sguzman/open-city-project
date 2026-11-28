@@ -257,12 +257,12 @@
         {
           "id": "A02.car",
           "title": "Passenger cars",
-          "status": "spec-ready",
+          "status": "prototype",
           "types": [
             {
               "id": "A02.car.01",
               "label": "sedan",
-              "status": "spec-ready"
+              "status": "prototype"
             },
             {
               "id": "A02.car.02",
