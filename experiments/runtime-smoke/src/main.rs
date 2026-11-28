@@ -7,6 +7,7 @@ mod interfaces;
 mod collision;
 mod convex_collision;
 mod human;
+mod measurement;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);

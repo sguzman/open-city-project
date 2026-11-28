@@ -17,9 +17,9 @@ impl View{
  Self::Orbit=>(Vec3::new(yaw.sin(),0.6,-yaw.cos()).normalize(),Vec3::Y)
  }}
 }
-#[derive(Resource)]pub struct InspectionState{ready:bool,checked:usize,asset:usize,view:View,yaw:f32,last_report:Option<(usize,View)>,capture:CaptureState,overlay:u8}
-impl Default for InspectionState{fn default()->Self{Self{ready:false,checked:0,asset:0,view:View::Orbit,yaw:0.65,last_report:None,capture:CaptureState::new(),overlay:0}}}
-impl InspectionState{pub(crate) fn overlay_selection(&self)->(usize,u8){(self.asset,self.overlay)}pub fn complete(&self)->bool{self.checked==36&&self.capture.complete()}}
+#[derive(Resource)]pub struct InspectionState{ready:bool,checked:usize,asset:usize,view:View,yaw:f32,last_report:Option<(usize,View)>,capture:CaptureState,overlay:u8,measurement:crate::measurement::Measurement}
+impl Default for InspectionState{fn default()->Self{Self{ready:false,checked:0,asset:0,view:View::Orbit,yaw:0.65,last_report:None,capture:CaptureState::new(),overlay:0,measurement:default()}}}
+impl InspectionState{pub(crate) fn overlay_selection(&self)->(usize,u8){(self.asset,self.overlay)}pub fn complete(&self)->bool{self.checked==36&&self.measurement.complete()&&self.capture.complete()}}
 struct CaptureState{
  #[cfg(not(target_arch="wasm32"))] directory:Option<std::path::PathBuf>,
  index:usize,
@@ -78,7 +78,7 @@ pub fn setup(mut commands:Commands){
 }
 pub fn drive(
  mut commands:Commands,lab:Res<LabState>,mut state:ResMut<InspectionState>,interfaces:Res<crate::interfaces::InterfaceState>,human:Res<crate::human::HumanState>,
- keys:Res<ButtonInput<KeyCode>>,windows:Query<&Window>,
+ keys:Res<ButtonInput<KeyCode>>,windows:Query<&Window>,time:Res<Time<Real>>,
  mut camera:Query<(&mut Transform,&mut Projection),With<InspectionCamera>>,
  mut label:Query<&mut Text,With<InspectionLabel>>,
  mut meshes:ResMut<Assets<Mesh>>,mut materials:ResMut<Assets<StandardMaterial>>,
@@ -108,7 +108,10 @@ pub fn drive(
  // Automatic technical preset sweep on both targets; returns to default
  // after verifying all 30 settings, without requiring interactive input.
  let automated=state.checked<36;
- if automated{state.asset=state.checked/6;state.view=VIEWS[state.checked%6];state.yaw=0.65;}else if !state.capture.complete(){
+ let measuring=!automated&&!state.measurement.complete();
+ if automated{state.asset=state.checked/6;state.view=VIEWS[state.checked%6];state.yaw=0.65;}else if measuring{
+ let (asset,overlay)=state.measurement.selection();state.asset=asset;state.overlay=overlay;state.view=View::Orbit;state.yaw=0.65;
+ }else if !state.capture.complete(){
  let i=state.capture.index;
  if i<30{state.asset=i/6;state.view=VIEWS[i%6];state.overlay=0;}else if i<40{state.asset=(i-30)/2;state.view=View::Orbit;state.overlay=1+((i-30)%2) as u8;}else{state.asset=5;state.view=if i==40{View::Front}else{View::Orbit};state.overlay=0;}
  state.yaw=0.65;
@@ -149,7 +152,7 @@ pub fn drive(
  info!("OCP_INSPECTION_SELECTED asset={} view={}",a.name,state.view.name());state.last_report=Some((state.asset,state.view));
  }
  #[cfg(not(target_arch="wasm32"))]
- if !automated&&!state.capture.complete(){
+ if !automated&&!measuring&&!state.capture.complete(){
  let directory=state.capture.directory.as_ref().unwrap().clone();
  let suffix=if state.overlay==0{state.view.name().to_ascii_lowercase()}else{["","overlay","isolated"][state.overlay as usize].to_string()};
  let path=directory.join(format!("{}-{}.png",a.name,suffix));
@@ -177,6 +180,10 @@ pub fn drive(
  }
  });state.capture.pending=true;
  }
+ }
+ if measuring{
+ state.measurement.record(time.delta_secs_f64(),window);
+ if state.measurement.complete(){state.asset=0;state.overlay=0;state.view=View::Orbit;state.yaw=0.65;}
  }
  if automated{
  info!("OCP_INSPECTION_VIEW_VERIFIED asset={} view={} height_m={:.4}",a.name,state.view.name(),full_height);

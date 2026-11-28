@@ -30,6 +30,9 @@ cd "$crate"
 start=$SECONDS
 cargo build --locked --target wasm32-unknown-unknown "${build_args[@]}"
 echo "OCP_BROWSER_BUILD_SECONDS=$((SECONDS-start))"
+start_ms=$(date +%s%3N)
+cargo build --locked --target wasm32-unknown-unknown "${build_args[@]}"
+echo "OCP_T09_BROWSER_NOOP_MS=$(( $(date +%s%3N)-start_ms ))"
 mkdir -p "$output"
 "$cli_root/bin/wasm-bindgen" --target web --out-dir "$output" --out-name smoke "target/wasm32-unknown-unknown/$cargo_dir/open-city-runtime-smoke.wasm"
 cp "$root/experiments/browser-package/index.html" "$output/index.html"
@@ -68,6 +71,10 @@ if [[ -e "$output/assets/lab/human-v1.txt" ]]; then
   cmp <(printf 'OCP_HUMAN_V1\n') "$output/assets/lab/human-v1.txt"
   rm "$output/assets/lab/human-v1.txt"
 fi
+if [[ -e "$output/assets/lab/measurement-v1.txt" ]]; then
+  cmp <(printf 'OCP_MEASUREMENT_V1\n') "$output/assets/lab/measurement-v1.txt"
+  rm "$output/assets/lab/measurement-v1.txt"
+fi
 cp -a "$crate/assets/lab" "$output/assets/"
 diff -r "$crate/assets/lab" "$output/assets/lab"
 printf 'OCP_INSPECTION_V1\n' > "$output/assets/lab/inspection-v1.txt"
@@ -78,6 +85,7 @@ printf 'OCP_STATIC_BOX_V1\n' > "$output/assets/lab/static-box-v1.txt"
 printf 'OCP_STATIC_CONVEX_V1\n' > "$output/assets/lab/static-convex-v1.txt"
 printf 'OCP_STATIC_VOLUME_V1\n' > "$output/assets/lab/static-volume-v1.txt"
 printf 'OCP_HUMAN_V1\n' > "$output/assets/lab/human-v1.txt"
+printf 'OCP_MEASUREMENT_V1\n' > "$output/assets/lab/measurement-v1.txt"
 cd "$output"
 test -s smoke.js && test -s smoke_bg.wasm
 revision="${GITHUB_SHA:-$(git -C "$root" rev-parse HEAD)}"
@@ -87,3 +95,5 @@ printf '{"revision":"%s","wasm_bytes":%s,"js_bytes":%s,"profile":"%s"}\n' "$revi
 sha256sum index.html smoke.js smoke_bg.wasm build.json assets/directional.glb assets/reload-*.ocp > SHA256SUMS
 find assets/lab -type f -print0 | sort -z | xargs -0 sha256sum >> SHA256SUMS
 wc -c index.html smoke.js smoke_bg.wasm
+echo "OCP_T09_BROWSER_PACKAGE_BYTES=$(find . -type f -printf '%s\n' | awk '{s+=$1} END{printf "%.0f",s}')"
+echo "OCP_T09_BROWSER_ASSET_BYTES=$(find assets -type f -printf '%s\n' | awk '{s+=$1} END{printf "%.0f",s}')" 

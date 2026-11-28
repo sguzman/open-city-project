@@ -4,6 +4,7 @@ root="$1/webroot"
 density="${OCP_BROWSER_DPR:-1}"
 case "$density" in 1) port=8765; debug_port=9222; evidence="$1/browser-evidence";; 2) port=8766; debug_port=9223; evidence="$1/browser-evidence/dpr2";; *) exit 2;; esac
 mkdir -p "$evidence"
+{ uname -a; lscpu; free -b; } > "$evidence/environment.log"
 (cd "$root/open-city-project/demo" && sha256sum -c SHA256SUMS) | tee "$evidence/integrity.log"
 browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
 "$browser" --version | tee "$evidence/browser-version.log"
@@ -39,6 +40,8 @@ if [[ -f "$root/open-city-project/demo/assets/lab/overlay-v1.txt" ]]; then
   require_overlay=true
   test -s "$root/open-city-project/demo/assets/lab/interfaces.ocpiface"
 fi
+require_measurement=false
+if [[ -f "$root/open-city-project/demo/assets/lab/measurement-v1.txt" ]]; then require_measurement=true; fi
 require_human=false
 if [[ -f "$root/open-city-project/demo/assets/lab/human-v1.txt" ]]; then require_human=true; fi
 require_static_volume=false
@@ -63,7 +66,13 @@ curl -fsSI "${url}smoke_bg.wasm" >>"$evidence/http-headers.log"
   --enable-logging=stderr --user-data-dir="$1/chrome-ocp-smoke-$density" \
   --window-size=1024,768 "$url" >"$evidence/browser.log" 2>&1 &
 browser_pid=$!
-for i in {1..150}; do
+# The measurement capability adds 216 rendered updates. On software
+# rendering at DPR2 this can exceed the historical readiness polling budget.
+# Bound wall time explicitly; retain the full sample count and all gates.
+readiness_seconds=150
+if [[ "$require_measurement" == true ]]; then readiness_seconds=420; fi
+deadline=$((SECONDS+readiness_seconds))
+while (( SECONDS < deadline )); do
   if grep -Fq OCP_SMOKE_SCENE_CREATED "$evidence/browser.log" &&
      grep -Fq OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log" &&
      { [[ "$require_import" == false ]] || grep -Fq OCP_GLB_DIRECTION_VERIFIED "$evidence/browser.log"; } &&
@@ -71,6 +80,7 @@ for i in {1..150}; do
      { [[ "$require_lab" == false ]] || grep -Fq "OCP_LAB_IMPORT_VERIFIED assets=5 primitives=135 primitive_vertices=72588 triangles=24416" "$evidence/browser.log"; } &&
      { [[ "$require_inspection" == false ]] || grep -Fq "OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30" "$evidence/browser.log"; } &&
      { [[ "$require_human" == false ]] || grep -Fq "OCP_HUMAN_INSPECTION_PRESETS_VERIFIED views=6" "$evidence/browser.log"; } &&
+     { [[ "$require_measurement" == false ]] || grep -Fq "OCP_T09_FRAME_INTERVAL_COMPLETE cases=3 samples_per_case=60" "$evidence/browser.log"; } &&
      { [[ "$require_metadata" == false ]] || grep -Fq OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"; }; then
     grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
     grep -F OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"
@@ -97,6 +107,10 @@ for i in {1..150}; do
     if [[ "$require_overlay" == true ]]; then
       grep -F "OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390" "$evidence/browser.log"
       grep -F "OCP_OVERLAY_GEOMETRY_READY assets=5 segments=751" "$evidence/browser.log"
+    fi
+    if [[ "$require_measurement" == true ]]; then
+      grep -F "OCP_T09_FRAME_INTERVAL_COMPLETE cases=3 samples_per_case=60" "$evidence/browser.log"
+      for phase in 0 1 2; do grep -F "OCP_T09_DATA_RELOAD phase=$phase" "$evidence/browser.log"; done
     fi
     if [[ "$require_human" == true ]]; then
       grep -F "OCP_HUMAN_PLACEHOLDER_VERIFIED id=P-HUMAN-01 height_m=1.75 radius_m=0.25 eye_m=1.62 anchors=4 collision=disabled" "$evidence/browser.log"
@@ -126,5 +140,5 @@ for i in {1..150}; do
   sleep 1
 done
 tail -n 100 "$evidence/browser.log"
-echo "Browser smoke markers missing" >&2
+echo "Browser smoke markers missing (readiness budget: ${readiness_seconds}s)" >&2
 exit 1
