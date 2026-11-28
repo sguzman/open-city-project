@@ -337,3 +337,16 @@ cmp "$tmp/diagram.svg" "spec/assets/families/A02/car/schematics/dimensioned.svg"
 
 jq -r --slurpfile samples "$tmp/palm-samples.json" -f tools/render-palm-schematic.jq "$tmp/palm-report.json" > "$tmp/diagram.svg"
 cmp "$tmp/diagram.svg" "spec/assets/families/A06/palm/schematics/dimensioned.svg"
+
+# G3 archive staging only: actual runtime imports remain separate.
+node tools/restore-lab-assets.mjs --self-test
+node tools/restore-lab-assets.mjs "$tmp/lab-stage-a"
+node tools/restore-lab-assets.mjs "$tmp/lab-stage-b"
+diff -r "$tmp/lab-stage-a" "$tmp/lab-stage-b"
+if node tools/restore-lab-assets.mjs "$tmp/lab-stage-a" > "$tmp/lab-stage-existing.log" 2>&1; then
+  echo 'Existing lab output unexpectedly accepted' >&2; exit 1
+fi
+grep -F 'refuse existing output' "$tmp/lab-stage-existing.log"
+jq -e '.total.assets==5 and .total.vertices==72540 and .total.primitive_vertices==72588 and .total.triangles==24416 and .total.glb_bytes==2587636 and .total.primitives==135' "$tmp/lab-stage-a/inventory.json" >/dev/null
+cat "$tmp/lab-stage-a/inventory.json" | jq '.total'
+echo 'OCP_LAB_ARCHIVE_STAGE_VERIFIED'
