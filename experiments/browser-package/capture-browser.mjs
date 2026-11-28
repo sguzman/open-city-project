@@ -2,7 +2,8 @@
 import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
 import {join} from "node:path";
 import {setTimeout as wait} from "node:timers/promises";
-const [port,dir,logPath]=process.argv.slice(2);
+const [port,dir,logPath,densityArg='1',mode='viewport']=process.argv.slice(2);
+const density=Number(densityArg),legacy=mode==='legacy';
 const need=(v,m)=>{if(!v)throw Error(m)};
 need(port&&dir&&logPath,"usage: capture-browser.mjs PORT DIR LOG");
 mkdirSync(dir);
@@ -39,9 +40,9 @@ function fits(v){
  &&v.scrollWidth<=v.width+1&&v.scrollHeight<=v.height+1&&v.scrollX===0&&v.scrollY===0
  &&near(v.bufferWidth,c.width*v.dpr)&&near(v.bufferHeight,c.height*v.dpr);
 }
-async function waitViewport(label){
+async function waitViewport(label,expected={}){
  let last=null;
- for(let i=0;i<40;i++){last=await viewport();if(fits(last)){console.log("OCP_BROWSER_VIEWPORT_VERIFIED "+label+" "+JSON.stringify(last));return last;}await wait(250);}
+ for(let i=0;i<40;i++){last=await viewport();if(fits(last)&&Object.entries(expected).every(([k,v])=>last[k]===v)){console.log("OCP_BROWSER_VIEWPORT_VERIFIED "+label+" "+JSON.stringify(last));return last;}await wait(250);}
  throw Error("OCP_BROWSER_VIEWPORT_FAILED "+label+" "+JSON.stringify(last));
 }
 async function key(code,key){
@@ -54,16 +55,20 @@ async function key(code,key){
 }
 try{
  await call("Page.enable");await call("Page.bringToFront");
- // Verify backing-buffer geometry as well as DOM visibility, including resize and DPR.
- const first=await waitViewport("initial");
- await call("Emulation.setDeviceMetricsOverride",{width:800,height:600,deviceScaleFactor:1,mobile:false});
- const small=await waitViewport("800x600@1");need(small.width===800&&small.height===600,"resize not applied");
- await call("Emulation.setDeviceMetricsOverride",{width:960,height:640,deviceScaleFactor:2,mobile:false});
- const dense=await waitViewport("960x640@2");need(dense.width===960&&dense.height===640&&dense.dpr===2,"DPR override not applied");
+ // Test the physical browser startup scale separately from live CDP emulation.
+ // CDP's dynamic DPR override alone changes CSS DPR without resizing the Winit surface.
+ let b;
+ if(legacy){
+ const rect=(await call("Runtime.evaluate",{expression:"JSON.stringify(document.querySelector('canvas')?.getBoundingClientRect().toJSON())",returnByValue:true})).result.value;
+ need(rect,"missing legacy canvas");b=JSON.parse(rect);need(b.width>0&&b.height>0,"empty legacy canvas");
+ }else{
+ const first=await waitViewport("initial@"+density,{dpr:density});
+ await call("Emulation.setDeviceMetricsOverride",{width:800,height:600,deviceScaleFactor:density,mobile:false});
+ await waitViewport("800x600@"+density,{width:800,height:600,dpr:density});
  await call("Emulation.clearDeviceMetricsOverride");
- const restored=await waitViewport("restored");need(restored.width===first.width&&restored.height===first.height&&restored.dpr===first.dpr,"viewport restore mismatch");
- // Click the existing Bevy canvas to focus it rather than assuming body focus.
- const b=restored.canvas;
+ const restored=await waitViewport("restored@"+density,{width:first.width,height:first.height,dpr:density});
+ b=restored.canvas;
+ }
  const x=Math.round(b.x+b.width/2),y=Math.round(b.y+b.height/2);
  await call("Input.dispatchMouseEvent",{type:"mousePressed",x,y,button:"left",clickCount:1});
  await call("Input.dispatchMouseEvent",{type:"mouseReleased",x,y,button:"left",clickCount:1});
@@ -78,14 +83,14 @@ try{
  for(let j=0;j<25;j++){if(readFileSync(logPath,"utf8").slice(before).includes(marker)){matched=true;break;}await wait(500);}
  need(matched,"keyboard selection not observed: "+marker);
  await wait(1500);
- const v=await waitViewport(names[i]+"-orbit");
+ const v=legacy?null:await waitViewport(names[i]+"-orbit@"+density,{dpr:density});
  const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});
  need(typeof shot.data==="string"&&shot.data.length>100,"missing screenshot");
  const png=Buffer.from(shot.data,"base64");
- need(png.length>=24&&Math.abs(png.readUInt32BE(16)-v.width*v.dpr)<=2&&Math.abs(png.readUInt32BE(20)-v.height*v.dpr)<=2,"screenshot viewport size mismatch");
+ if(v)need(png.length>=24&&Math.abs(png.readUInt32BE(16)-v.width*v.dpr)<=2&&Math.abs(png.readUInt32BE(20)-v.height*v.dpr)<=2,"screenshot viewport size mismatch");
  writeFileSync(join(dir,names[i]+"-orbit.png"),png,{flag:"wx"});
  console.log("OCP_BROWSER_CAPTURE_SAVED asset="+names[i]+" view=Orbit");
  }
  console.log("OCP_BROWSER_CAPTURE_COMPLETE images=5");
- console.log("OCP_BROWSER_VIEWPORT_COMPLETE");
+ if(!legacy)console.log("OCP_BROWSER_VIEWPORT_COMPLETE dpr="+density);
 }finally{ws.close();}
