@@ -451,7 +451,7 @@
         {
           "id": "M01-02",
           "title": "Inspectable reference asset families",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "M01-03",
@@ -1032,7 +1032,7 @@
           {
             "id": "A09.road",
             "title": "Road and sidewalk",
-            "status": "spec-ready",
+            "status": "prototype",
             "typeCount": 7
           },
           {

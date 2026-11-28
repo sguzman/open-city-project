@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 11,
-  "stage": "spec-ready",
+  "revision": 12,
+  "stage": "prototype",
   "selected_types": [
     "A09.road.04"
   ],
@@ -88,9 +88,10 @@
         "spec/assets/families/A09/road/technical-review.md",
         "spec/assets/static-lab-contract.md",
         "spec/assets/A09-static-g1-review.md",
-        "spec/assets/g1-acceptance.md"
+        "spec/assets/g1-acceptance.md",
+        "spec/assets/families/A09/road/g2-review.md"
       ],
-      "note": "Bounded specification CI passed run 46094628367 on x86_64-linux; G2/G3 artifact and runtime checks not yet performed."
+      "note": "G1 and named G2 decoded artifact checks passed; exact artifact permanently archived. G3 import/visual review pending."
     }
   },
   "blockers": [
@@ -117,8 +118,9 @@
     "status": "passed",
     "evidence": [
       "spec/assets/A09-static-g1-review.md",
-      "spec/assets/g1-acceptance.md"
+      "spec/assets/g1-acceptance.md",
+      "spec/assets/families/A09/road/g2-review.md"
     ],
-    "note": "G1 nominal specification review passed for selected type only; G2/G3 pending. Promotion metadata subject to branch CI."
+    "note": "G1 and G2 bounded technical review passed, prototype only; G3 pending."
   }
 }
