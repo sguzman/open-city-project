@@ -27,7 +27,7 @@ function study(p,draw=false){
  }
  const cells=[];for(const t of tets){let cs=[faces(t)];for(const [a,v] of planes){const ns=[];for(const fs of cs){const vs=unique(fs.flat()),ds=vs.map(x=>x[a]-v);if(Math.min(...ds)>=-e||Math.max(...ds)<=e){ns.push(fs);continue}for(const s of [-1,1]){const f=clip(fs,a,v,s);must(volume(f)>ve,"nonpositive fragment");ns.push(f)}}cs=ns}
  must(Math.abs(cs.reduce((s,f)=>s+volume(f),0)-signed(...t))<e,"per-tetra volume mismatch");
- for(const fs of cs){const vs=unique(fs.flat()),m=avg(vs),inside=boxes.some(b=>m.every((x,i)=>x>b.lo[i]+e&&x<b.hi[i]-e));if(inside)must(boxes.some(b=>vs.every(x=>x.every((v,i)=>v>=b.lo[i]-e&&v<=b.hi[i]+e))),"discard not contained");else for(const b of boxes)must([0,1,2].some(i=>vs.every(x=>x[i]<=b.lo[i]+e)||vs.every(x=>x[i]>=b.hi[i]-e)),"retained clearance violation");cells.push({fs,keep:!inside})}}
+ for(const fs of cs){const vs=unique(fs.flat()),m=avg(vs),inside=boxes.some(b=>m.every((x,i)=>x>b.lo[i]+e&&x<b.hi[i]-e));if(inside)must(boxes.some(b=>vs.every(x=>x.every((v,i)=>v>=b.lo[i]-e&&v<=b.hi[i]+e))),"discard not contained");else for(const b of boxes)must([0,1,2].some(i=>vs.every(x=>x[i]<=b.lo[i]+e)||vs.every(x=>x[i]>=b.hi[i]-e)),"retained clearance violation");cells.push({fs,keep:!inside,parent:t})}}
  const map=incidence(cells), boundary=[];
  for(const a of map.values()){const retained=a.filter(x=>x.keep);if(retained.length===1)boundary.push({f:retained[0].f,role:a.length===2?"wheelhouse":"body"});}
  const retained=cells.filter(c=>c.keep),removed=cells.filter(c=>!c.keep),rv=retained.reduce((s,c)=>s+volume(c.fs),0),dv=removed.reduce((s,c)=>s+volume(c.fs),0);
@@ -76,6 +76,42 @@ const pinch=[...faces(touchA),...faces(touchB)].map(f=>({f,role:"test"}));
 must(closed(pinch)&&topology(pinch).bad_vertex_links===1,"pinched vertex negative failed");
 must(!rawBoundary.some(t=>containsTriangle(t,faces(touchA)[0])),"unattributed singleton negative failed");
 
+
+// Independent vertex identity audit: minimal original simplex support plus
+// all active grid planes. Barycentric classification is tolerance-based.
+const originalIds=new Map(rings.flatMap((ring,s)=>ring.map((v,j)=>[id(v),s*6+j])));
+const bySupport=new Map(),byCoordinate=new Map();
+let observations=0,maxScatter=0,minPositiveWeight=1,maxReconstructionError=0;
+function provenance(v,t){
+ const total=signed(...t),weights=t.map((_,i)=>signed(...t.map((x,j)=>i===j?v:x))/total);
+ must(weights.every(w=>w>=-e&&w<=1+e)&&Math.abs(weights.reduce((s,w)=>s+w,0)-1)<e,"invalid barycentric weights");
+ const reconstructed=weights.reduce((a,w,i)=>add(a,mul(t[i],w)),[0,0,0]);maxReconstructionError=Math.max(maxReconstructionError,norm(sub(v,reconstructed)));
+ const support=t.flatMap((x,i)=>weights[i]>e?[originalIds.get(id(x))]:[]).sort((a,b)=>a-b);
+ for(const w of weights)if(w>e)minPositiveWeight=Math.min(minPositiveWeight,w);
+ must(support.length>0&&support.every(x=>Number.isInteger(x)),"unknown original support");
+ const active=planes.flatMap(([a,x],i)=>Math.abs(v[a]-x)<=e?[i]:[]);
+ // Rank of active plane normals restricted to the support affine span.
+ const origin=t.find(x=>originalIds.get(id(x))===support[0]),basis=support.slice(1).map(k=>sub(t.find(x=>originalIds.get(id(x))===k),origin));
+ const rows=active.map(i=>basis.map(b=>b[planes[i][0]])),dim=basis.length;
+ let rank=0;
+ for(let j=0;j<dim;j++){let pivot=rank;while(pivot<rows.length&&Math.abs(rows[pivot][j])<=e)pivot++;if(pivot===rows.length)continue;[rows[rank],rows[pivot]]=[rows[pivot],rows[rank]];const row=rows[rank];for(let k=rank+1;k<rows.length;k++){const s=rows[k][j]/row[j];for(let l=j;l<dim;l++)rows[k][l]-=s*row[l];}rank++;}
+ must(rank===dim,"underdetermined provenance");
+ return support.join(",")+"|"+active.join(",");
+}
+for(const cell of cells)for(const v of unique(cell.fs.flat())){
+ const key=provenance(v,cell.parent),coord=id(v),prior=bySupport.get(key),rev=byCoordinate.get(coord);
+ must(!prior||prior.coord===coord,"provenance aliases multiple coordinate bins");
+ must(rev===undefined||rev===key,"coordinate bin merges distinct provenance");
+ if(prior)maxScatter=Math.max(maxScatter,norm(sub(v,prior.v)));else bySupport.set(key,{coord,v});
+ byCoordinate.set(coord,key);observations++;
+}
+must(bySupport.size===byCoordinate.size&&maxScatter<e&&maxReconstructionError<e,"provenance audit mismatch");
+const canonicalBoundaryVertices=new Set(boundary.flatMap(x=>x.f.map(v=>byCoordinate.get(id(v)))));
+must(!canonicalBoundaryVertices.has(undefined)&&canonicalBoundaryVertices.size===topo.vertices,"boundary identity mismatch");
+// Deliberately unrelated point cannot be attributed to the first tetrahedron.
+let rejected=false;try{provenance([100,100,100],tets[0]);}catch(e){rejected=String(e).includes("invalid barycentric weights");}must(rejected,"unrelated vertex negative failed");
+const provenanceReport={observations,canonical_vertices:bySupport.size,boundary_vertices:canonicalBoundaryVertices.size,max_scatter_m:maxScatter,max_reconstruction_error_m:maxReconstructionError,min_positive_weight:minPositiveWeight,negative_tests:["unrelated vertex"]};
+
  let triangles={body:0,wheelhouse:0};for(const {f,role} of boundary){const m=avg(f);for(let i=0;i<f.length;i++)must(norm(cross(sub(f[i],m),sub(f[(i+1)%f.length],m)))>ve,"degenerate face fan");triangles[role]+=f.length}
 
 // Study sections use actual convex fragments; the side projection is a union
@@ -116,7 +152,7 @@ for(const v of views.slice(1))for(const q of v.void)for(const xy of q){
 const sectionReports=views.map(v=>({name:v.name,solid_polygons:v.solid.length,void_polygons:v.void.length,section_solid_area_m2:v.axis===null?null:v.solid.reduce((s,q)=>s+area2(q),0),section_void_area_m2:v.axis===null?null:v.void.reduce((s,q)=>s+area2(q),0)}));
 
  if (draw) return {views,boxes,p};
- return {sections:sectionReports,input_tetrahedra:tets.length,input_boundary_triangles:rawBoundary.length,pairwise_sat_checks:pairs,planes,fragments:cells.length,retained:retained.length,removed:removed.length,volume_m3:{input:rawVolume,retained:rv,removed:dv},boundary_polygons:boundary.length,body_polygons:boundary.filter(x=>x.role==="body").length,wheelhouse_polygons:boundary.filter(x=>x.role==="wheelhouse").length,fan_triangles:triangles,singleton_faces_checked:singletonCount,boundary_topology:topo,negative_tests:["missing cap","mismatched subdivision","pinched vertex","unattributed singleton"]};
+ return {provenance:provenanceReport,sections:sectionReports,input_tetrahedra:tets.length,input_boundary_triangles:rawBoundary.length,pairwise_sat_checks:pairs,planes,fragments:cells.length,retained:retained.length,removed:removed.length,volume_m3:{input:rawVolume,retained:rv,removed:dv},boundary_polygons:boundary.length,body_polygons:boundary.filter(x=>x.role==="body").length,wheelhouse_polygons:boundary.filter(x=>x.role==="wheelhouse").length,fan_triangles:triangles,singleton_faces_checked:singletonCount,boundary_topology:topo,negative_tests:["missing cap","mismatched subdivision","pinched vertex","unattributed singleton"]};
 }
 function render({views,boxes,p}){
  const fmt=x=>Number(x.toFixed(4)).toString(), line=(x,y,t,size=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+t+'</text>';
