@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 11,
+  "revision": 12,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -62,7 +62,8 @@
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/generator-contract.md",
-        "spec/assets/families/A06/palm/technical-review.md"
+        "spec/assets/families/A06/palm/technical-review.md",
+        "spec/assets/families/A06/palm/crown-mount-study.md"
       ],
       "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
     },
@@ -71,18 +72,20 @@
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/generator-contract.md",
-        "spec/assets/families/A06/palm/technical-review.md"
+        "spec/assets/families/A06/palm/technical-review.md",
+        "spec/assets/families/A06/palm/crown-mount-study.md"
       ],
-      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
+      "note": "Faceted trunk seating, provisional pitch, composed root/tip frames and world-space blade samples passed in agent JS runtime for both existing variants. CI, projections and continuous intersection review pending."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/generator-contract.md",
-        "spec/assets/families/A06/palm/technical-review.md"
+        "spec/assets/families/A06/palm/technical-review.md",
+        "spec/assets/families/A06/palm/crown-mount-study.md"
       ],
-      "note": "Abstract incidence and geometric sample CI passed; actual render mesh, crown assembly and final approval pending."
+      "note": "56 root and 56 tip frames checked, cap support margin and spacing positive, both sampled radial bounds passed; displaced and reflected root negatives passed. G1 pending."
     }
   },
   "blockers": [
