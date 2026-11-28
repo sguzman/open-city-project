@@ -1,6 +1,6 @@
 # M01 static manufacturing and inspection contract
 
-Status: provisional owner-approved M01 inspection scope; initial specification CI passed; promotion metadata pending branch revalidation. No production generator or asset. Read with [geometry contract](geometry-contract.md), family-specific technical reviews and the [consolidated readiness review](../../milestones/M01-asset-laboratory/consolidated-readiness.md). All dimensions and topology targets refer to the selected study inputs; the lower-back bench and fuller crown are selected for the first laboratory pass; baseline alternatives are retained and final art direction remains open.
+Status: provisional owner-approved M01 inspection scope; G1 passed for the five selected nominal specifications (see g1-acceptance.md). Production generation may begin for the five selected types; no validated artifact yet. Read with [geometry contract](geometry-contract.md), family-specific technical reviews and the [consolidated readiness review](../../milestones/M01-asset-laboratory/consolidated-readiness.md). All dimensions and topology targets refer to the selected study inputs; the lower-back bench and fuller crown are selected for the first laboratory pass; baseline alternatives are retained and final art direction remains open.
 
 ## Inputs, deterministic build and failure behavior
 
@@ -51,7 +51,7 @@ For small analytical studies use 1e-9 m comparison tolerance where stated; do no
 
 ## Remaining decisions
 
-Nominal sedan clipping/cap, palm placement/projection, storefront surface partition and bench/sidewalk proxy feasibility studies are documented. Standalone Nix validation passed in run 46094628367 on x86_64-linux. Owner provisionally accepted era/fidelity and nominal variants; final palette and artistic expression remain open. The five bounded technical reviews have each verified eight nominal sections; acceptance evidence is recorded in g1-acceptance.md; final promotion metadata pending branch revalidation. See the consolidated readiness review. These are reversible proposals for the five types only, not final game policy. No modeling until formal family review.
+Nominal sedan clipping/cap, palm placement/projection, storefront surface partition and bench/sidewalk proxy feasibility studies are documented. Standalone Nix validation passed in run 46094628367 on x86_64-linux. Owner provisionally accepted era/fidelity and nominal variants; final palette and artistic expression remain open. The five bounded technical reviews have each verified eight nominal sections; acceptance evidence is recorded in g1-acceptance.md; promotion metadata revalidation passed and merged. See the consolidated readiness review. These are reversible proposals for the five types only, not final game policy. No modeling until formal family review.
 
 ## Bench and sidewalk static proxy evidence
 
