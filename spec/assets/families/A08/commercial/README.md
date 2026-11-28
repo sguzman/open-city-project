@@ -42,3 +42,5 @@ Validate dimensional partition, nonnegative apertures, no panel intersections, a
 ## Construction contract
 
 See [construction and interface design](generator-contract.md) for derived bay boundaries, aperture ownership, shell construction, material roles and runtime interface tests. Unresolved component dimensions are explicit prerequisites.
+
+[Parameter-derived elevation, end-pier longitudinal section and wall footprint plan](schematics/dimensioned.svg). Dimensions in mm, footprint plan is not an aperture cut plan; regenerate using `jq -r -f tools/render-study-schematic.jq spec/assets/families/A08/commercial/parameters.json`. CI compares exact bytes. No production geometry.

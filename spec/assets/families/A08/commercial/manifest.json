@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 6,
+  "revision": 7,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -32,9 +32,10 @@
     "schematics": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/commercial/schematics/storefront.svg"
+        "spec/assets/families/A08/commercial/schematics/storefront.svg",
+        "spec/assets/families/A08/commercial/schematics/dimensioned.svg"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Parameter-derived elevation, end-pier longitudinal section and wall footprint plan; byte regeneration check pending."
     },
     "parameters": {
       "status": "draft",
@@ -79,7 +80,7 @@
         "spec/assets/families/A08/commercial/generator-contract.md",
         "spec/assets/families/A08/commercial/technical-review.md"
       ],
-      "note": "Analytical 32-component AABB partition, 496 pair intersection tests and injected overlap negative fixture; CI pending, actual geometry unverified."
+      "note": "Analytical 32 boxes, 496 pairs and negative overlap fixture passed CI 46088461537; actual mesh and runtime checks pending."
     }
   },
   "blockers": [

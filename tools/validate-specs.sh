@@ -206,3 +206,6 @@ jq -r -f tools/render-study-schematic.jq "spec/assets/families/A09/furniture/par
 cmp "$tmp/diagram.svg" "spec/assets/families/A09/furniture/schematics/dimensioned.svg"
 jq -r -f tools/render-study-schematic.jq "spec/assets/families/A09/furniture/variants/lower-back.json" > "$tmp/diagram.svg"
 cmp "$tmp/diagram.svg" "spec/assets/families/A09/furniture/schematics/lower-back.svg"
+
+jq -r -f tools/render-study-schematic.jq "$storefront" > "$tmp/diagram.svg"
+cmp "$tmp/diagram.svg" "spec/assets/families/A08/commercial/schematics/dimensioned.svg"
