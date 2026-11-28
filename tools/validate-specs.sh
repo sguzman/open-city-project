@@ -270,6 +270,13 @@ for report in "$tmp/palm-mount.json" "$tmp/full-palm-mount.json"; do
   jq -e '.contacts.capsule_pairs==(.fronds*(.fronds-1)/2*64) and .contacts.unresolved_capsule_pairs==0 and (.contacts.unresolved_frond_pairs|length)==0 and .contacts.min_tube_capsule_gap_m>0 and .contacts.min_blade_stem_halfspace_gap_m>0 and .contacts.min_post_root_ring_halfspace_gap_m>0 and .contacts.static_crown_radius_m==.conservative_radial_bound_m' "$report" >/dev/null
 done
 
+# Cross-frond surface contact comparison, not a production mesh gate.
+node tests/palm-crown-mount-feasibility.mjs "$palm" --contacts > "$tmp/palm-contacts.json"
+node tests/palm-crown-mount-feasibility.mjs "$full_palm" --contacts > "$tmp/full-palm-contacts.json"
+jq -e '.self_tests==5 and .blade_blade.component_pairs==276 and .blade_blade.triangle_contacts==205 and (.blade_blade.frond_pairs|length)==19 and .blade_tube.component_pairs==552 and .blade_tube.narrow_tests==0' "$tmp/palm-contacts.json" >/dev/null
+jq -e '.self_tests==5 and .blade_blade.component_pairs==496 and .blade_blade.triangle_contacts==0 and (.blade_blade.frond_pairs|length)==0 and .blade_tube.component_pairs==992 and .blade_tube.narrow_tests==0' "$tmp/full-palm-contacts.json" >/dev/null
+cat "$tmp/palm-contacts.json" "$tmp/full-palm-contacts.json"
+
 # Same-scale static crown occupancy projections and tube emergence.
 for report in "$tmp/palm-mount.json" "$tmp/full-palm-mount.json"; do
   jq -e '.blade_triangles==(.fronds*448) and .tube_triangles==(.fronds*144) and .min_tip_cap_side_margin_m>0 and .max_tube_sample_radius_m<.conservative_radial_bound_m' "$report" >/dev/null
