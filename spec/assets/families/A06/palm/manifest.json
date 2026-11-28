@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 7,
+  "revision": 8,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -80,7 +80,7 @@
         "spec/assets/families/A06/palm/generator-contract.md",
         "spec/assets/families/A06/palm/technical-review.md"
       ],
-      "note": "Abstract indexed blade incidence, duplicate face and reversed winding negative fixtures; CI pending. Actual vertex geometry and topology not verified."
+      "note": "Abstract incidence fixture and analytical projected face area, reach and distal-gap checks; actual render mesh not generated, CI pending."
     }
   },
   "blockers": [

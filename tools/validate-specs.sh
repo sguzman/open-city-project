@@ -194,6 +194,15 @@ jq -e -f tools/validate-palm-study.jq "$palm" > "$tmp/palm-report.json"
 jq -f tools/palm-blade-incidence.jq "$palm" > "$tmp/palm-incidence.json"
 jq -e -f tools/validate-palm-incidence.jq "$tmp/palm-incidence.json" > "$tmp/palm-incidence-report.json"
 cat "$tmp/palm-incidence-report.json"
+jq --slurpfile report "$tmp/palm-report.json" -f tools/palm-blade-samples.jq "$palm" > "$tmp/palm-samples.json"
+jq -e --slurpfile incidence "$tmp/palm-incidence.json" -f tools/validate-palm-samples.jq "$tmp/palm-samples.json" > "$tmp/palm-sample-report.json"
+cat "$tmp/palm-sample-report.json"
+jq -e '.samples==323 and .faces_checked==448 and .minimum_distal_gap_m>0 and .minimum_projected_double_area_m2>0' "$tmp/palm-sample-report.json" >/dev/null
+jq '.samples[2]=.samples[1]' "$tmp/palm-samples.json" > "$tmp/invalid-palm-samples.json"
+if jq -e --slurpfile incidence "$tmp/palm-incidence.json" -f tools/validate-palm-samples.jq "$tmp/invalid-palm-samples.json" > "$tmp/palm-sample-error.log" 2>&1; then
+  echo "Collapsed blade sample accepted" >&2; exit 1
+fi
+grep -F "nonpositive projected blade face" "$tmp/palm-sample-error.log"
 jq -e '.blade=={vertices:323,edges:770,triangles:448,boundary_edges:196,euler:1} and .total=={vertices:9626,triangles:14400}' "$tmp/palm-incidence-report.json" >/dev/null
 for fixture in '.faces += [.faces[0]]' '.faces[1]|=reverse'; do
   jq "$fixture" "$tmp/palm-incidence.json" > "$tmp/invalid-palm-incidence.json"

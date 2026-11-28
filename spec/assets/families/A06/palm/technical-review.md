@@ -17,3 +17,7 @@ Local positional/contact deviation <=0.1 mm; normal length error <=1e-5, expecte
 ## Abstract incidence fixture
 
 An index-only fixture derives the proposed blade faces using one root, two shared 65-index rings and two distal rings of three indices per sector. No positions or mesh export are produced. The validator checks all indices used, unique triangles, at most two faces per edge, opposite orientation of paired edges, boundary vertex degree two and Euler characteristic one. Nominal expected V=323, E=770, F=448, boundary edges=196. Duplicate-face and reversed-face negative fixtures must fail. These are necessary combinatorial checks, not a complete vertex-link/manifold proof or actual nondegeneracy test. CI pending.
+
+## Geometric sample fixture
+
+Evaluate the existing elliptical ray, pleat and droop equations at the five specified radial stations, mapping sample indices to the abstract incidence fixture. At each distal station shrink sector half-angle using the existing gap law. Check 323 nominal sample positions and 448 face projections onto the local XZ plane (positive +Y cross-product component), positive adjacent distal edge gaps and conservative static reach. A collapsed sample must fail. Positive projected area implies nonzero 3D area for those faces, not global self-intersection freedom or final mesh acceptance. No GLB, render normals, whole-crown geometry or production asset generated. CI pending.
