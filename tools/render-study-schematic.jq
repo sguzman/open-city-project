@@ -56,7 +56,7 @@ elif .type_id=="A08.commercial.01" then
     rect(($wx+$f.frame_width);($g-$f.glazing_top+$f.frame_width);($f.window_width-2*$f.frame_width);($f.glazing_top-$f.bulkhead_height-2*$f.frame_width);"#708b99")),
   rect(($x+$w/2-$f.door_clear_target/2-$f.frame_width);($g-$f.door_height-$f.frame_width);($f.door_clear_target+2*$f.frame_width);($f.door_height+$f.frame_width);"#84949e"),
   rect(($x+$w/2-$f.door_clear_target/2);($g-$f.door_height);$f.door_clear_target;$f.door_height;"#708b99"),
-  rect(($x+$f.pier_width);($g-$f.sign_band_top);($w-2*$f.pier_width);($f.sign_band_top-$f.sign_band_bottom);"#b9b2a7"),
+  rect($x;($g-$f.sign_band_top);$w;($f.sign_band_top-$f.sign_band_bottom);"#b9b2a7"),
   rect($x;$g;$w;$ft;"#adb6bc"),
   svg_big($x;($g+350);"Door field \($f.door_clear_target) × \($f.door_height); display bay \($f.window_width)"),
   svg_big($x;($sg-$h-180);"Longitudinal section through end pier / depth \($d)"),
