@@ -1,0 +1,53 @@
+{
+  "components": 65,
+  "closed_components": 33,
+  "open_blades": 32,
+  "logical_vertices": 12802,
+  "render_vertices": 57408,
+  "triangles": 19136,
+  "role_triangles": {
+    "trunk": 192,
+    "petiole": 4608,
+    "blade": 14336
+  },
+  "max_reference_error_m": 9.5523714482987e-7,
+  "min_tube_volume_m3": 0.0012591935037429259,
+  "blade_boundary_edges_each": 196,
+  "stem_proxy": true,
+  "root_tip_frame_pairs": 32,
+  "contacts": {
+    "blade_pairs": 496,
+    "foreign_blade_tube_pairs": 992,
+    "foreign_tube_pairs": 496,
+    "cross_narrow_tests": 6,
+    "triangle_contacts": 0,
+    "incident_tube_pairs": 26880,
+    "incident_trim_barycentric": 0.0001,
+    "nonincident_tube_pairs": 302592,
+    "self_narrow_tests": 18071,
+    "projected_blade_pairs": 3204096,
+    "station_checks": 18432,
+    "min_station_gap_m": 0.15480931279050844,
+    "min_own_tip_gap_m": 0.05504968744412424,
+    "min_root_vertex_margin_m": 0.0008522033691420461,
+    "min_blade_stem_gap_m": 0.9588435554504394,
+    "min_post_root_gap_m": 0.10372113823890686,
+    "conservative_capsule_gap_m": 0.06577070866397916,
+    "foreign_containment_pairs": 992
+  },
+  "glb_bytes": 2005916,
+  "sha256": "ef82321717b226175be4464597b671fa40ed5054727b9fc5dd631570133bf1cf",
+  "repeatability": true,
+  "material_geometry_independence": true,
+  "negative_tests": [
+    "bad GLB length",
+    "bad index",
+    "reversed blade winding",
+    "radial UV phase",
+    "one-sided blade",
+    "detached blade root",
+    "reflected attachment",
+    "canopy collision"
+  ],
+  "scope": "bounded decoded fuller palm, tolerance-limited incident contact checks, not general glTF or runtime certification"
+}

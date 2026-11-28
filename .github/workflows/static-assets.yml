@@ -1,10 +1,10 @@
 name: Static asset manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','tests/palm-crown-mount-feasibility.mjs','assets/generated/A06.palm.01/**','tools/stage-palm.sh','tools/validate-palm-glb.mjs','tools/*palm*.jq','spec/assets/families/A06/palm/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','tests/palm-crown-mount-feasibility.mjs','assets/generated/A06.palm.01/**','tools/stage-palm.sh','tools/validate-palm-glb.mjs','tools/*palm*.jq','spec/assets/families/A06/palm/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -65,4 +65,31 @@ jobs:
         with:
           name: sedan-staging-candidate
           path: ${{ runner.temp }}/sedan-a
+          if-no-files-found: error
+      - name: Recheck fuller palm analytical contact baseline
+        run: nix develop --no-write-lock-file -c node tests/palm-crown-mount-feasibility.mjs spec/assets/families/A06/palm/variants/fuller-crown.json --contacts
+      - name: Stage and compare fuller palm
+        run: |
+          nix develop --no-write-lock-file -c bash tools/stage-palm.sh "$RUNNER_TEMP/palm-a" 42
+          nix develop --no-write-lock-file -c bash tools/stage-palm.sh "$RUNNER_TEMP/palm-b" 42
+          cmp "$RUNNER_TEMP/palm-a/palm.glb" "$RUNNER_TEMP/palm-b/palm.glb"
+          cmp "$RUNNER_TEMP/palm-a/manifest.json" "$RUNNER_TEMP/palm-b/manifest.json"
+          nix develop --no-write-lock-file -c bash tools/stage-palm.sh "$RUNNER_TEMP/palm-c" 43
+          nix develop --no-write-lock-file -c node tools/validate-palm-glb.mjs "$RUNNER_TEMP/palm-a" "$RUNNER_TEMP/palm-b" "$RUNNER_TEMP/palm-c" | tee "$RUNNER_TEMP/palm-a/validation.json"
+          (cd "$RUNNER_TEMP/palm-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
+          jq 'del(.attachments)' "$RUNNER_TEMP/palm-a/manifest.json"
+          cat "$RUNNER_TEMP/palm-a/SHA256SUMS"
+      - name: Verify permanent palm archive
+        run: |
+          archive=assets/generated/A06.palm.01/palm-v1
+          mkdir "$RUNNER_TEMP/palm-archive"
+          cat "$archive"/palm.glb.gz.b64.part-* | base64 -d > "$RUNNER_TEMP/palm-archive/palm.glb.gz"
+          gzip -dc "$RUNNER_TEMP/palm-archive/palm.glb.gz" > "$RUNNER_TEMP/palm-archive/palm.glb"
+          cp "$archive/manifest.json" "$archive/validation.json" "$archive/SHA256SUMS" "$RUNNER_TEMP/palm-archive/"
+          (cd "$RUNNER_TEMP/palm-archive" && sha256sum -c SHA256SUMS)
+          cmp "$RUNNER_TEMP/palm-archive/palm.glb" "$RUNNER_TEMP/palm-a/palm.glb"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: palm-staging-candidate
+          path: ${{ runner.temp }}/palm-a
           if-no-files-found: error

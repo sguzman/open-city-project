@@ -766,12 +766,12 @@
         {
           "id": "A06.palm",
           "title": "Palms",
-          "status": "spec-ready",
+          "status": "prototype",
           "types": [
             {
               "id": "A06.palm.01",
               "label": "fan palm",
-              "status": "spec-ready"
+              "status": "prototype"
             },
             {
               "id": "A06.palm.02",
