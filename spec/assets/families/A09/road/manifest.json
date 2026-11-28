@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 7,
+  "revision": 8,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"
@@ -58,9 +58,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A09/road/README.md",
-        "spec/assets/families/A09/road/generator-contract.md"
+        "spec/assets/families/A09/road/generator-contract.md",
+        "spec/assets/static-lab-contract.md"
       ],
-      "note": "Draft construction and assembly contract; implementation and review pending."
+      "note": "Single continuous sloped prism proxy and explicit route frames specified; nine seam samples agree nominally; actual physics/import pending."
     },
     "generator": {
       "status": "draft",
@@ -76,9 +77,10 @@
       "evidence": [
         "spec/assets/families/A09/road/README.md",
         "spec/assets/families/A09/road/generator-contract.md",
-        "spec/assets/families/A09/road/technical-review.md"
+        "spec/assets/families/A09/road/technical-review.md",
+        "spec/assets/static-lab-contract.md"
       ],
-      "note": "Provisional numerical local-fixture tolerances and exact topology budget defined; implementation and target measurements pending."
+      "note": "Nominal JS interface fixture passed; Nix CI reproduction and actual G2/G3 tests remain unverified. No G1 approval."
     }
   },
   "blockers": [
