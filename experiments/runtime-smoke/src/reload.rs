@@ -57,7 +57,7 @@ pub fn drive_reload(
     match (expected,&data.0) {
         (Some(want),Ok(got)) if want==*got=>{
             let Ok((mut transform,material_handle))=cube.single_mut() else {return;};
-            let Some(material)=materials.get_mut(material_handle) else {return;};
+            let Some(mut material)=materials.get_mut(material_handle) else {return;};
             transform.translation.x=got.x_mm as f32/1000.0;
             material.base_color=Color::srgb_u8(got.color[0],got.color[1],got.color[2]);
             state.last=Some(*got);

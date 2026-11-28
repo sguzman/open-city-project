@@ -65,3 +65,7 @@ Native T06 retry 46085480492 in progress at initial check. Integrated custom Bev
 ## Native GLB and T05 candidate
 
 Native GLB retry 46085480492 passed; both native and browser directional coordinate verification now observed (browser 46085328037). Integrated T04 native 46085572212 and browser package 46085572211 running at initial check. T05 isolated mlua 0.12.3 lua54 vendored candidate: tagged Rust 1.88 and WASI C-runtime/allocator/import/exceptions requirements verified. Added native budget/error probe and lock capture CI. No production Lua dependency; first candidate CI pending, persist resolved lock from logs before subsequent changes. Browser approach remains experimental; pure-Rust alternatives piccolo/lunita if needed. Next inspect T04 and T05 results, persist exact Lua lock, prove hard memory limit separately. No visual QA or cache changes.
+
+## T04 compiler correction
+
+Integrated native 46085572212 and WASM 46085572211 failed at reload.rs:62 E0596, Bevy mutable asset guard binding not declared mut. Corrected mutation binding; retry both targets, no dependency/lock/cache changes. Standalone reload 46085572221 passed. T05 mlua run 46085680519 in progress at last check; do not restart or regenerate lock before capturing result. Next inspect all three runs, persist Lua lock and test budgets, then continue T04/T05. No visual QA or production readiness.

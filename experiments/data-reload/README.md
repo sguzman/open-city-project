@@ -5,3 +5,5 @@ Isolated dependency-free Rust probe, strict three-line synthetic fixture format 
 Native transactional process probe [46085404696](https://github.com/sguzman/open-city-project/actions/runs/46085404696) passed. Actual Bevy scene updates and browser data reload remain pending.
 
 Bevy integration candidate: custom asset loader using pinned tagged example, shared parser, cube position/color updates, last valid state retention. Native automated fixture edits generated live file and calls AssetServer::reload; browser explicitly fetches staged immutable assets. Both require application-state markers; no pixel comparison. Existing native GLB retry 46085480492 running; new builds pending. Native interactive launch uses staged assets rather than altering files. No production format change.
+
+Integrated native 46085572212 and WASM 46085572211 builds both failed with E0596 at the same material mutation site (Bevy's mutable asset guard requires a mutable binding). Corrected only the mutation binding, leaving the invalid-state inspection read-only. Retry pending. Standalone reload 46085572221 passed again.
