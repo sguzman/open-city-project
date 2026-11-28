@@ -40,3 +40,23 @@ All assertions passed for both candidates, including root seating, surface ancho
 | Side approximate union area (m²) | 3.2004 | 4.9188 |
 
 The full circular tip cap is outside at least one supporting plane of the faceted stem for every frond; root cap containment remains separately checked. All tube ring samples are inside the radial bound. Combined sampled vertical extrema are unchanged from the previous blade/centerline study. This does not establish continuous root-to-tip tube clearance, pairwise frond surface intersection or final visual suitability. Both variants and pitch convention remain unapproved. Executed in the agent JS runtime using the exact committed inputs; standalone Nix CI reproduction and byte comparison are wired but not verified. Reproduce from repo root: `nix develop -c node tests/palm-crown-mount-feasibility.mjs spec/assets/families/A06/palm/parameters.json spec/assets/families/A06/palm/variants/fuller-crown.json --svg`. The occupancy cell size and view bounds are inspection choices only.
+
+## Static separation and runtime interface
+
+Fixture f8a10f35 uses a conservative capsule around each straight centerline interval, with radius equal to the larger endpoint ring radius. Every triangle between the two polygonal rings is inside that capsule by convexity. Segment minimum-distance uses constrained closest points (interior stationary solution and four edge minima); explicit crossing and parallel-separation cases exercise the computation. For each unordered pair of fronds compare all 64 interval pairs. Positive capsule gap establishes disjoint polygonal petiole envelopes, not merely disjoint centerlines. This applies to the piecewise-linear nominal tube, not arbitrary continuous curved surfaces.
+
+| Metric | Baseline | Fuller |
+| --- | ---: | ---: |
+| Capsule interval-pair checks | 17664 | 31744 |
+| Unresolved capsule pairs | 0 | 0 |
+| Minimum petiole capsule gap (m) | 0.088594 | 0.065773 |
+| Minimum blade-to-stem separating half-space gap (m) | 0.486599 | 0.958844 |
+| Minimum post-root tube-to-stem half-space gap (m) | 0.036646 | 0.103721 |
+| Conservative crown radial bound (m) | 1.673496 | 2.273496 |
+| Conservative crown vertical interval (m) | 17.886504–21.513496 | 17.286504–22.113496 |
+
+For each frond, project all blade vertices and all tube ring vertices after the initial root ring onto its outward radial unit vector. Subtract the maximum circular trunk radius across the component height range (monotonically decreasing nominal stem profile). Positive gap separates the convex hull and hence its triangles from the stem, including where it extends below the crown band. Only the first tube interval may intersect the stem intentionally, with fully seated root and separated next ring. No welded union required. The two input candidates and existing projection geometry remain unchanged. Results executed in agent JS runtime; Nix CI not yet confirmed.
+
+Contact policy (provisional): root seating and own blade-tip contact are intentional; different petiole solids must be disjoint; blade and post-root tube must not penetrate the trunk. Cross-frond blade/blade contact is decorative only and requires visual review (no collision or duplicate coincident surface); blade crossing a foreign petiole is not automatically accepted. Exact cross-frond blade/foreign-tube and blade/blade intersection checks are still open; do not claim a globally intersection-free crown. No wind or skirt geometry authorized.
+
+Runtime: retain ground pivot and stem-only collision, using one conservative 24-sided tapered static proxy from the four trunk rings and cap planes, no canopy collision or physics response. Use a conservative visual AABB X,Z in +/- crown radial bound (also contains base radius for both nominal fixtures), Y in [0,max(H,crown upper bound)]. The crown vertical interval is [H-D-L-B,H+L+B], B=hypot(blade radial length,droop+pleat amplitude); the triangle hull extrema cannot exceed vertex bounds, and sampled tube rings also satisfy these bounds. Do not use sampled occupancy as culling bounds. Inspection LOD0 only. Preserve structural dimensions, mount IDs and pitch across seed changes for these fixed fixtures; use independent geometry/materials/wear domains per shared OCP-SEED-V1 contract, geometry stream reserved for future approved variants; material-only seed cannot move a frond or change topology/proxy. G2/G3 actual export, proxy import and visual evidence pending; no G1 promotion.
