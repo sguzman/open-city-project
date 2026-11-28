@@ -13,16 +13,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - name: Resolve and execute initial isolated candidate
+      - name: Execute locked isolated candidate
         run: |
+          set -euo pipefail
           nix develop .#runtime --no-write-lock-file -c bash -euc '
             cd experiments/lua-parity
-            cargo generate-lockfile
-            echo OCP_LUA_LOCK_BEGIN
-            cat Cargo.lock
-            echo OCP_LUA_LOCK_END
+            test -s Cargo.lock
+            sha256sum Cargo.lock
             timeout 60s cargo run --locked
-          ' | tee "$RUNNER_TEMP/lua-native.log"
+          ' 2>&1 | tee "$RUNNER_TEMP/lua-native.log"
+          grep -F OCP_LUA_MEMORY_LIMIT_PASSED "$RUNNER_TEMP/lua-native.log"
+          grep -F OCP_LUA_NATIVE_PROBE_PASSED "$RUNNER_TEMP/lua-native.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

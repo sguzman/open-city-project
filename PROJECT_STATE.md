@@ -69,3 +69,7 @@ Native GLB retry 46085480492 passed; both native and browser directional coordin
 ## T04 compiler correction
 
 Integrated native 46085572212 and WASM 46085572211 failed at reload.rs:62 E0596, Bevy mutable asset guard binding not declared mut. Corrected mutation binding; retry both targets, no dependency/lock/cache changes. Standalone reload 46085572221 passed. T05 mlua run 46085680519 in progress at last check; do not restart or regenerate lock before capturing result. Next inspect all three runs, persist Lua lock and test budgets, then continue T04/T05. No visual QA or production readiness.
+
+## T05 native Lua success and dependency pin
+
+mlua 0.12.3 native run 46085680519 passed, compile 14.36s, result=43. Exact Cargo.lock captured from CI, persisted; workflow now locked and pipefail with explicit markers. Added independent MemoryError assertion via exponential string growth and fresh VM recovery check. New Lua run pending. T04 retry 46085754868 native and 46085754951 browser in progress at initial check; do not restart. Next verify memory and reload checks; evaluate browser candidate in isolation, prefer no backend or special headers. No production interpreter selected.

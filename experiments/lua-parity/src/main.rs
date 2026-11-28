@@ -34,6 +34,11 @@ fn main()->Result<()>{
     assert!(err.contains("instruction budget"),"{err}");
     let err=evaluate("local t={} for i=1,100000 do t[i]={i,i,i,i} end return 0",0).unwrap_err().to_string();
     assert!(err.to_lowercase().contains("memory") || err.contains("instruction budget"),"{err}");
+    // Exponential string growth reaches allocation ceiling in far fewer instructions.
+    let err=evaluate("local s=\'x\' for i=1,24 do s=s..s end return 0",0).unwrap_err();
+    assert!(matches!(err,Error::MemoryError(_)),"expected independent memory rejection, got {err}");
+    println!("OCP_LUA_MEMORY_LIMIT_PASSED");
+    assert_eq!(evaluate(include_str!("../fixtures/behavior.lua"),21)?,43);
     println!("OCP_LUA_NATIVE_PROBE_PASSED result=43");
     Ok(())
 }
