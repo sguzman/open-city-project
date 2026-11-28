@@ -25,3 +25,7 @@ The catalog contains 13 families, 47 branches and 238 candidate types. This is a
 Continue A02 targets road vehicles; Continue A02.car targets passenger cars; a leaf ID targets a specific subtype. C03/C04 coordinate shared tools, not duplicate family research. Each mini-campaign owns its own research records, specification, schematics, generator requirements and evidence. Normative files live at spec/assets/families/<family>/<branch>/; research evidence under campaigns/C04-assets/research/<family>/<branch>/. Do not create empty directory trees merely to imply progress.
 
 M00 establishes the taxonomy and contract; M01 selects a bounded representative set based on R01 needs. Before each production generator, complete the selected family readiness gate. Placeholder and throwaway feasibility geometry is explicitly exempt when labeled and never counted as a production asset. 
+
+## M01 selected representatives
+
+See [G1 acceptance](g1-acceptance.md), [G2 acceptance](g2-acceptance.md) and [v1 interface reconciliation](g2-interfaces.md). Five bounded static prototypes are merged and archived; G3 native/browser inspection remains pending. Taxonomy membership is still not production scope.
