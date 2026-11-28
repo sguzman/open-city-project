@@ -27,3 +27,7 @@ Abstract incidence CI 46089186399 passed. Geometric sampling CI 46089279145 pend
 ## Reference calibration follow-up
 
 All six references rechecked using two alternate official URLs; see reference matrix. UF/IFAS ENH-827 page 1 provides quantitative evidence for longer petioles and fuller crowns than the reduced nominal fixture. Preserve baseline for regression; compare 32 fronds and 1.25 m petiole as a separate candidate, not an approved change. Geometry sample CI 46089279145 passed; schematic regeneration CI 46089382817 success.
+
+## Fuller crown comparative fixture
+
+The separate `variants/fuller-crown.json` changes only live frond count (24→32) and petiole arc length (0.65→1.25 m). Schema maximum petiole length extends to 1.50 m for this investigation; this is not a final biological range. Blade/stem geometry and static deformation samples remain identical. Expected conservative crown radius increases by 0.60 m, from approximately 1.674 to 2.274 m; this is not actual canopy radius. Nominal abstract topology totals become 12,802 logical vertices and 19,136 triangles before render splits, versus 9,626 and 14,400. Candidate is not approved; attachment spacing, projected silhouette, whole-crown intersections and runtime cost require separate review. CI checks both variants, identical blade sampling and exact two-field difference. CI pending.

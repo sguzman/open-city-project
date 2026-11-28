@@ -230,6 +230,22 @@ jq '.petiole_bend_deg=0' "$palm" > "$tmp/straight-palm.json"
 check-jsonschema --schemafile "$palm_schema" "$tmp/straight-palm.json"
 jq -e -f tools/validate-palm-study.jq "$tmp/straight-palm.json" | jq -e '.petiole_profile.samples[-1].y==0 and .petiole_profile.samples[-1].z==0.65' >/dev/null
 
+# Fuller crown comparison; unchanged baseline and blade topology.
+full_palm=spec/assets/families/A06/palm/variants/fuller-crown.json
+check-jsonschema --schemafile "$palm_schema" "$full_palm"
+jq -e --slurpfile base "$palm" '.frond_count==32 and .petiole_length==1.25 and (del(.frond_count,.petiole_length)==($base[0]|del(.frond_count,.petiole_length)))' "$full_palm" >/dev/null
+jq -e -f tools/validate-palm-study.jq "$full_palm" > "$tmp/full-palm-report.json"
+jq -f tools/palm-blade-incidence.jq "$full_palm" > "$tmp/full-palm-incidence.json"
+jq -e -f tools/validate-palm-incidence.jq "$tmp/full-palm-incidence.json" > "$tmp/full-palm-incidence-report.json"
+jq --slurpfile report "$tmp/full-palm-report.json" -f tools/palm-blade-samples.jq "$full_palm" > "$tmp/full-palm-samples.json"
+jq -e --slurpfile incidence "$tmp/full-palm-incidence.json" -f tools/validate-palm-samples.jq "$tmp/full-palm-samples.json" > "$tmp/full-palm-sample-report.json"
+jq -e --slurpfile base "$tmp/palm-report.json" 'def near($a;$b): (($a-$b)|fabs)<1e-9; . as $r | (.frond_anchors|length)==32 and near(.frond_anchors[-1].height_m;19.4) and near(.crown_radial_bound_m-$base[0].crown_radial_bound_m;0.6) and near(.petiole_profile.samples[-1].z/$base[0].petiole_profile.samples[-1].z;1.25/0.65) and .blade_profile==$base[0].blade_profile and .stem_profile==$base[0].stem_profile' "$tmp/full-palm-report.json" >/dev/null
+jq -e --slurpfile base "$tmp/palm-incidence-report.json" '.blade==$base[0].blade and .total=={vertices:12802,triangles:19136}' "$tmp/full-palm-incidence-report.json" >/dev/null
+cmp "$tmp/full-palm-samples.json" "$tmp/palm-samples.json"
+cmp "$tmp/full-palm-sample-report.json" "$tmp/palm-sample-report.json"
+jq '{crown_radial_bound_m,frond_count:(.frond_anchors|length),petiole_tip:.petiole_profile.samples[-1]}' "$tmp/full-palm-report.json"
+cat "$tmp/full-palm-incidence-report.json"
+
 # Planned audio records remain artifact-free until rights review.
 audio=spec/audio/catalog.json
 check-jsonschema --schemafile "$schemas/audio-plan.schema.json" "$audio"

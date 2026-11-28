@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 10,
+  "revision": 11,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -35,7 +35,7 @@
         "spec/assets/families/A06/palm/schematics/anatomy.svg",
         "spec/assets/families/A06/palm/schematics/dimensioned.svg"
       ],
-      "note": "Report-driven stem elevation, conservative reach bound, blade tip rays and petiole centerline; deterministic regeneration pending."
+      "note": "Baseline report-driven schematic regeneration passed CI 46089382817; fuller crown comparative drawing pending."
     },
     "parameters": {
       "status": "draft",
@@ -44,9 +44,10 @@
         "spec/assets/families/A06/palm/parameters.json",
         "spec/schemas/palm-study.schema.json",
         "spec/assets/families/A06/palm/blade-profile.md",
-        "spec/assets/families/A06/palm/frond-study.md"
+        "spec/assets/families/A06/palm/frond-study.md",
+        "spec/assets/families/A06/palm/variants/fuller-crown.json"
       ],
-      "note": "Incidence CI 46089186399 and sample CI 46089279145 passed; baseline remains reduced synthetic fixture; reference-informed crown comparison pending."
+      "note": "Separate fuller crown comparison (32 fronds, 1.25m petiole); exact baseline-preservation and analytical fixtures pending CI."
     },
     "appearance": {
       "status": "draft",

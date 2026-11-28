@@ -77,7 +77,7 @@
     "petiole_length": {
       "type": "number",
       "minimum": 0.3,
-      "maximum": 1.1,
+      "maximum": 1.5,
       "description": "Maximum petiole centerline arc length; bounds displacement from attachment to blade root."
     },
     "blade_span": {

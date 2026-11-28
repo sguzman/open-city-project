@@ -44,3 +44,5 @@ See [construction and interface design](generator-contract.md) for ring topology
 The [elliptical fan study](blade-profile.md) resolves the circular-sector span conflict without changing nominal inputs. Actual opening, center ray and lateral span are now jointly constrained; conservative pre-wind crown bound includes normal droop/pleat displacement. Analytical tests pending; no production modeling.
 
 [Report-driven dimensioned stem, crown bound, blade tip-ray detail and petiole centerline](schematics/dimensioned.svg). The blade detail shows distal tip rays, not the full proximal connectivity or actual canopy silhouette. Exact regeneration checked in specification CI; no production geometry.
+
+[Fuller crown comparison parameters](variants/fuller-crown.json) retain all baseline inputs except frond count and petiole length. The baseline is unchanged. Comparative crown envelope and topology totals are analytical; neither variant is an approved production design.
