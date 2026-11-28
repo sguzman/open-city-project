@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$1/webroot"
-evidence="$1/browser-evidence"
+density="${OCP_BROWSER_DPR:-1}"
+case "$density" in 1) port=8765; debug_port=9222; evidence="$1/browser-evidence";; 2) port=8766; debug_port=9223; evidence="$1/browser-evidence/dpr2";; *) exit 2;; esac
 mkdir -p "$evidence"
 (cd "$root/open-city-project/demo" && sha256sum -c SHA256SUMS) | tee "$evidence/integrity.log"
 browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
 "$browser" --version | tee "$evidence/browser-version.log"
 # Use the hosted runner's preinstalled static HTTP utility and browser.
-python3 -m http.server 8765 --bind 127.0.0.1 --directory "$root" >"$evidence/http.log" 2>&1 &
+python3 -m http.server "$port" --bind 127.0.0.1 --directory "$root" >"$evidence/http.log" 2>&1 &
 server_pid=$!
 browser_pid=""
 cleanup() {
@@ -16,7 +17,7 @@ cleanup() {
   wait "$server_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
-url=http://127.0.0.1:8765/open-city-project/demo/
+url="http://127.0.0.1:$port/open-city-project/demo/"
 require_metadata=false
 if [[ -f "$root/open-city-project/demo/build.json" ]]; then require_metadata=true; fi
 require_reload=false
@@ -30,6 +31,9 @@ if [[ -d "$root/open-city-project/demo/assets/lab" ]]; then
   test -s "$root/open-city-project/demo/assets/lab/expected.ocplab"
   require_lab=true
 fi
+viewport_mode=legacy
+if [[ -f "$root/open-city-project/demo/assets/lab/viewport-v1.txt" ]]; then viewport_mode=viewport; fi
+if [[ "$density" == 2 && "$viewport_mode" == legacy ]]; then echo "Historical package has no viewport capability; density check not applicable"; exit 0; fi
 require_captures=false
 if [[ -f "$root/open-city-project/demo/assets/lab/capture-v1.txt" ]]; then require_captures=true; fi
 require_inspection=false
@@ -42,8 +46,8 @@ curl -fsSI "$url" >"$evidence/http-headers.log"
 curl -fsSI "${url}smoke_bg.wasm" >>"$evidence/http-headers.log"
 "$browser" --headless --no-sandbox --disable-dev-shm-usage --no-first-run \
   --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader \
-  --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 \
-  --enable-logging=stderr --user-data-dir="$1/chrome-ocp-smoke" \
+  --force-device-scale-factor="$density" --remote-debugging-port="$debug_port" --remote-debugging-address=127.0.0.1 \
+  --enable-logging=stderr --user-data-dir="$1/chrome-ocp-smoke-$density" \
   --window-size=1024,768 "$url" >"$evidence/browser.log" 2>&1 &
 browser_pid=$!
 for i in {1..150}; do
@@ -77,7 +81,7 @@ for i in {1..150}; do
       if grep -Fq OCP_PACKAGE_INIT_FAILED "$evidence/browser.log"; then exit 1; fi
     fi
     if [[ "$require_captures" == true ]]; then
-      node "$(dirname "$0")/capture-browser.mjs" 9222 "$evidence/captures" "$evidence/browser.log"
+      node "$(dirname "$0")/capture-browser.mjs" "$debug_port" "$evidence/captures" "$evidence/browser.log" "$density" "$viewport_mode"
       node "$(dirname "$0")/../../tools/verify-inspection-captures.mjs" "$evidence/captures" 5
     fi
     echo "OCP_BROWSER_SMOKE_PASSED"
