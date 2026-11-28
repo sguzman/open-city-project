@@ -25,3 +25,5 @@ M01 remains the five selected types plus clearly labeled human placeholder, audi
 The next review deliverable is an evidence-backed bounded G1 package, not more arbitrary fields. Consolidate remaining human decisions once the technical options and evidence are ready.
 
 Sidewalk first technical review: [bounded design, source recheck and tolerances](../../spec/assets/families/A09/road/technical-review.md). No G1 promotion.
+
+Bench technical review: [reference comparison and proposed topology/tolerances](../../spec/assets/families/A09/furniture/technical-review.md). Lower-back edge candidate requires review; no G1 promotion.

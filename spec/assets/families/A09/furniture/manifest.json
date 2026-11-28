@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 6,
+  "revision": 7,
   "stage": "spec-draft",
   "selected_types": [
     "A09.furniture.02"
@@ -20,7 +20,7 @@
       "evidence": [
         "campaigns/C04-assets/research/A09/furniture/references.md"
       ],
-      "note": "Initial candidate; evidence and constraints remain subject to review."
+      "note": "All five public source pages directly checked; ergonomic lower-back discrepancy and third-party listing ambiguity documented. No local survey or image reuse rights."
     },
     "ontology": {
       "status": "draft",
@@ -66,7 +66,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
-        "spec/assets/families/A09/furniture/generator-contract.md"
+        "spec/assets/families/A09/furniture/generator-contract.md",
+        "spec/assets/families/A09/furniture/technical-review.md"
       ],
       "note": "Draft manufacturing and interface design; geometry and runtime verification pending."
     },
@@ -74,9 +75,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
-        "spec/assets/families/A09/furniture/generator-contract.md"
+        "spec/assets/families/A09/furniture/generator-contract.md",
+        "spec/assets/families/A09/furniture/technical-review.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry and runtime verification pending."
+      "note": "Proposed exact un-beveled component topology and local interface tolerances; actual artifacts and measurements pending."
     }
   },
   "blockers": [

@@ -29,3 +29,7 @@ No G1 promotion. Backrest and frame parameters, finish, reference sampling, coll
 ## Frame dimension refinement
 
 See [support and backrest study](frame-study.md) for a typed vertical-back alternative and derived rail/foot/slat positions. The derived rear rail extension closes the nominal attachment path; mesh and contact tolerance verification remain pending. No readiness promotion.
+
+## Technical review
+
+[Source comparison, component topology and proposed tolerances](technical-review.md) identifies a lower-back ergonomic discrepancy and a candidate adjustment for review. No automatic parameter replacement or readiness promotion.

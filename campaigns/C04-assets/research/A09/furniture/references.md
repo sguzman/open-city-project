@@ -11,3 +11,7 @@ Reviewed 2026-11-27. Factual reference only, no product images, CAD, textures, d
 | R5 | [Broxap Thornhill listing](https://www.externalworksindex.co.uk/entry/156407/Broxap/Thornhill-Seat-galvanised-steel-park-bench-with-timber-slats/) | Public bench with timber slats and galvanized steel frame; overall 1800 × 568 × 859 mm. |
 
 Use R1 as an ergonomic reference, not legal compliance certification. R2–R5 are different products; do not combine their features and label them one measured sample. All geometry shall be original. 
+
+## Recheck — 2026-11-28 UTC
+
+All five linked pages opened directly. R1 §903.3–5 additionally specifies lower back edge at most 51 mm above seat and rear setback at most 64 mm; §903.2,6,7 address approach, loads and wet conditions. R2 confirms wood and powder-coated steel, 17-inch seat height and 19-inch published seat width. R3 confirms 450 mm seat height, 1600 mm length and about 864 mm total backrest height. R4 confirms suggested 420–460 mm seat height and timber/galvanized frame; no regional claim. R5 prose identifies 1800 x 568 x 859 mm overall dimensions, despite ambiguous table labeling 859 mm as seat height; retain prose dimensions only, do not use 859 as seat height. These are factual observations, not permissions to copy designs or media. No local field survey.
