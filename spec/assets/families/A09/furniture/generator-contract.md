@@ -28,4 +28,4 @@ No G1 promotion. Backrest and frame parameters, finish, reference sampling, coll
 
 ## Frame dimension refinement
 
-See [support and backrest study](frame-study.md) for a typed vertical-back alternative and derived rail/foot/slat positions. The connecting member from rear frame to upright remains explicitly unresolved; no readiness promotion.
+See [support and backrest study](frame-study.md) for a typed vertical-back alternative and derived rail/foot/slat positions. The derived rear rail extension closes the nominal attachment path; mesh and contact tolerance verification remain pending. No readiness promotion.

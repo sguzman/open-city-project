@@ -103,7 +103,8 @@ bench=spec/assets/families/A09/furniture/parameters.json
 bench_schema="$schemas/bench-study.schema.json"
 check-jsonschema --schemafile "$bench_schema" "$bench"
 jq -e -f tools/validate-bench-study.jq "$bench" > "$tmp/bench-report.json"
-jq -e '(.slats|length)==6 and (.anchors|length)==3 and .supports==[-0.63,0.63] and (.back_slats|length)==4 and (.frame.feet|length)==4' "$tmp/bench-report.json" >/dev/null
+jq -e '(.slats|length)==6 and (.anchors|length)==3 and .supports==[-0.63,0.63] and (.back_slats|length)==4 and (.frame.feet|length)==4 and (.frame.rear_extensions|length)==2 and (.frame.uprights|length)==2' "$tmp/bench-report.json" >/dev/null
+jq -e 'def near($a;$b): (($a-$b)|fabs)<1e-9; .frame as $f | all(range(0;2); . as $i | $f.rear_extensions[$i] as $e | $f.uprights[$i] as $u | near($e.max[1];$u.min[1]) and near($e.max[2];-0.27) and near($e.min[2];$u.min[2]) and ($u.max[2] <= $e.max[2]) and near($e.min[0];$u.min[0]) and near($e.max[0];$u.max[0]) and ($u.max[1]>$u.min[1]))' "$tmp/bench-report.json" >/dev/null
 cat "$tmp/bench-report.json"
 for fixture in '.slat_count=7' '.support_offset=0.85' '.anchor_count=4 | .anchor_spacing=0.65' '.foot_offset=0.25 | .leg_depth=0.09' '.back_slat_count=5' '.back_reach=0.3'; do
   jq "$fixture" "$bench" > "$tmp/invalid-bench.json"
