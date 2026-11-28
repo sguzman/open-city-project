@@ -40,6 +40,8 @@ if [[ -f "$root/open-city-project/demo/assets/lab/overlay-v1.txt" ]]; then
   require_overlay=true
   test -s "$root/open-city-project/demo/assets/lab/interfaces.ocpiface"
 fi
+require_lua=false
+if [[ -f "$root/open-city-project/demo/assets/lab/lua-v1.txt" ]]; then require_lua=true; fi
 require_measurement=false
 if [[ -f "$root/open-city-project/demo/assets/lab/measurement-v1.txt" ]]; then require_measurement=true; fi
 require_human=false
@@ -80,6 +82,7 @@ while (( SECONDS < deadline )); do
      { [[ "$require_lab" == false ]] || grep -Fq "OCP_LAB_IMPORT_VERIFIED assets=5 primitives=135 primitive_vertices=72588 triangles=24416" "$evidence/browser.log"; } &&
      { [[ "$require_inspection" == false ]] || grep -Fq "OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30" "$evidence/browser.log"; } &&
      { [[ "$require_human" == false ]] || grep -Fq "OCP_HUMAN_INSPECTION_PRESETS_VERIFIED views=6" "$evidence/browser.log"; } &&
+     { [[ "$require_lua" == false ]] || grep -Fq "OCP_LUA_ECS_VERIFIED steps=9 commits=2 rollbacks=6 unchanged=1 final=44" "$evidence/browser.log"; } &&
      { [[ "$require_measurement" == false ]] || grep -Fq "OCP_T09_FRAME_INTERVAL_COMPLETE cases=3 samples_per_case=60" "$evidence/browser.log"; } &&
      { [[ "$require_metadata" == false ]] || grep -Fq OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"; }; then
     grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
@@ -107,6 +110,11 @@ while (( SECONDS < deadline )); do
     if [[ "$require_overlay" == true ]]; then
       grep -F "OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390" "$evidence/browser.log"
       grep -F "OCP_OVERLAY_GEOMETRY_READY assets=5 segments=751" "$evidence/browser.log"
+    fi
+    if [[ "$require_lua" == true ]]; then
+      grep -F "OCP_LUA_PARITY_VERIFIED flags=511" "$evidence/browser.log"
+      grep -F "OCP_LUA_ECS_VERIFIED steps=9 commits=2 rollbacks=6 unchanged=1 final=44" "$evidence/browser.log"
+      for phase in {0..8}; do grep -F "OCP_LUA_TRANSACTION phase=$phase " "$evidence/browser.log"; done
     fi
     if [[ "$require_measurement" == true ]]; then
       grep -F "OCP_T09_FRAME_INTERVAL_COMPLETE cases=3 samples_per_case=60" "$evidence/browser.log"
