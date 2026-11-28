@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 13,
-  "stage": "spec-ready",
+  "revision": 14,
+  "stage": "prototype",
   "selected_types": [
     "A09.furniture.02"
   ],
@@ -92,9 +92,10 @@
         "spec/assets/static-lab-contract.md",
         "spec/assets/A09-static-g1-review.md",
         "tests/bench-component-contact-study.mjs",
-        "spec/assets/g1-acceptance.md"
+        "spec/assets/g1-acceptance.md",
+        "spec/assets/families/A09/furniture/g2-review.md"
       ],
-      "note": "Bounded specification CI passed run 46094628367 on x86_64-linux; G2/G3 artifact and runtime checks not yet performed."
+      "note": "Bounded G1/G2 artifact checks passed; permanent archive verified, G3 pending."
     }
   },
   "blockers": [
@@ -121,8 +122,9 @@
     "status": "passed",
     "evidence": [
       "spec/assets/A09-static-g1-review.md",
-      "spec/assets/g1-acceptance.md"
+      "spec/assets/g1-acceptance.md",
+      "spec/assets/families/A09/furniture/g2-review.md"
     ],
-    "note": "G1 nominal specification review passed for selected type only; G2/G3 pending. Promotion metadata subject to branch CI."
+    "note": "Bounded lower-back static prototype G2 passed; G3 pending."
   }
 }
