@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 4,
+  "revision": 5,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"
@@ -48,30 +48,34 @@
     "appearance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "spec/assets/families/A09/road/generator-contract.md"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Draft construction and assembly contract; implementation and review pending."
     },
     "runtime": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "spec/assets/families/A09/road/generator-contract.md"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Draft construction and assembly contract; implementation and review pending."
     },
     "generator": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "spec/assets/families/A09/road/generator-contract.md"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Draft construction and assembly contract; implementation and review pending."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "spec/assets/families/A09/road/generator-contract.md"
       ],
-      "note": "Analytical seam-profile fixture specified; actual mesh, collision and runtime validation pending."
+      "note": "Draft construction and assembly contract; implementation and review pending."
     }
   },
   "blockers": [
