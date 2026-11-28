@@ -137,3 +137,112 @@ mod tests{
  #[test]fn repeat(){let a=body(DIMENSIONS,STATIONS).unwrap();let b=body(DIMENSIONS,STATIONS).unwrap();assert_eq!(a.mesh,b.mesh);assert_eq!(a.boundary_keys,b.boundary_keys);assert_eq!(a.roles,b.roles);}
  #[test]fn negative(){let mut p=DIMENSIONS;p[0]=4.9;assert!(body(p,STATIONS).is_err());let mut b=body(DIMENSIONS,STATIONS).unwrap();b.mesh.triangles.pop();assert!(verify_links(&b.mesh).is_err());}
 }
+
+pub const ROLES:[&str;4]=["body-paint","wheelhouse","rubber","rim-metal"];
+pub const ID:&str="A02.car.01/nominal-rectangular";
+pub struct Wheel{pub id:String,pub center:V,pub tire:Mesh,pub rim:Mesh}
+fn orient(mut mesh:Mesh)->Result<Mesh,&'static str>{
+ if volume(&mesh)<0.{for t in &mut mesh.triangles{t.swap(1,2);}}
+ validate_closed(&mesh)?;Ok(mesh)
+}
+pub fn wheels(dim:[f64;18])->Result<Vec<Wheel>,&'static str>{
+ if dim!=DIMENSIONS{return Err("unsupported wheel tuple");}
+ let [_,width,_,wb,_,_,ft,rt,r,tw,_,bore,shoulder,tread,rim,n,margin,_]=dim;
+ let n=n as usize;let half=tw/2.;let profile=[[-half,bore],[-half,shoulder],[-tread,r],[tread,r],[half,shoulder],[half,bore]];
+ let mut all=Vec::new();
+ for (axle,track,z) in [("front",ft,wb/2.),("rear",rt,-wb/2.)]{
+  for (side,sign) in [("right",-1.),("left",1.)]{
+   let center=[sign*track/2.,r,z];let point=|a:f64,rad:f64,j:usize|{let theta=std::f64::consts::TAU*j as f64/n as f64;add(center,[a,rad*theta.cos(),rad*theta.sin()])};
+   let mut tv=Vec::new();for [a,rad] in profile{for j in 0..n{tv.push(point(a,rad,j));}}
+   let mut tt=Vec::new();for i in 0..6{for j in 0..n{let a=i*n+j;let b=i*n+(j+1)%n;let c=((i+1)%6)*n+j;let d=((i+1)%6)*n+(j+1)%n;tt.extend([[a,b,d],[a,d,c]]);}}
+   let tire=orient(Mesh{vertices:tv,triangles:tt})?;
+   let mut rv=Vec::new();for a in [-rim,rim]{for j in 0..n{rv.push(point(a,bore,j));}}
+   rv.extend([add(center,[-rim,0.,0.]),add(center,[rim,0.,0.])]);
+   let mut tr=Vec::new();for j in 0..n{let k=(j+1)%n;tr.extend([[j,k,n+k],[j,n+k,n+j],[2*n,k,j],[2*n+1,n+j,n+k]]);}
+   let rim_mesh=orient(Mesh{vertices:rv,triangles:tr})?;
+   // The rim perimeter and bore have the same polygonal angular phase.
+   // Rim axial interval lies strictly inside the tire's bore interval.
+   if !(rim<half&&bore<shoulder&&shoulder<r&&tread<half&&center[0].abs()+half<=width/2.){return Err("wheel profile clearance");}
+   for j in 0..n{for (k,a) in [-rim,rim].into_iter().enumerate(){
+    let p=rim_mesh.vertices[k*n+j];let lo=tire.vertices[j];let hi=tire.vertices[5*n+j];let expected=add(lo,mul(sub(hi,lo),(a+half)/(2.*half)));
+    if norm(sub(p,expected))>E{return Err("rim bore phase");}
+   }}
+   let (lo,hi)=ocp_geometry_fixtures::bounds(&tire)?;
+   if lo[1].abs()>E||(hi[1]-2.*r).abs()>E||(lo[2]-(z-r)).abs()>E||(hi[2]-(z+r)).abs()>E{return Err("tire ground/envelope");}
+   // A whole-wheel AABB lies inside the excluded cutout, with the specified
+   // inward/up/longitudinal clearance; outboard/lower limits extend past body.
+   let inner=track/2.-half-margin;if (lo[0].abs().min(hi[0].abs())-inner-margin).abs()>E{return Err("wheelhouse inward margin");}
+   if tire.vertices.iter().any(|v|v[1]< -E||v[1]>2.*r+E||v[2]<z-r-E||v[2]>z+r+E){return Err("wheel vertex envelope");}
+   all.push(Wheel{id:format!("rolling/{axle}/{side}"),center,tire,rim:rim_mesh});
+  }
+ }
+ Ok(all)
+}
+pub fn streams(root:u64)->[u64;3]{["geometry","materials","wear"].map(|d|ocp_geometry_fixtures::seed_v1(root,d,ID))}
+/// Separate render chart for each body triangle. On wheel sidewalls and bore
+/// use angular U and meridian/axial V; rim end caps use planar YZ metres.
+/// The angular seam is duplicated in render vertices, not logical topology.
+fn triangle_render(mesh:&Mesh,faces:&[[usize;3]],wheel:Option<(V,bool)>)->Result<crate::Render,&'static str>{
+ let mut out=crate::Render{positions:vec![],normals:vec![],uv:vec![],indices:vec![]};
+ for t in faces{
+  let p=t.map(|i|mesh.vertices[i]);let n=cross(sub(p[1],p[0]),sub(p[2],p[0]));let l=norm(n);if l<=1e-10{return Err("degenerate render face");}let unit=mul(n,1./l);
+  let uv:[[f64;2];3]=if let Some((center,rim))=wheel{
+   if rim&&unit[0].abs()>0.99999{p.map(|v|[v[1]-center[1],v[2]-center[2]])}
+   else{let mut u=p.map(|v|((v[2]-center[2]).atan2(v[1]-center[1])/std::f64::consts::TAU).rem_euclid(1.));
+    if u.iter().copied().fold(f64::NEG_INFINITY,f64::max)-u.iter().copied().fold(f64::INFINITY,f64::min)>0.5{for x in &mut u{if *x<0.5{*x+=1.;}}}
+    std::array::from_fn(|i|{let v=p[i];let rad=(v[1]-center[1]).hypot(v[2]-center[2]);[u[i],if rim{v[0]-center[0]}else{let a=v[0]-center[0];let half=DIMENSIONS[9]/2.;let bore=DIMENSIONS[11];let shoulder=DIMENSIONS[12];let tread=DIMENSIONS[13];let r=DIMENSIONS[8];
+     // Piecewise meridian arc length; bore strip uses its axial phase.
+     if rad<=bore+E {if (a.abs()-half).abs()<E {if a<0.{0.}else{2.*(shoulder-bore)+2.*(half-tread).hypot(r-shoulder)+2.*tread}}else{a+half}}
+     else if a<0.&&rad<=shoulder+E{rad-bore}
+     else if a<0.&&a< -tread+E{shoulder-bore+(a+half).hypot(rad-shoulder)}
+     else if rad>=r-E{shoulder-bore+(half-tread).hypot(r-shoulder)+a+tread}
+     else if a>0.&&a<half-E{shoulder-bore+(half-tread).hypot(r-shoulder)+2.*tread+(a-tread).hypot(rad-r)}
+     else{shoulder-bore+2.*(half-tread).hypot(r-shoulder)+2.*tread+shoulder-rad}
+    }]})
+   }
+  }else{
+   let a=(0..3).max_by(|a,b|unit[*a].abs().total_cmp(&unit[*b].abs())).unwrap();p.map(|v|match a{0=>[v[2],v[1]],1=>[v[0],v[2]],_=>[v[0],v[1]]})
+  };
+  for i in 0..3{let index=u16::try_from(out.positions.len()).map_err(|_|"render index overflow")?;out.positions.push(p[i].map(|x|x as f32));out.normals.push(unit.map(|x|x as f32));out.uv.push(uv[i].map(|x|x as f32));out.indices.push(index);}
+ }
+ Ok(out)
+}
+pub fn export(b:&Body,w:&[Wheel],root:u64)->Result<(Vec<u8>,usize,usize),&'static str>{
+ let mut objects=Vec::new();
+ let mut body_prims=Vec::new();for role in 0..2{let faces:Vec<_>=b.mesh.triangles.iter().zip(&b.roles).filter_map(|(t,r)|(*r==role).then_some(*t)).collect();body_prims.push((role,triangle_render(&b.mesh,&faces,None)?));}
+ objects.push(("body/shell".to_string(),body_prims));
+ for x in w{
+  // Clearance check against actual clipped body cutouts: every wheel vertex
+  // fits its single cutout, so convex tire/rim faces cannot enter retained cells.
+  let cut=b.clearance.iter().find(|c|(0..3).all(|i|x.center[i]>=c.min[i]-E&&x.center[i]<=c.max[i]+E)).ok_or("missing wheelhouse")?;
+  for m in [&x.tire,&x.rim]{if m.vertices.iter().any(|v|(0..3).any(|i|v[i]<cut.min[i]-E||v[i]>cut.max[i]+E)){return Err("wheel outside clearance box");}}
+  objects.push((format!("{}/tire",x.id),vec![(2,triangle_render(&x.tire,&x.tire.triangles,Some((x.center,false)))?)]));
+  objects.push((format!("{}/rim",x.id),vec![(3,triangle_render(&x.rim,&x.rim.triangles,Some((x.center,true)))?)]));
+ }
+ let mut bin=Vec::new();let(mut views,mut accessors,mut nodes,mut meshes)=(Vec::new(),Vec::new(),Vec::new(),Vec::new());let(mut nv,mut np)=(0,0);
+ for(i,(name,parts))in objects.into_iter().enumerate(){let mut primitives=Vec::new();
+  for(k,r)in parts{let a=accessors.len();let count=r.positions.len();nv+=count;np+=1;
+   for(kind,values)in [("VEC3",r.positions.iter().flatten().copied().collect::<Vec<_>>()),("VEC3",r.normals.iter().flatten().copied().collect()),("VEC2",r.uv.iter().flatten().copied().collect())]{
+    while bin.len()%4!=0{bin.push(0);}let offset=bin.len();for x in &values{bin.extend(x.to_le_bytes());}let v=views.len();views.push(format!(r#"{{"buffer":0,"byteOffset":{offset},"byteLength":{},"target":34962}}"#,bin.len()-offset));
+    let range=if v==a{let lo:[f32;3]=std::array::from_fn(|k|r.positions.iter().map(|v|v[k]).fold(f32::INFINITY,f32::min));let hi:[f32;3]=std::array::from_fn(|k|r.positions.iter().map(|v|v[k]).fold(f32::NEG_INFINITY,f32::max));format!(r#","min":{lo:?},"max":{hi:?}"#)}else{String::new()};
+    accessors.push(format!(r#"{{"bufferView":{v},"componentType":5126,"count":{count},"type":"{kind}"{range}}}"#));
+   }
+   while bin.len()%4!=0{bin.push(0);}let offset=bin.len();for x in &r.indices{bin.extend(x.to_le_bytes());}let v=views.len();views.push(format!(r#"{{"buffer":0,"byteOffset":{offset},"byteLength":{},"target":34963}}"#,bin.len()-offset));
+   accessors.push(format!(r#"{{"bufferView":{v},"componentType":5123,"count":{},"type":"SCALAR","min":[0],"max":[{}]}}"#,r.indices.len(),count-1));
+   primitives.push(format!(r#"{{"attributes":{{"POSITION":{a},"NORMAL":{},"TEXCOORD_0":{}}},"indices":{},"material":{k}}}"#,a+1,a+2,a+3));
+  }
+  nodes.push(format!(r#"{{"name":"{name}","mesh":{i}}}"#));meshes.push(format!(r#"{{"name":"{name}","primitives":[{}]}}"#,primitives.join(",")));
+ }
+ let ids=(0..nodes.len()).map(|i|i.to_string()).collect::<Vec<_>>().join(",");
+ let tone=0.85+((streams(root)[1]>>56) as f64/255.)*0.15;
+ let colors=[[0.23,0.29,0.34],[0.055,0.06,0.065],[0.035,0.035,0.035],[0.48,0.49,0.51]];
+ let materials=ROLES.iter().zip(colors).enumerate().map(|(i,(name,c))|{let color=[c[0]*tone,c[1]*tone,c[2]*tone,1.];let metal=if i==0{0.35}else if i==3{0.8}else{0.};let rough=if i==0{0.35}else if i==3{0.4}else{0.85};format!(r#"{{"name":"{name}","pbrMetallicRoughness":{{"baseColorFactor":{color:?},"metallicFactor":{metal},"roughnessFactor":{rough}}}}}"#)}).collect::<Vec<_>>();
+ let mut json=format!(r#"{{"asset":{{"version":"2.0","generator":"OCP sedan-v1"}},"scene":0,"scenes":[{{"nodes":[{ids}]}}],"nodes":[{}],"meshes":[{}],"materials":[{}],"buffers":[{{"byteLength":{}}}],"bufferViews":[{}],"accessors":[{}],"extras":{{"type_id":"A02.car.01","variant":"nominal-rectangular","root_seed":"{root}"}}}}"#,nodes.join(","),meshes.join(","),materials.join(","),bin.len(),views.join(","),accessors.join(",")).into_bytes();
+ while json.len()%4!=0{json.push(b' ');}while bin.len()%4!=0{bin.push(0);}let mut out=Vec::new();out.extend(b"glTF");out.extend(2u32.to_le_bytes());out.extend(((28+json.len()+bin.len())as u32).to_le_bytes());out.extend((json.len()as u32).to_le_bytes());out.extend(b"JSON");out.extend(json);out.extend((bin.len()as u32).to_le_bytes());out.extend(b"BIN\0");out.extend(bin);Ok((out,nv,np))
+}
+#[cfg(test)]
+mod wheel_tests{
+ use super::*;
+ #[test]fn wheels_closed(){let w=wheels(DIMENSIONS).unwrap();assert_eq!(w.len(),4);for x in w{assert_eq!((x.tire.vertices.len(),x.tire.triangles.len(),x.rim.vertices.len(),x.rim.triangles.len()),(288,576,98,192));}}
+ #[test]fn full_export(){let b=body(DIMENSIONS,STATIONS).unwrap();let w=wheels(DIMENSIONS).unwrap();let a=export(&b,&w,42).unwrap();assert_eq!(&a.0[..4],b"glTF");assert_eq!((a.1,a.2),(13788,10));assert_eq!(a,export(&b,&w,42).unwrap());assert_ne!(a,export(&b,&w,43).unwrap());}
+}
