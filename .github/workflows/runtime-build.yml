@@ -2,9 +2,9 @@ name: Native runtime compile and smoke
 on:
   push:
     branches: [main]
-    paths: ['experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
+    paths: ['experiments/runtime-smoke/src/**','experiments/lunita-probe/**','experiments/lua-contract/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
   pull_request:
-    paths: ['experiments/runtime-smoke/**','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
+    paths: ['experiments/runtime-smoke/**','experiments/lunita-probe/**','experiments/lua-contract/**','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -91,6 +91,9 @@ jobs:
             node ../../tools/verify-inspection-captures.mjs "$OCP_CAPTURE_DIR" 42
             grep -F "OCP_T09_FRAME_INTERVAL_COMPLETE cases=3 samples_per_case=60" "$RUNNER_TEMP/native-smoke.log"
             for phase in 0 1 2; do grep -F "OCP_T09_DATA_RELOAD phase=$phase" "$RUNNER_TEMP/native-smoke.log"; done
+            grep -F "OCP_LUA_PARITY_VERIFIED flags=511" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_LUA_ECS_VERIFIED steps=9 commits=2 rollbacks=6 unchanged=1 final=44" "$RUNNER_TEMP/native-smoke.log"
+            for phase in {0..8}; do grep -F "OCP_LUA_TRANSACTION phase=$phase " "$RUNNER_TEMP/native-smoke.log"; done
             grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
           ' 
       - uses: actions/upload-artifact@v4
