@@ -188,17 +188,17 @@ fn triangle_render(mesh:&Mesh,faces:&[[usize;3]],wheel:Option<(V,bool)>)->Result
   let p=t.map(|i|mesh.vertices[i]);let n=cross(sub(p[1],p[0]),sub(p[2],p[0]));let l=norm(n);if l<=1e-10{return Err("degenerate render face");}let unit=mul(n,1./l);
   let uv:[[f64;2];3]=if let Some((center,rim))=wheel{
    if rim&&unit[0].abs()>0.99999{p.map(|v|[v[1]-center[1],v[2]-center[2]])}
-   else{let mut u=p.map(|v|((v[2]-center[2]).atan2(v[1]-center[1])/std::f64::consts::TAU).rem_euclid(1.));
+   else{
+    let mut u=t.map(|i|(i%48) as f64/48.);
     if u.iter().copied().fold(f64::NEG_INFINITY,f64::max)-u.iter().copied().fold(f64::INFINITY,f64::min)>0.5{for x in &mut u{if *x<0.5{*x+=1.;}}}
-    std::array::from_fn(|i|{let v=p[i];let rad=(v[1]-center[1]).hypot(v[2]-center[2]);[u[i],if rim{v[0]-center[0]}else{let a=v[0]-center[0];let half=DIMENSIONS[9]/2.;let bore=DIMENSIONS[11];let shoulder=DIMENSIONS[12];let tread=DIMENSIONS[13];let r=DIMENSIONS[8];
-     // Piecewise meridian arc length; bore strip uses its axial phase.
-     if rad<=bore+E {if (a.abs()-half).abs()<E {if a<0.{0.}else{2.*(shoulder-bore)+2.*(half-tread).hypot(r-shoulder)+2.*tread}}else{a+half}}
-     else if a<0.&&rad<=shoulder+E{rad-bore}
-     else if a<0.&&a< -tread+E{shoulder-bore+(a+half).hypot(rad-shoulder)}
-     else if rad>=r-E{shoulder-bore+(half-tread).hypot(r-shoulder)+a+tread}
-     else if a>0.&&a<half-E{shoulder-bore+(half-tread).hypot(r-shoulder)+2.*tread+(a-tread).hypot(rad-r)}
-     else{shoulder-bore+2.*(half-tread).hypot(r-shoulder)+2.*tread+shoulder-rad}
-    }]})
+    if rim{std::array::from_fn(|i|[u[i],p[i][0]-center[0]])}
+    else{
+     let half=DIMENSIONS[9]/2.;let bore=DIMENSIONS[11];let shoulder=DIMENSIONS[12];let tread=DIMENSIONS[13];let rad=DIMENSIONS[8];
+     let side=shoulder-bore;let slope=(half-tread).hypot(rad-shoulder);
+     let meridian=[0.,side,side+slope,side+slope+2.*tread,side+2.*slope+2.*tread,2.*side+2.*slope+2.*tread];
+     let seam=t.iter().any(|i|i/48==5)&&t.iter().any(|i|i/48==0);
+     std::array::from_fn(|i|{let ring=t[i]/48;[u[i],if seam&&ring==0{meridian[5]+2.*half}else{meridian[ring]}]})
+    }
    }
   }else{
    let a=(0..3).max_by(|a,b|unit[*a].abs().total_cmp(&unit[*b].abs())).unwrap();p.map(|v|match a{0=>[v[2],v[1]],1=>[v[0],v[2]],_=>[v[0],v[1]]})
