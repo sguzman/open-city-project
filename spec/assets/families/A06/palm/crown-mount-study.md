@@ -77,3 +77,26 @@ Fixture 917a82e extends the same nominal triangle geometry with component AABB r
 | Blade/foreign tube triangle AABB candidates | 0 | 0 |
 
 Executed in agent JS runtime against both unchanged parameter files. The fuller crown has no detected cross-frond triangle surface contact; the baseline has blade/blade contact requiring visual review. All distinct blade/foreign tube surface pairs are rejected by AABBs; this is not a separate containment test for a blade completely inside a closed tube, nor a same-frond self-intersection test. Previous petiole capsule separation and stem separation remain valid. The nominal fuller candidate is technically preferred for reduced decorative contacts and increased coverage, subject to owner approval; retain the baseline and never automatically repair intersections or promote G1. Actual export, continuous curved surface variants, production self-intersection/containment checks and visual QA remain open. Nix CI reproduction pending. Run `nix develop -c node tests/palm-crown-mount-feasibility.mjs spec/assets/families/A06/palm/parameters.json --contacts` (substitute fuller variant path for comparison).
+
+## Local surface and containment review
+
+Fixture 20079ff checks the shared blade's planar XZ triangulation independently of crown frame: all 100128 unordered triangle pairs (3827 share a logical vertex/edge) are tested for non-shared vertex containment or proper projected edge crossing; no unexpected contact detected. Nonzero projected area and disjoint projected interiors support a single-valued piecewise-linear height graph, not a continuous curved leaf surface claim.
+
+The audit identified an orientation defect in the old analytical tube face list: side faces and root cap were reversed relative to outward orientation. Correct the side cycles to [a,d,c],[a,b,d], reverse root-cap fan, retain tip fan. Vertex positions and counts unchanged. Crown-comparison SVG regenerated in agent JS runtime and matched stored bytes. Each tube now has 74 vertices, 216 two-use oppositely oriented edges, 144 triangles and positive signed volume. This is logical incidence, not decoded mesh QA.
+
+| Metric | Baseline | Fuller |
+| --- | ---: | ---: |
+| Closed oriented petioles | 24 | 32 |
+| Minimum signed tube volume (m³) | 0.000654786 | 0.001259204 |
+| Station-plane checks | 13824 | 18432 |
+| Minimum nonincident station separation (m) | 0.079847 | 0.154810 |
+| Nonincident tube triangle pairs | 226944 | 302592 |
+| Narrow-phase tube tests | 9881 | 18071 |
+| Detected nonincident tube contacts | 0 | 0 |
+| Own blade-tip separating plane checks | 24 | 32 |
+| Minimum positive blade forward distance (m) | 0.0550505 | 0.0550505 |
+| Foreign blade/tube component pairs covered | 552 | 992 |
+
+All nonmatching station rings lie on the appropriate side of every station plane. This separates nonadjacent interval hulls and constrains adjacent intervals to their shared ring plane. All non-root blade vertices are strictly ahead of the tip station plane; tube stations lie behind it, with intended blade-root contact at the tip center only. Foreign blade containment is excluded for the intended closed tube solids by the prior disjoint capsule envelopes (blade root outside each foreign tube), connected blade and zero cross-frond blade/tube surface contacts. This is a nominal analytical argument for the specified polygonal geometry, not a general solid-containment algorithm or a proof covering all incident tube-triangle degeneracies. The actual exported mesh must check incident contacts beyond their shared simplex, winding, vertex links and containment in G2. Do not claim an arbitrary continuous sweep is embedded.
+
+Both fixed variants evaluated in agent JavaScript runtime; no standalone Nix verification. Owner provisionally selected fuller crown for initial inspection; preserve baseline and color flexibility. No G1 promotion.
