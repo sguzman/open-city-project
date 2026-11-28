@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 13,
+  "revision": 14,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -66,7 +66,7 @@
         "spec/assets/families/A06/palm/technical-review.md",
         "spec/assets/families/A06/palm/crown-mount-study.md"
       ],
-      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
+      "note": "Static conservative crown AABB, four-ring stem-only proxy, fixed geometry and independent seed domains specified; actual proxy/export/import untested."
     },
     "generator": {
       "status": "draft",
@@ -86,7 +86,7 @@
         "spec/assets/families/A06/palm/technical-review.md",
         "spec/assets/families/A06/palm/crown-mount-study.md"
       ],
-      "note": "Nominal root/tip frame seating and handedness, full tip-cap emergence, sampled tube/leaf bound and comparative occupancy checked in agent JS runtime; continuous intersection policy, actual import and creative approval pending."
+      "note": "Nominal frame, cap, projected occupancy and conservative petiole separation checks passed; blade and post-root tube separated from stem. Cross-frond blade/foreign-tube and blade/blade contacts, CI and G1 pending."
     }
   },
   "blockers": [
