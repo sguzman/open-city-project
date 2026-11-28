@@ -30,3 +30,28 @@ echo OCP_BROWSER_NOTICE_INVENTORY_END
 echo "OCP_BROWSER_NOTICE_COUNTS packages=$(wc -l < "$out/inventory.tsv") text_files=$(wc -l < "$out/text-sha256.tsv")"
 if [[ -f "$out/no-root-text.txt" ]]; then cat "$out/no-root-text.txt"; fi
 if [[ -f "$out/missing-explicit-files.tsv" ]]; then cat "$out/missing-explicit-files.tsv"; fi
+
+# Investigate omissions without guessing license texts or upstream revision.
+if [[ -f "$out/no-root-text.txt" ]]; then
+  mkdir -p "$out/exceptions"
+  jq -c '.packages[] | {name,version,manifest_path,repository,license}' "$out/metadata.json" | while IFS= read -r pkg; do
+    name=$(jq -r .name <<<"$pkg")
+    version=$(jq -r .version <<<"$pkg")
+    id="$name-$version"
+    grep -Fxq "$id" "$out/no-root-text.txt" || continue
+    dir=$(dirname "$(jq -r .manifest_path <<<"$pkg")")
+    target="$out/exceptions/$id"
+    mkdir -p "$target/nested"
+    jq 'del(.manifest_path)' <<<"$pkg" > "$target/package.json"
+    if [[ -f "$dir/.cargo_vcs_info.json" ]]; then cp "$dir/.cargo_vcs_info.json" "$target/vcs-info.json"; fi
+    (cd "$dir"; find . -type f \( -iname 'license*' -o -iname 'licence*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'copyright*' -o -iname 'unlicense*' \) -print0 | while IFS= read -r -d '' path; do
+      mkdir -p "$target/nested/$(dirname "$path")"
+      cp -- "$path" "$target/nested/$path"
+    done)
+    echo "OCP_NOTICE_EXCEPTION $id"
+    jq -c . "$target/package.json"
+    if [[ -f "$target/vcs-info.json" ]]; then jq -c . "$target/vcs-info.json"; fi
+    find "$target/nested" -type f | sed "s|$target/nested/||" | sort
+  done
+  (cd "$out"; find exceptions -type f -print0 | sort -z | xargs -0 -r sha256sum > exception-sha256.tsv)
+fi

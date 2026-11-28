@@ -4,4 +4,8 @@ Scope: the exact verified WebGL2 size-profile artifact, source 694f6f57fa9f13671
 
 The original staging artifact passed 46087984975; it is a CI-only assembly, not Pages deployment.
 
-Inventory CI 46088070035 passed: 328 target-filtered graph packages, 596 collected legal text files. Thirteen package directories had no conventional root legal text; missing/nested text and declaration obligations still require review. One UNDECLARED entry is to be identified from the inventory before redistribution. No legal clearance.
+Inventory CI 46088070035 passed: 328 target-filtered graph packages, 596 collected legal text files. Thirteen package directories had no conventional root legal text; missing/nested text and declaration obligations still require review. The sole UNDECLARED entry is the local open-city-runtime-smoke 0.1.0, which explicitly declares ../../LICENSE. All 327 external entries have license declarations. No legal clearance.
+
+## Exception review
+
+Exact 328 rows persisted from job 140802252492 (run 46088070035). The inventory artifact ID 15239692537, size 1452390 bytes, digest sha256:50123d7e9a1de424ce8180390c48b969d91446b704d39c9d1ddeb25d7003ea48. `inventory.tsv` preserves original declarations and `no-root-text.tsv` lists all thirteen exceptions. Legacy slash syntax preserved; AND expressions and Unicode-3.0 obligations require distinct treatment. The new collection step searches nested legal files and records repository and exact packaged VCS provenance for each exception. It does not substitute generic license text, resolve upstream missing copyright notices, or establish binary inclusion. Retry CI pending.
