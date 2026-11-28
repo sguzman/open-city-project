@@ -1,10 +1,10 @@
 name: Sedan manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','tests/sedan-partition-feasibility.mjs','spec/assets/families/A02/car/**','.github/workflows/sedan-manufacturing.yml','flake.nix','flake.lock']
+    paths: ['generators/static-assets/**','tests/sedan-partition-feasibility.mjs','tools/stage-sedan.sh','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','.github/workflows/sedan-manufacturing.yml','flake.nix','flake.lock']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','tests/sedan-partition-feasibility.mjs','spec/assets/families/A02/car/**','.github/workflows/sedan-manufacturing.yml','flake.nix','flake.lock']
+    paths: ['generators/static-assets/**','tests/sedan-partition-feasibility.mjs','tools/stage-sedan.sh','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','.github/workflows/sedan-manufacturing.yml','flake.nix','flake.lock']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +16,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
       - name: Test canonical clipping kernel
-        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path generators/static-assets/Cargo.toml sedan::tests -- --nocapture
+        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path generators/static-assets/Cargo.toml sedan:: -- --nocapture
       - name: Recheck independent analytical baseline
         run: nix develop --no-write-lock-file -c node tests/sedan-partition-feasibility.mjs spec/assets/families/A02/car/parameters.json
+      - name: Stage and compare full sedan
+        run: |
+          nix develop --no-write-lock-file -c bash tools/stage-sedan.sh "$RUNNER_TEMP/sedan-a" 42
+          nix develop --no-write-lock-file -c bash tools/stage-sedan.sh "$RUNNER_TEMP/sedan-b" 42
+          cmp "$RUNNER_TEMP/sedan-a/sedan.glb" "$RUNNER_TEMP/sedan-b/sedan.glb"
+          cmp "$RUNNER_TEMP/sedan-a/manifest.json" "$RUNNER_TEMP/sedan-b/manifest.json"
+          jq 'del(.body.boundary_keys)' "$RUNNER_TEMP/sedan-a/manifest.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sedan-staging-candidate
+          path: ${{ runner.temp }}/sedan-a
+          if-no-files-found: error
