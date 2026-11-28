@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 9,
+  "revision": 10,
   "stage": "spec-draft",
   "selected_types": [
     "A09.furniture.02"
@@ -61,9 +61,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
-        "spec/assets/families/A09/furniture/generator-contract.md"
+        "spec/assets/families/A09/furniture/generator-contract.md",
+        "spec/assets/static-lab-contract.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry and runtime verification pending."
+      "note": "Ten-box proxy, continuous seat/back surfaces and four grounded feet specified for both variants; anchors and underside clearance checked analytically; actual physics/import pending."
     },
     "generator": {
       "status": "draft",
@@ -79,9 +80,10 @@
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
         "spec/assets/families/A09/furniture/generator-contract.md",
-        "spec/assets/families/A09/furniture/technical-review.md"
+        "spec/assets/families/A09/furniture/technical-review.md",
+        "spec/assets/static-lab-contract.md"
       ],
-      "note": "Proposed exact un-beveled component topology and local interface tolerances; actual artifacts and measurements pending."
+      "note": "Nominal JS interface fixture passed; Nix CI reproduction and actual G2/G3 tests remain unverified. No G1 approval."
     }
   },
   "blockers": [
