@@ -1,0 +1,32 @@
+name: Static asset manufacturing
+on:
+  pull_request:
+    paths: ['generators/static-assets/**','tools/stage-sidewalk.sh','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+  push:
+    branches: [main]
+    paths: ['generators/static-assets/**','tools/stage-sidewalk.sh','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sidewalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Compile and test strip generator
+        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path generators/static-assets/Cargo.toml
+      - name: Export staging candidates
+        run: |
+          nix develop --no-write-lock-file -c bash tools/stage-sidewalk.sh "$RUNNER_TEMP/sidewalk-a" 42
+          nix develop --no-write-lock-file -c bash tools/stage-sidewalk.sh "$RUNNER_TEMP/sidewalk-b" 42
+          cmp "$RUNNER_TEMP/sidewalk-a/sidewalk.glb" "$RUNNER_TEMP/sidewalk-b/sidewalk.glb"
+          cmp "$RUNNER_TEMP/sidewalk-a/manifest.json" "$RUNNER_TEMP/sidewalk-b/manifest.json"
+          cat "$RUNNER_TEMP/sidewalk-a/manifest.json"
+          cat "$RUNNER_TEMP/sidewalk-a/SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sidewalk-staging-candidate
+          path: ${{ runner.temp }}/sidewalk-a
+          if-no-files-found: error
