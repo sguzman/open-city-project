@@ -1,0 +1,31 @@
+name: Bench manufacturing
+on:
+  pull_request:
+    paths: ['generators/static-assets/**','tools/stage-bench.sh','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
+  push:
+    branches: [main]
+    paths: ['generators/static-assets/**','tools/stage-bench.sh','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Compile and test
+        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path generators/static-assets/Cargo.toml
+      - name: Stage and compare
+        run: |
+          nix develop --no-write-lock-file -c bash tools/stage-bench.sh "$RUNNER_TEMP/bench-a" 42
+          nix develop --no-write-lock-file -c bash tools/stage-bench.sh "$RUNNER_TEMP/bench-b" 42
+          cmp "$RUNNER_TEMP/bench-a/bench.glb" "$RUNNER_TEMP/bench-b/bench.glb"
+          cmp "$RUNNER_TEMP/bench-a/manifest.json" "$RUNNER_TEMP/bench-b/manifest.json"
+          cat "$RUNNER_TEMP/bench-a/manifest.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-staging-candidate
+          path: ${{ runner.temp }}/bench-a
+          if-no-files-found: error
