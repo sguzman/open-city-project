@@ -22,14 +22,14 @@ function study(p,draw=false){
  const margin=capMargin(root,f);assert(margin>=-eps,"root cap not seated");
  assert(capMargin(add(root,mul(f.R,2*rr)),f)<0,"detached cap negative failed");
  assert(!valid({...f,X:mul(f.X,-1)}),"left-handed frame negative failed");
- let tip; const tube=[];
- for(let j=0;j<9;j++){const t=j/8,A=bend*t, local=bend===0?[0,0,p.petiole_length*t]:[0,p.petiole_length*(1-Math.cos(A))/bend,p.petiole_length*Math.sin(A)/bend];tip=map(root,f,local);samples.push(tip);const section=frame(a,b+A),radius=rr+(p.petiole_tip_radius-rr)*t;tube.push(Array.from({length:8},(_,k)=>map(tip,section,[radius*Math.cos(k*Math.PI/4),radius*Math.sin(k*Math.PI/4),0])));}
+ let tip; const tube=[], centers=[];
+ for(let j=0;j<9;j++){const t=j/8,A=bend*t, local=bend===0?[0,0,p.petiole_length*t]:[0,p.petiole_length*(1-Math.cos(A))/bend,p.petiole_length*Math.sin(A)/bend];tip=map(root,f,local);samples.push(tip);centers.push(tip);const section=frame(a,b+A),radius=rr+(p.petiole_tip_radius-rr)*t;tube.push(Array.from({length:8},(_,k)=>map(tip,section,[radius*Math.cos(k*Math.PI/4),radius*Math.sin(k*Math.PI/4),0])));}
  const end=frame(a,b+bend);assert(valid(end),"invalid tip frame");
  assert(Math.max(...normals.map(n=>dot(n,tip)))>ap,"petiole tip did not emerge");
  const world=blade.map(v=>map(tip,end,v));assert(norm(sub(world[0],tip))<eps,"blade detached");samples.push(...world);
  const tipMargin=Math.max(...normals.map(n=>dot(n,tip)-ap-p.petiole_tip_radius*Math.hypot(dot(n,end.X),dot(n,end.Y))));
  assert(tipMargin>eps,"tip cap not fully outside stem side");
- geometry.push({tube,blade:world,root,tip,tipMargin});
+ geometry.push({tube,centers,blade:world,root,tip,tipMargin,R:f.R});
  mounts.push({id:"frond-"+i,reference_height:H-D*u,anchor,root,pitch_deg:25-40*u,azimuth_deg:a/deg,cap_margin_m:margin,tip});
  }
  let minSpacing=Infinity;
@@ -53,9 +53,46 @@ function study(p,draw=false){
  const tubePoints=geometry.flatMap(g=>g.tube.flat()), meshSamples=samples.concat(tubePoints);
  const tubeRadius=Math.max(...tubePoints.map(v=>Math.hypot(v[0],v[2])));
  assert(tubeRadius<=reachBound+eps,"tube sample outside crown bound");
+
+ // Each polygonal tube interval is contained in the convex hull of its rings,
+ // hence within the capsule of its center segment and maximum endpoint radius.
+ function segDist(a,b,c,d){
+ const u=sub(b,a),v=sub(d,c),w=sub(a,c),A=dot(u,u),B=dot(u,v),C=dot(v,v),D=dot(u,w),E=dot(v,w),det=A*C-B*B,clamp=t=>Math.min(1,Math.max(0,t));
+ const candidates=[[0,clamp(E/C)],[1,clamp((E+B)/C)],[clamp(-D/A),0],[clamp((B-D)/A),1]];
+ if(det>1e-18){const s=(B*E-C*D)/det,t=(A*E-B*D)/det;if(s>=0&&s<=1&&t>=0&&t<=1)candidates.push([s,t]);}
+ return Math.min(...candidates.map(([s,t])=>norm(sub(add(a,mul(u,s)),add(c,mul(v,t))))));
+ }
+ assert(Math.abs(segDist([0,0,0],[1,0,0],[.5,-1,0],[.5,1,0]))<eps,"crossing segment check");
+ assert(Math.abs(segDist([0,0,0],[1,0,0],[0,2,0],[1,2,0])-2)<eps,"parallel segment check");
+ const radiusAt=j=>rr+(p.petiole_tip_radius-rr)*j/8;
+ let minTubeGap=Infinity, capsulePairs=0, unresolvedTubePairs=0, minBladeStemGap=Infinity, minPostRootGap=Infinity;
+ const tubePairIds=[];
+ for(let i=0;i<geometry.length;i++){
+ const g=geometry[i];
+ // Trunk radius below the crown band is slightly larger; use the maximum
+ // radius on the height range of a component, and radial half-space along R.
+ const stemRadiusAt=y=>y<=p.flare_height?p.base_radius+(p.upper_radius+(p.base_radius-p.upper_radius)*.2-p.base_radius)*Math.max(0,y)/p.flare_height:y<H-D?p.upper_radius+(p.base_radius-p.upper_radius)*.2*(H-D-y)/(H-D-p.flare_height):p.upper_radius;
+ const gap=points=>Math.min(...points.map(x=>dot(x,g.R)))-stemRadiusAt(Math.min(...points.map(x=>x[1])));
+ minBladeStemGap=Math.min(minBladeStemGap,gap(g.blade));
+ // Permit seating in first interval only if all later ring hulls have
+ // strictly positive separation in the same outward half-space.
+ minPostRootGap=Math.min(minPostRootGap,gap(g.tube.slice(1).flat()));
+ for(let j=i+1;j<geometry.length;j++){
+ const h=geometry[j];let unresolved=false;
+ for(let k=0;k<8;k++)for(let l=0;l<8;l++){
+ const d=segDist(g.centers[k],g.centers[k+1],h.centers[l],h.centers[l+1])-radiusAt(k)-radiusAt(l);
+ minTubeGap=Math.min(minTubeGap,d);capsulePairs++;if(d<=eps){unresolvedTubePairs++;unresolved=true;}
+ }
+ if(unresolved)tubePairIds.push([i,j]);
+ }}
+ const runtimeRadius=reachBound, runtimeY=[H-D-(p.petiole_length+Math.hypot(p.blade_radial_length,p.droop+p.pleat_amplitude)),H+p.petiole_length+Math.hypot(p.blade_radial_length,p.droop+p.pleat_amplitude)];
+ assert(meshSamples.every(v=>v[1]>=runtimeY[0]-eps&&v[1]<=runtimeY[1]+eps),"static vertical bound");
+ assert(minBladeStemGap>eps,"blade stem separation failed");
+ const contacts={capsule_pairs:capsulePairs,min_tube_capsule_gap_m:minTubeGap,unresolved_capsule_pairs:unresolvedTubePairs,unresolved_frond_pairs:tubePairIds,min_blade_stem_halfspace_gap_m:minBladeStemGap,min_post_root_ring_halfspace_gap_m:minPostRootGap,static_crown_radius_m:runtimeRadius,static_crown_y_m:runtimeY};
+
  if(draw)return {bladeTriangles,tubeTriangles,H,reachBound,fronds:p.frond_count};
 
- return {blade_triangles:bladeTriangles.length,tube_triangles:tubeTriangles.length,min_tip_cap_side_margin_m:Math.min(...geometry.map(g=>g.tipMargin)),max_tube_sample_radius_m:tubeRadius,combined_sample_height_m:[Math.min(...meshSamples.map(v=>v[1])),Math.max(...meshSamples.map(v=>v[1]))],fronds:mounts.length,blade_samples_per_frond:blade.length,world_samples:samples.length,root_frames:mounts.length,tip_frames:mounts.length,min_cap_margin_m:Math.min(...mounts.map(m=>m.cap_margin_m)),min_root_center_spacing_m:minSpacing,max_sample_radial_m:maxR,sample_height_m:[minY,maxY],conservative_radial_bound_m:reachBound,negative_checks:["detached root cap","left-handed frame"],mounts};
+ return {contacts,blade_triangles:bladeTriangles.length,tube_triangles:tubeTriangles.length,min_tip_cap_side_margin_m:Math.min(...geometry.map(g=>g.tipMargin)),max_tube_sample_radius_m:tubeRadius,combined_sample_height_m:[Math.min(...meshSamples.map(v=>v[1])),Math.max(...meshSamples.map(v=>v[1]))],fronds:mounts.length,blade_samples_per_frond:blade.length,world_samples:samples.length,root_frames:mounts.length,tip_frames:mounts.length,min_cap_margin_m:Math.min(...mounts.map(m=>m.cap_margin_m)),min_root_center_spacing_m:minSpacing,max_sample_radial_m:maxR,sample_height_m:[minY,maxY],conservative_radial_bound_m:reachBound,negative_checks:["detached root cap","left-handed frame"],mounts};
 }
 
 // Orthographic occupancy: fixed 20 mm pixel-centre sampling, not exact union area.
