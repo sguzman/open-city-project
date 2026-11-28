@@ -168,3 +168,5 @@ mod tests {
 pub mod bench;
 
 pub mod storefront;
+
+pub mod sedan;

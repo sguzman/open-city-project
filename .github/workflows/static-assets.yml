@@ -1,10 +1,10 @@
 name: Static asset manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,4 +40,29 @@ jobs:
         with:
           name: sidewalk-staging-candidate
           path: ${{ runner.temp }}/sidewalk-a
+          if-no-files-found: error
+      - name: Stage and compare full sedan
+        run: |
+          nix develop --no-write-lock-file -c bash tools/stage-sedan.sh "$RUNNER_TEMP/sedan-a" 42
+          nix develop --no-write-lock-file -c bash tools/stage-sedan.sh "$RUNNER_TEMP/sedan-b" 42
+          cmp "$RUNNER_TEMP/sedan-a/sedan.glb" "$RUNNER_TEMP/sedan-b/sedan.glb"
+          cmp "$RUNNER_TEMP/sedan-a/manifest.json" "$RUNNER_TEMP/sedan-b/manifest.json"
+          nix develop --no-write-lock-file -c bash tools/stage-sedan.sh "$RUNNER_TEMP/sedan-c" 43
+          nix develop --no-write-lock-file -c node tools/validate-sedan-glb.mjs "$RUNNER_TEMP/sedan-a" "$RUNNER_TEMP/sedan-b" "$RUNNER_TEMP/sedan-c" | tee "$RUNNER_TEMP/sedan-a/validation.json"
+          (cd "$RUNNER_TEMP/sedan-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
+          jq 'del(.body.boundary_keys)' "$RUNNER_TEMP/sedan-a/manifest.json"
+          cat "$RUNNER_TEMP/sedan-a/SHA256SUMS"
+      - name: Verify permanent sedan archive
+        run: |
+          archive=assets/generated/A02.car.01/sedan-v1
+          mkdir "$RUNNER_TEMP/sedan-archive"
+          cat "$archive"/sedan.glb.gz.b64.part-* | base64 -d > "$RUNNER_TEMP/sedan-archive/sedan.glb.gz"
+          gzip -dc "$RUNNER_TEMP/sedan-archive/sedan.glb.gz" > "$RUNNER_TEMP/sedan-archive/sedan.glb"
+          cp "$archive/manifest.json" "$archive/validation.json" "$archive/SHA256SUMS" "$RUNNER_TEMP/sedan-archive/"
+          (cd "$RUNNER_TEMP/sedan-archive" && sha256sum -c SHA256SUMS)
+          cmp "$RUNNER_TEMP/sedan-archive/sedan.glb" "$RUNNER_TEMP/sedan-a/sedan.glb"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sedan-staging-candidate
+          path: ${{ runner.temp }}/sedan-a
           if-no-files-found: error

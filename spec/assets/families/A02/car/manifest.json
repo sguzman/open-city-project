@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 15,
-  "stage": "spec-ready",
+  "revision": 16,
+  "stage": "prototype",
   "selected_types": [
     "A02.car.01"
   ],
@@ -97,9 +97,10 @@
         "spec/assets/families/A02/car/wheelhouse-clipping.md",
         "spec/assets/families/A02/car/g1-review.md",
         "tests/sedan-partition-feasibility.mjs",
-        "spec/assets/g1-acceptance.md"
+        "spec/assets/g1-acceptance.md",
+        "spec/assets/families/A02/car/g2-review.md"
       ],
-      "note": "Bounded specification CI passed run 46094628367 on x86_64-linux; G2/G3 artifact and runtime checks not yet performed."
+      "note": "Bounded G1/G2 artifact checks passed; compressed archive verified, G3 pending."
     }
   },
   "blockers": [
@@ -126,8 +127,9 @@
     "status": "passed",
     "evidence": [
       "spec/assets/families/A02/car/g1-review.md",
-      "spec/assets/g1-acceptance.md"
+      "spec/assets/g1-acceptance.md",
+      "spec/assets/families/A02/car/g2-review.md"
     ],
-    "note": "G1 nominal specification review passed for selected type only; G2/G3 pending. Promotion metadata subject to branch CI."
+    "note": "Bounded nominal rectangular sedan static prototype G2 passed; G3 pending."
   }
 }
