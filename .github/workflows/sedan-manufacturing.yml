@@ -1,0 +1,21 @@
+name: Sedan manufacturing
+on:
+  pull_request:
+    paths: ['generators/static-assets/**','tests/sedan-partition-feasibility.mjs','spec/assets/families/A02/car/**','.github/workflows/sedan-manufacturing.yml','flake.nix','flake.lock']
+  push:
+    branches: [main]
+    paths: ['generators/static-assets/**','tests/sedan-partition-feasibility.mjs','spec/assets/families/A02/car/**','.github/workflows/sedan-manufacturing.yml','flake.nix','flake.lock']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sedan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Test canonical clipping kernel
+        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path generators/static-assets/Cargo.toml sedan::tests -- --nocapture
+      - name: Recheck independent analytical baseline
+        run: nix develop --no-write-lock-file -c node tests/sedan-partition-feasibility.mjs spec/assets/families/A02/car/parameters.json
