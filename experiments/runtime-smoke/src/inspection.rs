@@ -2,12 +2,12 @@
 use bevy::{camera::ScalingMode,prelude::*};
 use crate::lab::{LabState,InspectionAsset};
 #[cfg(not(target_arch="wasm32"))]
-use bevy::render::view::screenshot::{Screenshot,save_to_disk};
+use bevy::render::view::screenshot::{Screenshot,ScreenshotCaptured};
 
 #[derive(Component)]pub struct InspectionCamera;
 #[derive(Component)]pub struct InspectionLabel;
 #[derive(Component)]pub struct SmokeDisplay;
-#[derive(Component)]pub(crate) struct InspectionDisplay(usize);
+#[derive(Component)]pub(crate) struct InspectionDisplay(usize,bool);
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]enum View{Front,Rear,Right,Left,Top,Orbit}
 const VIEWS:[View;6]=[View::Front,View::Rear,View::Right,View::Left,View::Top,View::Orbit];
 impl View{
@@ -25,6 +25,7 @@ struct CaptureState{
  index:usize,
  #[cfg(not(target_arch="wasm32"))] settle:usize,
  #[cfg(not(target_arch="wasm32"))] pending:bool,
+ #[cfg(not(target_arch="wasm32"))] retries:usize,
 }
 impl CaptureState{
  fn new()->Self{
@@ -32,7 +33,7 @@ impl CaptureState{
  let directory=std::env::var_os("OCP_CAPTURE_DIR").map(|p|{
  let p=std::path::PathBuf::from(p);assert!(p.is_dir()&&std::fs::read_dir(&p).expect("capture directory").next().is_none(),"OCP_CAPTURE_FAILED require existing empty directory");p
  });
- Self{#[cfg(not(target_arch="wasm32"))]directory,index:0,#[cfg(not(target_arch="wasm32"))]settle:0,#[cfg(not(target_arch="wasm32"))]pending:false}
+ Self{#[cfg(not(target_arch="wasm32"))]directory,index:0,#[cfg(not(target_arch="wasm32"))]settle:0,#[cfg(not(target_arch="wasm32"))]pending:false,#[cfg(not(target_arch="wasm32"))]retries:0}
  }
  fn enabled(&self)->bool{
  #[cfg(not(target_arch="wasm32"))]{self.directory.is_some()}
@@ -41,8 +42,17 @@ impl CaptureState{
  fn complete(&self)->bool{!self.enabled()||self.index==30}
 }
 
-fn reference(a:&InspectionAsset)->Vec3{Vec3::new(a.min.x-0.85,0.5,(a.min.z+a.max.z)*0.5)}
-fn envelope(a:&InspectionAsset)->(Vec3,Vec3){let c=reference(a);(a.min.min(c-Vec3::splat(0.5)),a.max.max(c+Vec3::splat(0.5)))}
+fn reference(a:&InspectionAsset,view:View,yaw:f32)->Vec3{
+ let(dir,up)=view.basis(yaw);let right=up.cross(dir).normalize();
+ let half=(a.max-a.min)*0.5;let support=right.abs().dot(half)+0.5*right.abs().element_sum()+0.35;
+ let center=(a.min+a.max)*0.5;
+ Vec3::new(center.x,0.5,center.z)+right*support
+}
+fn envelope(a:&InspectionAsset,view:View,yaw:f32)->(Vec3,Vec3){
+ let c=reference(a,view,yaw);
+ let lo=a.min-Vec3::new(0.3,0.1,0.3);let hi=a.max+Vec3::new(0.3,0.,0.3);
+ (lo.min(c-Vec3::splat(0.5)),hi.max(c+Vec3::splat(0.5)))
+}
 fn corners(lo:Vec3,hi:Vec3)->[Vec3;8]{std::array::from_fn(|i|Vec3::new(if i&1==0{lo.x}else{hi.x},if i&2==0{lo.y}else{hi.y},if i&4==0{lo.z}else{hi.z}))}
 fn fit(lo:Vec3,hi:Vec3,view:View,yaw:f32,aspect:f32)->Option<(Transform,f32)>{
  if !lo.is_finite()||!hi.is_finite()||!lo.cmple(hi).all()||!aspect.is_finite()||aspect<=0.||!yaw.is_finite(){return None;}
@@ -61,8 +71,9 @@ fn verify_fit(t:&Transform,height:f32,lo:Vec3,hi:Vec3,aspect:f32)->bool{
  corners(lo,hi).iter().all(|p|{let v=inv*(*p-t.translation);v.is_finite()&&v.x.abs()<=height*aspect/2.4+1e-4&&v.y.abs()<=height/2.4+1e-4&&v.z< -0.01&&v.z> -999.})
 }
 pub fn setup(mut commands:Commands){
- commands.insert_resource(GlobalAmbientLight{color:Color::WHITE,brightness:200.,..default()});
+ commands.insert_resource(GlobalAmbientLight{color:Color::WHITE,brightness:400.,..default()});
  commands.spawn((DirectionalLight{illuminance:12000.,..default()},Transform::from_xyz(-10.,15.,-10.).looking_at(Vec3::ZERO,Vec3::Y)));
+ commands.spawn((DirectionalLight{illuminance:8500.,..default()},Transform::from_xyz(10.,10.,10.).looking_at(Vec3::ZERO,Vec3::Y)));
  commands.spawn((InspectionLabel,Text::new("Asset laboratory — verifying archived imports…"),TextColor(Color::WHITE),Node{position_type:PositionType::Absolute,left:px(12),top:px(12),padding:UiRect::all(px(10)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.9))));
 }
 pub fn drive(
@@ -71,7 +82,7 @@ pub fn drive(
  mut camera:Query<(&mut Transform,&mut Projection),With<InspectionCamera>>,
  mut label:Query<&mut Text,With<InspectionLabel>>,
  mut meshes:ResMut<Assets<Mesh>>,mut materials:ResMut<Assets<StandardMaterial>>,
- mut displays:Query<(&InspectionDisplay,&mut Visibility),Without<SmokeDisplay>>,
+ mut displays:Query<(&InspectionDisplay,&mut Visibility,&mut Transform),(Without<SmokeDisplay>,Without<InspectionCamera>)>,
  mut smoke:Query<&mut Visibility,With<SmokeDisplay>>,
  mut roots:Query<(&Name,&mut Visibility),(Without<InspectionDisplay>,Without<SmokeDisplay>)>,
 ){
@@ -87,9 +98,9 @@ pub fn drive(
  let floor=materials.add(Color::srgb(0.36,0.39,0.40));let reference_mat=materials.add(Color::srgb(0.72,0.73,0.70));
  let cube=meshes.add(Cuboid::new(1.,1.,1.));
  for(i,a)in lab.inspection.iter().enumerate(){
- let(lo,hi)=envelope(a);let d=hi-lo;let c=(lo+hi)*0.5;
- commands.spawn((InspectionDisplay(i),Name::new(format!("inspection/{}/stand",a.name)),Mesh3d(meshes.add(Cuboid::new(d.x+0.6,0.08,d.z+0.6))),MeshMaterial3d(floor.clone()),Transform::from_xyz(c.x,lo.y-0.06,c.z)));
- commands.spawn((InspectionDisplay(i),Name::new(format!("inspection/{}/1m-cube",a.name)),Mesh3d(cube.clone()),MeshMaterial3d(reference_mat.clone()),Transform::from_translation(reference(a))));
+ let(lo,hi)=(a.min,a.max);let d=hi-lo;let c=(lo+hi)*0.5;
+ commands.spawn((InspectionDisplay(i,false),Name::new(format!("inspection/{}/stand",a.name)),Mesh3d(meshes.add(Cuboid::new(d.x+0.6,0.08,d.z+0.6))),MeshMaterial3d(floor.clone()),Transform::from_xyz(c.x,lo.y-0.06,c.z)));
+ commands.spawn((InspectionDisplay(i,true),Name::new(format!("inspection/{}/1m-cube",a.name)),Mesh3d(cube.clone()),MeshMaterial3d(reference_mat.clone()),Transform::from_translation(reference(a,View::Orbit,0.65))));
  }
  state.ready=true;
  }
@@ -103,7 +114,7 @@ pub fn drive(
  if keys.just_pressed(KeyCode::ArrowRight){state.view=View::Orbit;state.yaw+=std::f32::consts::PI/12.;}
  state.yaw=state.yaw.rem_euclid(std::f32::consts::TAU);
  }
- let a=&lab.inspection[state.asset];let(lo,hi)=envelope(a);
+ let a=&lab.inspection[state.asset];let(lo,hi)=envelope(a,state.view,state.yaw);
  let(t,height)=fit(lo,hi,state.view,state.yaw,aspect).expect("OCP_INSPECTION_FAILED fit");
  assert!(verify_fit(&t,height,lo,hi,aspect),"OCP_INSPECTION_FAILED framing");
  let full_height=height/(1.-band);
@@ -113,7 +124,7 @@ pub fn drive(
  // Confirm projected bounds lie in the reserved image area, not the label band.
  let inv=transform.rotation.inverse();
  for p in corners(lo,hi){let v=inv*(p-transform.translation);assert!(v.x.abs()<=full_height*window.width()/window.height()/2.+1e-4&&v.y>=-full_height/2.-1e-4&&v.y<=full_height*(0.5-band)+1e-4,"OCP_INSPECTION_FAILED label band");}
- for (display,mut visibility) in &mut displays{*visibility=if display.0==state.asset{Visibility::Inherited}else{Visibility::Hidden};}
+ for (display,mut visibility,mut transform) in &mut displays{*visibility=if display.0==state.asset{Visibility::Inherited}else{Visibility::Hidden};if display.0==state.asset&&display.1{transform.translation=reference(a,state.view,state.yaw);}}
  for (name,mut visibility) in &mut roots{
  if let Some(n)=name.as_str().strip_prefix("lab/"){*visibility=if n==a.name{Visibility::Inherited}else{Visibility::Hidden};}
  }
@@ -130,12 +141,24 @@ pub fn drive(
  if state.capture.pending{
  if path.is_file()&&path.metadata().expect("capture metadata").len()>100{
  info!("OCP_CAPTURE_SAVED asset={} view={}",a.name,state.view.name());
- state.capture.pending=false;state.capture.settle=0;state.capture.index+=1;
+ state.capture.pending=false;state.capture.settle=0;state.capture.retries=0;state.capture.index+=1;
  if state.capture.index==30{info!("OCP_CAPTURE_COMPLETE images=30");state.asset=0;state.view=View::Orbit;}
  }
- }else if state.capture.settle<6{state.capture.settle+=1;}else{
+ }else if state.capture.settle<12{state.capture.settle+=1;}else{
  assert!(!path.exists(),"OCP_CAPTURE_FAILED duplicate path");
- commands.spawn(Screenshot::primary_window()).observe(save_to_disk(path));state.capture.pending=true;
+ commands.spawn(Screenshot::primary_window()).observe(move |captured:On<ScreenshotCaptured>,mut s:ResMut<InspectionState>|{
+ let img=captured.image.clone().try_into_dynamic().expect("OCP_CAPTURE_FAILED image format").to_rgb8();
+ let (w,h)=img.dimensions();let mut colors=std::collections::BTreeSet::new();let mut lower=std::collections::BTreeSet::new();
+ for y in 0..h{for x in (0..w).step_by(2){let pixel=img.get_pixel(x,y).0;colors.insert(pixel);if (y as f64)>=h as f64*0.45{lower.insert(pixel);}}}
+ if colors.len()<16||lower.len()<8{
+ s.capture.retries+=1;
+ assert!(s.capture.retries<=3,"OCP_CAPTURE_FAILED persistent blank/trivial frame: {}",path.display());
+ warn!("OCP_CAPTURE_RETRY file={} colors={} lower={} attempt={}",path.display(),colors.len(),lower.len(),s.capture.retries);
+ s.capture.pending=false;s.capture.settle=0;
+ }else{
+ img.save(&path).expect("OCP_CAPTURE_FAILED PNG write");
+ }
+ });state.capture.pending=true;
  }
  }
  if automated{
