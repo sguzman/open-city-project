@@ -39,7 +39,7 @@ impl CaptureState{
  #[cfg(not(target_arch="wasm32"))]{self.directory.is_some()}
  #[cfg(target_arch="wasm32")]{false}
  }
- fn complete(&self)->bool{!self.enabled()||self.index==30}
+ fn complete(&self)->bool{!self.enabled()||self.index==40}
 }
 
 fn reference(a:&InspectionAsset,view:View,yaw:f32)->Vec3{
@@ -107,12 +107,17 @@ pub fn drive(
  // Automatic technical preset sweep on both targets; returns to default
  // after verifying all 30 settings, without requiring interactive input.
  let automated=state.checked<30;
- if automated{state.asset=state.checked/6;state.view=VIEWS[state.checked%6];state.yaw=0.65;}else if !state.capture.complete(){state.asset=state.capture.index/6;state.view=VIEWS[state.capture.index%6];state.yaw=0.65;}else{
+ if automated{state.asset=state.checked/6;state.view=VIEWS[state.checked%6];state.yaw=0.65;}else if !state.capture.complete(){
+ let i=state.capture.index;
+ if i<30{state.asset=i/6;state.view=VIEWS[i%6];state.overlay=0;}else{state.asset=(i-30)/2;state.view=View::Orbit;state.overlay=1+((i-30)%2) as u8;}
+ state.yaw=0.65;
+ }else{
  for(i,k)in [KeyCode::Digit1,KeyCode::Digit2,KeyCode::Digit3,KeyCode::Digit4,KeyCode::Digit5].into_iter().enumerate(){if keys.just_pressed(k){state.asset=i;}}
  for(k,v)in [(KeyCode::KeyF,View::Front),(KeyCode::KeyB,View::Rear),(KeyCode::KeyR,View::Right),(KeyCode::KeyL,View::Left),(KeyCode::KeyT,View::Top),(KeyCode::KeyO,View::Orbit)]{if keys.just_pressed(k){state.view=v;}}
  if keys.just_pressed(KeyCode::ArrowLeft){state.view=View::Orbit;state.yaw-=std::f32::consts::PI/12.;}
  if keys.just_pressed(KeyCode::ArrowRight){state.view=View::Orbit;state.yaw+=std::f32::consts::PI/12.;}
  if keys.just_pressed(KeyCode::KeyI){state.overlay=(state.overlay+1)%3;}
+ for(k,m)in [(KeyCode::Digit6,0),(KeyCode::Digit7,1),(KeyCode::Digit8,2)]{if keys.just_pressed(k){state.overlay=m;}}
  state.yaw=state.yaw.rem_euclid(std::f32::consts::TAU);
  }
  let a=&lab.inspection[state.asset];let(mut lo,mut hi)=envelope(a,state.view,state.yaw);
@@ -132,19 +137,21 @@ pub fn drive(
  }
  for mut visibility in &mut smoke{*visibility=Visibility::Hidden;}
  let size=a.max-a.min;
- **text=format!("ASSET LAB / {} - {}\n{} | seed 42 | {} triangles\n{:.2} x {:.2} x {:.2} m (X/Y/Z) | {}\n1 m cube | I interfaces: {}\n1-5 asset | F/B/R/L/T/O view | arrows rotate",a.id,a.name,a.variant,a.triangles,size.x,size.y,size.z,state.view.name(),["off","overlay (cyan collision, orange clearance)","only (RGB axes, yellow points, pink spin)"][state.overlay as usize]);
+ **text=format!("ASSET LAB / {} - {}\n{} | seed 42 | {} triangles\n{:.2} x {:.2} x {:.2} m (X/Y/Z) | {}\n1 m cube | I or 6/7/8: {}\n1-5 asset | F/B/R/L/T/O view | arrows rotate",a.id,a.name,a.variant,a.triangles,size.x,size.y,size.z,state.view.name(),["off","overlay (cyan collision, orange clearance)","only (RGB axes, yellow points, pink spin)"][state.overlay as usize]);
  if !automated&&state.last_report!=Some((state.asset,state.view)){
  info!("OCP_INSPECTION_SELECTED asset={} view={}",a.name,state.view.name());state.last_report=Some((state.asset,state.view));
  }
  #[cfg(not(target_arch="wasm32"))]
  if !automated&&!state.capture.complete(){
  let directory=state.capture.directory.as_ref().unwrap().clone();
- let path=directory.join(format!("{}-{}.png",a.name,state.view.name().to_ascii_lowercase()));
+ let suffix=if state.overlay==0{state.view.name().to_ascii_lowercase()}else{["","overlay","isolated"][state.overlay as usize].to_string()};
+ let path=directory.join(format!("{}-{}.png",a.name,suffix));
  if state.capture.pending{
  if path.is_file()&&path.metadata().expect("capture metadata").len()>100{
  info!("OCP_CAPTURE_SAVED asset={} view={}",a.name,state.view.name());
  state.capture.pending=false;state.capture.settle=0;state.capture.retries=0;state.capture.index+=1;
- if state.capture.index==30{info!("OCP_CAPTURE_COMPLETE images=30");state.asset=0;state.view=View::Orbit;}
+ if state.capture.index==30{info!("OCP_CAPTURE_NORMAL_COMPLETE images=30");}
+ if state.capture.index==40{info!("OCP_CAPTURE_COMPLETE images=40");state.asset=0;state.view=View::Orbit;state.overlay=0;}
  }
  }else if state.capture.settle<12{state.capture.settle+=1;}else{
  assert!(!path.exists(),"OCP_CAPTURE_FAILED duplicate path");
