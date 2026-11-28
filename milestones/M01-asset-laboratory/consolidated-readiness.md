@@ -51,3 +51,7 @@ No commitment to full interiors, exact map, final city-wide cultural representat
 - Browser redistribution, runtime Lua integration, WebGPU, human placeholder and audio are independent; no public deployment before notices review.
 
 Owner's provisional creative direction is recorded; no M01 acceptance, technical G1 approval, production generation or public demo claimed.
+
+## Technical gate checkpoint
+
+All five named nominal candidates have eight of nine sections reviewed and verified as specifications, with acceptance draft and one open standalone CI blocker each. See [sidewalk and bench](../../spec/assets/A09-static-g1-review.md), [storefront](../../spec/assets/families/A08/commercial/g1-review.md), [sedan](../../spec/assets/families/A02/car/g1-review.md) and [palm](../../spec/assets/families/A06/palm/g1-review.md). Review state on main at 9febf74: 40/45 sections, 0/5 G1 promotions. Actual mesh and runtime checks are G2/G3. This update is prepared on a validation branch to obtain a traceable pull-request CI run; no production approval is implied.
