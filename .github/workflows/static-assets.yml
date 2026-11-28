@@ -1,10 +1,10 @@
 name: Static asset manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -52,16 +52,15 @@ jobs:
           (cd "$RUNNER_TEMP/sedan-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
           jq 'del(.body.boundary_keys)' "$RUNNER_TEMP/sedan-a/manifest.json"
           cat "$RUNNER_TEMP/sedan-a/SHA256SUMS"
-      - name: Emit compressed validated archival payload
+      - name: Verify permanent sedan archive
         run: |
-          cd "$RUNNER_TEMP/sedan-a"
-          gzip -n -9 -c sedan.glb > sedan.glb.gz
-          gzip -t sedan.glb.gz
-          gzip -dc sedan.glb.gz | cmp - sedan.glb
-          sha256sum sedan.glb.gz
-          for f in sedan.glb.gz manifest.json validation.json; do
-            base64 -w 4096 "$f" | awk -v name="$f" '{printf "OCP_ARCHIVE %s %06d %s\n",name,NR,$0}'
-          done
+          archive=assets/generated/A02.car.01/sedan-v1
+          mkdir "$RUNNER_TEMP/sedan-archive"
+          cat "$archive"/sedan.glb.gz.b64.part-* | base64 -d > "$RUNNER_TEMP/sedan-archive/sedan.glb.gz"
+          gzip -dc "$RUNNER_TEMP/sedan-archive/sedan.glb.gz" > "$RUNNER_TEMP/sedan-archive/sedan.glb"
+          cp "$archive/manifest.json" "$archive/validation.json" "$archive/SHA256SUMS" "$RUNNER_TEMP/sedan-archive/"
+          (cd "$RUNNER_TEMP/sedan-archive" && sha256sum -c SHA256SUMS)
+          cmp "$RUNNER_TEMP/sedan-archive/sedan.glb" "$RUNNER_TEMP/sedan-a/sedan.glb"
       - uses: actions/upload-artifact@v4
         with:
           name: sedan-staging-candidate
