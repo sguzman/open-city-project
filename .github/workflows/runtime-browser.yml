@@ -33,6 +33,7 @@ jobs:
           key: runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}${{ env.OCP_BROWSER_PROFILE == 'size' && '-size-v1' || '' }}
           restore-keys: |
             runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+            runtime-wasm-${{ runner.os }}-
       - name: Build and package locked WebGL2 candidate
         run: nix develop .#runtime --no-write-lock-file -c bash experiments/browser-package/package.sh
       - uses: actions/upload-artifact@v4

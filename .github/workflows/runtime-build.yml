@@ -22,6 +22,8 @@ jobs:
             ~/.cargo/git
             experiments/runtime-smoke/target
           key: runtime-native-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+          restore-keys: |
+            runtime-native-${{ runner.os }}-
       - name: Compile locked native fixture
         run: |
           nix develop .#runtime --no-write-lock-file -c bash -euc '
@@ -60,6 +62,7 @@ jobs:
             grep -F OCP_RELOAD_INVALID_RETAINED "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_LAB_ASSET_VERIFIED "$RUNNER_TEMP/native-smoke.log"
             grep -F "OCP_LAB_IMPORT_VERIFIED assets=5 primitives=135 primitive_vertices=72588 triangles=24416" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30" "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
           ' 
       - uses: actions/upload-artifact@v4
