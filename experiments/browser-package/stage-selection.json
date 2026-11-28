@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "staging-only",
+  "package_run": 46086519246,
+  "browser_run": 46087781567,
+  "artifact_id": 15239771647,
+  "artifact_name": "runtime-browser-smoke",
+  "artifact_sha256": "6d897a78ddfa217f1553f98ea814d7da0106e4d3e667b8c9c78298fc2a129d32",
+  "source_revision": "694f6f57fa9f1367181ca9acb6c1efb861ac529a",
+  "profile": "size-webgl2-candidate",
+  "wasm_bytes": 64649082,
+  "archive_bytes": 12933741
+}

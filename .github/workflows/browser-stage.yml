@@ -1,0 +1,25 @@
+name: Stage verified browser package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/browser-stage.yml','experiments/browser-package/stage-selection.json','experiments/browser-package/stage.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify selected artifact and assemble staging site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash experiments/browser-package/stage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-plus-browser-stage
+          path: _site
+          if-no-files-found: error
+          retention-days: 14

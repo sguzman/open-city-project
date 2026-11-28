@@ -19,3 +19,7 @@ T09 size candidate uses Cargo release opt-level=s, debug=0, strip=debuginfo, wit
 ## Size-profile evidence — 2026-11-28 UTC
 
 [Package run 46086519246](https://github.com/sguzman/open-city-project/actions/runs/46086519246), source 694f6f57fa9f1367181ca9acb6c1efb861ac529a, passed. Cargo optimized compile 11m58s; elapsed marker 719 seconds; WASM 64649082 bytes, compressed artifact 12933741 bytes, artifact ID 15239771647, SHA-256 6d897a78ddfa217f1553f98ea814d7da0106e4d3e667b8c9c78298fc2a129d32. [Browser execution 46087781567](https://github.com/sguzman/open-city-project/actions/runs/46087781567) passed checksum, scene creation, 120 fixed ticks, directional GLB, valid reload and invalid retention; package init 961 ms. Earlier debug baseline WASM 138394030 bytes; latest debug ZIP 25174570 bytes, init 3037 ms. Not controlled hardware comparisons. No deployment yet. Preserve size-profile cache; public staging requires exact verified artifact and independent dashboard preservation.
+
+## Staging only
+
+The exact verified package is pinned in `stage-selection.json`. `browser-stage.yml` checks successful run metadata, artifact identity, compressed SHA-256 and inner checksums, then stages the existing dashboard plus `/demo/` as a CI artifact. No Pages permission or deployment; no rebuild. Browser run linkage is the recorded exact successful workflow_run evidence, not a cryptographic attestation. Public redistribution remains gated on dependency notices and explicit release review. Staging CI pending.
