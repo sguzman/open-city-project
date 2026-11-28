@@ -674,15 +674,15 @@
     {
       "id": "D03",
       "title": "Era",
-      "status": "partially-decided",
-      "question": "E1 fictional contemporary is laboratory-only; owner considering 2026 versus 1990s, exact era undecided.",
-      "gate": "Before broader production"
+      "status": "decided",
+      "question": "Approved fictional alternate 2026: contemporary technology, 1990s-inspired gangster/social dynamics. Fictional historical divergence, not literal historical LA.",
+      "gate": "Apply throughout"
     },
     {
       "id": "D04",
       "title": "Art direction",
       "status": "partially-decided",
-      "question": "V1 grounded stylized realism provisional; owner wants greater color expression without sacrificing realism. Final palette and style open.",
+      "question": "Expressive realism approved: richer color with physically believable geometry, material response and lighting. Exact palette, grading and production visual QA remain open.",
       "gate": "Before M01 final visual QA"
     },
     {
