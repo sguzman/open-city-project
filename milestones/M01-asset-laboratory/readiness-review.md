@@ -39,3 +39,7 @@ Sedan technical review: [source recheck, static wheel and loft proposal](../../s
 Palm technical review: [bounded static topology and tolerances](../../spec/assets/families/A06/palm/technical-review.md). No new source recheck in this iteration; candidate counts and shared edge design remain to be checked analytically. Sedan polygon CI 46088910750 passed.
 
 Palm six-source recheck identified a substantive crown calibration gap: 24-frond/0.65 m petiole baseline is reduced relative to UF/IFAS descriptive evidence. Separate 32-frond/1.25 m comparison proposed, not approved. Incidence and geometric sample CI passed; schematic CI 46089382817 success.
+
+## Superseding review
+
+See [consolidated readiness review](consolidated-readiness.md) at source 45cfb65a98a0fdb0ee1868218a2174965d682273 for the current five-family evidence and remaining bounded work. Fuller crown comparison CI 46089574222 passed; all five baseline schematic regeneration checks passed. No automatic promotion.

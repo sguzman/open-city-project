@@ -22,4 +22,4 @@ The milestone registry is authoritative for progress. See [technical plan](../..
 
 ## Representative readiness
 
-[Technical gap review](readiness-review.md) records the five current candidates, verified analytical evidence, remaining G1 blockers and review sequence. No production readiness promotion.
+[Consolidated readiness review](consolidated-readiness.md) records the five current candidates, verified analytical evidence, remaining G1 blockers and finite review sequence. [Initial technical gap review](readiness-review.md) preserves earlier evidence. No production readiness promotion.
