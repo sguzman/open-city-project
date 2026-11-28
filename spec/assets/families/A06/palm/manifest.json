@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 15,
+  "revision": 16,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -92,23 +92,23 @@
   "blockers": [
     {
       "id": "B01",
-      "description": "Quantitative age/size/crown correlations and frond count remain unsupported; refine reference sampling.",
+      "description": "Nominal source-backed comparison only; broader biological correlations and variant ranges remain uncalibrated.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Art direction, era and visual target unresolved; research can proceed but production appearance cannot be approved.",
+      "description": "Era, visual direction, crown variant and provisional pitch require owner review.",
       "status": "open"
     },
     {
       "id": "B03",
-      "description": "Wind, LOD budgets, actual geometry tolerances and generator behavior remain unvalidated; initial parameter schema now defined.",
+      "description": "Nominal crown assembly and contact analysis recorded; same-frond/containment, standalone CI, actual import and wind/LOD follow-up remain.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
     "evidence": [],
-    "note": "No production readiness or aesthetic approval."
+    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
   }
 }
