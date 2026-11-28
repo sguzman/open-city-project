@@ -7,7 +7,13 @@ publish = false
 license-file = "../../LICENSE"
 
 [dependencies]
-bevy = { version = "=0.19.1", default-features = false, features = ["3d", "ui_bevy_render"] }
+bevy = { version = "=0.19.1", default-features = false, features = [
+    # Exact Bevy 0.19.1 3d expansion, except the two optional LUT features.
+    "default_app", "default_platform", "scene", "picking", "ui_bevy_render",
+    "common_api", "bevy_light", "bevy_mikktspace", "ktx2", "morph_animation",
+    "morph", "zstd_rust", "bevy_render", "bevy_core_pipeline", "bevy_gizmos_render",
+    "bevy_anti_alias", "bevy_gltf", "bevy_pbr", "bevy_post_process", "gltf_animation",
+] }
 
 ocp-lunita-probe = { path = "../lunita-probe", version = "=0.1.0" }
 
