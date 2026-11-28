@@ -13,16 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - name: Resolve and compile standalone candidate
+      - name: Compile locked standalone candidate
         shell: bash
         run: |
           set -euo pipefail
           nix develop .#runtime --no-write-lock-file -c bash -euc '
             cd experiments/lunita-probe
-            if ! test -s Cargo.lock; then cargo generate-lockfile; fi
-            echo OCP_LUNITA_LOCK_BEGIN
-            cat Cargo.lock
-            echo OCP_LUNITA_LOCK_END
+            test -s Cargo.lock
+            sha256sum Cargo.lock
             cargo test --locked
             cargo build --locked --target wasm32-unknown-unknown
           ' 2>&1 | tee "$RUNNER_TEMP/lunita-build.log"

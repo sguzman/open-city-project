@@ -81,3 +81,7 @@ At initial check, Lua memory run 46085824705 and T04 retry native 46085754868/WA
 ## Integrated T04 and native memory ceiling passed
 
 Native 46085754868 and browser 46085872260 passed actual GLB, data update x_mm=1500 and invalid state retention markers. T04 functional pass, no pixel QA. Locked native mlua 46085824705 passed independent MemoryError and recovery markers. Lunita 46085913295 running at last check. Corrected A09 sidewalk pivot ambiguity with explicit route-surface datum exception (no numeric fixture change); revision 03, still draft. New spec CI pending. Next check Lunita and persist exact lock; continue T05 and T08/T09, deepen G1 family specs. No production assets or final readiness promotion.
+
+## Pure Rust Lua portability passed
+
+Lunita 0.1.2 [46085913295](https://github.com/sguzman/open-city-project/actions/runs/46085913295) passed native test and actual raw browser WASM with empty imports, flags=15. Captured exact Cargo.lock and changed workflow to enforce it. Basic portability only: local Lua stand-in for emit, actual Rust callback, independent memory cap, recovery and licensing pending. Native mlua remains verified baseline. Spec CI 46085984323 running at first check. Next implement equivalent bounded host callback and independent memory failure on Lunita, check license and exact Lua semantics, then decide candidate based on evidence; T08/T09 and family G1 work still open.
