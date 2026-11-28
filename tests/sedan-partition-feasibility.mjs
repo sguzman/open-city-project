@@ -1,6 +1,6 @@
 // Isolated nominal feasibility test; no production geometry or dependencies.
 import {readFileSync} from "node:fs";
-function study(p,draw=false){
+function study(p,draw=false,mesh=false){
  const e=1e-9, ve=1e-12, must=(ok,msg)=>{if(!ok)throw Error(msg)}, add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,s)=>a.map(x=>x*s), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>Math.sqrt(dot(a,a)), avg=a=>mul(a.reduce(add,[0,0,0]),1/a.length), id=a=>a.map(x=>Math.round(x/e)).join(","), unique=a=>[...new Map(a.map(v=>[id(v),v])).values()], faceKey=f=>f.map(id).sort().join(";"), signed=(a,b,c,d)=>dot(sub(b,a),cross(sub(c,a),sub(d,a)))/6;
  const rings=p.body_stations.map(s=>{const z=-p.wheelbase/2-p.rear_overhang+s.u*p.length,w=s.width_fraction*p.width/2,c=w*s.crown_width_fraction,h=s.shoulder_fraction*p.height,k=s.crown_height_fraction*p.height,l=w*p.sill_width_fraction,y=p.ground_clearance;return [[-l,y,z],[-w,h,z],[-c,k,z],[c,k,z],[w,h,z],[l,y,z]]});
  const tets=[];
@@ -151,6 +151,12 @@ for(const v of views.slice(1))for(const q of v.void)for(const xy of q){
 }
 const sectionReports=views.map(v=>({name:v.name,solid_polygons:v.solid.length,void_polygons:v.void.length,section_solid_area_m2:v.axis===null?null:v.solid.reduce((s,q)=>s+area2(q),0),section_void_area_m2:v.axis===null?null:v.void.reduce((s,q)=>s+area2(q),0)}));
 
+ if (mesh) {
+  const keys=[...canonicalBoundaryVertices].sort(),lookup=new Map(keys.map((k,i)=>[k,i]));
+  const vertices=keys.map(k=>bySupport.get(k).v),triangles=[],roles=[];
+  for(const {f,role} of boundary){const c=vertices.length;vertices.push(avg(f));for(let i=0;i<f.length;i++){triangles.push([c,lookup.get(byCoordinate.get(id(f[i]))),lookup.get(byCoordinate.get(id(f[(i+1)%f.length])))]);roles.push(role==="body"?0:1);}}
+  return {vertices,triangles,roles,keys,boxes};
+ }
  if (draw) return {views,boxes,p};
  return {provenance:provenanceReport,sections:sectionReports,input_tetrahedra:tets.length,input_boundary_triangles:rawBoundary.length,pairwise_sat_checks:pairs,planes,fragments:cells.length,retained:retained.length,removed:removed.length,volume_m3:{input:rawVolume,retained:rv,removed:dv},boundary_polygons:boundary.length,body_polygons:boundary.filter(x=>x.role==="body").length,wheelhouse_polygons:boundary.filter(x=>x.role==="wheelhouse").length,fan_triangles:triangles,singleton_faces_checked:singletonCount,boundary_topology:topo,negative_tests:["missing cap","mismatched subdivision","pinched vertex","unattributed singleton"]};
 }
@@ -177,4 +183,4 @@ function render({views,boxes,p}){
 }
 
 const p=JSON.parse(readFileSync(process.argv[2] ?? "spec/assets/families/A02/car/parameters.json","utf8"));
-if(process.argv.includes('--svg')) process.stdout.write(render(study(p,true))); else console.log(JSON.stringify(study(p),null,2));
+if(process.argv.includes('--mesh')) console.log(JSON.stringify(study(p,false,true))); else if(process.argv.includes('--svg')) process.stdout.write(render(study(p,true))); else console.log(JSON.stringify(study(p),null,2));
