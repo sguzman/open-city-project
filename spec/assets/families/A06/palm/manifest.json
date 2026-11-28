@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 12,
+  "revision": 13,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -33,9 +33,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A06/palm/schematics/anatomy.svg",
-        "spec/assets/families/A06/palm/schematics/dimensioned.svg"
+        "spec/assets/families/A06/palm/schematics/dimensioned.svg",
+        "spec/assets/families/A06/palm/schematics/crown-comparison.svg"
       ],
-      "note": "Baseline report-driven schematic regeneration passed CI 46089382817; fuller crown comparative drawing pending."
+      "note": "Both nominal crown variants now have geometry-derived top and side occupancy projections, equal-scale 20 mm sampling; baseline dimensions unchanged. CI byte comparison pending."
     },
     "parameters": {
       "status": "draft",
@@ -85,7 +86,7 @@
         "spec/assets/families/A06/palm/technical-review.md",
         "spec/assets/families/A06/palm/crown-mount-study.md"
       ],
-      "note": "56 root and 56 tip frames checked, cap support margin and spacing positive, both sampled radial bounds passed; displaced and reflected root negatives passed. G1 pending."
+      "note": "Nominal root/tip frame seating and handedness, full tip-cap emergence, sampled tube/leaf bound and comparative occupancy checked in agent JS runtime; continuous intersection policy, actual import and creative approval pending."
     }
   },
   "blockers": [
