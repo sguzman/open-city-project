@@ -35,9 +35,9 @@ function png(bytes){
  return {width:w,height:h,unique_sampled_rgb:colors.size,lower_region_sampled_rgb:bottomColors.size,samples};
 }
 const [dir,countText]=process.argv.slice(2),count=Number(countText);
-need(dir&&[5,15,30,40].includes(count),"usage: verify-inspection-captures.mjs DIR 5|15|30|40");
-const diagnostic=count===15||count===40;const normal=count===5||count===15?["orbit"]:views;
-const expected=names.flatMap(n=>[...normal,...(diagnostic?["overlay","isolated"]:[])].map(v=>n+"-"+v+".png")).sort();
+need(dir&&[5,15,17,30,40,42].includes(count),"usage: verify-inspection-captures.mjs DIR 5|15|17|30|40|42");
+const diagnostic=[15,17,40,42].includes(count);const human=[17,42].includes(count);const normal=[5,15,17].includes(count)?["orbit"]:views;
+const expected=names.flatMap(n=>[...normal,...(diagnostic?["overlay","isolated"]:[])].map(v=>n+"-"+v+".png")).concat(human?["human-front.png","human-orbit.png"]:[]).sort();
 const got=readdirSync(dir).filter(n=>n.endsWith(".png")).sort();need(JSON.stringify(got)===JSON.stringify(expected),"capture inventory mismatch");
 const samples=new Map();
 const files=expected.map(file=>{const b=readFileSync(join(dir,file));const {samples:s,...stats}=png(b);samples.set(file,s);return {file,sha256:sha(b),bytes:b.length,...stats};});
