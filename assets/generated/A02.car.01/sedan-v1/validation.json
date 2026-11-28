@@ -1,0 +1,45 @@
+{
+  "components": 9,
+  "logical_vertices": 2308,
+  "render_vertices": 13788,
+  "triangles": 4596,
+  "role_triangles": {
+    "body-paint": 1112,
+    "wheelhouse": 412,
+    "rubber": 2304,
+    "rim-metal": 768
+  },
+  "canonical_boundary_keys": 357,
+  "closed_components": 9,
+  "body_volume_m3": 7.8279158346356565,
+  "wheel_volumes_m3": [
+    0.03963706112670899,
+    0.0219889899967125,
+    0.03963706112670899,
+    0.021988989996712505,
+    0.03963706112670903,
+    0.02198898999671253,
+    0.039637061126709006,
+    0.021988989996712532
+  ],
+  "max_reference_error_m": 1.2165453987053455e-7,
+  "min_reference_vertex_separation_m": 0.0008530055282847392,
+  "clearance_boxes": 4,
+  "collision_boxes": 1,
+  "wheel_frames": 4,
+  "glb_bytes": 477520,
+  "sha256": "1fe125e55633f7b1e508e14f90c13abf5385bef9b06c5bd66b96231bdc983c44",
+  "repeatability": true,
+  "material_geometry_independence": true,
+  "negative_tests": [
+    "bad GLB length",
+    "bad index",
+    "reversed winding",
+    "UV seam phase",
+    "wrong wheelhouse material",
+    "canonical identity",
+    "wheel intrusion",
+    "wheel frame"
+  ],
+  "scope": "bounded decoded static sedan, not general glTF conformance or runtime import"
+}
