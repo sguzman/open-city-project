@@ -12,7 +12,7 @@ jq -e '(.stage=="spec-ready" or .stage=="prototype" or .stage=="validated" or .s
 check-jsonschema --schemafile spec/schemas/sidewalk-study.schema.json "$p"
 jq -e -f tools/validate-sidewalk-study.jq "$p" >/dev/null
 mapfile -t args < <(jq -r '[.width,.length,.thickness,.cross_slope,.modules_per_fixture,.joint_visual_width,.joint_visual_depth][]' "$p")
-cargo run --locked --manifest-path generators/static-assets/Cargo.toml -- "$out" "${args[@]}" "$seed"
+cargo run --locked --manifest-path generators/static-assets/Cargo.toml --bin ocp-static-assets -- "$out" "${args[@]}" "$seed"
 rev=$(git rev-parse HEAD)
 toolchain=$(rustc --version)
 lock=$(sha256sum flake.lock | cut -d' ' -f1)
