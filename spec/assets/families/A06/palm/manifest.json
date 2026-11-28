@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 3,
+  "revision": 4,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -41,9 +41,10 @@
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/parameters.json",
-        "spec/schemas/palm-study.schema.json"
+        "spec/schemas/palm-study.schema.json",
+        "spec/assets/families/A06/palm/blade-profile.md"
       ],
-      "note": "Provisional synthetic bounds, correlated trunk/crown constraints; biological distributions and geometry still unverified."
+      "note": "Synthetic elliptical fan profile with true opening angle, exact span/centerline length and conservative pre-wind crown envelope; biological calibration pending."
     },
     "appearance": {
       "status": "draft",

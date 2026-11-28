@@ -72,17 +72,20 @@
     "petiole_length": {
       "type": "number",
       "minimum": 0.3,
-      "maximum": 1.1
+      "maximum": 1.1,
+      "description": "Maximum petiole centerline arc length; bounds displacement from attachment to blade root."
     },
     "blade_span": {
       "type": "number",
       "minimum": 0.8,
-      "maximum": 1.4
+      "maximum": 1.4,
+      "description": "Undeformed lateral tip-to-tip width at the two extreme fan rays."
     },
     "blade_radial_length": {
       "type": "number",
       "minimum": 0.5,
-      "maximum": 1.1
+      "maximum": 1.1,
+      "description": "Undeformed central ray length and maximum planar radial reach of the elliptical fan."
     },
     "segment_count": {
       "type": "integer",
@@ -92,7 +95,8 @@
     "fan_opening_deg": {
       "type": "number",
       "minimum": 100,
-      "maximum": 170
+      "maximum": 170,
+      "description": "True planar angle between the two extreme fan rays."
     },
     "pleat_amplitude": {
       "type": "number",

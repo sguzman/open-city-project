@@ -152,8 +152,9 @@ palm_schema="$schemas/palm-study.schema.json"
 check-jsonschema --schemafile "$palm_schema" "$palm"
 jq -e -f tools/validate-palm-study.jq "$palm" > "$tmp/palm-report.json"
 jq -e '(.frond_anchors|length)==24 and (.stem_profile|length)==4 and .crown==[0,20,0] and all(.frond_anchors[];.azimuth_deg>=0 and .azimuth_deg<360)' "$tmp/palm-report.json" >/dev/null
-jq '{crown,stem_profile,crown_radial_bound_m,frond_count:(.frond_anchors|length)}' "$tmp/palm-report.json"
-for fixture in '.base_radius=0.16 | .upper_radius=0.25' '.blade_radial_length=0.5 | .blade_span=1.4' '.skirt_depth=1'; do
+jq -e 'def near($a;$b): (($a-$b)|fabs)<1e-9; .blade_profile as $b | ($b.samples|length)==33 and near($b.samples[0].x;-0.55) and near($b.samples[-1].x;0.55) and near($b.samples[16].z;0.8) and all($b.samples[];.radius<=0.800000001) and ($b.ellipse_k>=1) and (.crown_radial_bound_m>1.61)' "$tmp/palm-report.json" >/dev/null
+jq '{crown,stem_profile,crown_radial_bound_m,blade_profile:(.blade_profile|del(.samples)),frond_count:(.frond_anchors|length)}' "$tmp/palm-report.json"
+for fixture in '.base_radius=0.16 | .upper_radius=0.25' '.blade_radial_length=0.5 | .blade_span=1.4' '.fan_opening_deg=100 | .blade_span=1.4' '.skirt_depth=1'; do
   jq "$fixture" "$palm" > "$tmp/invalid-palm.json"
   check-jsonschema --schemafile "$palm_schema" "$tmp/invalid-palm.json"
   if jq -e -f tools/validate-palm-study.jq "$tmp/invalid-palm.json" > "$tmp/palm-error.log" 2>&1; then

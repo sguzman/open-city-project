@@ -38,3 +38,7 @@ Check scale, attachment frames, radius profile, finite vertices, valid indices/n
 ## Construction contract
 
 See [construction and interface design](generator-contract.md) for ring topology, crown surface attachment frames, blade topology, wind and acceptance. A circular-sector chord conflicts with the nominal fan span: the blade profile and radius convention must be resolved before generation.
+
+## Blade profile refinement
+
+The [elliptical fan study](blade-profile.md) resolves the circular-sector span conflict without changing nominal inputs. Actual opening, center ray and lateral span are now jointly constrained; conservative pre-wind crown bound includes normal droop/pleat displacement. Analytical tests pending; no production modeling.
