@@ -4,6 +4,7 @@ mod reload;
 mod lab;
 mod inspection;
 mod interfaces;
+mod collision;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);
