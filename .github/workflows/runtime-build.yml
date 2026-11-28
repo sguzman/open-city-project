@@ -22,22 +22,8 @@ jobs:
             ~/.cargo/git
             experiments/runtime-smoke/target
           key: runtime-native-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
-      - name: Recover candidate lockfile on feature graph mismatch
-        run: |
-          nix develop .#runtime --no-write-lock-file -c bash -euc '
-            cd experiments/runtime-smoke
-            if cargo metadata --locked --offline --format-version 1 --no-deps > /dev/null && cargo tree --locked --offline --target x86_64-unknown-linux-gnu > /dev/null; then
-              exit 0
-            fi
-            cp Cargo.lock "$RUNNER_TEMP/Cargo.lock.original"
-            cargo tree --offline --target x86_64-unknown-linux-gnu > "$RUNNER_TEMP/runtime-tree.txt"
-            git diff -- Cargo.lock
-            cargo tree --locked --offline --target x86_64-unknown-linux-gnu > /dev/null
-            sha256sum Cargo.lock
-            base64 -w 4096 Cargo.lock | awk "{printf \"OCP_LOCK_PART %06d %s\\n\",NR,\$0}"
-            echo OCP_LOCK_CANDIDATE_ONLY
-            exit 1
-          '
+          restore-keys: |
+            runtime-native-${{ runner.os }}-
       - name: Compile locked native fixture
         run: |
           nix develop .#runtime --no-write-lock-file -c bash -euc '
