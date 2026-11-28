@@ -18,8 +18,19 @@ fn main() {
     let auto_exit = std::env::args().any(|arg| arg == "--smoke-exit");
     #[cfg(target_arch = "wasm32")]
     let auto_exit = false;
+    #[cfg(target_arch = "wasm32")]
+    let plugins = DefaultPlugins.set(WindowPlugin {
+        primary_window: Some(Window {
+            canvas: Some("#lab-canvas".into()),
+            fit_canvas_to_parent: true,
+            ..default()
+        }),
+        ..default()
+    });
+    #[cfg(not(target_arch = "wasm32"))]
+    let plugins = DefaultPlugins;
     App::new()
-        .add_plugins(DefaultPlugins)
+        .add_plugins(plugins)
         .insert_resource(AutoExit(auto_exit))
         .init_resource::<SmokeTicks>()
         .init_resource::<ImportVerified>()
