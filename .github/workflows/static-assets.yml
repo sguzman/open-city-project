@@ -1,10 +1,10 @@
 name: Static asset manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','tests/palm-crown-mount-feasibility.mjs','spec/assets/families/A06/palm/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','tests/palm-crown-mount-feasibility.mjs','spec/assets/families/A06/palm/**','assets/generated/A09.road.04/**','assets/generated/A02.car.01/**','tools/stage-sedan.sh','tools/validate-sedan-glb.mjs','tests/sedan-partition-feasibility.mjs','tools/validate-sedan*.jq','spec/assets/families/A02/car/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -66,3 +66,5 @@ jobs:
           name: sedan-staging-candidate
           path: ${{ runner.temp }}/sedan-a
           if-no-files-found: error
+      - name: Recheck fuller palm analytical contact baseline
+        run: nix develop --no-write-lock-file -c node tests/palm-crown-mount-feasibility.mjs spec/assets/families/A06/palm/variants/fuller-crown.json --contacts
