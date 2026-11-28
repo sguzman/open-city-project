@@ -104,3 +104,54 @@ mod tests{
  #[test]fn repeat(){let a=build(DIMENSIONS).unwrap();let b=build(DIMENSIONS).unwrap();assert_eq!(a.trunk,b.trunk);for (x,y) in a.fronds.iter().zip(&b.fronds){assert_eq!(x.tube,y.tube);assert_eq!(x.blade,y.blade);}}
  #[test]fn negative(){let mut d=DIMENSIONS;d[5]=24.;assert!(build(d).is_err());let mut b=local_blade().unwrap();b.triangles[0].swap(1,2);assert!(topology(&b,true).is_err());}
 }
+
+pub fn streams(root:u64)->[u64;3]{["geometry","materials","wear"].map(|d|ocp_geometry_fixtures::seed_v1(root,d,ID))}
+fn render_mesh(mesh:&Mesh,role:usize,local:Option<&Mesh>)->Result<crate::Render,&'static str>{
+ let mut out=crate::Render{positions:vec![],normals:vec![],uv:vec![],indices:vec![]};
+ for t in &mesh.triangles{
+  let p=t.map(|i|mesh.vertices[i]);let raw=cross(sub(p[1],p[0]),sub(p[2],p[0]));let len=norm(raw);if len<=1e-10{return Err("degenerate render triangle");}let unit=mul(raw,1./len);
+  let uv:[[f64;2];3]=if role==2{
+   let m=local.ok_or("missing blade chart")?;
+   // Radial chart uses normalized fan-local angle and exact radial station.
+   t.map(|i|{let v=m.vertices[i];let u=if i==0{0.5}else{0.5+v[0].atan2(v[2])/140f64.to_radians()};let radial=match i{0=>0.,1..=65=>0.275,66..=130=>0.55,131..=226=>0.775,_=>1.};[u,radial]})
+  }else{
+   let(n,rings) = if role==0{(24,4)}else{(8,9)};let cap=t.iter().any(|i|*i>=n*rings);
+   if cap{t.map(|i|if i>=n*rings{[0.,0.]}else{let a=(i%n)as f64*std::f64::consts::TAU/n as f64;let r=if role==0{if i/n==0{0.32}else{0.16}}else if i/n==0{0.025}else{0.012};[r*a.cos(),r*a.sin()]})}
+   else{let mut u=t.map(|i|(i%n)as f64/n as f64);if u.iter().copied().fold(f64::NEG_INFINITY,f64::max)-u.iter().copied().fold(f64::INFINITY,f64::min)>0.5{for x in &mut u{if *x<0.5{*x+=1.;}}}
+    std::array::from_fn(|i|[u[i],if role==0{p[i][1]}else{1.25*(t[i]/n)as f64/8.}])
+   }
+  };
+  for i in 0..3{let k=u16::try_from(out.positions.len()).map_err(|_|"render index overflow")?;out.positions.push(p[i].map(|x|x as f32));out.normals.push(unit.map(|x|x as f32));out.uv.push(uv[i].map(|x|x as f32));out.indices.push(k);}
+ }
+ Ok(out)
+}
+pub fn export(p:&Palm,root:u64)->Result<(Vec<u8>,usize,usize),&'static str>{
+ let mut objects=Vec::new();objects.push(("stem/trunk".to_string(),vec![(0,render_mesh(&p.trunk,0,None)?)]));
+ for(i,f)in p.fronds.iter().enumerate(){objects.push((format!("crown/frond/{i}/petiole"),vec![(1,render_mesh(&f.tube,1,None)?)]));objects.push((format!("crown/frond/{i}/blade"),vec![(2,render_mesh(&f.blade,2,Some(&p.local_blade))?)]));}
+ let mut bin=Vec::new();let(mut views,mut accessors,mut nodes,mut meshes)=(Vec::new(),Vec::new(),Vec::new(),Vec::new());let(mut nv,mut np)=(0,0);
+ for(i,(name,parts))in objects.into_iter().enumerate(){let mut primitives=Vec::new();
+  for(k,r)in parts{let a=accessors.len();let count=r.positions.len();nv+=count;np+=1;
+   for(kind,values)in [("VEC3",r.positions.iter().flatten().copied().collect::<Vec<_>>()),("VEC3",r.normals.iter().flatten().copied().collect()),("VEC2",r.uv.iter().flatten().copied().collect())]{
+    while bin.len()%4!=0{bin.push(0);}let offset=bin.len();for x in &values{bin.extend(x.to_le_bytes());}let v=views.len();views.push(format!(r#"{{"buffer":0,"byteOffset":{offset},"byteLength":{},"target":34962}}"#,bin.len()-offset));
+    let range=if v==a{let lo:[f32;3]=std::array::from_fn(|k|r.positions.iter().map(|v|v[k]).fold(f32::INFINITY,f32::min));let hi:[f32;3]=std::array::from_fn(|k|r.positions.iter().map(|v|v[k]).fold(f32::NEG_INFINITY,f32::max));format!(r#","min":{lo:?},"max":{hi:?}"#)}else{String::new()};
+    accessors.push(format!(r#"{{"bufferView":{v},"componentType":5126,"count":{count},"type":"{kind}"{range}}}"#));
+   }
+   while bin.len()%4!=0{bin.push(0);}let offset=bin.len();for x in &r.indices{bin.extend(x.to_le_bytes());}let v=views.len();views.push(format!(r#"{{"buffer":0,"byteOffset":{offset},"byteLength":{},"target":34963}}"#,bin.len()-offset));
+   accessors.push(format!(r#"{{"bufferView":{v},"componentType":5123,"count":{},"type":"SCALAR","min":[0],"max":[{}]}}"#,r.indices.len(),count-1));
+   primitives.push(format!(r#"{{"attributes":{{"POSITION":{a},"NORMAL":{},"TEXCOORD_0":{}}},"indices":{},"material":{k}}}"#,a+1,a+2,a+3));
+  }
+  nodes.push(format!(r#"{{"name":"{name}","mesh":{i}}}"#));meshes.push(format!(r#"{{"name":"{name}","primitives":[{}]}}"#,primitives.join(",")));
+ }
+ let ids=(0..nodes.len()).map(|i|i.to_string()).collect::<Vec<_>>().join(",");
+ let tone=0.85+((streams(root)[1]>>56) as f64/255.)*0.15;
+ let colors=[[0.40,0.30,0.20],[0.28,0.36,0.16],[0.26,0.42,0.13]];
+ let materials=ROLES.iter().zip(colors).enumerate().map(|(i,(name,c))|{let color=[c[0]*tone,c[1]*tone,c[2]*tone,1.];let double=i==2;format!(r#"{{"name":"{name}","doubleSided":{double},"pbrMetallicRoughness":{{"baseColorFactor":{color:?},"metallicFactor":0,"roughnessFactor":0.85}}}}"#)}).collect::<Vec<_>>();
+ let mut json=format!(r#"{{"asset":{{"version":"2.0","generator":"OCP palm-v1"}},"scene":0,"scenes":[{{"nodes":[{ids}]}}],"nodes":[{}],"meshes":[{}],"materials":[{}],"buffers":[{{"byteLength":{}}}],"bufferViews":[{}],"accessors":[{}],"extras":{{"type_id":"A06.palm.01","variant":"fuller-crown","root_seed":"{root}"}}}}"#,nodes.join(","),meshes.join(","),materials.join(","),bin.len(),views.join(","),accessors.join(",")).into_bytes();
+ while json.len()%4!=0{json.push(b' ');}while bin.len()%4!=0{bin.push(0);}let mut out=Vec::new();out.extend(b"glTF");out.extend(2u32.to_le_bytes());out.extend(((28+json.len()+bin.len())as u32).to_le_bytes());out.extend((json.len()as u32).to_le_bytes());out.extend(b"JSON");out.extend(json);out.extend((bin.len()as u32).to_le_bytes());out.extend(b"BIN\0");out.extend(bin);Ok((out,nv,np))
+}
+
+#[cfg(test)]
+mod export_tests{
+ use super::*;
+ #[test]fn full_export(){let p=build(DIMENSIONS).unwrap();let a=export(&p,42).unwrap();assert_eq!(&a.0[..4],b"glTF");assert_eq!((a.1,a.2),(57408,65));assert_eq!(a,export(&p,42).unwrap());assert_ne!(a,export(&p,43).unwrap());}
+}
