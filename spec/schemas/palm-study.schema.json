@@ -24,7 +24,12 @@
     "droop",
     "scar_spacing",
     "maintenance",
-    "skirt_depth"
+    "skirt_depth",
+    "petiole_bend_deg",
+    "petiole_root_radius",
+    "petiole_tip_radius",
+    "blade_connected_fraction",
+    "tip_gap_fraction"
   ],
   "properties": {
     "schema_version": {
@@ -123,6 +128,31 @@
       "type": "number",
       "minimum": 0,
       "maximum": 3
+    },
+    "petiole_bend_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+    },
+    "petiole_root_radius": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.06
+    },
+    "petiole_tip_radius": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.035
+    },
+    "blade_connected_fraction": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.85
+    },
+    "tip_gap_fraction": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.35
     }
   }
 }

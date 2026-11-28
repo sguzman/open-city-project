@@ -18,5 +18,10 @@
   "droop": 0.3,
   "scar_spacing": 0.08,
   "maintenance": "trimmed",
-  "skirt_depth": 0
+  "skirt_depth": 0,
+  "petiole_bend_deg": 25,
+  "petiole_root_radius": 0.025,
+  "petiole_tip_radius": 0.012,
+  "blade_connected_fraction": 0.55,
+  "tip_gap_fraction": 0.12
 }

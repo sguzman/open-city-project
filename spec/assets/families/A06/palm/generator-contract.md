@@ -23,3 +23,7 @@ Material roles trunk, petiole/live blade, optional dry skirt. Trunk UV: circumfe
 ## Acceptance
 
 Validate station order and radius profile, logical winding and cap topology, finite values, exact named frond count and unique IDs, local frame orthonormality and handedness, surface attachment, connected blade root, intentional distal splits, no unintended degenerate faces, actual crown bounds, maintenance consistency, material/UV references, deterministic variant output, stem proxy and target import. Negative cases: taper inversion, collapsed ring, inward face, left-handed frame, detached petiole, fan span conflict, disconnected proximal seam, invalid skirt state, wind moving ground pivot. Inspect side, crown top and pedestrian view in batched QA. Biological reference sampling, final correlated profiles, finish, wind/LOD budgets and actual geometry remain G1 blockers.
+
+## Frond refinement
+
+See [petiole and blade deformation study](frond-study.md) for explicit arc, taper, pleat/droop and split boundary conventions. Actual topology, wind, dry skirt and calibration remain open.
