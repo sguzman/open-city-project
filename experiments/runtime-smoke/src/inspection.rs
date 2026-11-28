@@ -17,9 +17,9 @@ impl View{
  Self::Orbit=>(Vec3::new(yaw.sin(),0.6,-yaw.cos()).normalize(),Vec3::Y)
  }}
 }
-#[derive(Resource)]pub struct InspectionState{ready:bool,checked:usize,asset:usize,view:View,yaw:f32,last_report:Option<(usize,View)>,capture:CaptureState}
-impl Default for InspectionState{fn default()->Self{Self{ready:false,checked:0,asset:0,view:View::Orbit,yaw:0.65,last_report:None,capture:CaptureState::new()}}}
-impl InspectionState{pub fn complete(&self)->bool{self.checked==30&&self.capture.complete()}}
+#[derive(Resource)]pub struct InspectionState{ready:bool,checked:usize,asset:usize,view:View,yaw:f32,last_report:Option<(usize,View)>,capture:CaptureState,overlay:u8}
+impl Default for InspectionState{fn default()->Self{Self{ready:false,checked:0,asset:0,view:View::Orbit,yaw:0.65,last_report:None,capture:CaptureState::new(),overlay:0}}}
+impl InspectionState{pub(crate) fn overlay_selection(&self)->(usize,u8){(self.asset,self.overlay)}pub fn complete(&self)->bool{self.checked==30&&self.capture.complete()}}
 struct CaptureState{
  #[cfg(not(target_arch="wasm32"))] directory:Option<std::path::PathBuf>,
  index:usize,
@@ -112,9 +112,11 @@ pub fn drive(
  for(k,v)in [(KeyCode::KeyF,View::Front),(KeyCode::KeyB,View::Rear),(KeyCode::KeyR,View::Right),(KeyCode::KeyL,View::Left),(KeyCode::KeyT,View::Top),(KeyCode::KeyO,View::Orbit)]{if keys.just_pressed(k){state.view=v;}}
  if keys.just_pressed(KeyCode::ArrowLeft){state.view=View::Orbit;state.yaw-=std::f32::consts::PI/12.;}
  if keys.just_pressed(KeyCode::ArrowRight){state.view=View::Orbit;state.yaw+=std::f32::consts::PI/12.;}
+ if keys.just_pressed(KeyCode::KeyI){state.overlay=(state.overlay+1)%3;}
  state.yaw=state.yaw.rem_euclid(std::f32::consts::TAU);
  }
- let a=&lab.inspection[state.asset];let(lo,hi)=envelope(a,state.view,state.yaw);
+ let a=&lab.inspection[state.asset];let(mut lo,mut hi)=envelope(a,state.view,state.yaw);
+ if state.overlay!=0{let (l,h)=interfaces.bounds[state.asset];lo=lo.min(l);hi=hi.max(h);}
  let(t,height)=fit(lo,hi,state.view,state.yaw,aspect).expect("OCP_INSPECTION_FAILED fit");
  assert!(verify_fit(&t,height,lo,hi,aspect),"OCP_INSPECTION_FAILED framing");
  let full_height=height/(1.-band);
@@ -126,11 +128,11 @@ pub fn drive(
  for p in corners(lo,hi){let v=inv*(p-transform.translation);assert!(v.x.abs()<=full_height*window.width()/window.height()/2.+1e-4&&v.y>=-full_height/2.-1e-4&&v.y<=full_height*(0.5-band)+1e-4,"OCP_INSPECTION_FAILED label band");}
  for (display,mut visibility,mut transform) in &mut displays{*visibility=if display.0==state.asset{Visibility::Inherited}else{Visibility::Hidden};if display.0==state.asset&&display.1{transform.translation=reference(a,state.view,state.yaw);}}
  for (name,mut visibility) in &mut roots{
- if let Some(n)=name.as_str().strip_prefix("lab/"){*visibility=if n==a.name{Visibility::Inherited}else{Visibility::Hidden};}
+ if let Some(n)=name.as_str().strip_prefix("lab/"){*visibility=if n==a.name&&state.overlay!=2{Visibility::Inherited}else{Visibility::Hidden};}
  }
  for mut visibility in &mut smoke{*visibility=Visibility::Hidden;}
  let size=a.max-a.min;
- **text=format!("ASSET LAB / {} - {}\n{} | seed 42 | {} triangles\n{:.2} x {:.2} x {:.2} m (X/Y/Z) | {}\nNeutral cube = 1 m per side\n1-5 asset | F front | B rear | R/L sides | T top | O orbit | arrows rotate",a.id,a.name,a.variant,a.triangles,size.x,size.y,size.z,state.view.name());
+ **text=format!("ASSET LAB / {} - {}\n{} | seed 42 | {} triangles\n{:.2} x {:.2} x {:.2} m (X/Y/Z) | {}\n1 m cube | I interfaces: {}\n1-5 asset | F/B/R/L/T/O view | arrows rotate",a.id,a.name,a.variant,a.triangles,size.x,size.y,size.z,state.view.name(),["off","overlay (cyan collision, orange clearance)","only (RGB axes, yellow points, pink spin)"][state.overlay as usize]);
  if !automated&&state.last_report!=Some((state.asset,state.view)){
  info!("OCP_INSPECTION_SELECTED asset={} view={}",a.name,state.view.name());state.last_report=Some((state.asset,state.view));
  }
