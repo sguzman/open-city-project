@@ -75,6 +75,10 @@ if [[ -e "$output/assets/lab/measurement-v1.txt" ]]; then
   cmp <(printf 'OCP_MEASUREMENT_V1\n') "$output/assets/lab/measurement-v1.txt"
   rm "$output/assets/lab/measurement-v1.txt"
 fi
+if [[ -e "$output/assets/lab/lua-v1.txt" ]]; then
+  cmp <(printf 'OCP_LUA_V1\n') "$output/assets/lab/lua-v1.txt"
+  rm "$output/assets/lab/lua-v1.txt"
+fi
 cp -a "$crate/assets/lab" "$output/assets/"
 diff -r "$crate/assets/lab" "$output/assets/lab"
 printf 'OCP_INSPECTION_V1\n' > "$output/assets/lab/inspection-v1.txt"
@@ -86,6 +90,7 @@ printf 'OCP_STATIC_CONVEX_V1\n' > "$output/assets/lab/static-convex-v1.txt"
 printf 'OCP_STATIC_VOLUME_V1\n' > "$output/assets/lab/static-volume-v1.txt"
 printf 'OCP_HUMAN_V1\n' > "$output/assets/lab/human-v1.txt"
 printf 'OCP_MEASUREMENT_V1\n' > "$output/assets/lab/measurement-v1.txt"
+printf 'OCP_LUA_V1\n' > "$output/assets/lab/lua-v1.txt"
 cd "$output"
 test -s smoke.js && test -s smoke_bg.wasm
 revision="${GITHUB_SHA:-$(git -C "$root" rev-parse HEAD)}"
