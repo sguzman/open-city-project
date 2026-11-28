@@ -17,3 +17,7 @@ No G1 promotion. No production mesh created.
 ## Lower-back comparative fixture
 
 [Separate study variant](variants/lower-back.json) preserves the original nominal input and changes only three backrest values. Schema absolute lower-edge domain extended to 0.48 m; correlated checks still require above seat and exact back partition. The comparison fixture tests 50 mm lower gap, 470 mm upper-back height above seat, 25 mm rear setback and unchanged frame, seat slats and interaction anchors. These are dimensional comparisons only, not ADA certification. Analytical CI pending; visual preference and nominal selection remain open.
+
+## Selected lower-back component contact check
+
+Owner provisionally selected the lower-back, vertical, zero-bevel variant for the initial lab. Fixture [bench-component-contact-study.mjs](../../../../../tests/bench-component-contact-study.mjs) (356fb30) evaluated the committed selected parameters in the agent JavaScript runtime: 18 closed-box candidates, all 153 unordered component pairs, 26 expected positive-area face contacts (12 seat/rail, 8 back/upright, 4 rail/leg, 2 rail/upright), connected contact graph, no positive-volume overlap. Lowering one rail top by 1 mm correctly rejects missing attachment. This is analytic box incidence, not mesh winding or actual physics validation. Standalone Nix CI remains pending. No load/compliance claim.
