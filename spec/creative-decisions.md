@@ -28,3 +28,5 @@ No literal reconstruction. Invent the map and its extensions; use Venice as insp
 ## M01 review preparation
 
 [Visual direction options](../milestones/M01-asset-laboratory/visual-direction-options.md) compare D03 era and D04 rendering/shape-language candidates and their effects on the five selected assets. Recommendations remain unapproved; D03/D04/D08/D09/D13 status unchanged.
+
+The [consolidated owner decision batch](../milestones/M01-asset-laboratory/consolidated-readiness.md#consolidated-owner-decision-batch) is prepared for the five static inspection representatives. E1/V1, lower-back bench, fuller crown and bounded static simplifications are recommendations only. No creative decision has been made on the owner's behalf; all open IDs retain their status.
