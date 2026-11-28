@@ -85,3 +85,7 @@ Native 46085754868 and browser 46085872260 passed actual GLB, data update x_mm=1
 ## Pure Rust Lua portability passed
 
 Lunita 0.1.2 [46085913295](https://github.com/sguzman/open-city-project/actions/runs/46085913295) passed native test and actual raw browser WASM with empty imports, flags=15. Captured exact Cargo.lock and changed workflow to enforce it. Basic portability only: local Lua stand-in for emit, actual Rust callback, independent memory cap, recovery and licensing pending. Native mlua remains verified baseline. Spec CI 46085984323 running at first check. Next implement equivalent bounded host callback and independent memory failure on Lunita, check license and exact Lua semantics, then decide candidate based on evidence; T08/T09 and family G1 work still open.
+
+## Lunita bounded host parity extension
+
+Spec validation 46085984323 passed. Locked Lunita rerun 46086063893 still running at initial check. Extended raw WASM/native probe with Rust callback, bounded event range/count, typed memory failure under separate high fuel, and fresh VM recovery (flags 127). Direct MIT license verified in versioned docs; transitive licenses and compatibility review pending. New CI pending, no production choice or Bevy changes. Next verify expanded probe and correct observed issues; then T08 package presentation and asset gate work.
