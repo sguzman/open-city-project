@@ -30,3 +30,5 @@ The analytical validator is `tools/validate-sidewalk-study.jq`; the manifest cit
 ## Construction contract
 
 See [construction and assembly contract](generator-contract.md) for draft topology, interface ownership, UV continuity, collision separation and acceptance fixtures. This is design only, not a production generator.
+
+[Parameter-driven plan and transverse section](schematics/dimensioned.svg). Regenerate with `jq -r -f tools/render-study-schematic.jq spec/assets/families/A09/road/parameters.json`; CI compares output exactly. Dimensions in mm; no production geometry.

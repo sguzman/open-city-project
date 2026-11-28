@@ -44,3 +44,5 @@ The analytical validator is `tools/validate-bench-study.jq`; the manifest cites 
 ## Construction contract
 
 See [construction and interface design](generator-contract.md) for component hierarchy, seat contact frames, material roles, runtime anchors and acceptance fixtures. Frame/backrest parameter completion remains a prerequisite to generation.
+
+[Parameter-driven front, side and seat plan](schematics/dimensioned.svg) · [Lower-back comparison](schematics/lower-back.svg). Regenerate using `jq -r -f tools/render-study-schematic.jq` and the respective parameter file; CI compares output exactly. Drawings are provisional orthographic studies, not manufacturing certification.

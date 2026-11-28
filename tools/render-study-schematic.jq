@@ -1,0 +1,40 @@
+# Orthographic specification drawings, not production asset generators.
+def mm: (.*1000|round);
+def rect($x;$y;$w;$h;$fill): "<rect x=\"\($x)\" y=\"\($y)\" width=\"\($w)\" height=\"\($h)\" fill=\"\($fill)\" stroke=\"#344654\" stroke-width=\"4\"/>";
+def label($x;$y;$t): "<text x=\"\($x)\" y=\"\($y)\" font-size=\"48\" fill=\"#263746\">\($t)</text>";
+def start($w;$h): "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 \($w) \($h)\">\n<rect width=\"100%\" height=\"100%\" fill=\"#f8fafb\"/>";
+. as $p |
+if .type_id=="A09.road.04" then
+  (.width|mm) as $w | (.length|mm) as $l | (.thickness|mm) as $t | (.cross_slope*$w|round) as $drop |
+  ($l*.modules_per_fixture) as $total |
+  start(($w+400);($total+900)),
+  label(100;80;"Sidewalk plan / transverse section — mm"),
+  (range(0;$p.modules_per_fixture) as $i | rect(100;(160+$i*$l);$w;$l;"#d5dadd")),
+  label(100;($total+240);"Length \($total) / width \($w)"),
+  "<polygon points=\"100,\($total+390) \(100+$w),\($total+390+$drop) \(100+$w),\($total+390+$drop+$t) 100,\($total+390+$t)\" fill=\"#d5dadd\" stroke=\"#344654\" stroke-width=\"4\"/>",
+  label(100;($total+700);"Thickness \($t) / crossfall \($drop)"),
+  "</svg>"
+elif .type_id=="A09.furniture.02" then
+  (.width|mm) as $w | (.seat_height|mm) as $seat | (.seat_depth|mm) as $depth | (.back_height|mm) as $back |
+  (.back_reach|mm) as $reach | (.support_offset|mm) as $offset | (.support_width|mm) as $sw |
+  (.slat_thickness|mm) as $st | (.rail_height|mm) as $rh | (.foot_offset|mm) as $foot | (.leg_depth|mm) as $leg |
+  (.back_lower_edge|mm) as $low | (.back_slat_height|mm) as $bh | (.back_slat_gap|mm) as $bg | (.back_slat_thickness|mm) as $bt | (.back_upright_depth|mm) as $ud |
+  1200 as $g | ($w+350) as $side |
+  start(($w+$depth+$reach+750);2200),
+  label(100;80;"Bench orthographic study — mm"),
+  label(100;160;"Front"),
+  ([-1,1][] as $sign | (100+$w/2+$sign*$offset-$sw/2) as $x | rect($x;($g-$back);$sw;($back-$seat+$st);"#85949e"),rect($x;($g-$seat+$st);$sw;$rh;"#85949e"),rect($x;($g-$seat+$st+$rh);$sw;($seat-$st-$rh);"#85949e")),
+  (range(0;$p.back_slat_count) as $i | rect(100;($g-$low-$bh-$i*($bh+$bg));$w;$bh;"#b28d64")),
+  rect(100;($g-$seat);$w;$st;"#b28d64"),
+  label(100;1320;"Width \($w) / height \($back) / lower gap \($low-$seat)"),
+  label($side;160;"Side"),
+  rect($side;($g-$seat+$st);($reach+$depth/2);$rh;"#85949e"),
+  ([-1,1][] as $sign | rect(($side+$reach+$sign*$foot-$leg/2);($g-$seat+$st+$rh);$leg;($seat-$st-$rh);"#85949e")),
+  rect($side;($g-$back);$ud;($back-$seat+$st);"#85949e"),
+  (range(0;$p.back_slat_count) as $i | rect(($side+$ud);($g-$low-$bh-$i*($bh+$bg));$bt;$bh;"#b28d64")),
+  rect(($side+$reach-$depth/2);($g-$seat);$depth;$st;"#b28d64"),
+  label($side;1320;"Seat depth \($depth)"),
+  label(100;1440;"Plan"),
+  (range(0;$p.slat_count) as $i | rect(100;(1500+$i*(($p.slat_width|mm)+($p.slat_gap|mm)));$w;($p.slat_width|mm);"#b28d64")),
+  "</svg>"
+else error("unsupported schematic type") end

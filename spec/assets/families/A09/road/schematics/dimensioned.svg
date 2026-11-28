@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 6900">
+<rect width="100%" height="100%" fill="#f8fafb"/>
+<text x="100" y="80" font-size="48" fill="#263746">Sidewalk plan / transverse section — mm</text>
+<rect x="100" y="160" width="1800" height="1500" fill="#d5dadd" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="1660" width="1800" height="1500" fill="#d5dadd" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="3160" width="1800" height="1500" fill="#d5dadd" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="4660" width="1800" height="1500" fill="#d5dadd" stroke="#344654" stroke-width="4"/>
+<text x="100" y="6240" font-size="48" fill="#263746">Length 6000 / width 1800</text>
+<polygon points="100,6390 1900,6417 1900,6517 100,6490" fill="#d5dadd" stroke="#344654" stroke-width="4"/>
+<text x="100" y="6700" font-size="48" fill="#263746">Thickness 100 / crossfall 27</text>
+</svg>

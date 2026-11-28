@@ -189,3 +189,11 @@ if check-jsonschema --schemafile "$schemas/audio-plan.schema.json" "$tmp/invalid
   echo "Unreviewed audio artifact accepted" >&2; exit 1
 fi
 echo "Audio plan validated; no artifacts authorized"
+
+# Reproducible dimensional study drawings; compare byte-for-byte.
+jq -r -f tools/render-study-schematic.jq "spec/assets/families/A09/road/parameters.json" > "$tmp/diagram.svg"
+cmp "$tmp/diagram.svg" "spec/assets/families/A09/road/schematics/dimensioned.svg"
+jq -r -f tools/render-study-schematic.jq "spec/assets/families/A09/furniture/parameters.json" > "$tmp/diagram.svg"
+cmp "$tmp/diagram.svg" "spec/assets/families/A09/furniture/schematics/dimensioned.svg"
+jq -r -f tools/render-study-schematic.jq "spec/assets/families/A09/furniture/variants/lower-back.json" > "$tmp/diagram.svg"
+cmp "$tmp/diagram.svg" "spec/assets/families/A09/furniture/schematics/lower-back.svg"

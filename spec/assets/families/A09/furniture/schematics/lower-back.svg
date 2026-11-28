@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3360 2200">
+<rect width="100%" height="100%" fill="#f8fafb"/>
+<text x="100" y="80" font-size="48" fill="#263746">Bench orthographic study — mm</text>
+<text x="100" y="160" font-size="48" fill="#263746">Front</text>
+<rect x="290" y="280" width="60" height="505" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="290" y="785" width="60" height="45" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="290" y="830" width="60" height="370" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="1550" y="280" width="60" height="505" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="1550" y="785" width="60" height="45" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="1550" y="830" width="60" height="370" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="610" width="1700" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="500" width="1700" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="390" width="1700" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="280" width="1700" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="750" width="1700" height="35" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<text x="100" y="1320" font-size="48" fill="#263746">Width 1700 / height 920 / lower gap 50</text>
+<text x="2050" y="160" font-size="48" fill="#263746">Side</text>
+<rect x="2050" y="785" width="640" height="45" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="2205" y="830" width="50" height="370" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="2585" y="830" width="50" height="370" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="2050" y="280" width="40" height="505" fill="#85949e" stroke="#344654" stroke-width="4"/>
+<rect x="2090" y="610" width="35" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="2090" y="500" width="35" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="2090" y="390" width="35" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="2090" y="280" width="35" height="90" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="2150" y="750" width="540" height="35" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<text x="2050" y="1320" font-size="48" fill="#263746">Seat depth 540</text>
+<text x="100" y="1440" font-size="48" fill="#263746">Plan</text>
+<rect x="100" y="1500" width="1700" height="80" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="1592" width="1700" height="80" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="1684" width="1700" height="80" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="1776" width="1700" height="80" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="1868" width="1700" height="80" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+<rect x="100" y="1960" width="1700" height="80" fill="#b28d64" stroke="#344654" stroke-width="4"/>
+</svg>

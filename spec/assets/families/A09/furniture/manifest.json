@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 8,
+  "revision": 9,
   "stage": "spec-draft",
   "selected_types": [
     "A09.furniture.02"
@@ -32,9 +32,11 @@
     "schematics": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/furniture/schematics/bench.svg"
+        "spec/assets/families/A09/furniture/schematics/bench.svg",
+        "spec/assets/families/A09/furniture/schematics/dimensioned.svg",
+        "spec/assets/families/A09/furniture/schematics/lower-back.svg"
       ],
-      "note": "Initial candidate; evidence and constraints remain subject to review."
+      "note": "Parameter-derived orthographic study SVGs, deterministic regeneration check in specification CI; review pending."
     },
     "parameters": {
       "status": "draft",

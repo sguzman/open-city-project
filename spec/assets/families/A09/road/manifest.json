@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 6,
+  "revision": 7,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"
@@ -32,9 +32,10 @@
     "schematics": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A09/road/schematics/sidewalk.svg"
+        "spec/assets/families/A09/road/schematics/sidewalk.svg",
+        "spec/assets/families/A09/road/schematics/dimensioned.svg"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Parameter-derived orthographic study SVGs, deterministic regeneration check in specification CI; review pending."
     },
     "parameters": {
       "status": "draft",
