@@ -40,3 +40,7 @@ Use [visual direction options](visual-direction-options.md) as the common basis.
 4. Browser redistribution remains separate: optimized package and staging passed, upstream notice collection still pending at this check. Do not deploy until review.
 
 No M01 acceptance, production generation, owner approval or public demo claimed.
+
+## Shared contract follow-up
+
+[Static manufacturing and inspection contract](../../spec/assets/static-lab-contract.md) now records the common pipeline, seed isolation, failure semantics, per-type collision/interaction scope, analytical budgets and G2/G3 matrix. Sedan clipping and storefront split ceilings deliberately remain unresolved; no approval or actual geometry. Next: bounded clipping/cap and crown attachment/projection design.
