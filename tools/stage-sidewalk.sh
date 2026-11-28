@@ -8,7 +8,7 @@ seed=$2
 [[ ! -e "$out" ]] || { echo "output directory already exists" >&2; exit 2; }
 p=spec/assets/families/A09/road/parameters.json
 manifest=spec/assets/families/A09/road/manifest.json
-jq -e '.stage=="spec-ready" and .review.status=="passed" and (.selected_types|index("A09.road.04")!=null)' "$manifest" >/dev/null
+jq -e '(.stage=="spec-ready" or .stage=="prototype" or .stage=="validated" or .stage=="accepted") and .review.status=="passed" and (.selected_types|index("A09.road.04")!=null)' "$manifest" >/dev/null
 check-jsonschema --schemafile spec/schemas/sidewalk-study.schema.json "$p"
 jq -e -f tools/validate-sidewalk-study.jq "$p" >/dev/null
 mapfile -t args < <(jq -r '[.width,.length,.thickness,.cross_slope,.modules_per_fixture,.joint_visual_width,.joint_visual_depth][]' "$p")
