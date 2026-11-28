@@ -27,3 +27,5 @@ The next review deliverable is an evidence-backed bounded G1 package, not more a
 Sidewalk first technical review: [bounded design, source recheck and tolerances](../../spec/assets/families/A09/road/technical-review.md). No G1 promotion.
 
 Bench technical review: [reference comparison and proposed topology/tolerances](../../spec/assets/families/A09/furniture/technical-review.md). Lower-back edge candidate requires review; no G1 promotion.
+
+Visual direction: [era and fidelity alternatives](visual-direction-options.md) prepared for consolidated owner review; no decisions changed. Lower-back comparative fixture CI 46087630333 passed; parameter-driven diagrams CI 46087724558 running at check.

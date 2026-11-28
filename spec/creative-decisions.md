@@ -24,3 +24,7 @@ Open choices must not be silently converted to commitments. Compare options with
 ## Approved map direction — 2026-11-27
 
 No literal reconstruction. Invent the map and its extensions; use Venice as inspiration for the first region. No automatic commitment to later regions. The R01 layout and scale are draft engineering/design proposals, not approved production geometry. See [R01](world/regions/R01/README.md).
+
+## M01 review preparation
+
+[Visual direction options](../milestones/M01-asset-laboratory/visual-direction-options.md) compare D03 era and D04 rendering/shape-language candidates and their effects on the five selected assets. Recommendations remain unapproved; D03/D04/D08/D09/D13 status unchanged.
