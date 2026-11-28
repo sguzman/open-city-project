@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-selection=experiments/browser-package/notices/exception-provenance.json
+selection="${2:-experiments/browser-package/notices/exception-provenance.json}"
 out="${1:?output directory required}"
 mkdir -p "$out"
 out=$(realpath "$out")
-tmp=$(mktemp -d)
+tmp=$(realpath "$(mktemp -d)")
 trap 'rm -rf "$tmp"' EXIT
 # Pinned commit only; no moving branch, no dependency build or execution.
 jq -c '.exceptions[]' "$selection" | while IFS= read -r e; do
   id=$(jq -er .id <<<"$e")
+  [[ "$id" =~ ^[a-zA-Z0-9_+.-]+$ && "$id" != "." && "$id" != ".." ]]
   repo=$(jq -er .repository <<<"$e")
   sha=$(jq -er .vcs.git.sha1 <<<"$e")
   path=$(jq -r '.vcs.path_in_vcs // ""' <<<"$e")
@@ -20,7 +21,7 @@ jq -c '.exceptions[]' "$selection" | while IFS= read -r e; do
   target="$out/$id"
   mkdir -p "$target"
   printf '%s\n' "$e" > "$target/provenance.json"
-  if ! git -C "$src" rev-parse --verify HEAD >/dev/null 2>&1; then
+  if [[ ! -d "$src/.git" ]] || ! git -C "$src" rev-parse --verify HEAD >/dev/null 2>&1; then
     mkdir -p "$src"
     git -C "$src" init -q
     if ! timeout 120s git -C "$src" -c protocol.file.allow=never fetch --depth=1 "$repo" "$sha" > "$target/fetch.log" 2>&1; then
