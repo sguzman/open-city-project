@@ -33,7 +33,7 @@ unzip -q "$out/package.zip" -d "$out/package"
  sha256sum -c SHA256SUMS > ../package-verification.log
  find . -type f -print0 | sort -z | xargs -0 sha256sum > ../package-file-hashes.tsv
 )
-jq -e --arg profile "$(jq -r .profile "$selection")" --argjson bytes "$(jq -r .wasm_bytes "$selection")" '.profile==$profile and .wasm_bytes==$bytes and (.revision|test("^[a-f0-9]{40}$"))' "$out/package/build.json" >/dev/null
+jq -e --arg profile "$(jq -r .profile "$selection")" --argjson bytes "$(jq -r .wasm_bytes "$selection")" --arg rev "$(jq -er .build_revision "$selection")" '.profile==$profile and .wasm_bytes==$bytes and .revision==$rev' "$out/package/build.json" >/dev/null
 cp "$out/package/build.json" "$out/build.json"
 # Keep identity and full file hashes; original package already lives in its own artifact.
 echo "OCP_REVIEW_PACKAGE_VERIFIED artifact=$artifact source=$revision"
