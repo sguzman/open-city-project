@@ -2,9 +2,9 @@ name: Native runtime compile and smoke
 on:
   push:
     branches: [main]
-    paths: ['experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','tools/restore-lab-assets.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
+    paths: ['experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
   pull_request:
-    paths: ['experiments/runtime-smoke/**','tools/restore-lab-assets.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
+    paths: ['experiments/runtime-smoke/**','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -65,8 +65,16 @@ jobs:
             grep -F OCP_LAB_ASSET_VERIFIED "$RUNNER_TEMP/native-smoke.log"
             grep -F "OCP_LAB_IMPORT_VERIFIED assets=5 primitives=135 primitive_vertices=72588 triangles=24416" "$RUNNER_TEMP/native-smoke.log"
             grep -F "OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30" "$RUNNER_TEMP/native-smoke.log"
-            grep -F "OCP_CAPTURE_COMPLETE images=30" "$RUNNER_TEMP/native-smoke.log"
-            node ../../tools/verify-inspection-captures.mjs "$OCP_CAPTURE_DIR" 30
+            grep -F "OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_OVERLAY_GEOMETRY_READY assets=5 segments=751" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_CAPTURE_NORMAL_COMPLETE images=30" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_CAPTURE_COMPLETE images=40" "$RUNNER_TEMP/native-smoke.log"
+            for asset in sidewalk bench storefront sedan palm; do
+              for mode in 1 2; do
+                grep -F "OCP_OVERLAY_SELECTED asset=$asset mode=$mode segments=" "$RUNNER_TEMP/native-smoke.log"
+              done
+            done
+            node ../../tools/verify-inspection-captures.mjs "$OCP_CAPTURE_DIR" 40
             grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
           ' 
       - uses: actions/upload-artifact@v4
