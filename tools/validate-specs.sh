@@ -59,7 +59,7 @@ while IFS= read -r branch_id; do
   done < <(jq -r '[.sections[].evidence[], .review.evidence[]] | unique[]' "$manifest")
 done < <(jq -r '.families[].branches[] | select(.status!="unscoped") | .id' "$catalog")
 draft=spec/assets/families/A02/car/manifest.json
-jq '.stage="spec-ready"' "$draft" > "$tmp/premature.json"
+jq '.stage="spec-ready" | .sections.acceptance.status="draft" | .review.status="pending"' "$draft" > "$tmp/premature.json"
 jq '(.families[].branches[]|select(.id=="A02.car")|.status)="spec-ready"' "$catalog" > "$tmp/ready-catalog.json"
 if check_family "$tmp/premature.json" "$tmp/ready-catalog.json" > "$tmp/family.log" 2>&1; then
   echo "Premature family readiness accepted" >&2; exit 1
