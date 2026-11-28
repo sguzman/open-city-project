@@ -29,3 +29,5 @@ Sidewalk first technical review: [bounded design, source recheck and tolerances]
 Bench technical review: [reference comparison and proposed topology/tolerances](../../spec/assets/families/A09/furniture/technical-review.md). Lower-back edge candidate requires review; no G1 promotion.
 
 Visual direction: [era and fidelity alternatives](visual-direction-options.md) prepared for consolidated owner review; no decisions changed. Lower-back comparative fixture CI 46087630333 passed; parameter-driven diagrams CI 46087724558 running at check.
+
+Size-optimized browser package 46086519246 and browser execution 46087781567 passed. Diagram regeneration 46087724558 failed because jq reserves `label`; helper renamed `svg_text`, retry pending. No production readiness promotion.
