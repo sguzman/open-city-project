@@ -27,3 +27,7 @@ G1 remains open: section parameters and orthographic evidence, wheel profile and
 ## Section refinement
 
 See [section and static wheel exclusion study](section-study.md) for the typed seven-station envelope and four conservative static tire exclusion boxes. Actual wheelhouse topology and moving clearances remain open.
+
+## Technical review
+
+[Bounded static construction and tolerances](technical-review.md) proposes explicit wheel meridian, matching bore/rim tessellation, rectangular static wheelhouse cut and simplified uncut loft. These are review candidates, not final typed inputs or production geometry. Moving clearance deferred; actual static intersection and topology must be verified.

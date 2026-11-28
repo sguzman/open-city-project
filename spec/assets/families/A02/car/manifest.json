@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 5,
+  "revision": 6,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -21,7 +21,7 @@
         "campaigns/C04-assets/research/A02/car/references.md",
         "spec/assets/families/A02/car/measurements.json"
       ],
-      "note": "Three official paired dimensional samples; image rights not granted."
+      "note": "Three manufacturer specification tables rechecked directly; paired measurements confirmed, Honda width convention not explicit. No shape or media rights."
     },
     "ontology": {
       "status": "draft",
@@ -61,7 +61,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
-        "spec/assets/families/A02/car/generator-contract.md"
+        "spec/assets/families/A02/car/generator-contract.md",
+        "spec/assets/families/A02/car/technical-review.md"
       ],
       "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
     },
@@ -69,7 +70,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
-        "spec/assets/families/A02/car/generator-contract.md"
+        "spec/assets/families/A02/car/generator-contract.md",
+        "spec/assets/families/A02/car/technical-review.md"
       ],
       "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
     },
@@ -77,9 +79,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
-        "spec/assets/families/A02/car/generator-contract.md"
+        "spec/assets/families/A02/car/generator-contract.md",
+        "spec/assets/families/A02/car/technical-review.md"
       ],
-      "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
+      "note": "Provisional static wheel profile, cutout envelope and local tolerances; actual mesh and analytical clearance tests pending."
     }
   },
   "blockers": [

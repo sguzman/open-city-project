@@ -13,3 +13,7 @@ Accessed 2026-11-27. Published numerical specifications only; no manufacturer im
 - S03: [2027 Hyundai Sonata Hybrid manufacturer specifications](https://www.hyundaiusa.com/us/en/vehicles/sonata-hybrid/compare-specs).
 
 S01 and S02 are base LX trims; track and tire dimensions are paired with that trim. S03 page currently identifies 2027, not 2025; track/tire values omitted. Width conventions should be confirmed before production; S03 explicitly excludes mirrors. Inch conversion is exactly 0.0254 m/in. [Normalized measurements](../../../../../spec/assets/families/A02/car/measurements.json) retain paired samples. Do not use independent minima/maxima as a statistical population. No evidence for separate front/rear overhang split, interior geometry, exact wheelhouse clearance, panel thickness or loaded rolling radius.
+
+## Recheck — 2026-11-28 UTC
+
+All three manufacturer pages opened directly. S01 LX exterior rows confirm 107.7 in wheelbase, 184.8 length, 70.9 width, 55.7 height, tracks 60.9/62.0 and 215/55R16 tire. S02 LX confirms 111.4 wheelbase, 195.7 length, 73.3 width, 57.1 height, 63.0/63.8 tracks, 225/50R17 and unladen clearance 5.3 in. S03 2027 page confirms 111.8 wheelbase, 193.3 length, 73.2 width without mirrors, 56.9 height and minimum clearance 5.3 in. Honda table does not explicitly state mirror convention. No proprietary geometry copied; tire size arithmetic is nominal, not loaded measurement. No local vehicle population survey.

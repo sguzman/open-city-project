@@ -33,3 +33,5 @@ Visual direction: [era and fidelity alternatives](visual-direction-options.md) p
 Size-optimized browser package 46086519246 and browser execution 46087781567 passed. Diagram regeneration 46087724558 failed because jq reserves `label`; helper renamed `svg_text`, retry pending. No production readiness promotion.
 
 Storefront technical review: [bounded shell assembly and reference recheck](../../spec/assets/families/A08/commercial/technical-review.md). Proposed 32 closed solids; analytical overlap checks and dimensioned drawings pending. Diagram regeneration correction 46087897692 passed.
+
+Sedan technical review: [source recheck, static wheel and loft proposal](../../spec/assets/families/A02/car/technical-review.md). Analytical profile and cutout checks remain pending. No G1 promotion.
