@@ -37,3 +37,5 @@ Storefront technical review: [bounded shell assembly and reference recheck](../.
 Sedan technical review: [source recheck, static wheel and loft proposal](../../spec/assets/families/A02/car/technical-review.md). Analytical profile and cutout checks remain pending. No G1 promotion.
 
 Palm technical review: [bounded static topology and tolerances](../../spec/assets/families/A06/palm/technical-review.md). No new source recheck in this iteration; candidate counts and shared edge design remain to be checked analytically. Sedan polygon CI 46088910750 passed.
+
+Palm six-source recheck identified a substantive crown calibration gap: 24-frond/0.65 m petiole baseline is reduced relative to UF/IFAS descriptive evidence. Separate 32-frond/1.25 m comparison proposed, not approved. Incidence and geometric sample CI passed; schematic CI 46089382817 success.

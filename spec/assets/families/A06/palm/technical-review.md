@@ -23,3 +23,7 @@ An index-only fixture derives the proposed blade faces using one root, two share
 Evaluate the existing elliptical ray, pleat and droop equations at the five specified radial stations, mapping sample indices to the abstract incidence fixture. At each distal station shrink sector half-angle using the existing gap law. Check 323 nominal sample positions and 448 face projections onto the local XZ plane (positive +Y cross-product component), positive adjacent distal edge gaps and conservative static reach. A collapsed sample must fail. Positive projected area implies nonzero 3D area for those faces, not global self-intersection freedom or final mesh acceptance. No GLB, render normals, whole-crown geometry or production asset generated. CI pending.
 
 Abstract incidence CI 46089186399 passed. Geometric sampling CI 46089279145 pending. Report-driven dimensioned study SVG added, regeneration pending. No production geometry.
+
+## Reference calibration follow-up
+
+All six references rechecked using two alternate official URLs; see reference matrix. UF/IFAS ENH-827 page 1 provides quantitative evidence for longer petioles and fuller crowns than the reduced nominal fixture. Preserve baseline for regression; compare 32 fronds and 1.25 m petiole as a separate candidate, not an approved change. Geometry sample CI 46089279145 passed; schematic regeneration CI 46089382817 success.

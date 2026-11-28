@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 9,
+  "revision": 10,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -20,7 +20,7 @@
       "evidence": [
         "campaigns/C04-assets/research/A06/palm/references.md"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Six references rechecked, two through alternate official URLs; UF/IFAS reports longer petioles and at least 30 live leaves on healthy specimens. Comparative crown variant needed; no media reuse."
     },
     "ontology": {
       "status": "draft",
@@ -46,7 +46,7 @@
         "spec/assets/families/A06/palm/blade-profile.md",
         "spec/assets/families/A06/palm/frond-study.md"
       ],
-      "note": "Abstract face incidence CI 46089186399 passed; geometric sample CI 46089279145 pending."
+      "note": "Incidence CI 46089186399 and sample CI 46089279145 passed; baseline remains reduced synthetic fixture; reference-informed crown comparison pending."
     },
     "appearance": {
       "status": "draft",
@@ -81,7 +81,7 @@
         "spec/assets/families/A06/palm/generator-contract.md",
         "spec/assets/families/A06/palm/technical-review.md"
       ],
-      "note": "Abstract incidence fixture and analytical projected face area, reach and distal-gap checks; actual render mesh not generated, CI pending."
+      "note": "Abstract incidence and geometric sample CI passed; actual render mesh, crown assembly and final approval pending."
     }
   },
   "blockers": [
