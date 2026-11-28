@@ -27,7 +27,8 @@ mkdir -p "$output"
 cp "$root/experiments/browser-package/index.html" "$output/index.html"
 mkdir -p "$output/assets"
 cp "$crate/assets/directional.glb" "$output/assets/directional.glb"
+cp "$crate/assets/"reload-*.ocp "$output/assets/"
 cd "$output"
 test -s smoke.js && test -s smoke_bg.wasm
-sha256sum index.html smoke.js smoke_bg.wasm assets/directional.glb > SHA256SUMS
+sha256sum index.html smoke.js smoke_bg.wasm assets/directional.glb assets/reload-*.ocp > SHA256SUMS
 wc -c index.html smoke.js smoke_bg.wasm

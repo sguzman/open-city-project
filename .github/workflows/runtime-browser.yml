@@ -2,7 +2,7 @@ name: Browser runtime compile and package
 on:
   push:
     branches: [main]
-    paths: ['experiments/browser-package/package.sh','experiments/browser-package/index.html','experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','experiments/geometry-fixtures/src/**','.github/workflows/runtime-browser.yml']
+    paths: ['experiments/browser-package/package.sh','experiments/browser-package/index.html','experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','.github/workflows/runtime-browser.yml']
   workflow_dispatch:
 permissions:
   contents: read

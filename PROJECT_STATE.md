@@ -57,3 +57,7 @@ Integrated WASM package 46085235250 passed; automated browser execution 46085328
 ## T06 browser import and T07 parity passed
 
 Browser import 46085328037 passed checksum, direction and 120 ticks, automation worked. Native 46085235229 failed because Bevy searched target/debug/assets rather than generated crate assets; compiled and ticked, exit 124 timeout. Set explicit BEVY_ASSET_ROOT to crate root based on tagged file reader API, check file exists; retry only native, preserve cache. T07 seed parity 46085350409 passed, T04 isolated persistent process reload 46085404696 passed. Next verify native retry and implement Bevy-visible reload using tagged custom AssetLoader example, reader and explicit asset requests; avoid unnecessary overlapping builds. No actual visual inspection, hardware performance or production assets.
+
+## T04 Bevy reload integration
+
+Native T06 retry 46085480492 in progress at initial check. Integrated custom Bevy asset loader and shared parser into runtime smoke; native CI modifies generated live asset and requests reload, browser loads staged data via asset server. Update cube transform/material and verify retained state on invalid file; require markers on both. No new dependency/lock changes. New builds pending. Next verify native T06 retry, new native and browser T04 runs, fix observed errors; T05 Lua feasibility research can proceed independently. No actual visual QA or production asset promotion.

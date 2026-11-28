@@ -2,7 +2,7 @@ name: Native runtime compile and smoke
 on:
   push:
     branches: [main]
-    paths: ['experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','experiments/geometry-fixtures/src/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
+    paths: ['experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','flake.nix','flake.lock','.github/workflows/runtime-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,6 +53,8 @@ jobs:
             grep -F OCP_SMOKE_SCENE_CREATED "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_FIXED_TICKS=120 "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_GLB_DIRECTION_VERIFIED "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_RELOAD_APPLIED phase=1 x_mm=1500" "$RUNNER_TEMP/native-smoke.log"
+            grep -F OCP_RELOAD_INVALID_RETAINED "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
           ' 
       - uses: actions/upload-artifact@v4

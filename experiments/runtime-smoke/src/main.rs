@@ -1,5 +1,6 @@
 //! Isolated T01/T02/T06 feasibility fixture, not production game code.
 use bevy::{app::AppExit, prelude::*};
+mod reload;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);
@@ -20,10 +21,13 @@ fn main() {
         .insert_resource(AutoExit(auto_exit))
         .init_resource::<SmokeTicks>()
         .init_resource::<ImportVerified>()
+        .init_resource::<reload::ReloadState>()
+        .init_asset::<reload::FixtureData>()
+        .init_asset_loader::<reload::FixtureLoader>()
         .insert_resource(Time::<Fixed>::from_hz(60.0))
         .add_systems(Startup, setup)
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, (verify_import, finish_smoke).chain())
+        .add_systems(Update, (verify_import, reload::drive_reload, finish_smoke).chain())
         .run();
 }
 
@@ -41,6 +45,7 @@ fn setup(
         Mesh3d(meshes.add(Cuboid::new(1.0, 1.0, 1.0))),
         MeshMaterial3d(materials.add(Color::srgb(0.30, 0.55, 0.85))),
         Transform::from_xyz(0.0, 0.5, 0.0),
+        reload::ReloadCube,
     ));
     commands.spawn((
         Mesh3d(meshes.add(Plane3d::default().mesh().size(8.0, 8.0))),
@@ -94,9 +99,10 @@ fn finish_smoke(
     ticks: Res<SmokeTicks>,
     auto_exit: Res<AutoExit>,
     verified: Res<ImportVerified>,
+    reload: Res<reload::ReloadState>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if auto_exit.0 && ticks.0 == 120 && verified.0 {
+    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() {
         info!("OCP_SMOKE_CONTROLLED_EXIT");
         exit.write(AppExit::Success);
     }
