@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 9,
+  "revision": 10,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -9,72 +9,80 @@
   "target_milestone": "M01",
   "sections": {
     "scope": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A08/commercial/README.md"
+        "spec/assets/families/A08/commercial/README.md",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "references": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "campaigns/C04-assets/research/A08/commercial/references.md"
+        "campaigns/C04-assets/research/A08/commercial/references.md",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "NPS, LA urban design and Access Board directly rechecked; LA zoning official indexed text used after direct timeout. No local parcel applicability or media rights."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "ontology": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A08/commercial/README.md"
+        "spec/assets/families/A08/commercial/README.md",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "schematics": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/commercial/schematics/storefront.svg",
-        "spec/assets/families/A08/commercial/schematics/dimensioned.svg"
+        "spec/assets/families/A08/commercial/schematics/dimensioned.svg",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "Parameter-derived elevation, end-pier longitudinal section and wall footprint plan; byte regeneration check pending."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "parameters": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/commercial/parameters.json",
         "spec/assets/families/A08/commercial/README.md",
         "spec/schemas/storefront-study.schema.json",
-        "spec/assets/families/A08/commercial/section-study.md"
+        "spec/assets/families/A08/commercial/section-study.md",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "Synthetic roof/floor/parapet and aperture frame dimensions, correlated analytical envelope; CI pending."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "appearance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
-        "spec/assets/families/A08/commercial/surface-study.md"
+        "spec/assets/families/A08/commercial/surface-study.md",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "runtime": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
         "spec/assets/families/A08/commercial/technical-review.md",
-        "spec/assets/static-lab-contract.md"
+        "spec/assets/static-lab-contract.md",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "Conservative static envelope proxy and named attachment frames proposed; runtime imports and actual collision unverified."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "generator": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
         "spec/assets/families/A08/commercial/technical-review.md",
-        "spec/assets/families/A08/commercial/surface-study.md"
+        "spec/assets/families/A08/commercial/surface-study.md",
+        "spec/assets/families/A08/commercial/g1-review.md"
       ],
-      "note": "32-box assembly, six conforming perimeter cuts and seven material roles specified; analytical logical budget 280 vertices/432 triangles; actual mesh/UV export pending."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "acceptance": {
       "status": "draft",
@@ -82,31 +90,37 @@
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
         "spec/assets/families/A08/commercial/technical-review.md",
-        "spec/assets/families/A08/commercial/surface-study.md"
+        "spec/assets/families/A08/commercial/surface-study.md",
+        "spec/assets/families/A08/commercial/g1-review.md",
+        "tests/storefront-placement-study.mjs"
       ],
-      "note": "Nominal agent JS study: 496 pairs, 86 face adjacencies, connected assembly, 130 section cells, missing glazing strip rejected. Nix reproduction and actual artifact checks pending."
+      "note": "Nominal assembly/material/placement studies passed in agent JS runtime; corrected schematic and standalone Nix CI unverified."
     }
   },
   "blockers": [
     {
       "id": "B01",
       "description": "Nominal factual reference evidence recorded; wider regional and correlated variation sampling remains open.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Reference sufficiency reviewed for this named original nominal fixture only; broader regional calibration deferred."
     },
     {
       "id": "B02",
       "description": "Era, art direction and bounded closed opaque storefront treatment require owner review; city-wide access separate.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Provisional owner M01 direction and closed opaque treatment accepted; final visual direction and city-wide access remain separate."
     },
     {
       "id": "B03",
-      "description": "Nominal adjacency, material split and conservative proxy candidate specified; standalone CI and actual export/import remain.",
+      "description": "Standalone updated specification CI and schematic regeneration remain unverified; actual export/import are G2/G3 obligations.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
-    "evidence": [],
-    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
+    "evidence": [
+      "spec/assets/families/A08/commercial/g1-review.md"
+    ],
+    "note": "Eight nominal sections reviewed; acceptance and CI pending. Stage remains spec-draft."
   }
 }
