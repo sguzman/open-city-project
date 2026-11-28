@@ -32,7 +32,7 @@ G1 does not require future GLB or target measurements. It requires sufficiently 
 
 See [visual direction options](visual-direction-options.md) and the [shared static manufacturing and inspection contract](../../spec/assets/static-lab-contract.md).
 
-Recommend approval of this **bounded M01 inspection direction** as a bundle or with explicit exceptions:
+**Provisionally accepted by the owner on 2026-11-28 UTC**, for the initial inspection assets only. The accepted bundle was:
 
 1. **D03 E1 fictional contemporary**: approximately present-day everyday technology, no fixed calendar year.
 2. **D04 V1 grounded stylized realism**: recognizable silhouettes, clean geometry, restrained original materials and wear; use the eight candidate swatches as a starting palette, not final calibrated colors.
@@ -41,7 +41,7 @@ Recommend approval of this **bounded M01 inspection direction** as a bundle or w
 5. **First-pass simplifications:** material-only sidewalk joints; closed exterior storefront with neutral opaque glazing and unbranded sign; stationary closed sedan with rectangular static wheelhouse, no copied vehicle styling; conservative proxies and LOD0 for all five. These are inspection-only choices, not city-wide policy.
 6. **Performance review scope:** accept the provisional logical ceilings and measurement protocol for this laboratory pass; record native/browser bytes, initialization, load and frame measurements and environment. No arbitrary FPS or device target; D13 final hardware targets remain open before M01 completion.
 
-No commitment to full interiors, exact map, final city-wide cultural representation, player controls, story, final LOD distances, or final hardware budget. D08/D09/D13 remain open beyond this bounded decision. Owner can approve the bundle or amend an item. Record any decision in the creative register and update selected variant review records; do not treat silence or a technical pass as approval.
+No commitment to full interiors, exact map, final city-wide cultural representation, player controls, story, final LOD distances, or final hardware budget. D08/D09/D13 remain open beyond this bounded decision. The owner accepted the choices for now, while explicitly expressing uncertainty about final art style and a preference for more colorful expression. See the [creative register](../../spec/creative-decisions.md#owner-decision--2026-11-28-utc). Neutral swatches are diagnostic defaults, not a final palette; keep materials and color independent of geometry and revisit visual direction with actual evidence.
 
 ## Next actions after the decision
 
@@ -50,4 +50,4 @@ No commitment to full interiors, exact map, final city-wide cultural representat
 - Once individual G1 is explicitly satisfied, proceed to G2 isolated static generation, then G3 target imports/visual QA. Preserve previous accepted artifacts and baseline variants.
 - Browser redistribution, runtime Lua integration, WebGPU, human placeholder and audio are independent; no public deployment before notices review.
 
-No M01 acceptance, production generation, owner approval or public demo claimed.
+Owner's provisional creative direction is recorded; no M01 acceptance, technical G1 approval, production generation or public demo claimed.
