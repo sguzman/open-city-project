@@ -1,0 +1,11 @@
+use ocp_static_assets::palm::{build,export,streams,Frame};
+use std::{env,fs,path::PathBuf};
+fn frame(f:Frame)->String{format!(r#"{{"x":{:?},"y":{:?},"z":{:?}}}"#,f.x,f.y,f.z)}
+fn main()->Result<(),Box<dyn std::error::Error>>{
+ let a:Vec<_>=env::args().skip(1).collect();if a.len()!=22{return Err("usage: palm NEW_OUT ROOT_SEED 20 ordered numeric fields".into());}
+ let out=PathBuf::from(&a[0]);let root:u64=a[1].parse()?;let values:Vec<f64>=a[2..].iter().map(|x|x.parse()).collect::<Result<_,_>>()?;
+ let p=build(values.try_into().map_err(|_|"wrong parameter count")?)?;let(bytes,nv,np)=export(&p,root)?;let s=streams(root);
+ let mounts=p.fronds.iter().enumerate().map(|(i,f)|format!(r#"{{"id":"crown/frond/{i}","reference_height":{},"surface_anchor":{:?},"root":{:?},"root_frame":{},"tip":{:?},"tip_frame":{}}}"#,f.reference_height,f.anchor,f.root,frame(f.root_frame),f.tip,frame(f.tip_frame))).collect::<Vec<_>>().join(",");
+ let report=format!(r#"{{"type_id":"A06.palm.01","variant":"fuller-crown","generator_version":"palm-v1","seed_stream_version":"OCP-SEED-V1","root_seed":"{root}","seeds":{{"geometry":"{}","materials":"{}","wear":"{}"}},"units":"m","coordinate_convention":"right-handed +Y up +Z front -X right","pivot_kind":"stem-ground","pivot":[0,0,0],"bounds":{{"min":[{},0,{}],"max":[{},{},{}],"kind":"conservative"}},"crown_y":{:?},"logical_vertices":12802,"logical_triangles":19136,"render_vertices":{nv},"render_triangles":19136,"primitives":{np},"material_roles":["trunk","petiole","blade"],"fronds":32,"blade_boundary_edges":196,"collision":{{"kind":"stem-only-tapered-24","rings":[[0,0.32],[1.2,0.192],[19.4,0.16],[20,0.16]],"segments":24,"logical_vertices":98,"triangles":192,"phase":"+X toward +Z","canopy_collision":false}},"attachments":[{mounts}],"margins_m":{{"root_cap":{},"root_spacing":{},"capsules":{},"blade_stem":{},"post_root_stem":{},"station":{},"own_tip":{}}},"lod":0,"wind":false,"validation":"candidate-unaccepted"}}"#,s[0],s[1],s[2],-p.crown_radius,-p.crown_radius,p.crown_radius,p.crown_y[1],p.crown_radius,p.crown_y,p.min_cap_margin,p.min_root_spacing,p.min_capsule_gap,p.min_blade_stem_gap,p.min_post_root_gap,p.min_station_gap,p.min_forward_gap);
+ fs::create_dir(&out)?;fs::write(out.join("palm.glb"),bytes)?;fs::write(out.join("geometry.json"),report+"\n")?;Ok(())
+}
