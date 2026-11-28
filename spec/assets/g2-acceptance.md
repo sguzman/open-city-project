@@ -30,10 +30,12 @@ P = passed bounded exported-artifact checks; C = bounded evidence with explicit 
 | AV09 | C — LOD0 | C — LOD0 | C — LOD0 | C — LOD0 | C — LOD0 |
 | AV10 | P | P | P | P | P |
 | AV11 | P | P | P | P | P |
-| AV12 | Pending | Pending | Pending | Pending | Pending |
+| AV12 | P — import | P — import | P — import | P — import | P — import |
 
 AV01 checks are bounded independent decoders, not general conformance certification. AV08 is N/A for every static unrigged representative. AV09 records resource counts against the provisional first-pass ceilings; no LOD transitions or runtime performance budgets approved. AV07 data is not a runtime collider or traversal result. AV06/05 v1 interface qualifications are specified in [g2-interfaces.md](g2-interfaces.md); no namespace or exported-frame equivalence is assumed. The bench has no explicit twelve underside contact frames; the storefront parcel interface is an alias of its pivot. Palm basis-to-quaternion adaptation is pending runtime implementation. These qualifications must be resolved or explicitly accommodated in G3, not hidden by calling everything passed.
 
 ## Next gate
 
-Keep M01-02 and M01-04 in progress. Restore exact archive inputs in the inspection build, verify actual GLB import on native and browser, apply directional conversion exactly once, check transformed positions and attachment/proxy data, collect labelled inspection views and measured load/frame timing/environment. Integrate the separately labelled human placeholder and remaining runtime obligations per registry. No public release before redistribution review; batch owner QA after executable evidence, with the owner's preference for richer color expression preserved. No new production family, final palette, dynamics or arbitrary hardware targets authorized here.
+Keep M01-02 and M01-04 in progress. Exact archived native/browser imports, directional conversion and transformed mesh bounds passed; see [G3 import evidence](../../milestones/M01-asset-laboratory/g3-import-plan.md#verified-import-checkpoint). Continue attachment/proxy checks, labelled inspection views and measured frame timing/environment. Integrate the separately labelled human placeholder and remaining runtime obligations per registry. No public release before redistribution review; batch owner QA after executable evidence, with the owner's preference for richer color expression preserved. No new production family, final palette, dynamics or arbitrary hardware targets authorized here.
+
+AV12 status updated after PR #7; no visual or collision acceptance implied.
