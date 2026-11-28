@@ -5,6 +5,6 @@
 try {
   const {instance}=await WebAssembly.instantiateStreaming(fetch("./probe.wasm"),{});
   const flags=instance.exports.probe();
-  document.querySelector("#result").textContent=flags===255?"OCP_LUNITA_BROWSER_PASSED flags=255":"FAIL flags="+flags;
+  document.querySelector("#result").textContent=flags===511?"OCP_LUNITA_BROWSER_PASSED flags=511":"FAIL flags="+flags;
 } catch(e){document.querySelector("#result").textContent="FAIL "+e;}
 </script>
