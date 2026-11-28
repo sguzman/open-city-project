@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 9,
+  "revision": 10,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"
@@ -9,68 +9,76 @@
   "target_milestone": "M01",
   "sections": {
     "scope": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "references": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "campaigns/C04-assets/research/A09/road/references.md"
+        "campaigns/C04-assets/research/A09/road/references.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Three public factual sources rechecked; direct US Access Board text and indexed Los Angeles official text. No borrowed visual assets, no local field calibration."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "ontology": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A09/road/README.md"
+        "spec/assets/families/A09/road/README.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "schematics": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/road/schematics/sidewalk.svg",
-        "spec/assets/families/A09/road/schematics/dimensioned.svg"
+        "spec/assets/families/A09/road/schematics/dimensioned.svg",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Parameter-derived orthographic study SVGs, deterministic regeneration check in specification CI; review pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "parameters": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/road/parameters.json",
         "spec/assets/families/A09/road/README.md",
-        "spec/schemas/sidewalk-study.schema.json"
+        "spec/schemas/sidewalk-study.schema.json",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Typed provisional study domain and correlated joint constraint; CI and final production ranges pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "appearance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/road/README.md",
-        "spec/assets/families/A09/road/generator-contract.md"
+        "spec/assets/families/A09/road/generator-contract.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Draft construction and assembly contract; implementation and review pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "runtime": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/road/README.md",
         "spec/assets/families/A09/road/generator-contract.md",
-        "spec/assets/static-lab-contract.md"
+        "spec/assets/static-lab-contract.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Single continuous sloped prism proxy and explicit route frames specified; nine seam samples agree nominally; actual physics/import pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "generator": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/road/README.md",
         "spec/assets/families/A09/road/generator-contract.md",
-        "spec/assets/families/A09/road/technical-review.md"
+        "spec/assets/families/A09/road/technical-review.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Draft construction and assembly contract; implementation and review pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "acceptance": {
       "status": "draft",
@@ -78,31 +86,36 @@
         "spec/assets/families/A09/road/README.md",
         "spec/assets/families/A09/road/generator-contract.md",
         "spec/assets/families/A09/road/technical-review.md",
-        "spec/assets/static-lab-contract.md"
+        "spec/assets/static-lab-contract.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Nominal JS interface fixture passed; Nix CI reproduction and actual G2/G3 tests remain unverified. No G1 approval."
+      "note": "Latest standalone Nix suite unverified; nominal agent JS fixtures passed. G1 pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
       "description": "Nominal dimensions and material-only joint ownership specified; broader regional sampling and appearance review remain.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Named nominal fixture and constraints reviewed; broader regional calibration deferred outside this narrow gate."
     },
     {
       "id": "B02",
       "description": "Era, art direction and material finish require owner review.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Provisional M01 creative direction accepted; final artistic expression remains open for visual review."
     },
     {
       "id": "B03",
-      "description": "Nominal prism and seam fixture passed in agent runtime; standalone CI, actual collision traversal and target tests remain.",
+      "description": "Latest standalone specification CI remains unverified; actual runtime tests are separate G2/G3 obligations.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
-    "evidence": [],
-    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
+    "evidence": [
+      "spec/assets/A09-static-g1-review.md"
+    ],
+    "note": "Eight sections reviewed for bounded nominal candidate; acceptance/CI and final G1 promotion pending."
   }
 }
