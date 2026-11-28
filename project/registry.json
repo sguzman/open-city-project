@@ -471,7 +471,8 @@
         {
           "id": "M01-06",
           "title": "Verify representative family specifications and diagrams before production modeling",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "spec/assets/g1-acceptance.md"
         }
       ]
     },
