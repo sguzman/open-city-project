@@ -9,5 +9,7 @@ license-file = "../../LICENSE"
 [dependencies]
 bevy = { version = "=0.19.1", default-features = false, features = ["3d", "ui_bevy_render"] }
 
+ocp-lunita-probe = { path = "../lunita-probe", version = "=0.1.0" }
+
 [profile.dev]
 debug = 0

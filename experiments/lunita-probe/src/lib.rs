@@ -41,7 +41,8 @@ fn stage(source:&str,input:i64,fuel_budget:i32,memory:usize)->Result<(i64,Option
 fn run(source:&str,input:i64,fuel_budget:i32,memory:usize)->Result<(i64,u32),String>{
     stage(source,input,fuel_budget,memory).map(|(value,event)|(value,u32::from(event.is_some())))
 }
-fn apply(state:&mut i64,source:&str,fuel_budget:i32)->Result<i64,String>{
+/// Experimental transaction adapter; commits one bounded event only on success.
+pub fn apply(state:&mut i64,source:&str,fuel_budget:i32)->Result<i64,String>{
     let (result,event)=stage(source,*state,fuel_budget,2<<20)?;
     if let Some(value)=event{*state=value;}
     Ok(result)

@@ -2,9 +2,9 @@ name: Browser runtime compile and package
 on:
   push:
     branches: [main]
-    paths: ['experiments/browser-package/package.sh','experiments/browser-package/index.html','experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','experiments/browser-package/smoke-browser.sh','experiments/browser-package/capture-browser.mjs','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','.github/workflows/runtime-browser.yml']
+    paths: ['experiments/browser-package/package.sh','experiments/browser-package/index.html','experiments/runtime-smoke/src/**','experiments/lunita-probe/**','experiments/lua-contract/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','experiments/browser-package/smoke-browser.sh','experiments/browser-package/capture-browser.mjs','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','.github/workflows/runtime-browser.yml']
   pull_request:
-    paths: ['experiments/runtime-smoke/**','experiments/browser-package/**','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','.github/workflows/runtime-browser.yml']
+    paths: ['experiments/runtime-smoke/**','experiments/lunita-probe/**','experiments/lua-contract/**','experiments/browser-package/**','tools/restore-lab-assets.mjs','tools/lab-interfaces.mjs','tools/verify-inspection-captures.mjs','assets/generated/**','flake.nix','flake.lock','.github/workflows/runtime-browser.yml']
   workflow_dispatch:
     inputs:
       profile:
