@@ -2,7 +2,9 @@ name: Browser runtime compile and package
 on:
   push:
     branches: [main]
-    paths: ['experiments/browser-package/package.sh','experiments/browser-package/index.html','experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','.github/workflows/runtime-browser.yml']
+    paths: ['experiments/browser-package/package.sh','experiments/browser-package/index.html','experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','tools/restore-lab-assets.mjs','assets/generated/**','flake.nix','flake.lock','experiments/browser-package/smoke-browser.sh','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','.github/workflows/runtime-browser.yml']
+  pull_request:
+    paths: ['experiments/runtime-smoke/**','experiments/browser-package/**','tools/restore-lab-assets.mjs','assets/generated/**','flake.nix','flake.lock','.github/workflows/runtime-browser.yml']
   workflow_dispatch:
     inputs:
       profile:
@@ -38,3 +40,24 @@ jobs:
           name: runtime-browser-smoke
           path: experiments/browser-package/dist
           if-no-files-found: error
+  execute-pr:
+    if: github.event_name == 'pull_request'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-browser-smoke
+          path: ${{ runner.temp }}/webroot/open-city-project/demo
+      - name: Verify exact PR package and execute browser
+        run: |
+          test -s "$RUNNER_TEMP/webroot/open-city-project/demo/assets/lab/expected.ocplab"
+          bash experiments/browser-package/smoke-browser.sh "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-pr-execution-logs
+          path: ${{ runner.temp }}/browser-evidence
+          if-no-files-found: ignore

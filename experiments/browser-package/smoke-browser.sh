@@ -25,6 +25,11 @@ require_import=false
 if [[ -f "$root/open-city-project/demo/assets/directional.glb" ]]; then
   require_import=true
 fi
+require_lab=false
+if [[ -d "$root/open-city-project/demo/assets/lab" ]]; then
+  test -s "$root/open-city-project/demo/assets/lab/expected.ocplab"
+  require_lab=true
+fi
 for i in {1..30}; do
   if curl -fsS "$url" >/dev/null; then break; fi
   sleep 1
@@ -41,6 +46,7 @@ for i in {1..150}; do
      grep -Fq OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log" &&
      { [[ "$require_import" == false ]] || grep -Fq OCP_GLB_DIRECTION_VERIFIED "$evidence/browser.log"; } &&
      { [[ "$require_reload" == false ]] || grep -Fq OCP_RELOAD_INVALID_RETAINED "$evidence/browser.log"; } &&
+     { [[ "$require_lab" == false ]] || grep -Fq "OCP_LAB_IMPORT_VERIFIED assets=5 primitives=135 primitive_vertices=72588 triangles=24416" "$evidence/browser.log"; } &&
      { [[ "$require_metadata" == false ]] || grep -Fq OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"; }; then
     grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
     grep -F OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"
@@ -50,6 +56,11 @@ for i in {1..150}; do
     if [[ "$require_reload" == true ]]; then
       grep -F "OCP_RELOAD_APPLIED phase=1 x_mm=1500" "$evidence/browser.log"
       grep -F OCP_RELOAD_INVALID_RETAINED "$evidence/browser.log"
+    fi
+    if [[ "$require_lab" == true ]]; then
+      grep -F OCP_LAB_ASSET_VERIFIED "$evidence/browser.log"
+      grep -F OCP_LAB_IMPORT_VERIFIED "$evidence/browser.log"
+      if grep -Fq OCP_LAB_IMPORT_FAILED "$evidence/browser.log"; then exit 1; fi
     fi
     if [[ "$require_metadata" == true ]]; then
       grep -F OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"

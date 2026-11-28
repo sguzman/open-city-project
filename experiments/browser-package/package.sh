@@ -36,6 +36,8 @@ cp "$root/experiments/browser-package/index.html" "$output/index.html"
 mkdir -p "$output/assets"
 cp "$crate/assets/directional.glb" "$output/assets/directional.glb"
 cp "$crate/assets/"reload-*.ocp "$output/assets/"
+cp -a "$crate/assets/lab" "$output/assets/"
+diff -r "$crate/assets/lab" "$output/assets/lab"
 cd "$output"
 test -s smoke.js && test -s smoke_bg.wasm
 revision="${GITHUB_SHA:-$(git -C "$root" rev-parse HEAD)}"
@@ -43,4 +45,5 @@ wasm_bytes=$(wc -c < smoke_bg.wasm)
 js_bytes=$(wc -c < smoke.js)
 printf '{"revision":"%s","wasm_bytes":%s,"js_bytes":%s,"profile":"%s"}\n' "$revision" "$wasm_bytes" "$js_bytes" "$label" > build.json
 sha256sum index.html smoke.js smoke_bg.wasm build.json assets/directional.glb assets/reload-*.ocp > SHA256SUMS
+find assets/lab -type f -print0 | sort -z | xargs -0 sha256sum >> SHA256SUMS
 wc -c index.html smoke.js smoke_bg.wasm
