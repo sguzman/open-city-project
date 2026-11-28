@@ -2,8 +2,8 @@
 import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
 import {join} from "node:path";
 import {setTimeout as wait} from "node:timers/promises";
-const [port,dir,logPath,densityArg='1',mode='viewport']=process.argv.slice(2);
-const density=Number(densityArg),legacy=mode==='legacy';
+const [port,dir,logPath,densityArg='1',mode='viewport',overlayArg='false']=process.argv.slice(2);
+const density=Number(densityArg),legacy=mode==='legacy',overlay=overlayArg==='true';
 const need=(v,m)=>{if(!v)throw Error(m)};
 need(port&&dir&&logPath,"usage: capture-browser.mjs PORT DIR LOG");
 mkdirSync(dir);
@@ -53,6 +53,27 @@ async function key(code,key){
  await wait(900);
  await call("Input.dispatchKeyEvent",{type:"keyUp",...params});
 }
+// Retry only idempotent keys, and verify actual application log transitions.
+const log=()=>readFileSync(logPath,"utf8");
+const lastSelection=()=>[...log().matchAll(/OCP_INSPECTION_SELECTED asset=(\w+) view=(\w+)/g)].at(-1)?.slice(1).join("/");
+async function acknowledge(code,k,condition,label){
+ for(let attempt=1;attempt<=3;attempt++){
+ await key(code,k);
+ for(let j=0;j<10;j++){if(condition())return;await wait(500);}
+ console.log("OCP_BROWSER_INPUT_RETRY "+label+" attempt="+attempt);
+ }
+ throw Error("keyboard selection not observed: "+label);
+}
+async function capture(name,suffix){
+ await wait(1500);
+ const v=legacy?null:await waitViewport(name+"-"+suffix+"@"+density,{dpr:density});
+ const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});
+ need(typeof shot.data==="string"&&shot.data.length>100,"missing screenshot");
+ const png=Buffer.from(shot.data,"base64");
+ if(v)need(png.length>=24&&Math.abs(png.readUInt32BE(16)-v.width*v.dpr)<=2&&Math.abs(png.readUInt32BE(20)-v.height*v.dpr)<=2,"screenshot viewport size mismatch");
+ writeFileSync(join(dir,name+"-"+suffix+".png"),png,{flag:"wx"});
+ console.log("OCP_BROWSER_CAPTURE_SAVED asset="+name+" view="+suffix);
+}
 try{
  await call("Page.enable");await call("Page.bringToFront");
  // Test the physical browser startup scale separately from live CDP emulation.
@@ -74,23 +95,23 @@ try{
  await call("Input.dispatchMouseEvent",{type:"mouseReleased",x,y,button:"left",clickCount:1});
  const names=["sidewalk","bench","storefront","sedan","palm"];
  for(let i=0;i<names.length;i++){
- // Go through a different view first so each orbit selection has fresh evidence.
- await key("Digit"+(i+1),String(i+1));await key("KeyF","f");
- const before=readFileSync(logPath,"utf8").length;
- await key("KeyO","o");
- const marker="OCP_INSPECTION_SELECTED asset="+names[i]+" view=Orbit";
- let matched=false;
- for(let j=0;j<25;j++){if(readFileSync(logPath,"utf8").slice(before).includes(marker)){matched=true;break;}await wait(500);}
- need(matched,"keyboard selection not observed: "+marker);
- await wait(1500);
- const v=legacy?null:await waitViewport(names[i]+"-orbit@"+density,{dpr:density});
- const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});
- need(typeof shot.data==="string"&&shot.data.length>100,"missing screenshot");
- const png=Buffer.from(shot.data,"base64");
- if(v)need(png.length>=24&&Math.abs(png.readUInt32BE(16)-v.width*v.dpr)<=2&&Math.abs(png.readUInt32BE(20)-v.height*v.dpr)<=2,"screenshot viewport size mismatch");
- writeFileSync(join(dir,names[i]+"-orbit.png"),png,{flag:"wx"});
- console.log("OCP_BROWSER_CAPTURE_SAVED asset="+names[i]+" view=Orbit");
+ const n=names[i];
+ // Each idempotent transition must reach the expected state; Orbit must
+ // follow an acknowledged Front state, not merely a historical log marker.
+ await acknowledge("Digit"+(i+1),String(i+1),()=>lastSelection()?.startsWith(n+"/"),n+" selected");
+ await acknowledge("KeyF","f",()=>lastSelection()===n+"/Front",n+" Front");
+ await acknowledge("KeyO","o",()=>lastSelection()===n+"/Orbit",n+" Orbit");
+ await capture(n,"orbit");
+ if(overlay){
+ for(const [mode,keyCode,suffix] of [[1,"7","overlay"],[2,"8","isolated"]]){
+ const before=log().length,marker="OCP_OVERLAY_SELECTED asset="+n+" mode="+mode+" segments=";
+ await acknowledge("Digit"+keyCode,keyCode,()=>log().slice(before).includes(marker),marker);
+ await capture(n,suffix);
  }
- console.log("OCP_BROWSER_CAPTURE_COMPLETE images=5");
+ const before=log().length;
+ await acknowledge("Digit6","6",()=>log().slice(before).includes("OCP_OVERLAY_OFF"),n+" overlay off");
+ }
+ }
+ console.log("OCP_BROWSER_CAPTURE_COMPLETE images="+(overlay?15:5));
  if(!legacy)console.log("OCP_BROWSER_VIEWPORT_COMPLETE dpr="+density);
 }finally{ws.close();}

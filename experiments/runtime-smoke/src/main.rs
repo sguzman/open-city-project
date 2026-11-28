@@ -3,6 +3,7 @@ use bevy::{app::AppExit, prelude::*};
 mod reload;
 mod lab;
 mod inspection;
+mod interfaces;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);
@@ -36,15 +37,19 @@ fn main() {
         .init_resource::<ImportVerified>()
         .init_resource::<reload::ReloadState>()
         .init_resource::<lab::LabState>()
+        .init_resource::<interfaces::InterfaceState>()
+        .init_resource::<interfaces::OverlayState>()
+        .init_asset::<interfaces::InterfaceData>()
+        .init_asset_loader::<interfaces::InterfaceLoader>()
         .init_resource::<inspection::InspectionState>()
         .init_asset::<lab::LabData>()
         .init_asset_loader::<lab::LabLoader>()
         .init_asset::<reload::FixtureData>()
         .init_asset_loader::<reload::FixtureLoader>()
         .insert_resource(Time::<Fixed>::from_hz(60.0))
-        .add_systems(Startup, (setup,lab::setup,inspection::setup))
+        .add_systems(Startup, (setup,lab::setup,inspection::setup,interfaces::setup))
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, inspection::drive, finish_smoke).chain())
+        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, interfaces::verify, inspection::drive, interfaces::draw, finish_smoke).chain())
         .run();
 }
 
@@ -124,9 +129,10 @@ fn finish_smoke(
     reload: Res<reload::ReloadState>,
     lab: Res<lab::LabState>,
     inspection: Res<inspection::InspectionState>,
+    interfaces: Res<interfaces::InterfaceState>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() && lab.complete() && inspection.complete() {
+    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() && lab.complete() && interfaces.ready && inspection.complete() {
         info!("OCP_SMOKE_CONTROLLED_EXIT");
         exit.write(AppExit::Success);
     }
