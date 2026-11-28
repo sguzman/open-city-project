@@ -128,5 +128,43 @@ function compare(p,q){
  return {svg:out.join("\n")+"\n",results};
 }
 
+
+// Static triangle intersection: AABB rejection followed by separating axes.
+// Extra in-plane axes handle coplanar triangles; near contacts count conservatively.
+function surfaceContacts(g){
+ const eps=1e-9, sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>Math.hypot(...a);
+ function bounds(t){return [0,1,2].map(i=>[Math.min(...t.map(v=>v[i])),Math.max(...t.map(v=>v[i]))]);}
+ function overlap(a,b){return a.every((v,i)=>v[1]>=b[i][0]-eps&&b[i][1]>=v[0]-eps);}
+ function prepare(t){const e=t.map((v,i)=>sub(t[(i+1)%3],v)),n=cross(e[0],e[1]);if(norm(n)<1e-14)throw Error("degenerate triangle");return {t,e,n,b:bounds(t)};}
+ function hit(a,b){
+ const axes=[a.n,b.n];for(const u of a.e)for(const v of b.e)axes.push(cross(u,v));
+ for(const u of a.e)axes.push(cross(a.n,u));for(const v of b.e)axes.push(cross(b.n,v));
+ for(const v of axes){const l=norm(v);if(l<1e-14)continue;const x=a.t.map(p=>dot(p,v)/l),y=b.t.map(p=>dot(p,v)/l);if(Math.max(...x)<Math.min(...y)-eps||Math.max(...y)<Math.min(...x)-eps)return false;}
+ return true;
+ }
+ const test=([[0,0,0],[1,0,0],[0,1,0]]), a=prepare(test);
+ const cases=[
+ [[[.2,.2,-1],[.2,.2,1],[.8,.2,0]],true],
+ [[[.2,.2,0],[.4,.2,0],[.2,.4,0]],true],
+ [[[.8,.8,0],[1,.8,0],[.8,1,0]],false],
+ [[[0,0,1],[1,0,1],[0,1,1]],false],
+ [[[1,0,0],[2,0,0],[1,1,0]],true]
+ ];
+ for(const [t,expected] of cases)if(hit(a,prepare(t))!==expected)throw Error("triangle contact self-test failed");
+ const components=[];
+ for(let i=0;i<g.fronds;i++)for(const [role,all,n] of [["blade",g.bladeTriangles,448],["tube",g.tubeTriangles,144]]){
+ const tris=all.slice(i*n,(i+1)*n).map(prepare);components.push({i,role,tris,b:bounds(tris.flatMap(t=>t.t))});
+ }
+ const report={blade_blade:{component_pairs:0,aabb_pairs:0,narrow_tests:0,triangle_contacts:0,frond_pairs:[]},blade_tube:{component_pairs:0,aabb_pairs:0,narrow_tests:0,triangle_contacts:0,frond_pairs:[]}};
+ for(let i=0;i<components.length;i++)for(let j=i+1;j<components.length;j++){
+ const a=components[i],b=components[j];if(a.i===b.i||a.role==="tube"&&b.role==="tube")continue;
+ const key=a.role===b.role?"blade_blade":"blade_tube",o=report[key];o.component_pairs++;if(!overlap(a.b,b.b))continue;o.aabb_pairs++;
+ let count=0;
+ for(const x of a.tris)for(const y of b.tris)if(overlap(x.b,y.b)){o.narrow_tests++;if(hit(x,y))count++;}
+ if(count){o.triangle_contacts+=count;o.frond_pairs.push({a:a.i,a_role:a.role,b:b.i,b_role:b.role,triangle_contacts:count});}
+ }
+ return {fronds:g.fronds,epsilon_m:eps,self_tests:cases.length,...report};
+}
+
 const p=JSON.parse(readFileSync(process.argv[2] ?? "spec/assets/families/A06/palm/parameters.json","utf8"));
-if(process.argv[3]){const q=JSON.parse(readFileSync(process.argv[3],"utf8"));const c=compare(p,q);if(process.argv.includes("--svg"))process.stdout.write(c.svg);else console.log(JSON.stringify(c.results,null,2));}else console.log(JSON.stringify(study(p),null,2));
+if(process.argv[3]==='--contacts')console.log(JSON.stringify(surfaceContacts(study(p,true)),null,2));else if(process.argv[3]){const q=JSON.parse(readFileSync(process.argv[3],"utf8"));const c=compare(p,q);if(process.argv.includes("--svg"))process.stdout.write(c.svg);else console.log(JSON.stringify(c.results,null,2));}else console.log(JSON.stringify(study(p),null,2));
