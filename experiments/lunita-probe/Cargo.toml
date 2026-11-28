@@ -1,0 +1,16 @@
+[package]
+name = "ocp-lunita-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95.0"
+publish = false
+license-file = "../../LICENSE"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+lunita = "=0.1.2"
+
+[profile.dev]
+panic = "abort"

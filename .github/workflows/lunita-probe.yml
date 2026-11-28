@@ -1,0 +1,51 @@
+name: Pure Rust Lua portability candidate
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/lunita-probe/**','.github/workflows/lunita-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Resolve and compile standalone candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          nix develop .#runtime --no-write-lock-file -c bash -euc '
+            cd experiments/lunita-probe
+            if ! test -s Cargo.lock; then cargo generate-lockfile; fi
+            echo OCP_LUNITA_LOCK_BEGIN
+            cat Cargo.lock
+            echo OCP_LUNITA_LOCK_END
+            cargo test --locked
+            cargo build --locked --target wasm32-unknown-unknown
+          ' 2>&1 | tee "$RUNNER_TEMP/lunita-build.log"
+      - name: Execute raw WASM in browser
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lunita-web"
+          cp experiments/lunita-probe/target/wasm32-unknown-unknown/debug/ocp_lunita_probe.wasm "$RUNNER_TEMP/lunita-web/probe.wasm"
+          cp experiments/lunita-probe/index.html "$RUNNER_TEMP/lunita-web/index.html"
+          cd "$RUNNER_TEMP/lunita-web"
+          python3 -m http.server 8767 --bind 127.0.0.1 >http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:8767/ >/dev/null; then break; fi; sleep 1; done
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          timeout 60s "$browser" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=10000 --dump-dom http://127.0.0.1:8767/ >browser.html 2>browser.log
+          grep -F '<pre id="result">OCP_LUNITA_BROWSER_PASSED flags=15' browser.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lunita-probe-evidence
+          path: |
+            experiments/lunita-probe/Cargo.lock
+            ${{ runner.temp }}/lunita-build.log
+            ${{ runner.temp }}/lunita-web
+          if-no-files-found: ignore

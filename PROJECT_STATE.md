@@ -73,3 +73,7 @@ Integrated native 46085572212 and WASM 46085572211 failed at reload.rs:62 E0596,
 ## T05 native Lua success and dependency pin
 
 mlua 0.12.3 native run 46085680519 passed, compile 14.36s, result=43. Exact Cargo.lock captured from CI, persisted; workflow now locked and pipefail with explicit markers. Added independent MemoryError assertion via exponential string growth and fresh VM recovery check. New Lua run pending. T04 retry 46085754868 native and 46085754951 browser in progress at initial check; do not restart. Next verify memory and reload checks; evaluate browser candidate in isolation, prefer no backend or special headers. No production interpreter selected.
+
+## T05 pure-Rust alternative probe
+
+At initial check, Lua memory run 46085824705 and T04 retry native 46085754868/WASM 46085754951 running; standalone reload passed 46085754904. Verified current lunita 0.1.2 docs for raw WASM panic-abort, fuel, and memory API. Added separate native and raw-WASM browser probe for four flags, no imports intended. Local Lua emit stand-in, no host callback or independent memory rejection proof; initial lock/compilation/license review pending. This is candidate comparison, not selecting or replacing mlua. Next verify active runs, capture exact new lock and fix observed failures, test independent resource limits and true host binding. No Bevy changes.

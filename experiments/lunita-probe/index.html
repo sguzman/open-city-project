@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8"><title>Lua candidate probe</title>
+<pre id="result">Pending</pre>
+<script type="module">
+try {
+  const {instance}=await WebAssembly.instantiateStreaming(fetch("./probe.wasm"),{});
+  const flags=instance.exports.probe();
+  document.querySelector("#result").textContent=flags===15?"OCP_LUNITA_BROWSER_PASSED flags=15":"FAIL flags="+flags;
+} catch(e){document.querySelector("#result").textContent="FAIL "+e;}
+</script>
