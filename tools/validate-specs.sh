@@ -191,6 +191,17 @@ palm=spec/assets/families/A06/palm/parameters.json
 palm_schema="$schemas/palm-study.schema.json"
 check-jsonschema --schemafile "$palm_schema" "$palm"
 jq -e -f tools/validate-palm-study.jq "$palm" > "$tmp/palm-report.json"
+jq -f tools/palm-blade-incidence.jq "$palm" > "$tmp/palm-incidence.json"
+jq -e -f tools/validate-palm-incidence.jq "$tmp/palm-incidence.json" > "$tmp/palm-incidence-report.json"
+cat "$tmp/palm-incidence-report.json"
+jq -e '.blade=={vertices:323,edges:770,triangles:448,boundary_edges:196,euler:1} and .total=={vertices:9626,triangles:14400}' "$tmp/palm-incidence-report.json" >/dev/null
+for fixture in '.faces += [.faces[0]]' '.faces[1]|=reverse'; do
+  jq "$fixture" "$tmp/palm-incidence.json" > "$tmp/invalid-palm-incidence.json"
+  if jq -e -f tools/validate-palm-incidence.jq "$tmp/invalid-palm-incidence.json" > "$tmp/palm-incidence-error.log" 2>&1; then
+    echo "Invalid palm face incidence accepted: $fixture" >&2; exit 1
+  fi
+  grep -E 'duplicate abstract face|invalid abstract edge incidence' "$tmp/palm-incidence-error.log"
+done
 jq -e '(.frond_anchors|length)==24 and (.stem_profile|length)==4 and .crown==[0,20,0] and all(.frond_anchors[];.azimuth_deg>=0 and .azimuth_deg<360)' "$tmp/palm-report.json" >/dev/null
 jq -e 'def near($a;$b): (($a-$b)|fabs)<1e-9; .blade_profile as $b | ($b.samples|length)==33 and near($b.samples[0].x;-0.55) and near($b.samples[-1].x;0.55) and near($b.samples[16].z;0.8) and all($b.samples[];.radius<=0.800000001) and ($b.ellipse_k>=1) and (.crown_radial_bound_m>1.61)' "$tmp/palm-report.json" >/dev/null
 jq -e 'def near($a;$b): (($a-$b)|fabs)<1e-9; .petiole_profile.samples as $a | .blade_deformation.samples as $d | ($a|length)==9 and near($a[0].y;0) and near($a[0].z;0) and near($a[0].radius;0.025) and near($a[-1].radius;0.012) and all($a[]; (.y*.y+.z*.z)<=0.650000001*0.650000001 and near((.tangent[1]*.tangent[1]+.tangent[2]*.tangent[2]);1)) and ($d|length)==5 and near($d[0].ridge_even_y;0) and near($d[2].gap_fraction;0) and near($d[-1].ridge_odd_y;-0.325) and near($d[-1].gap_fraction;0.12)' "$tmp/palm-report.json" >/dev/null

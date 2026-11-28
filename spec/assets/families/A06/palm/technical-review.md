@@ -13,3 +13,7 @@ Provisional per-frond totals: 397 logical vertices and 592 triangles. At 24 fron
 ## Acceptance targets
 
 Local positional/contact deviation <=0.1 mm; normal length error <=1e-5, expected normal direction dot >=0.99999 where analytic direction is defined. Verify closed trunk/petiole solids, positive area and outward winding, actual shared proximal edges, one root vertex, no zero-area triangles, intentional distal boundaries, orthonormal attachment frames, deterministic identity and conservative static crown bound. No wind displacement: culling and stem-only collision use the declared static envelope; do not infer moving bounds. Ground pivot must remain unchanged. Proposed topology counts and frame/edge checks need executable analytical fixtures, dimensioned drawings and later G2 mesh inspection. Botanical correlations, final palette, maintenance appearance and owner review remain open. No G1 promotion.
+
+## Abstract incidence fixture
+
+An index-only fixture derives the proposed blade faces using one root, two shared 65-index rings and two distal rings of three indices per sector. No positions or mesh export are produced. The validator checks all indices used, unique triangles, at most two faces per edge, opposite orientation of paired edges, boundary vertex degree two and Euler characteristic one. Nominal expected V=323, E=770, F=448, boundary edges=196. Duplicate-face and reversed-face negative fixtures must fail. These are necessary combinatorial checks, not a complete vertex-link/manifold proof or actual nondegeneracy test. CI pending.

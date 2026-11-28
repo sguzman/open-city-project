@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 6,
+  "revision": 7,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -80,7 +80,7 @@
         "spec/assets/families/A06/palm/generator-contract.md",
         "spec/assets/families/A06/palm/technical-review.md"
       ],
-      "note": "Provisional trimmed static topology, deterministic shared blade boundaries and local inspection budgets; actual geometry unverified."
+      "note": "Abstract indexed blade incidence, duplicate face and reversed winding negative fixtures; CI pending. Actual vertex geometry and topology not verified."
     }
   },
   "blockers": [
