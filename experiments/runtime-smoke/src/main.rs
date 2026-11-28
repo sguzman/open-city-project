@@ -64,6 +64,7 @@ fn setup(
     // v0.19.1 GltfConvertCoordinates defaults to false/false; rotate once here.
     commands.spawn((
         inspection::SmokeDisplay,
+        Visibility::Inherited,
         WorldAssetRoot(asset_server.load(GltfAssetLabel::Scene(0).from_asset("directional.glb"))),
         Transform::from_xyz(2.0, 0.0, 0.0).with_rotation(Quat::from_rotation_y(std::f32::consts::PI)),
     ));
