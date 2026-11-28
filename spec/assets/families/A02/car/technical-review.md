@@ -17,3 +17,7 @@ Provisional local dimensional/pivot/contact error <=0.1 mm; unit normal length e
 ## Typed analytical construction fixture
 
 Seven provisional manufacturing parameters now define the tire meridian, rim, angular count, sill width and static wheelhouse clearance. The separate report derives six-point tire profile, disk dimensions, four assembly counts, seven six-vertex loft rings and four cutout boxes. Outboard extent deliberately exceeds the full body width by the clearance, and lower extent reaches below ground. CI checks nominal counts and inner/up/longitudinal cutout coordinates, strict containment of all four tire boxes, and rejection of collapsed/inverted meridians or oversize rim/tread. No mesh or clipping algorithm executed; convexity and topology checks remain future work. CI pending.
+
+## Polygon checks
+
+For each six-vertex polygon in its own 2D plane, require six unique vertices, strictly negative signed shoelace area and every non-edge vertex strictly on the clockwise inner side of each directed edge (1e-9 m² numerical epsilon). Check the tire meridian, all seven station rings and six linearly interpolated midpoint rings. Report positive geometric areas. Negative fixtures reverse tire and body winding and introduce a concave body point. Midpoint sampling is not proof of all continuous intermediate sections; no triangulation, cutout or actual mesh claim. CI pending.

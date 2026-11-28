@@ -157,6 +157,16 @@ cat "$tmp/sedan-report.json"
 # Static sedan manufacturing study, separate from primary envelope validation.
 jq --slurpfile report "$tmp/sedan-report.json" -e -f tools/validate-sedan-wheel-study.jq "$sedan" > "$tmp/sedan-wheel-report.json"
 cat "$tmp/sedan-wheel-report.json"
+jq -e -f tools/validate-sedan-polygons.jq "$tmp/sedan-wheel-report.json" > "$tmp/sedan-polygon-report.json"
+cat "$tmp/sedan-polygon-report.json"
+jq -e '.tire_area_m2>0 and (.station_areas_m2|length)==7 and all(.station_areas_m2[];.area>0) and .midpoints_checked==6' "$tmp/sedan-polygon-report.json" >/dev/null
+for fixture in '.meridian|=reverse' '.loft.sections[3].ring[1]=[0,0.5]' '.loft.sections[0].ring|=reverse'; do
+  jq "$fixture" "$tmp/sedan-wheel-report.json" > "$tmp/invalid-sedan-polygon.json"
+  if jq -e -f tools/validate-sedan-polygons.jq "$tmp/invalid-sedan-polygon.json" > "$tmp/sedan-polygon-error.log" 2>&1; then
+    echo "Invalid sedan polygon accepted: $fixture" >&2; exit 1
+  fi
+  grep -E 'nonconvex or reversed tire meridian|nonconvex or reversed body ring' "$tmp/sedan-polygon-error.log"
+done
 jq -e '. as $r | .wheel_assemblies.logical_vertices==1544 and .wheel_assemblies.triangles==3072 and (.meridian|length)==6 and (.loft.sections|length)==7 and .loft.triangles==80 and (.cutouts|length)==4 and ((.cutouts[0].max[0]+0.6625)|fabs)<1e-9 and ((.cutouts[2].max[0]+0.6725)|fabs)<1e-9 and ((.cutouts[0].max[1]-0.655)|fabs)<1e-9 and ((.cutouts[0].min[2]-1.055)|fabs)<1e-9' "$tmp/sedan-wheel-report.json" >/dev/null
 jq -e --slurpfile keep "$tmp/sedan-report.json" '. as $r | all(range(0;4); . as $i | all(range(0;3); . as $k | $r.cutouts[$i].min[$k]<$keep[0].static_wheel_keepouts[$i].min[$k] and $r.cutouts[$i].max[$k]>$keep[0].static_wheel_keepouts[$i].max[$k]))' "$tmp/sedan-wheel-report.json" >/dev/null
 for fixture in '.wheel_shoulder_radius=0.32' '.wheel_tread_half_width=0.11' '.rim_half_width=0.12'; do

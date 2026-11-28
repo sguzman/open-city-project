@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 7,
+  "revision": 8,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -83,7 +83,7 @@
         "spec/assets/families/A02/car/generator-contract.md",
         "spec/assets/families/A02/car/technical-review.md"
       ],
-      "note": "Provisional static wheel profile, cutout envelope and local tolerances; actual mesh and analytical clearance tests pending."
+      "note": "Strict clockwise convexity checks for tire meridian, seven body rings and six interpolated midpoints; negative polygon fixtures, CI pending. Not continuous loft proof."
     }
   },
   "blockers": [
