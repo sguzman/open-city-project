@@ -488,7 +488,8 @@
         {
           "id": "M01-03",
           "title": "Placeholder human",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "milestones/M01-asset-laboratory/human-placeholder-integration.md"
         },
         {
           "id": "M01-04",
