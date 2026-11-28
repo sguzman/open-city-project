@@ -1,0 +1,31 @@
+name: Storefront manufacturing
+on:
+  pull_request:
+    paths: ['generators/static-assets/**','tools/stage-storefront.sh','tools/storefront-study-boxes.jq','tools/validate-storefront*.jq','tests/storefront-*.mjs','spec/assets/families/A08/commercial/**','.github/workflows/storefront-manufacturing.yml','flake.nix','flake.lock']
+  push:
+    branches: [main]
+    paths: ['generators/static-assets/**','tools/stage-storefront.sh','tools/storefront-study-boxes.jq','tools/validate-storefront*.jq','tests/storefront-*.mjs','spec/assets/families/A08/commercial/**','.github/workflows/storefront-manufacturing.yml','flake.nix','flake.lock']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Compile and test
+        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path generators/static-assets/Cargo.toml
+      - name: Stage and compare
+        run: |
+          nix develop --no-write-lock-file -c bash tools/stage-storefront.sh "$RUNNER_TEMP/storefront-a" 42
+          nix develop --no-write-lock-file -c bash tools/stage-storefront.sh "$RUNNER_TEMP/storefront-b" 42
+          cmp "$RUNNER_TEMP/storefront-a/storefront.glb" "$RUNNER_TEMP/storefront-b/storefront.glb"
+          cmp "$RUNNER_TEMP/storefront-a/manifest.json" "$RUNNER_TEMP/storefront-b/manifest.json"
+          cat "$RUNNER_TEMP/storefront-a/manifest.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storefront-staging-candidate
+          path: ${{ runner.temp }}/storefront-a
+          if-no-files-found: error
