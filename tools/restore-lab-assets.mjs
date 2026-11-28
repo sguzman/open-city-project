@@ -4,6 +4,7 @@ import {resolve,join,dirname,basename} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
 import {gunzipSync} from "node:zlib";
+import {describeInterfaces,interfaceRows,negativeInterfaces} from "./lab-interfaces.mjs";
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const records=[
@@ -57,7 +58,7 @@ function restore(output){
  need(existsSync(dirname(output)),"output parent must exist");
  const tmp=mkdtempSync(join(dirname(output),".ocp-lab-stage-"));
  try{
- const assets=[];
+ const assets=[],interfaces=[];let interfaceNegatives=0;
  for(const [name,id,version,digest,size,triangles,vertices] of records){
  const dir=join(root,"assets/generated",id,version),filename=name+".glb";
  const sum=checksums(readFileSync(join(dir,"SHA256SUMS"),"utf8"));
@@ -75,6 +76,8 @@ function restore(output){
  }else bytes=decode64(readFileSync(join(dir,filename+".b64"),"utf8"));
  need(bytes.length===size,"GLB size mismatch: "+name);verify(bytes,digest,name);
  const description=describe(bytes,m);
+ interfaces.push(describeInterfaces(name,m,hash(metadata)));
+ interfaceNegatives+=negativeInterfaces(name,m,hash(metadata));
  const assetDir=join(tmp,name);mkdirSync(assetDir);
  writeFileSync(join(assetDir,filename),bytes);writeFileSync(join(assetDir,"manifest.json"),metadata);writeFileSync(join(assetDir,"validation.json"),validation);
  assets.push({name,type_id:id,variant:m.variant,root_seed:m.root_seed,source_revision:m.source_revision,asset_sha256:digest,manifest_sha256:hash(metadata),validation_sha256:hash(validation),glb_bytes:size,pivot:m.pivot,declared_bounds:m.bounds,...description});
@@ -87,7 +90,11 @@ function restore(output){
  const rows=["OCP-LAB-IMPORT-V1"];
  for(const a of assets){rows.push(["asset",a.name,a.type_id,a.variant,a.asset_sha256,a.nodes.length,a.primitives,a.vertices,a.triangles].join("\t"));for(const n of a.nodes)for(const [j,p] of n.primitives.entries())rows.push(["primitive",a.name,n.name,j,p.vertices,p.indices,p.material,...p.min,...p.max].join("\t"));}
  writeFileSync(join(tmp,"expected.ocplab"),rows.join("\n")+"\n");
- renameSync(tmp,output);console.log(JSON.stringify(total));
+ const summary=interfaces.reduce((s,a)=>({collision_shapes:s.collision_shapes+a.collisionShapes,clearance_shapes:s.clearance_shapes+a.clearanceShapes,frames:s.frames+a.frames.length,points:s.points+a.points.length,edges:s.edges+a.lines.length}),{collision_shapes:0,clearance_shapes:0,frames:0,points:0,edges:0});
+ need(eq(summary,{collision_shapes:15,clearance_shapes:4,frames:78,points:41,edges:390})&&interfaceNegatives===38,"interface totals");
+ writeFileSync(join(tmp,"interfaces.ocpiface"),interfaceRows(interfaces));
+ writeFileSync(join(tmp,"interfaces.json"),JSON.stringify({schema_version:1,scope:"local static diagnostic interface; no physics acceptance",summary,negative_tests:interfaceNegatives,assets:interfaces},null,2)+"\n");
+ renameSync(tmp,output);console.log(JSON.stringify(total));console.log("OCP_LAB_INTERFACES_STAGED "+JSON.stringify(summary)+" negatives="+interfaceNegatives);
  }catch(e){rmSync(tmp,{recursive:true,force:true});throw e;}
 }
 function selfTest(){
