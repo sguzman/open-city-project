@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 16,
+  "revision": 17,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -9,74 +9,82 @@
   "target_milestone": "M01",
   "sections": {
     "scope": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A06/palm/README.md"
+        "spec/assets/families/A06/palm/README.md",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "references": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "campaigns/C04-assets/research/A06/palm/references.md"
+        "campaigns/C04-assets/research/A06/palm/references.md",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Six references rechecked, two through alternate official URLs; UF/IFAS reports longer petioles and at least 30 live leaves on healthy specimens. Comparative crown variant needed; no media reuse."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "ontology": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A06/palm/README.md"
+        "spec/assets/families/A06/palm/README.md",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "schematics": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A06/palm/schematics/anatomy.svg",
         "spec/assets/families/A06/palm/schematics/dimensioned.svg",
-        "spec/assets/families/A06/palm/schematics/crown-comparison.svg"
+        "spec/assets/families/A06/palm/schematics/crown-comparison.svg",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Both nominal crown variants now have geometry-derived top and side occupancy projections, equal-scale 20 mm sampling; baseline dimensions unchanged. CI byte comparison pending."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "parameters": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/parameters.json",
         "spec/schemas/palm-study.schema.json",
         "spec/assets/families/A06/palm/blade-profile.md",
         "spec/assets/families/A06/palm/frond-study.md",
-        "spec/assets/families/A06/palm/variants/fuller-crown.json"
+        "spec/assets/families/A06/palm/variants/fuller-crown.json",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Separate fuller crown comparison (32 fronds, 1.25m petiole); exact baseline-preservation and analytical fixtures pending CI."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "appearance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
-        "spec/assets/families/A06/palm/generator-contract.md"
+        "spec/assets/families/A06/palm/generator-contract.md",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Fuller crown technically preferred for increased projected coverage and reduced nominal blade contact; owner choice pending; baseline preserved."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "runtime": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/generator-contract.md",
         "spec/assets/families/A06/palm/technical-review.md",
-        "spec/assets/families/A06/palm/crown-mount-study.md"
+        "spec/assets/families/A06/palm/crown-mount-study.md",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Static conservative crown AABB, four-ring stem-only proxy, fixed geometry and independent seed domains specified; actual proxy/export/import untested."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "generator": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/generator-contract.md",
         "spec/assets/families/A06/palm/technical-review.md",
-        "spec/assets/families/A06/palm/crown-mount-study.md"
+        "spec/assets/families/A06/palm/crown-mount-study.md",
+        "spec/assets/families/A06/palm/g1-review.md"
       ],
-      "note": "Faceted trunk seating, provisional pitch, composed root/tip frames and world-space blade samples passed in agent JS runtime for both existing variants. CI, projections and continuous intersection review pending."
+      "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "acceptance": {
       "status": "draft",
@@ -84,31 +92,37 @@
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/generator-contract.md",
         "spec/assets/families/A06/palm/technical-review.md",
-        "spec/assets/families/A06/palm/crown-mount-study.md"
+        "spec/assets/families/A06/palm/crown-mount-study.md",
+        "spec/assets/families/A06/palm/g1-review.md",
+        "tests/palm-crown-mount-feasibility.mjs"
       ],
-      "note": "Nominal cross-frond surface contact comparison executed: baseline 205 blade triangle contacts across 19 frond pairs; fuller zero detected contacts; no blade/foreign-tube triangle AABB candidates in either. Same-frond self-intersection, solid containment, CI, visual review and G1 remain pending."
+      "note": "Nominal agent JS orientation, local projected blade, nonincident contact and attachment checks passed; standalone Nix CI unverified."
     }
   },
   "blockers": [
     {
       "id": "B01",
       "description": "Nominal source-backed comparison only; broader biological correlations and variant ranges remain uncalibrated.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Reference sufficiency reviewed for selected original fixed fuller crown; broader biological calibration deferred."
     },
     {
       "id": "B02",
       "description": "Era, visual direction, crown variant and provisional pitch require owner review.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Provisional M01 direction and fuller crown selected; final artistic expression remains open."
     },
     {
       "id": "B03",
-      "description": "Nominal crown assembly and contact analysis recorded; same-frond/containment, standalone CI, actual import and wind/LOD follow-up remain.",
+      "description": "Updated standalone CI unverified; actual mesh topology, incident contact, containment, export and runtime checks remain G2/G3 obligations for fixed input.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
-    "evidence": [],
-    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
+    "evidence": [
+      "spec/assets/families/A06/palm/g1-review.md"
+    ],
+    "note": "Eight nominal specification sections reviewed; acceptance and CI pending, spec-draft retained."
   }
 }
