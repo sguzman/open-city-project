@@ -32,7 +32,7 @@ pub struct Surface {
     pub faces: Vec<[usize; 4]>,
 }
 /// Ring order: negative X bottom, positive X bottom, positive X top,
-/// negative X top. The near ring is clockwise as viewed from +Z.
+/// negative X top. The ring is counterclockwise as viewed from +Z; the near cap reverses it.
 pub fn logical(p: Sidewalk, n: usize) -> Result<(Mesh,Vec<Surface>), &'static str> {
     p.validate()?;
     if n!=1 && n!=p.modules {return Err("unsupported strip mode");}
