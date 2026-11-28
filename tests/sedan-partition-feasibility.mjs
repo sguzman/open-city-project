@@ -1,6 +1,6 @@
 // Isolated nominal feasibility test; no production geometry or dependencies.
 import {readFileSync} from "node:fs";
-function study(p){
+function study(p,draw=false){
  const e=1e-9, ve=1e-12, must=(ok,msg)=>{if(!ok)throw Error(msg)}, add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,s)=>a.map(x=>x*s), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>Math.sqrt(dot(a,a)), avg=a=>mul(a.reduce(add,[0,0,0]),1/a.length), id=a=>a.map(x=>Math.round(x/e)).join(","), unique=a=>[...new Map(a.map(v=>[id(v),v])).values()], faceKey=f=>f.map(id).sort().join(";"), signed=(a,b,c,d)=>dot(sub(b,a),cross(sub(c,a),sub(d,a)))/6;
  const rings=p.body_stations.map(s=>{const z=-p.wheelbase/2-p.rear_overhang+s.u*p.length,w=s.width_fraction*p.width/2,c=w*s.crown_width_fraction,h=s.shoulder_fraction*p.height,k=s.crown_height_fraction*p.height,l=w*p.sill_width_fraction,y=p.ground_clearance;return [[-l,y,z],[-w,h,z],[-c,k,z],[c,k,z],[w,h,z],[l,y,z]]});
  const tets=[];
@@ -77,7 +77,68 @@ must(closed(pinch)&&topology(pinch).bad_vertex_links===1,"pinched vertex negativ
 must(!rawBoundary.some(t=>containsTriangle(t,faces(touchA)[0])),"unattributed singleton negative failed");
 
  let triangles={body:0,wheelhouse:0};for(const {f,role} of boundary){const m=avg(f);for(let i=0;i<f.length;i++)must(norm(cross(sub(f[i],m),sub(f[(i+1)%f.length],m)))>ve,"degenerate face fan");triangles[role]+=f.length}
- return {input_tetrahedra:tets.length,input_boundary_triangles:rawBoundary.length,pairwise_sat_checks:pairs,planes,fragments:cells.length,retained:retained.length,removed:removed.length,volume_m3:{input:rawVolume,retained:rv,removed:dv},boundary_polygons:boundary.length,body_polygons:boundary.filter(x=>x.role==="body").length,wheelhouse_polygons:boundary.filter(x=>x.role==="wheelhouse").length,fan_triangles:triangles,singleton_faces_checked:singletonCount,boundary_topology:topo,negative_tests:["missing cap","mismatched subdivision","pinched vertex","unattributed singleton"]};
+
+// Study sections use actual convex fragments; the side projection is a union
+// of projected retained cells, not a visible-surface or hidden-line rendering.
+function hull2(points){
+ const q=[...new Map(points.map(v=>[v.map(x=>Math.round(x/e)).join(","),v])).values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ if(q.length<3)return [];
+ const turn=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ function half(q){const h=[];for(const v of q){while(h.length>=2&&turn(h[h.length-2],h[h.length-1],v)<=1e-12)h.pop();h.push(v);}return h;}
+ const a=half(q),b=half(q.slice().reverse());return a.slice(0,-1).concat(b.slice(0,-1));
 }
+const area2=q=>Math.abs(q.reduce((s,v,i)=>s+v[0]*q[(i+1)%q.length][1]-v[1]*q[(i+1)%q.length][0],0))/2;
+function section(fs,axis,value,axes){
+ const points=[];for(const f of fs)for(let i=0;i<f.length;i++){
+ const a=f[i],b=f[(i+1)%f.length],da=a[axis]-value,db=b[axis]-value;
+ if(Math.abs(da)<=e)points.push(a);
+ if(da*db<0&&Math.abs(da)>e&&Math.abs(db)>e)points.push(add(a,mul(sub(b,a),da/(da-db))));
+ }
+ return hull2(points.map(v=>axes.map(k=>v[k])));
+}
+function polygons(cs,axis,value,axes){
+ const q=cs.map(c=>axis===null?hull2(unique(c.fs.flat()).map(v=>axes.map(k=>v[k]))):section(c.fs,axis,value,axes)).filter(a=>a.length>=3&&area2(a)>1e-12);
+ return [...new Map(q.map(a=>[a.map(v=>v.map(x=>Math.round(x/e)).join(",")).sort().join(";"),a])).values()];
+}
+const outboard=0.70;
+const views=[
+ {name:"Whole-body side projection",axis:null,value:null,axes:[2,1],origin:[340,260],scale:112},
+ {name:"Longitudinal section X = +0.700 m",axis:0,value:outboard,axes:[2,1],origin:[340,500],scale:112},
+ {name:"Rear axle section",axis:2,value:-p.wheelbase/2,axes:[0,1],origin:[240,752],scale:146},
+ {name:"Front axle section",axis:2,value:p.wheelbase/2,axes:[0,1],origin:[680,752],scale:146}
+].map(v=>({...v,solid:polygons(retained,v.axis,v.value,v.axes),void:v.axis===null?[]:polygons(removed,v.axis,v.value,v.axes)}));
+must(views.every(v=>v.solid.length>0),"empty study view");
+must(views.slice(1).every(v=>v.void.length>0),"missing wheelhouse section");
+for(const v of views.slice(1))for(const q of v.void)for(const xy of q){
+ const point=[0,0,0];point[v.axis]=v.value;v.axes.forEach((a,i)=>point[a]=xy[i]);
+ must(boxes.some(b=>point.every((x,i)=>x>=b.lo[i]-e&&x<=b.hi[i]+e)),"section void outside cutout");
+}
+const sectionReports=views.map(v=>({name:v.name,solid_polygons:v.solid.length,void_polygons:v.void.length,section_solid_area_m2:v.axis===null?null:v.solid.reduce((s,q)=>s+area2(q),0),section_void_area_m2:v.axis===null?null:v.void.reduce((s,q)=>s+area2(q),0)}));
+
+ if (draw) return {views,boxes,p};
+ return {sections:sectionReports,input_tetrahedra:tets.length,input_boundary_triangles:rawBoundary.length,pairwise_sat_checks:pairs,planes,fragments:cells.length,retained:retained.length,removed:removed.length,volume_m3:{input:rawVolume,retained:rv,removed:dv},boundary_polygons:boundary.length,body_polygons:boundary.filter(x=>x.role==="body").length,wheelhouse_polygons:boundary.filter(x=>x.role==="wheelhouse").length,fan_triangles:triangles,singleton_faces_checked:singletonCount,boundary_topology:topo,negative_tests:["missing cap","mismatched subdivision","pinched vertex","unattributed singleton"]};
+}
+function render({views,boxes,p}){
+ const fmt=x=>Number(x.toFixed(4)).toString(), line=(x,y,t,size=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+t+'</text>';
+ const out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 820" width="920" height="820">','<rect width="920" height="820" fill="#fff"/>','<g font-family="sans-serif" fill="#172633">',line(28,32,"A02.car.01 — rectangular wheelhouse study",23),line(28,56,"Nominal analytical geometry • metres • not production appearance",13)];
+ const path=(q,v)=>'M'+q.map(a=>fmt(v.origin[0]+a[0]*v.scale)+','+fmt(v.origin[1]-a[1]*v.scale)).join('L')+'Z';
+ for(const [i,v] of views.entries()){
+ const [ox,oy]=v.origin, sc=v.scale;
+ out.push(line(i<2?28:ox-170,oy-190,v.name,17));
+ const bounds=i<2?[-p.wheelbase/2-p.rear_overhang,p.wheelbase/2+p.front_overhang]:[-p.width/2,p.width/2];
+ out.push('<path d="M'+fmt(ox+bounds[0]*sc-12)+' '+oy+'H'+fmt(ox+bounds[1]*sc+12)+'" stroke="#8a969e" fill="none"/>');
+ // Union via nonzero fill: each projected convex polygon has same orientation.
+ out.push('<path d="'+v.solid.map(q=>path(q,v)).join('')+'" fill="#637f91" fill-rule="nonzero"/>');
+ if(v.void.length)out.push('<path d="'+v.void.map(q=>path(q,v)).join('')+'" fill="#f5b66c" fill-rule="nonzero"/>');
+ const rects=boxes.filter(b=>v.axis===null||v.value>=b.lo[v.axis]-1e-9&&v.value<=b.hi[v.axis]+1e-9);
+ const keys=new Set();
+ for(const b of rects){const [a,h]=v.axes,x=ox+b.lo[a]*sc,y=oy-b.hi[h]*sc,w=(b.hi[a]-b.lo[a])*sc,z=(b.hi[h]-b.lo[h])*sc;const k=[x,y,w,z].map(fmt).join(',');if(keys.has(k))continue;keys.add(k);out.push('<rect x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(z)+'" fill="none" stroke="#b45d19" stroke-dasharray="5 3" stroke-width="1.5"/>');}
+ if(i<2){for(const z of [-p.wheelbase/2,p.wheelbase/2]){const x=ox+z*sc;out.push('<path d="M'+fmt(x)+' '+(oy-8)+'v18" stroke="#263c49"/>');out.push(line(fmt(x-28),oy+25,fmt(z)+' m',12));}}
+ else out.push(line(ox-95,oy+23,"X ← 0 → X; ground datum Y=0",11));
+ }
+ out.push(line(660,105,"Legend",15),'<rect x="660" y="119" width="19" height="13" fill="#637f91"/>',line(686,130,"Retained solid",13),'<rect x="660" y="141" width="19" height="13" fill="#f5b66c"/>',line(686,152,"Removed body",13),'<rect x="660" y="163" width="19" height="13" fill="none" stroke="#b45d19" stroke-dasharray="5 3"/>',line(686,174,"Clearance box",13),line(660,204,"Cutout length: "+fmt(2*(p.wheel_radius+p.static_cutout_clearance))+" m",13),line(660,224,"Cutout top: "+fmt(2*p.wheel_radius+p.static_cutout_clearance)+" m",13),line(660,244,"Side projection includes",12),line(660,260,"inboard body behind voids.",12),line(660,276,"Use sections to inspect cuts.",12),'</g></svg>');
+ return out.join('\n')+'\n';
+}
+
 const p=JSON.parse(readFileSync(process.argv[2] ?? "spec/assets/families/A02/car/parameters.json","utf8"));
-console.log(JSON.stringify(study(p),null,2));
+if(process.argv.includes('--svg')) process.stdout.write(render(study(p,true))); else console.log(JSON.stringify(study(p),null,2));
