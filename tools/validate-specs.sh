@@ -255,6 +255,16 @@ cmp "$tmp/full-palm-sample-report.json" "$tmp/palm-sample-report.json"
 jq '{crown_radial_bound_m,frond_count:(.frond_anchors|length),petiole_tip:.petiole_profile.samples[-1]}' "$tmp/full-palm-report.json"
 cat "$tmp/full-palm-incidence-report.json"
 
+# Static palm crown mount feasibility; both unapproved comparison candidates.
+node tests/palm-crown-mount-feasibility.mjs "$palm" > "$tmp/palm-mount.json"
+node tests/palm-crown-mount-feasibility.mjs "$full_palm" > "$tmp/full-palm-mount.json"
+for report in "$tmp/palm-mount.json" "$tmp/full-palm-mount.json"; do
+  jq -e '.fronds==.root_frames and .fronds==.tip_frames and .fronds==(.mounts|length) and .blade_samples_per_frond==323 and .world_samples==(.fronds*332) and .min_cap_margin_m>0 and .min_root_center_spacing_m>0.05 and .max_sample_radial_m<.conservative_radial_bound_m and (.negative_checks|length)==2' "$report" >/dev/null
+  jq 'del(.mounts)' "$report"
+done
+jq -e '.fronds==24 and ((.max_sample_radial_m-1.6371925005712908)|fabs)<1e-9' "$tmp/palm-mount.json" >/dev/null
+jq -e '.fronds==32 and ((.max_sample_radial_m-2.22930864286789)|fabs)<1e-9' "$tmp/full-palm-mount.json" >/dev/null
+
 # Planned audio records remain artifact-free until rights review.
 audio=spec/audio/catalog.json
 check-jsonschema --schemafile "$schemas/audio-plan.schema.json" "$audio"
