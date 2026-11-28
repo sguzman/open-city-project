@@ -10,10 +10,10 @@ Active: M01 Asset laboratory. M00 complete ([record](milestones/M00-foundation/R
 | T02 | Native software Vulkan smoke 46084433414; 120 fixed ticks, controlled exit, warm rebuild 14.72s; explicit Nix lavapipe ICD |
 | T03 | Browser actual WebGL candidate smoke 46085162380, nested static path; software Chrome; WebGPU separate pending |
 | T04 | Native 46085754868 and browser 46085872260 passed actual data apply/invalid retention; native live file reload, browser staged fetch. No pixel QA |
-| T05 | mlua 0.12.3 native 46085824705 passed independent MemoryError and recovery; exact lock committed. Browser requires WASI/allocator/exceptions. Lunita 0.1.2 raw browser and native flags=15 passed 46085913295, exact lock committed. Expanded Rust callback/range/count/memory/recovery flags=127 run 46086128864 pending at initial check; locked baseline 46086063893 pending. Direct MIT license, transitive review pending. No production interpreter selected |
+| T05 | mlua 0.12.3 native 46085824705 passed independent MemoryError and recovery; exact lock committed. Browser requires WASI/allocator/exceptions. Lunita 0.1.2 raw browser and native flags=15 passed 46085913295, exact lock committed. Expanded Rust callback/range/count/memory/recovery flags=127 passed 46086128864; locked baseline 46086063893 passed. Added eight shared integer semantics vectors and separate locked license inventory; CI pending. Direct MIT license, transitive review pending. No production interpreter selected |
 | T06 | Geometry fixture 46085089794, native 46085480492 and browser 46085328037 passed directional GLB import; explicit native BEVY_ASSET_ROOT and Y half-turn; actual transforms, not visual/material acceptance |
 | T07 | Integer seed parity native/browser 46085350409 passed; FNV-1a64 versioned domain-separated three vectors; not physics determinism |
-| T08 | Versioned metadata, page loading/error states, initialization time marker added 52e7ca0; package run 46086188671 pending at initial check. Auto execution follows successful exact package. Public deployment not yet done |
+| T08 | Versioned metadata, page loading/error states, initialization time marker added 52e7ca0; package run 46086188671 passed; browser execution 46086286885 running at initial check. Auto execution follows successful exact package. Public deployment not yet done |
 | T09 | Initial native cold compile 6m00s 46083609473; warm edit 14.72s; browser debug package 138394030 bytes WASM, ZIP 25096777 bytes in 46084463002. Optimization, systematic measurement and hardware QA pending |
 
 Runtime source in experiments/runtime-smoke; browser-package scripts; independent geometry-fixtures, seed-parity, data-reload, lua-parity and lunita-probe. Preserve locks. Native runtime and browser builds use separate cache keys. Browser execution checks artifact checksum and runtime markers; no browser/backend/special-header requirement demonstrated for baseline static package. No public playable city, no pixel QA, hardware benchmarks or WebGPU verification.
@@ -24,7 +24,7 @@ Five selected draft representatives only: A02.car.01 sedan, A06.palm.01 fan palm
 
 ## Next action
 
-1. Inspect expanded Lunita and locked baseline runs; correct actual failures; review transitive licenses and Lua subset semantics.
+1. Inspect shared Lua semantics and license inventory CI; correct observed failures; review declared licenses and choose candidate only with bounded evidence.
 2. Verify new T08 package and automatic browser run; measure size/startup, plan optimized profile and exact verified artifact staging without replacing dashboard.
 3. Continue G1 family construction/assembly and appearance/runtime specifications, maintaining bounded M01. Integrate human placeholder, audio study, WebGPU and T09 measurement as independent work permits.
 4. Consolidate QA only after acceptance gates; no human action presently required.

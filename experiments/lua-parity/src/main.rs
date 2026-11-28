@@ -1,6 +1,8 @@
 //! T05 isolated candidate probe, not a production sandbox.
 use mlua::{Lua, LuaOptions, StdLib, HookTriggers, VmState, Error, Result};
 use std::sync::atomic::{AtomicUsize,Ordering};
+#[path="../../lua-contract/vectors.rs"]
+mod vectors;
 
 fn evaluate(source:&str,input:i64)->Result<i64>{
     if source.len()>4096{return Err(Error::RuntimeError("source budget".into()));}
@@ -24,7 +26,7 @@ fn evaluate(source:&str,input:i64)->Result<i64>{
 }
 
 fn main()->Result<()>{
-    assert_eq!(evaluate(include_str!("../fixtures/behavior.lua"),21)?,43);
+    assert_eq!(evaluate(vectors::BEHAVIOR,21)?,43);
     assert_eq!(evaluate("return (io == nil and os == nil and require == nil and load == nil and debug == nil and pcall == nil) and 1 or 0",0)?,1);
     assert!(evaluate("return os.execute('true')",0).is_err());
     assert!(evaluate("return emit(1001)",0).is_err());
@@ -38,7 +40,9 @@ fn main()->Result<()>{
     let err=evaluate("local s=\'x\' for i=1,24 do s=s..s end return 0",0).unwrap_err();
     assert!(matches!(err,Error::MemoryError(_)),"expected independent memory rejection, got {err}");
     println!("OCP_LUA_MEMORY_LIMIT_PASSED");
-    assert_eq!(evaluate(include_str!("../fixtures/behavior.lua"),21)?,43);
+    assert_eq!(evaluate(vectors::BEHAVIOR,21)?,43);
+    for &(source,want) in vectors::VECTORS { assert_eq!(evaluate(source,21)?,want,"{source}"); }
+    println!("OCP_LUA_SUBSET_VECTORS_PASSED");
     println!("OCP_LUA_NATIVE_PROBE_PASSED result=43");
     Ok(())
 }

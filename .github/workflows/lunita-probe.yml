@@ -2,7 +2,7 @@ name: Pure Rust Lua portability candidate
 on:
   push:
     branches: [main]
-    paths: ['experiments/lunita-probe/**','.github/workflows/lunita-probe.yml']
+    paths: ['experiments/lunita-probe/**','experiments/lua-contract/**','experiments/lua-parity/fixtures/**','.github/workflows/lunita-probe.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:8767/ >/dev/null; then break; fi; sleep 1; done
           browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
           timeout 60s "$browser" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=10000 --dump-dom http://127.0.0.1:8767/ >browser.html 2>browser.log
-          grep -F '<pre id="result">OCP_LUNITA_BROWSER_PASSED flags=127' browser.html
+          grep -F '<pre id="result">OCP_LUNITA_BROWSER_PASSED flags=255' browser.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:

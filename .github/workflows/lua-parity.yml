@@ -2,7 +2,7 @@ name: Lua 5.4 candidate native probe
 on:
   push:
     branches: [main]
-    paths: ['experiments/lua-parity/**','.github/workflows/lua-parity.yml']
+    paths: ['experiments/lua-parity/**','experiments/lua-contract/**','.github/workflows/lua-parity.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
             timeout 60s cargo run --locked
           ' 2>&1 | tee "$RUNNER_TEMP/lua-native.log"
           grep -F OCP_LUA_MEMORY_LIMIT_PASSED "$RUNNER_TEMP/lua-native.log"
+          grep -F OCP_LUA_SUBSET_VECTORS_PASSED "$RUNNER_TEMP/lua-native.log"
           grep -F OCP_LUA_NATIVE_PROBE_PASSED "$RUNNER_TEMP/lua-native.log"
       - uses: actions/upload-artifact@v4
         if: always()
