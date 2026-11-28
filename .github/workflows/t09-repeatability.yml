@@ -1,0 +1,52 @@
+name: T09 isolated build and load repeatability
+on:
+  pull_request:
+    paths: ['experiments/t09-repeatability/**','.github/workflows/t09-repeatability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repeatability:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [native, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      OCP_BROWSER_PROFILE: size
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      # Intentionally no Cargo target or dependency cache restore/save.
+      # Dedicated disposable runner; normal workflows keep their own caches.
+      - name: Measure locked build sequence
+        run: |
+          mkdir -p "$RUNNER_TEMP/t09"
+          nix develop .#runtime --no-write-lock-file -c bash experiments/t09-repeatability/build.sh "${{ matrix.target }}" "$RUNNER_TEMP/t09"
+      - name: Native fresh-process loading
+        if: matrix.target == 'native'
+        run: nix develop .#runtime --no-write-lock-file -c bash experiments/t09-repeatability/native-load.sh "$RUNNER_TEMP/t09"
+      - name: Package restored browser build
+        if: matrix.target == 'browser'
+        run: |
+          set -o pipefail
+          nix develop .#runtime --no-write-lock-file -c bash experiments/browser-package/package.sh 2>&1 | tee "$RUNNER_TEMP/t09/package.log"
+          (cd experiments/browser-package/dist && sha256sum -c SHA256SUMS)
+      - name: Browser fresh profile and two same-profile reloads
+        if: matrix.target == 'browser'
+        run: |
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$browser" --version | tee "$RUNNER_TEMP/t09/browser-version.log"
+          node experiments/t09-repeatability/browser-load.mjs "$RUNNER_TEMP/t09/browser-load" "$browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t09-repeatability-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/t09/*.log
+            ${{ runner.temp }}/t09/*.tsv
+            ${{ runner.temp }}/t09/*.diff
+            ${{ runner.temp }}/t09/browser-load/*.json
+            ${{ runner.temp }}/t09/browser-load/*.log
+          if-no-files-found: error
