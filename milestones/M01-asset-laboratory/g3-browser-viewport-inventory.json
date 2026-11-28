@@ -1,0 +1,640 @@
+{
+  "head": "21d3f7e17bbbebf6d888b86203090b75af4319ca",
+  "merge": "b54a49712b574ea010e7a5881a4d29e6695e6735",
+  "run": 46103319911,
+  "job": 140850738601,
+  "artifact": 15245823598,
+  "zip_sha256": "06652d82007c3f88c08015731dccff1db947baf5ea9526f02b888cfdf8fe2e4b",
+  "viewports": [
+    {
+      "label": "initial@1",
+      "canvas": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 1,
+      "bufferWidth": 1024,
+      "bufferHeight": 556,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "800x600@1",
+      "canvas": {
+        "x": 0,
+        "y": 107,
+        "width": 800,
+        "height": 493,
+        "top": 107,
+        "right": 800,
+        "bottom": 600,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 107,
+        "width": 800,
+        "height": 493,
+        "top": 107,
+        "right": 800,
+        "bottom": 600,
+        "left": 0
+      },
+      "width": 800,
+      "height": 600,
+      "dpr": 1,
+      "bufferWidth": 800,
+      "bufferHeight": 493,
+      "scrollWidth": 800,
+      "scrollHeight": 600,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "restored@1",
+      "canvas": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 1,
+      "bufferWidth": 1024,
+      "bufferHeight": 556,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "sidewalk-orbit@1",
+      "canvas": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 1,
+      "bufferWidth": 1024,
+      "bufferHeight": 556,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "bench-orbit@1",
+      "canvas": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 1,
+      "bufferWidth": 1024,
+      "bufferHeight": 556,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "storefront-orbit@1",
+      "canvas": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 1,
+      "bufferWidth": 1024,
+      "bufferHeight": 556,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "sedan-orbit@1",
+      "canvas": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 1,
+      "bufferWidth": 1024,
+      "bufferHeight": 556,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "palm-orbit@1",
+      "canvas": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 69,
+        "width": 1024,
+        "height": 556,
+        "top": 69,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 1,
+      "bufferWidth": 1024,
+      "bufferHeight": 556,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "initial@2",
+      "canvas": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 2,
+      "bufferWidth": 2048,
+      "bufferHeight": 1109,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "800x600@2",
+      "canvas": {
+        "x": 0,
+        "y": 108,
+        "width": 800,
+        "height": 492,
+        "top": 108,
+        "right": 800,
+        "bottom": 600,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 108,
+        "width": 800,
+        "height": 492,
+        "top": 108,
+        "right": 800,
+        "bottom": 600,
+        "left": 0
+      },
+      "width": 800,
+      "height": 600,
+      "dpr": 2,
+      "bufferWidth": 1600,
+      "bufferHeight": 984,
+      "scrollWidth": 800,
+      "scrollHeight": 600,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "restored@2",
+      "canvas": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 2,
+      "bufferWidth": 2048,
+      "bufferHeight": 1109,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "sidewalk-orbit@2",
+      "canvas": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 2,
+      "bufferWidth": 2048,
+      "bufferHeight": 1109,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "bench-orbit@2",
+      "canvas": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 2,
+      "bufferWidth": 2048,
+      "bufferHeight": 1109,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "storefront-orbit@2",
+      "canvas": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 2,
+      "bufferWidth": 2048,
+      "bufferHeight": 1109,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "sedan-orbit@2",
+      "canvas": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 2,
+      "bufferWidth": 2048,
+      "bufferHeight": 1109,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    },
+    {
+      "label": "palm-orbit@2",
+      "canvas": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 70.5,
+        "width": 1024,
+        "height": 554.5,
+        "top": 70.5,
+        "right": 1024,
+        "bottom": 625,
+        "left": 0
+      },
+      "width": 1024,
+      "height": 625,
+      "dpr": 2,
+      "bufferWidth": 2048,
+      "bufferHeight": 1109,
+      "scrollWidth": 1024,
+      "scrollHeight": 625,
+      "scrollX": 0,
+      "scrollY": 0,
+      "canvasCount": 1
+    }
+  ],
+  "dpr1": {
+    "scope": "mechanical PNG and variation checks; visual approval pending",
+    "count": 5,
+    "files": [
+      {
+        "file": "bench-orbit.png",
+        "sha256": "bc06006555a73eb869b78577c1dfbd9e90c3b571d73b33a0186804f16f95c9f7",
+        "bytes": 93343,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 2126,
+        "lower_region_sampled_rgb": 249
+      },
+      {
+        "file": "palm-orbit.png",
+        "sha256": "64aa2593f9959d4bef0cd514390860747caf3fb2e59a235d3d7a09ef3fdec9dd",
+        "bytes": 60376,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 2842,
+        "lower_region_sampled_rgb": 913
+      },
+      {
+        "file": "sedan-orbit.png",
+        "sha256": "546c2654599b5f4c5b5fb8918cf8ca341aacdfd4e31a3e43cfbdde2be7a53de4",
+        "bytes": 97354,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 2805,
+        "lower_region_sampled_rgb": 936
+      },
+      {
+        "file": "sidewalk-orbit.png",
+        "sha256": "33bf33f08923ed97db70b7c0b5dbc000481397adfa92a1ba15562b859c49fae3",
+        "bytes": 83944,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 2234,
+        "lower_region_sampled_rgb": 370
+      },
+      {
+        "file": "storefront-orbit.png",
+        "sha256": "459574a21ad1660f38d4b3b98b3f9cb1efb4a031f5a12d17b42d7d0a10df8387",
+        "bytes": 108343,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 2294,
+        "lower_region_sampled_rgb": 418
+      }
+    ]
+  },
+  "dpr2": {
+    "scope": "mechanical PNG and variation checks; visual approval pending",
+    "count": 5,
+    "files": [
+      {
+        "file": "bench-orbit.png",
+        "sha256": "46b725b6bb379531e638d44cc78dd8064bfcf49c2fea921b73f46585e4726e79",
+        "bytes": 270035,
+        "width": 2048,
+        "height": 1250,
+        "unique_sampled_rgb": 2860,
+        "lower_region_sampled_rgb": 308
+      },
+      {
+        "file": "palm-orbit.png",
+        "sha256": "ccebb1f296bfc4b61bdabe169fea162922e4cab4dc79582c5dff429f55b01e71",
+        "bytes": 154613,
+        "width": 2048,
+        "height": 1250,
+        "unique_sampled_rgb": 4752,
+        "lower_region_sampled_rgb": 2147
+      },
+      {
+        "file": "sedan-orbit.png",
+        "sha256": "69ffdab14cf9315dbd172706237fc9402f89bea7ed88d675586437153273c01c",
+        "bytes": 271355,
+        "width": 2048,
+        "height": 1250,
+        "unique_sampled_rgb": 3795,
+        "lower_region_sampled_rgb": 1261
+      },
+      {
+        "file": "sidewalk-orbit.png",
+        "sha256": "e342999a017309c56844387bd79a92225778d167d027fb22274dbc359683aca8",
+        "bytes": 229213,
+        "width": 2048,
+        "height": 1250,
+        "unique_sampled_rgb": 2939,
+        "lower_region_sampled_rgb": 401
+      },
+      {
+        "file": "storefront-orbit.png",
+        "sha256": "fc9eea8aeac1a0a32e9471368af8a555e5c50087b79330f482f1d4666c42fc8b",
+        "bytes": 316355,
+        "width": 2048,
+        "height": 1250,
+        "unique_sampled_rgb": 3027,
+        "lower_region_sampled_rgb": 476
+      }
+    ]
+  }
+}
