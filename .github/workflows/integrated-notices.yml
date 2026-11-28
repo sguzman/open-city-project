@@ -1,0 +1,52 @@
+name: Integrated browser dependency notices
+on:
+  pull_request:
+    paths: ['.github/workflows/integrated-notices.yml','experiments/browser-package/collect-notices.sh','experiments/browser-package/collect-upstream-notices.sh','experiments/browser-package/prepare-notice-exceptions.mjs','experiments/browser-package/notices/integrated-selection.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review-tools
+      - id: pin
+        run: |
+          revision=$(jq -er .source_revision review-tools/experiments/browser-package/notices/integrated-selection.json)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pin.outputs.revision }}
+          path: verified-source
+      - uses: cachix/install-nix-action@v31
+      - name: Collect exact integrated locked graph
+        env:
+          SOURCE_REVISION: ${{ steps.pin.outputs.revision }}
+        run: |
+          cd verified-source
+          nix develop .#runtime --no-write-lock-file -c bash ../review-tools/experiments/browser-package/collect-notices.sh "$RUNNER_TEMP/integrated-notices" "$SOURCE_REVISION"
+      - name: Derive exception provenance and compare historical inventory
+        run: |
+          node review-tools/experiments/browser-package/prepare-notice-exceptions.mjs "$RUNNER_TEMP/integrated-notices" review-tools/experiments/browser-package/notices/inventory.tsv
+      - name: Retrieve exact upstream legal texts
+        run: |
+          cd review-tools
+          bash experiments/browser-package/collect-upstream-notices.sh "$RUNNER_TEMP/integrated-upstream" "$RUNNER_TEMP/integrated-notices/integrated-exceptions.json"
+          for f in fetch-failed.txt path-missing.txt no-upstream-text.txt; do
+            if [[ -s "$RUNNER_TEMP/integrated-upstream/$f" ]]; then
+              echo "NOTICE REVIEW EXCEPTION: $f"
+              cat "$RUNNER_TEMP/integrated-upstream/$f"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-browser-notice-review
+          path: |
+            ${{ runner.temp }}/integrated-notices
+            ${{ runner.temp }}/integrated-upstream
+          if-no-files-found: error
