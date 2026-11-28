@@ -38,6 +38,7 @@ fn main() {
         .init_resource::<reload::ReloadState>()
         .init_resource::<lab::LabState>()
         .init_resource::<interfaces::InterfaceState>()
+        .init_resource::<interfaces::OverlayState>()
         .init_asset::<interfaces::InterfaceData>()
         .init_asset_loader::<interfaces::InterfaceLoader>()
         .init_resource::<inspection::InspectionState>()
@@ -48,7 +49,7 @@ fn main() {
         .insert_resource(Time::<Fixed>::from_hz(60.0))
         .add_systems(Startup, (setup,lab::setup,inspection::setup,interfaces::setup))
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, interfaces::verify, inspection::drive, finish_smoke).chain())
+        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, interfaces::verify, inspection::drive, interfaces::draw, finish_smoke).chain())
         .run();
 }
 
