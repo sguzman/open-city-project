@@ -1,6 +1,7 @@
 //! Isolated T01/T02/T06 feasibility fixture, not production game code.
 use bevy::{app::AppExit, prelude::*};
 mod reload;
+mod lab;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);
@@ -22,12 +23,15 @@ fn main() {
         .init_resource::<SmokeTicks>()
         .init_resource::<ImportVerified>()
         .init_resource::<reload::ReloadState>()
+        .init_resource::<lab::LabState>()
+        .init_asset::<lab::LabData>()
+        .init_asset_loader::<lab::LabLoader>()
         .init_asset::<reload::FixtureData>()
         .init_asset_loader::<reload::FixtureLoader>()
         .insert_resource(Time::<Fixed>::from_hz(60.0))
-        .add_systems(Startup, setup)
+        .add_systems(Startup, (setup,lab::setup))
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, (verify_import, reload::drive_reload, finish_smoke).chain())
+        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, finish_smoke).chain())
         .run();
 }
 
@@ -100,9 +104,10 @@ fn finish_smoke(
     auto_exit: Res<AutoExit>,
     verified: Res<ImportVerified>,
     reload: Res<reload::ReloadState>,
+    lab: Res<lab::LabState>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() {
+    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() && lab.complete() {
         info!("OCP_SMOKE_CONTROLLED_EXIT");
         exit.write(AppExit::Success);
     }
