@@ -152,8 +152,9 @@
     },
     "back_lower_edge": {
       "type": "number",
-      "minimum": 0.52,
-      "maximum": 0.75
+      "minimum": 0.48,
+      "maximum": 0.75,
+      "description": "Synthetic absolute height; relational validator requires above seat and consistent back slat partition. Not a compliance criterion."
     }
   }
 }

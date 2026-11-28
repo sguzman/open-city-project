@@ -13,3 +13,7 @@ For the current un-beveled rectangular variant, ten timber slats (six seat, four
 Proposed local fixture tolerances: dimensions, attachment contacts and ground y error <=0.1 mm; unit normal length error <=1e-5; expected direction dot >=0.99999. Logical face area positive, closed oriented topology and positive per-component volume mandatory. Verify six seat slats, four back slats, 12 seat-rail and 8 back-upright contact frames, four rail-leg contacts, two rail-upright contacts. Anchor transforms and seat collision envelope separately checked. Static placement, collision and actual import tested only after G1; no load or ergonomic certification. Contact frame precision and actual runtime costs unmeasured. Parameter-driven front/side/top schematics, lower-back candidate review, regional sampling and final finish remain outstanding.
 
 No G1 promotion. No production mesh created.
+
+## Lower-back comparative fixture
+
+[Separate study variant](variants/lower-back.json) preserves the original nominal input and changes only three backrest values. Schema absolute lower-edge domain extended to 0.48 m; correlated checks still require above seat and exact back partition. The comparison fixture tests 50 mm lower gap, 470 mm upper-back height above seat, 25 mm rear setback and unchanged frame, seat slats and interaction anchors. These are dimensional comparisons only, not ADA certification. Analytical CI pending; visual preference and nominal selection remain open.
