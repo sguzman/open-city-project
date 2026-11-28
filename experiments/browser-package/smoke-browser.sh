@@ -30,6 +30,8 @@ if [[ -d "$root/open-city-project/demo/assets/lab" ]]; then
   test -s "$root/open-city-project/demo/assets/lab/expected.ocplab"
   require_lab=true
 fi
+require_inspection=false
+if [[ -f "$root/open-city-project/demo/assets/lab/inspection-v1.txt" ]]; then require_inspection=true; fi
 for i in {1..30}; do
   if curl -fsS "$url" >/dev/null; then break; fi
   sleep 1
@@ -47,6 +49,7 @@ for i in {1..150}; do
      { [[ "$require_import" == false ]] || grep -Fq OCP_GLB_DIRECTION_VERIFIED "$evidence/browser.log"; } &&
      { [[ "$require_reload" == false ]] || grep -Fq OCP_RELOAD_INVALID_RETAINED "$evidence/browser.log"; } &&
      { [[ "$require_lab" == false ]] || grep -Fq "OCP_LAB_IMPORT_VERIFIED assets=5 primitives=135 primitive_vertices=72588 triangles=24416" "$evidence/browser.log"; } &&
+     { [[ "$require_inspection" == false ]] || grep -Fq "OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30" "$evidence/browser.log"; } &&
      { [[ "$require_metadata" == false ]] || grep -Fq OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"; }; then
     grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
     grep -F OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"
@@ -61,6 +64,10 @@ for i in {1..150}; do
       grep -F OCP_LAB_ASSET_VERIFIED "$evidence/browser.log"
       grep -F OCP_LAB_IMPORT_VERIFIED "$evidence/browser.log"
       if grep -Fq OCP_LAB_IMPORT_FAILED "$evidence/browser.log"; then exit 1; fi
+    fi
+    if [[ "$require_inspection" == true ]]; then
+      grep -F OCP_INSPECTION_VIEW_VERIFIED "$evidence/browser.log"
+      grep -F OCP_INSPECTION_PRESETS_VERIFIED "$evidence/browser.log"
     fi
     if [[ "$require_metadata" == true ]]; then
       grep -F OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"
