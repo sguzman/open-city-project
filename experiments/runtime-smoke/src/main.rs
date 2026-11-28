@@ -2,6 +2,7 @@
 use bevy::{app::AppExit, prelude::*};
 mod reload;
 mod lab;
+mod inspection;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);
@@ -24,14 +25,15 @@ fn main() {
         .init_resource::<ImportVerified>()
         .init_resource::<reload::ReloadState>()
         .init_resource::<lab::LabState>()
+        .init_resource::<inspection::InspectionState>()
         .init_asset::<lab::LabData>()
         .init_asset_loader::<lab::LabLoader>()
         .init_asset::<reload::FixtureData>()
         .init_asset_loader::<reload::FixtureLoader>()
         .insert_resource(Time::<Fixed>::from_hz(60.0))
-        .add_systems(Startup, (setup,lab::setup))
+        .add_systems(Startup, (setup,lab::setup,inspection::setup))
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, finish_smoke).chain())
+        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, inspection::drive, finish_smoke).chain())
         .run();
 }
 
@@ -43,6 +45,7 @@ fn setup(
 ) {
     commands.spawn((
         Camera3d::default(),
+        inspection::InspectionCamera,
         Transform::from_xyz(-2.5, 4.5, 9.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
     commands.spawn((
@@ -105,9 +108,10 @@ fn finish_smoke(
     verified: Res<ImportVerified>,
     reload: Res<reload::ReloadState>,
     lab: Res<lab::LabState>,
+    inspection: Res<inspection::InspectionState>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() && lab.complete() {
+    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() && lab.complete() && inspection.complete() {
         info!("OCP_SMOKE_CONTROLLED_EXIT");
         exit.write(AppExit::Success);
     }
