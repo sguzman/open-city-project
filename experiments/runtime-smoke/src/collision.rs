@@ -72,7 +72,30 @@ pub(crate) fn verify(boxes: &[BoxProxy]) {
     assert_eq!(car.0.asset,3);
     assert!((car.1 - (2.0-0.91)/2.0).abs() < 1e-5);
     assert!(sweep(3,Vec3::new(2.,2.,0.),Vec3::new(-2.,2.,0.)).is_none());
+    verify_volumes(boxes);
     info!("OCP_STATIC_BOX_QUERIES_VERIFIED boxes=13 assets=3 clearance_excluded=4");
+}
+
+fn verify_volumes(boxes:&[BoxProxy]){
+    let sweep=|i:usize,a:Vec3,b:Vec3,h:Vec3|{
+        let w=|p:Vec3|crate::lab::placement(i)+Vec3::new(-p.x,p.y,-p.z);
+        boxes.iter().filter(|b|b.asset==i).filter_map(|proxy|{
+            let expanded=BoxProxy{asset:proxy.asset,id:proxy.id.clone(),min:proxy.min-h,max:proxy.max+h};
+            expanded.hit(w(a),w(b))
+        }).min_by(f32::total_cmp)
+    };
+    let body=Vec3::new(0.25,0.9,0.2);
+    // The small test box passes below the bench; the upright body cannot.
+    assert!(sweep(1,Vec3::new(0.,0.15,-1.),Vec3::new(0.,0.15,1.),Vec3::splat(0.1)).is_none());
+    assert!(sweep(1,Vec3::new(0.,0.9,-1.),Vec3::new(0.,0.9,1.),body).is_some());
+    let t=sweep(2,Vec3::new(0.,0.9,2.),Vec3::new(0.,0.9,-2.),body).unwrap();
+    assert!((t-0.45).abs()<1e-5);
+    let t=sweep(3,Vec3::new(2.,0.9,0.),Vec3::new(0.,0.9,0.),body).unwrap();
+    assert!((t-0.42).abs()<1e-5);
+    assert!(sweep(3,Vec3::new(1.05,0.9,-3.),Vec3::new(1.05,0.9,3.),Vec3::ZERO).is_none());
+    assert!(sweep(3,Vec3::new(1.05,0.9,-3.),Vec3::new(1.05,0.9,3.),body).is_some());
+    assert!(sweep(3,Vec3::new(1.3,0.9,-3.),Vec3::new(1.3,0.9,3.),body).is_none());
+    info!("OCP_VOLUME_BOX_QUERIES_VERIFIED boxes=13 assets=3");
 }
 
 #[cfg(test)]
