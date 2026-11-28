@@ -1234,7 +1234,7 @@
         {
           "id": "A09.furniture",
           "title": "Street furniture",
-          "status": "spec-ready",
+          "status": "prototype",
           "types": [
             {
               "id": "A09.furniture.01",
@@ -1244,7 +1244,7 @@
             {
               "id": "A09.furniture.02",
               "label": "bench",
-              "status": "spec-ready"
+              "status": "prototype"
             },
             {
               "id": "A09.furniture.03",
