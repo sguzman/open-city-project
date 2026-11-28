@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 2,
+  "revision": 3,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -48,30 +48,34 @@
     "appearance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/commercial/README.md"
+        "spec/assets/families/A08/commercial/README.md",
+        "spec/assets/families/A08/commercial/generator-contract.md"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
     },
     "runtime": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/commercial/README.md"
+        "spec/assets/families/A08/commercial/README.md",
+        "spec/assets/families/A08/commercial/generator-contract.md"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
     },
     "generator": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/commercial/README.md"
+        "spec/assets/families/A08/commercial/README.md",
+        "spec/assets/families/A08/commercial/generator-contract.md"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/commercial/README.md"
+        "spec/assets/families/A08/commercial/README.md",
+        "spec/assets/families/A08/commercial/generator-contract.md"
       ],
-      "note": "Analytical five-bay partition and aperture checks in tools/validate-storefront-study.jq; actual mesh validation pending."
+      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
     }
   },
   "blockers": [

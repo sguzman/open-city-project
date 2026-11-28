@@ -38,3 +38,7 @@ Validate dimensional partition, nonnegative apertures, no panel intersections, a
 ## Parameter refinement
 
 [Study schema](../../../../schemas/storefront-study.schema.json) and `tools/validate-storefront-study.jq` define a provisional two-display-bay investigation domain, including width partition, entrance clearance target, non-overlapping vertical bands and shell wall thickness. Compute bay extents from the left boundary; never independently place openings. A centered threshold is an inspection reference, not a final door frame. Negative fixtures reject mismatched width, oversized clear opening and sign/parapet overlap. These bounds are synthetic; actual mesh, collision, art direction and regional calibration remain pending.
+
+## Construction contract
+
+See [construction and interface design](generator-contract.md) for derived bay boundaries, aperture ownership, shell construction, material roles and runtime interface tests. Unresolved component dimensions are explicit prerequisites.
