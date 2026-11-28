@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 8,
+  "revision": 9,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -32,9 +32,10 @@
     "schematics": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A06/palm/schematics/anatomy.svg"
+        "spec/assets/families/A06/palm/schematics/anatomy.svg",
+        "spec/assets/families/A06/palm/schematics/dimensioned.svg"
       ],
-      "note": "Initial research-backed draft; no readiness or final range approval."
+      "note": "Report-driven stem elevation, conservative reach bound, blade tip rays and petiole centerline; deterministic regeneration pending."
     },
     "parameters": {
       "status": "draft",
@@ -45,7 +46,7 @@
         "spec/assets/families/A06/palm/blade-profile.md",
         "spec/assets/families/A06/palm/frond-study.md"
       ],
-      "note": "Elliptical profile and petiole deformation analytical checks passed CI 46087294402; topology sampling proposal pending implementation."
+      "note": "Abstract face incidence CI 46089186399 passed; geometric sample CI 46089279145 pending."
     },
     "appearance": {
       "status": "draft",

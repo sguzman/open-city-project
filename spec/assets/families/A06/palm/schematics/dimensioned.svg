@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9000 23000">
+<rect width="100%" height="100%" fill="#f8fafb"/>
+<text x="200" y="230" font-size="140" fill="#263746">Fan palm — analytical study (mm)</text>
+<text x="200" y="450" font-size="140" fill="#263746">Stem height 20000, base diameter 640</text>
+<polygon points="1680,21000 1808,19800 1840,1600 1840,1000 2160,1000 2160,1600 2192,19800 2320,21000" fill="#87735b" stroke="#344654" stroke-width="4"/>
+<circle cx="2000" cy="1000" r="1673" fill="none" stroke="#647d47" stroke-width="8" stroke-dasharray="35 25"/>
+<text x="3900" y="1800" font-size="140" fill="#263746">Crown reach bound 1673</text>
+<text x="3900" y="2000" font-size="140" fill="#263746">24 frond anchors</text>
+<text x="3900" y="2300" font-size="140" fill="#263746">Dashed circle is a bound, not silhouette</text>
+<text x="3900" y="3100" font-size="140" fill="#263746">Blade tip rays (local XZ), detail scale 2:1</text>
+<polygon points="3900,5400 2801,4994 2809,4955 2817,4915" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 2820,4905 2829,4865 2840,4825" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 2843,4814 2855,4773 2867,4733" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 2871,4722 2885,4681 2900,4640" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 2905,4629 2921,4588 2939,4546" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 2944,4535 2964,4494 2985,4452" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 2990,4441 3013,4400 3037,4359" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3044,4348 3070,4307 3098,4266" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3106,4255 3136,4215 3168,4176" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3177,4166 3211,4128 3247,4091" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3257,4081 3295,4046 3335,4012" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3346,4003 3389,3971 3433,3942" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3445,3934 3491,3907 3539,3883" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3552,3877 3602,3856 3652,3838" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3666,3834 3718,3821 3771,3810" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3786,3808 3839,3802 3893,3800" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 3907,3800 3961,3802 4014,3808" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4029,3810 4082,3821 4134,3834" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4148,3838 4198,3856 4248,3877" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4261,3883 4309,3907 4355,3934" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4367,3942 4411,3971 4454,4003" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4465,4012 4505,4046 4543,4081" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4553,4091 4589,4128 4623,4166" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4632,4176 4664,4215 4694,4255" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4702,4266 4730,4307 4756,4348" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4763,4359 4787,4400 4810,4441" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4815,4452 4836,4494 4856,4535" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4861,4546 4879,4588 4895,4629" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4900,4640 4915,4681 4929,4722" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4933,4733 4945,4773 4957,4814" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4960,4825 4971,4865 4980,4905" fill="#789458" stroke="#344654" stroke-width="4"/>
+<polygon points="3900,5400 4983,4915 4991,4955 4999,4994" fill="#789458" stroke="#344654" stroke-width="4"/>
+<text x="3900" y="5700" font-size="140" fill="#263746">32 sectors; split tips</text>
+<text x="3900" y="6400" font-size="140" fill="#263746">Petiole centerline (local ZY), 2:1</text>
+<line x1="3900" y1="8100" x2="4062" y2="8096" stroke="#526b40" stroke-width="5"/>
+<line x1="4062" y1="8096" x2="4224" y2="8082" stroke="#526b40" stroke-width="5"/>
+<line x1="4224" y1="8082" x2="4385" y2="8060" stroke="#526b40" stroke-width="5"/>
+<line x1="4385" y1="8060" x2="4545" y2="8029" stroke="#526b40" stroke-width="5"/>
+<line x1="4545" y1="8029" x2="4702" y2="7990" stroke="#526b40" stroke-width="5"/>
+<line x1="4702" y1="7990" x2="4858" y2="7942" stroke="#526b40" stroke-width="5"/>
+<line x1="4858" y1="7942" x2="5010" y2="7885" stroke="#526b40" stroke-width="5"/>
+<line x1="5010" y1="7885" x2="5159" y2="7821" stroke="#526b40" stroke-width="5"/>
+<text x="200" y="21350" font-size="140" fill="#263746">Ground pivot: 0,0,0</text>
+</svg>
