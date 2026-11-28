@@ -19,3 +19,7 @@ The laboratory is an inspection scene, not the R01 production map. It must exerc
 A passing build is not aesthetic approval. A manifest passing schema validation is not research quality approval. If a gate is incomplete, record pending or blocked rather than silently redefining scope.
 
 The milestone registry is authoritative for progress. See [technical plan](../../campaigns/C11-runtime/feasibility.md) and [asset gate](../../spec/assets/family-contract.md).
+
+## Representative readiness
+
+[Technical gap review](readiness-review.md) records the five current candidates, verified analytical evidence, remaining G1 blockers and review sequence. No production readiness promotion.

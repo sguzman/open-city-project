@@ -1,0 +1,25 @@
+# M01 representative readiness review
+
+Snapshot: 2026-11-28 UTC, source revision a6fc6a2106c7f1832e0f31c67b04970e85b0be13. This is a technical gap analysis, not a G1 approval. All five representative manifests are spec-draft; all nine sections in each are still draft. No production geometry, G2 or G3 pass. The last validated revision is not necessarily the latest draft. 
+
+| Representative | Analytical evidence | Remaining shape/interface questions |
+| --- | --- | --- |
+| A09.road.04 sidewalk | Parameters, seam profile, route datum, manufacturing contract; spec CI 46086273526 | Joint rendering, final regional dimensions, tolerances, collision seam, assembly budget |
+| A09.furniture.02 bench | Seat/back/rail/foot dimensions and rear support contact; 46087045826 passed | Contact/bevel tolerances, actual reference comparison, finish, interaction/LOD budgets |
+| A08.commercial.01 storefront | Bay partition, roof/floor/frame sections; 46087125676 passed | Shell ownership at roof corners, closed insert hardware/silhouette, glazing, regional variants, interior scope |
+| A02.car.01 sedan | Seven section stations and static tire exclusion; 46087212040 passed | Sill/roof profile, wheelhouse topology, rim cross-section, dynamic steering/suspension, orthographic evidence |
+| A06.palm.01 fan palm | Elliptical profile 46086834357 passed; petiole/deformation 46087294402 pending at review | Biological correlations, exact connected/distal topology, wind/culling, dry skirt scope and LOD |
+
+## G1 review sequence
+
+1. Technical review of source matrices: verify claims, distinguish dimensional facts from image rights, note sample limitations. No proprietary reference asset reuse. For each chosen subtype, establish a limited representative scope instead of pretending to cover every variant. 
+2. Complete the remaining shape/interface contracts and parameter-driven dimensioned schematics. For the initial static lab, explicitly defer dynamic features outside the selected variant rather than claiming they are implemented; record interfaces and acceptance scope. Do not defer mandatory geometry correctness.
+3. Prepare shared reversible visual-direction options (era, shape language, palette, fidelity and regional fit) for consolidated owner decision. No arbitrary final art direction. Separate real-world reference observations from proposed fictional design.
+4. Specify numerical geometry tolerances and provisional inspection budgets by component; distinguish analytical fixtures from measurements. Actual G2 artifact and G3 target/visual checks follow G1, not prerequisites masquerading as completed tests. 
+5. Review manifest sections individually; close only substantiated blockers. Do not promote automatically because CI passes. Owner creative approval is distinct from technical review.
+
+## Scope and dependencies
+
+M01 remains the five selected types plus clearly labeled human placeholder, audio study and isolated runtime fixtures. Start with sidewalk and bench as first technical review candidates because their nominal geometry is most constrained; this is a sequencing decision, not a scope expansion or production authorization. Storefront, sedan and palm remain equally required for the representative set. Runtime native/browser baseline passed; optimized package 46086519246 still running at review, separate from G1. Shared Lua standalone rollback passed 46086900916, integration pending. Public deployment, WebGPU, hardware and visual QA pending.
+
+The next review deliverable is an evidence-backed bounded G1 package, not more arbitrary fields. Consolidate remaining human decisions once the technical options and evidence are ready.
