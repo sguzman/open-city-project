@@ -265,6 +265,11 @@ done
 jq -e '.fronds==24 and ((.max_sample_radial_m-1.6371925005712908)|fabs)<1e-9' "$tmp/palm-mount.json" >/dev/null
 jq -e '.fronds==32 and ((.max_sample_radial_m-2.22930864286789)|fabs)<1e-9' "$tmp/full-palm-mount.json" >/dev/null
 
+# Static crown separation: conservative capsule and radial support checks.
+for report in "$tmp/palm-mount.json" "$tmp/full-palm-mount.json"; do
+  jq -e '.contacts.capsule_pairs==(.fronds*(.fronds-1)/2*64) and .contacts.unresolved_capsule_pairs==0 and (.contacts.unresolved_frond_pairs|length)==0 and .contacts.min_tube_capsule_gap_m>0 and .contacts.min_blade_stem_halfspace_gap_m>0 and .contacts.min_post_root_ring_halfspace_gap_m>0 and .contacts.static_crown_radius_m==.conservative_radial_bound_m' "$report" >/dev/null
+done
+
 # Same-scale static crown occupancy projections and tube emergence.
 for report in "$tmp/palm-mount.json" "$tmp/full-palm-mount.json"; do
   jq -e '.blade_triangles==(.fronds*448) and .tube_triangles==(.fronds*144) and .min_tip_cap_side_margin_m>0 and .max_tube_sample_radius_m<.conservative_radial_bound_m' "$report" >/dev/null
