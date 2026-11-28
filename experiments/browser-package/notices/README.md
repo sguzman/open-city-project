@@ -1,0 +1,5 @@
+# Browser redistribution notice review
+
+Scope: the exact verified WebGL2 size-profile artifact, source 694f6f57fa9f1367181ca9acb6c1efb861ac529a, package run 46086519246. Runtime Cargo.lock has 512 package entries across targets; this is not a linked dependency count. New inventory checks out that exact source and uses locked target-filtered cargo metadata for wasm32-unknown-unknown. It collects declared licensing, explicit license files and conventional root legal files, hashes texts and reports omissions. Build dependencies and graph members need not be distributed in the output; conservative inventory is not a linkage analysis. Review transitive alternatives/conjunctions, required notices, nested bundled assets, fonts/shaders and generated glue, vendored libraries and any nonstandard declarations separately. No public release or legal clearance from metadata alone. The project license does not replace upstream terms. No dependency update or rebuild; preserve verified artifact. CI pending.
+
+The original staging artifact passed 46087984975; it is a CI-only assembly, not Pages deployment.

@@ -25,8 +25,8 @@ Five selected draft representatives only: A02.car.01 sedan, A06.palm.01 fan palm
 ## Next action
 
 1. Standalone Lua transactional staging/rollback flags=511 passed CI 46086900916; optimized build completed; integrate experimentally after preserving verified package and preparing exact lock, preserve mlua baseline and review notices before redistribution.
-2. Optimized browser package and execution passed; exact artifact staging workflow added (CI artifact only, no Pages deployment); verify staging and review redistribution notices first; T08 baseline passed.
-3. Continue G1 gap review: sidewalk source facts and bounded tolerance design documented; parameter-driven schematic and creative review remain. Verify corrected deterministic schematic regeneration CI; visual options prepared, proceed storefront technical review; no automatic promotion. Integrate human placeholder, audio study, WebGPU and T09 measurement as independent work permits.
+2. Optimized browser package and execution passed; exact artifact staging workflow added (CI artifact only, no Pages deployment); staging CI 46087984975 passed; exact-source browser dependency notice inventory added, CI pending; review redistribution before Pages; T08 baseline passed.
+3. Continue G1 gap review: sidewalk source facts and bounded tolerance design documented; parameter-driven schematic and creative review remain. Corrected deterministic schematic regeneration CI 46087897692 passed; visual options prepared, proceed storefront technical review; no automatic promotion. Integrate human placeholder, audio study, WebGPU and T09 measurement as independent work permits.
 4. Consolidate QA only after acceptance gates; no human action presently required.
 
 Dashboard last verified 46085297394; current registry still marks M01 in progress. Do not promote runtime/milestone tasks prematurely.
