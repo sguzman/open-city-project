@@ -26,3 +26,7 @@ Use one neutral concrete top material for the initial study, with side/underside
 Retain datum and support envelope in metadata. Region route tangent is world +Z only in the nominal fixture; placement uses explicit frame transforms. For directional glTF import, apply the verified conversion exactly once and derive placement in runtime coordinates; do not apply an additional flip to downhill axis. Verify actual transformed endpoints and normal on each target. Test collision continuity with a representative traversal fixture; final physics library and tolerance pending. Check failure cases (inconsistent slope, mismatched width or thickness, visual joint gap treated as collision gap, reversed normals, duplicate caps, invalid coordinates). Inspect assembled strip from overhead and pedestrian height in batched QA.
 
 No G1 promotion: local reference sampling, final appearance, era, collision and performance assumptions remain open. No production generator or asset has been created by this document.
+
+## Technical review
+
+[Bounded fixture design and proposed tolerances](technical-review.md) fixes the visual joint ownership and strip topology for review; actual artifact checks remain pending.

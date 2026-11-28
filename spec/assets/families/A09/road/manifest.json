@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 5,
+  "revision": 6,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"
@@ -20,7 +20,7 @@
       "evidence": [
         "campaigns/C04-assets/research/A09/road/references.md"
       ],
-      "note": "Initial study; no production readiness claim."
+      "note": "Three public factual sources rechecked; direct US Access Board text and indexed Los Angeles official text. No borrowed visual assets, no local field calibration."
     },
     "ontology": {
       "status": "draft",
@@ -65,7 +65,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A09/road/README.md",
-        "spec/assets/families/A09/road/generator-contract.md"
+        "spec/assets/families/A09/road/generator-contract.md",
+        "spec/assets/families/A09/road/technical-review.md"
       ],
       "note": "Draft construction and assembly contract; implementation and review pending."
     },
@@ -73,9 +74,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A09/road/README.md",
-        "spec/assets/families/A09/road/generator-contract.md"
+        "spec/assets/families/A09/road/generator-contract.md",
+        "spec/assets/families/A09/road/technical-review.md"
       ],
-      "note": "Draft construction and assembly contract; implementation and review pending."
+      "note": "Provisional numerical local-fixture tolerances and exact topology budget defined; implementation and target measurements pending."
     }
   },
   "blockers": [
