@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 8,
+  "revision": 9,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"
@@ -86,23 +86,23 @@
   "blockers": [
     {
       "id": "B01",
-      "description": "Reference sampling, final module dimensions and joint/material treatment unresolved.",
+      "description": "Nominal dimensions and material-only joint ownership specified; broader regional sampling and appearance review remain.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Art direction and era unresolved; finish not approved.",
+      "description": "Era, art direction and material finish require owner review.",
       "status": "open"
     },
     {
       "id": "B03",
-      "description": "Seam, collision and target performance tests not implemented.",
+      "description": "Nominal prism and seam fixture passed in agent runtime; standalone CI, actual collision traversal and target tests remain.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
     "evidence": [],
-    "note": "No production readiness or visual approval."
+    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
   }
 }
