@@ -1,0 +1,36 @@
+{
+  "components": 18,
+  "logical_vertices": 144,
+  "render_vertices": 432,
+  "triangles": 216,
+  "closed_components": 18,
+  "material_roles": 2,
+  "component_pairs": 153,
+  "contacts": [
+    12,
+    8,
+    4,
+    2
+  ],
+  "connected": 18,
+  "volume_m3": 0.06030001330803874,
+  "collision_boxes": 10,
+  "collision_triangles": 120,
+  "feet": 4,
+  "anchors": 3,
+  "glb_bytes": 29280,
+  "sha256": "69f6c38230869553057b2d8501688574f624a3a28113977e10bfad5bb0d0b46d",
+  "repeatability": true,
+  "material_geometry_independence": true,
+  "negative_tests": [
+    "bad GLB length",
+    "bad index",
+    "reversed winding",
+    "UV phase",
+    "wrong material",
+    "rail gap",
+    "proxy overlap",
+    "anchor outside"
+  ],
+  "scope": "bounded decoded static bench, not general glTF conformance or runtime import"
+}
