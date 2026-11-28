@@ -1,6 +1,6 @@
 # M01 static manufacturing and inspection contract
 
-Status: proposed shared contract for the five bounded representatives; no G1 promotion, production generator or asset. Read with [geometry contract](geometry-contract.md), family-specific technical reviews and the [consolidated readiness review](../../milestones/M01-asset-laboratory/consolidated-readiness.md). All dimensions and topology targets refer to the selected study inputs; alternative appearance and nominal variant choices remain unapproved.
+Status: provisional owner-approved M01 inspection scope; technical G1 acceptance remains pending standalone specification CI. No production generator or asset. Read with [geometry contract](geometry-contract.md), family-specific technical reviews and the [consolidated readiness review](../../milestones/M01-asset-laboratory/consolidated-readiness.md). All dimensions and topology targets refer to the selected study inputs; the lower-back bench and fuller crown are selected for the first laboratory pass; baseline alternatives are retained and final art direction remains open.
 
 ## Inputs, deterministic build and failure behavior
 
@@ -51,7 +51,7 @@ For small analytical studies use 1e-9 m comparison tolerance where stated; do no
 
 ## Remaining decisions
 
-Nominal sedan clipping/cap, palm placement/projection, storefront surface partition and bench/sidewalk proxy feasibility studies are documented. Standalone Nix validation, unresolved variant and contact limitations, and owner review remain open. Era/fidelity, material palette, bench and palm nominal variants remain owner choices. These are reversible proposals for the five types only, not final game policy. No modeling until formal family review.
+Nominal sedan clipping/cap, palm placement/projection, storefront surface partition and bench/sidewalk proxy feasibility studies are documented. Standalone Nix validation remains open. Owner provisionally accepted era/fidelity and nominal variants; final palette and artistic expression remain open. The five bounded technical reviews have each verified eight nominal sections; acceptance remains draft. See the consolidated readiness review. These are reversible proposals for the five types only, not final game policy. No modeling until formal family review.
 
 ## Bench and sidewalk static proxy evidence
 
@@ -69,4 +69,4 @@ Storefront: two axis-aligned collision boxes, above-grade [-3,0,-8] to [3,4.2,0]
 
 Sedan: one stationary conservative exterior box [-0.91,0,-2.47] to [0.91,1.43,2.33]. Includes wheelhouse void, ground clearance and inter-wheel space intentionally; no rolling, steering, entry or underbody traversal in this inspection candidate. Ground axle midpoint stays origin, front axle Z=+1.39, rear -1.39, wheel center Y=0.32 and X=±0.785/±0.795 respectively. Four named wheel frames use +X spin axis and explicit side convention; runtime transforms visual and proxy together. No physics library selection or actual collision behavior demonstrated.
 
-Both candidate boxes follow unchanged dimensional inputs, and independent material/wear streams leave structural geometry and placement unchanged. These proxy choices and inspection ceilings are proposals for review, not city-wide policy or runtime performance targets.
+Both candidate boxes follow unchanged dimensional inputs, and independent material/wear streams leave structural geometry and placement unchanged. These proxy choices and inspection ceilings are bounded provisional laboratory choices, not city-wide policy or runtime performance targets.
