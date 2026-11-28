@@ -44,10 +44,15 @@ if [[ -e "$output/assets/lab/capture-v1.txt" ]]; then
   cmp <(printf 'OCP_CAPTURE_V1\n') "$output/assets/lab/capture-v1.txt"
   rm "$output/assets/lab/capture-v1.txt"
 fi
+if [[ -e "$output/assets/lab/viewport-v1.txt" ]]; then
+  cmp <(printf 'OCP_VIEWPORT_V1\n') "$output/assets/lab/viewport-v1.txt"
+  rm "$output/assets/lab/viewport-v1.txt"
+fi
 cp -a "$crate/assets/lab" "$output/assets/"
 diff -r "$crate/assets/lab" "$output/assets/lab"
 printf 'OCP_INSPECTION_V1\n' > "$output/assets/lab/inspection-v1.txt"
 printf 'OCP_CAPTURE_V1\n' > "$output/assets/lab/capture-v1.txt"
+printf 'OCP_VIEWPORT_V1\n' > "$output/assets/lab/viewport-v1.txt"
 cd "$output"
 test -s smoke.js && test -s smoke_bg.wasm
 revision="${GITHUB_SHA:-$(git -C "$root" rev-parse HEAD)}"

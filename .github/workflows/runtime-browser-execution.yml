@@ -27,7 +27,9 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/webroot/open-city-project/demo
       - name: Verify package integrity and execute browser
-        run: bash experiments/browser-package/smoke-browser.sh "$RUNNER_TEMP"
+        run: |
+          bash experiments/browser-package/smoke-browser.sh "$RUNNER_TEMP"
+          OCP_BROWSER_DPR=2 bash experiments/browser-package/smoke-browser.sh "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
