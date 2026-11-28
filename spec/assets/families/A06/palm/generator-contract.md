@@ -31,3 +31,7 @@ See [petiole and blade deformation study](frond-study.md) for explicit arc, tape
 ## Static technical review
 
 [Proposed trimmed static topology and tolerances](technical-review.md) defines a shared proximal fan and separated distal sectors, trunk/petiole tessellation and candidate counts. No actual mesh, wind or retained skirt. Analytical checks remain pending.
+
+## Selected M01 nominal contract
+
+Use fixed variants/fuller-crown.json (32 live fronds, 1.25 m petiole), preserving the reduced baseline. The explicit trunk, frame/pitch, arc/taper, split elliptical blade, cap seating and contact designs in technical-review.md, frond-study.md and crown-mount-study.md supersede earlier unresolved alternatives. Tube faces use corrected outward side and root cap orientation; blade remains a single two-sided surface without duplicate back faces. Stem-only proxy, conservative crown bounds, LOD0 and at most three material roles; 12802 logical vertices and 19136 triangles. No wind, retained dry skirt, flowers or fruit. No independently varied dimensions or arbitrary schema sampling. Color independent of geometry; final style remains open. Actual decoded geometry and runtime checks remain G2/G3, standalone Nix validation unverified.
