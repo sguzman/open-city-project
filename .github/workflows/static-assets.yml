@@ -28,6 +28,14 @@ jobs:
           (cd "$RUNNER_TEMP/sidewalk-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/sidewalk-a/manifest.json"
           cat "$RUNNER_TEMP/sidewalk-a/SHA256SUMS"
+      - name: Record small validated artifact bytes for durable archival
+        run: |
+          cd "$RUNNER_TEMP/sidewalk-a"
+          for f in sidewalk.glb manifest.json validation.json; do
+            printf "OCP_ARCHIVE %s " "$f"
+            base64 -w0 "$f"
+            printf "\\n"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: sidewalk-staging-candidate
