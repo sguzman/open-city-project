@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 14,
+  "revision": 15,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -56,7 +56,7 @@
         "spec/assets/families/A06/palm/README.md",
         "spec/assets/families/A06/palm/generator-contract.md"
       ],
-      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
+      "note": "Fuller crown technically preferred for increased projected coverage and reduced nominal blade contact; owner choice pending; baseline preserved."
     },
     "runtime": {
       "status": "draft",
@@ -86,7 +86,7 @@
         "spec/assets/families/A06/palm/technical-review.md",
         "spec/assets/families/A06/palm/crown-mount-study.md"
       ],
-      "note": "Nominal frame, cap, projected occupancy and conservative petiole separation checks passed; blade and post-root tube separated from stem. Cross-frond blade/foreign-tube and blade/blade contacts, CI and G1 pending."
+      "note": "Nominal cross-frond surface contact comparison executed: baseline 205 blade triangle contacts across 19 frond pairs; fuller zero detected contacts; no blade/foreign-tube triangle AABB candidates in either. Same-frond self-intersection, solid containment, CI, visual review and G1 remain pending."
     }
   },
   "blockers": [
