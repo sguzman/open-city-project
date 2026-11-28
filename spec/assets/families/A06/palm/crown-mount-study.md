@@ -60,3 +60,20 @@ For each frond, project all blade vertices and all tube ring vertices after the 
 Contact policy (provisional): root seating and own blade-tip contact are intentional; different petiole solids must be disjoint; blade and post-root tube must not penetrate the trunk. Cross-frond blade/blade contact is decorative only and requires visual review (no collision or duplicate coincident surface); blade crossing a foreign petiole is not automatically accepted. Exact cross-frond blade/foreign-tube and blade/blade intersection checks are still open; do not claim a globally intersection-free crown. No wind or skirt geometry authorized.
 
 Runtime: retain ground pivot and stem-only collision, using one conservative 24-sided tapered static proxy from the four trunk rings and cap planes, no canopy collision or physics response. Use a conservative visual AABB X,Z in +/- crown radial bound (also contains base radius for both nominal fixtures), Y in [0,max(H,crown upper bound)]. The crown vertical interval is [H-D-L-B,H+L+B], B=hypot(blade radial length,droop+pleat amplitude); the triangle hull extrema cannot exceed vertex bounds, and sampled tube rings also satisfy these bounds. Do not use sampled occupancy as culling bounds. Inspection LOD0 only. Preserve structural dimensions, mount IDs and pitch across seed changes for these fixed fixtures; use independent geometry/materials/wear domains per shared OCP-SEED-V1 contract, geometry stream reserved for future approved variants; material-only seed cannot move a frond or change topology/proxy. G2/G3 actual export, proxy import and visual evidence pending; no G1 promotion.
+
+## Nominal cross-frond surface contacts
+
+Fixture 917a82e extends the same nominal triangle geometry with component AABB rejection, triangle AABB rejection and tolerance-based triangle separating-axis tests (triangle normals, edge cross products, additional in-plane axes for coplanar triangles). Five self-tests cover a crossing, coplanar containment, coplanar separation with overlapping AABBs, parallel-plane separation and touching vertex. Degenerate triangles are rejected. Contact includes tolerance-level touch; these are surface triangle-pair counts, not intersection volume or number of disconnected contact curves.
+
+| Metric | Baseline | Fuller |
+| --- | ---: | ---: |
+| Blade/blade component pairs | 276 | 496 |
+| Blade/blade component AABB candidates | 40 | 28 |
+| Blade/blade narrow tests | 3247 | 4 |
+| Blade/blade contacting triangle pairs | 205 | 0 |
+| Blade/blade contacting frond pairs | 19 | 0 |
+| Blade/foreign tube component pairs | 552 | 992 |
+| Blade/foreign tube component AABB candidates | 5 | 3 |
+| Blade/foreign tube triangle AABB candidates | 0 | 0 |
+
+Executed in agent JS runtime against both unchanged parameter files. The fuller crown has no detected cross-frond triangle surface contact; the baseline has blade/blade contact requiring visual review. All distinct blade/foreign tube surface pairs are rejected by AABBs; this is not a separate containment test for a blade completely inside a closed tube, nor a same-frond self-intersection test. Previous petiole capsule separation and stem separation remain valid. The nominal fuller candidate is technically preferred for reduced decorative contacts and increased coverage, subject to owner approval; retain the baseline and never automatically repair intersections or promote G1. Actual export, continuous curved surface variants, production self-intersection/containment checks and visual QA remain open. Nix CI reproduction pending. Run `nix develop -c node tests/palm-crown-mount-feasibility.mjs spec/assets/families/A06/palm/parameters.json --contacts` (substitute fuller variant path for comparison).
