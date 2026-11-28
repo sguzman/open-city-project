@@ -28,6 +28,12 @@ jobs:
           (cd "$RUNNER_TEMP/bench-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/bench-a/manifest.json"
           cat "$RUNNER_TEMP/bench-a/SHA256SUMS"
+      - name: Emit validated archival payload in bounded chunks
+        run: |
+          cd "$RUNNER_TEMP/bench-a"
+          for f in bench.glb manifest.json validation.json; do
+            base64 -w 4096 "$f" | awk -v name="$f" '{printf "OCP_ARCHIVE %s %06d %s\n",name,NR,$0}'
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: bench-staging-candidate
