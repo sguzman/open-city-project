@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 10,
+  "revision": 11,
   "stage": "spec-draft",
   "selected_types": [
     "A09.furniture.02"
@@ -89,23 +89,23 @@
   "blockers": [
     {
       "id": "B01",
-      "description": "Frame and backrest nominal construction specified; contact tolerances, bevels and regional calibration remain unresolved.",
+      "description": "Nominal frame and back variants specified; selected backrest and zero-bevel scope require review; broader calibration remains.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Art direction, era and material/finish constraints unresolved.",
+      "description": "Era, art direction and material finish require owner review.",
       "status": "open"
     },
     {
       "id": "B03",
-      "description": "Runtime interaction, LOD and mesh budget require test evidence.",
+      "description": "Nominal ten-box collision study complete analytically; standalone CI, actual contact, import and runtime tests remain.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
     "evidence": [],
-    "note": "No production readiness or visual approval."
+    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
   }
 }
