@@ -1,10 +1,10 @@
 name: Bench manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','tools/stage-bench.sh','tools/validate-bench-glb.mjs','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
+    paths: ['generators/static-assets/**','assets/generated/A09.furniture.02/**','tools/stage-bench.sh','tools/validate-bench-glb.mjs','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','tools/stage-bench.sh','tools/validate-bench-glb.mjs','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
+    paths: ['generators/static-assets/**','assets/generated/A09.furniture.02/**','tools/stage-bench.sh','tools/validate-bench-glb.mjs','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,12 +28,14 @@ jobs:
           (cd "$RUNNER_TEMP/bench-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/bench-a/manifest.json"
           cat "$RUNNER_TEMP/bench-a/SHA256SUMS"
-      - name: Emit validated archival payload in bounded chunks
+      - name: Verify permanent bench archive
         run: |
-          cd "$RUNNER_TEMP/bench-a"
-          for f in bench.glb manifest.json validation.json; do
-            base64 -w 4096 "$f" | awk -v name="$f" '{printf "OCP_ARCHIVE %s %06d %s\n",name,NR,$0}'
-          done
+          archive=assets/generated/A09.furniture.02/bench-v1
+          mkdir "$RUNNER_TEMP/bench-archive"
+          base64 -d "$archive/bench.glb.b64" > "$RUNNER_TEMP/bench-archive/bench.glb"
+          cp "$archive/manifest.json" "$archive/validation.json" "$archive/SHA256SUMS" "$RUNNER_TEMP/bench-archive/"
+          (cd "$RUNNER_TEMP/bench-archive" && sha256sum -c SHA256SUMS)
+          cmp "$RUNNER_TEMP/bench-archive/bench.glb" "$RUNNER_TEMP/bench-a/bench.glb"
       - uses: actions/upload-artifact@v4
         with:
           name: bench-staging-candidate
