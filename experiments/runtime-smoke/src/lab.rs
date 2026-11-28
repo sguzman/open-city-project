@@ -104,12 +104,17 @@ pub fn verify(
  let (lo,hi)=bounds(pos).expect("OCP_LAB_IMPORT_FAILED nonfinite mesh");assert!(near(lo,p.min)&&near(hi,p.max),"OCP_LAB_IMPORT_FAILED local bounds");
  let mat=prim.material.as_ref().expect("OCP_LAB_IMPORT_FAILED no material");
  assert_eq!(g.named_materials.get(p.material.as_str()),Some(mat),"OCP_LAB_IMPORT_FAILED material ownership");
- let Some(m)=materials.get(mat) else{return;};
+ // Bevy 0.19 separates the source GltfMaterial from the PBR
+ // extension's StandardMaterial subasset. The tagged PBR loader
+ // assigns MaterialN/std to the spawned mesh entity.
+ let material_index=g.materials.iter().position(|h|h.id()==mat.id()).expect("OCP_LAB_IMPORT_FAILED material index");
+ let std:Handle<StandardMaterial>=server.load(format!("lab/{0}/{0}.glb#Material{material_index}/std",ASSETS[i].0));
+ let Some(m)=materials.get(&std) else{return;};
  if p.material=="blade" {assert!(m.double_sided,"OCP_LAB_IMPORT_FAILED blade sidedness");}
  if p.material=="concrete-top"{assert!(m.base_color_texture.is_some(),"OCP_LAB_IMPORT_FAILED missing joint texture");}
  let found:Vec<_>=instances.iter().filter(|(mesh,_,_)|mesh.0.id()==prim.mesh.id()).collect();
  if found.is_empty(){return;}assert_eq!(found.len(),1,"OCP_LAB_IMPORT_FAILED primitive instance multiplicity");
- let (_,instance_mat,t)=found[0];assert_eq!(instance_mat.0.id(),mat.id(),"OCP_LAB_IMPORT_FAILED instance material");
+ let (_,instance_mat,t)=found[0];assert_eq!(instance_mat.0.id(),std.id(),"OCP_LAB_IMPORT_FAILED instance material");
  // Wait for propagation, then assert a proper single half-turn and all
  // transformed vertex bounds, not just the root's translation.
  let translation=placement(i);let origin=t.transform_point(Vec3::ZERO);
