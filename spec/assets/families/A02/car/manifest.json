@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 11,
+  "revision": 12,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -36,9 +36,10 @@
       "evidence": [
         "spec/assets/families/A02/car/schematics/envelope.svg",
         "spec/assets/families/A02/car/dimensions.md",
-        "spec/assets/families/A02/car/schematics/dimensioned.svg"
+        "spec/assets/families/A02/car/schematics/dimensioned.svg",
+        "spec/assets/families/A02/car/schematics/clipped-sections.svg"
       ],
-      "note": "Report-driven drawing regeneration passed CI 46089008279; clipped section study pending."
+      "note": "Nominal geometry-derived solid side projection and three clipped sections generated; removed section areas positive and within static cutout boxes. Nix byte-comparison wired, CI and visual inspection pending."
     },
     "parameters": {
       "status": "draft",
