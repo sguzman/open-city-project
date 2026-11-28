@@ -14,4 +14,4 @@
 | AV10–AV11 | Repeatability, material/geometry independence, provenance hashes and independent archival digest verification passed |
 | AV12 | Native/browser imports, interaction/traversal and visual QA pending G3 |
 
-The original staging manifest is retained unmodified. G2 review applies only to this exact static candidate; general glTF certification, arbitrary variants, final appearance, physics and hardware performance are not claimed. Promotion prepared on PR #3 pending final CI and merge.
+The original staging manifest is retained unmodified. G2 review applies only to this exact static candidate; general glTF certification, arbitrary variants, final appearance, physics and hardware performance are not claimed. Promotion CI [46096333726](https://github.com/sguzman/open-city-project/actions/runs/46096333726) (job 140828395386) passed archive restoration, checksums and byte-identical regenerated GLB. Sidewalk regression 46096333680 and specification CI 46096333757 passed. PR #3 merged at 8863ce208b244600a3e5b486911502aa41eab7d5. Main readback confirmed prototype stage in manifest/catalog/registry and archive present.
