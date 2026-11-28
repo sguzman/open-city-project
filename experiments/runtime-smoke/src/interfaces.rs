@@ -1,6 +1,6 @@
 //! Static diagnostic interfaces from checksum-verified v1 archives, not physics.
 use bevy::{asset::{io::Reader,AssetLoader,LoadContext,LoadState},prelude::*,reflect::TypePath};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap,BTreeSet};
 const SOURCE:[(&str,&str,[usize;5]);5]=[
  ("sidewalk","6ce5cefe5a58c50a3489ee2e45a2c5625ab22aa8b12ac11f45bf9568fb8b2df3",[1,0,2,1,18]),
  ("bench","3fd76451c5d590a4d87fd9d1c58662cf02fcf34bc62d05a13a2070477708d08e",[10,0,3,5,120]),
@@ -89,9 +89,50 @@ pub fn verify(lab:Res<crate::lab::LabState>,mut state:ResMut<InterfaceState>,ser
  assert!(near(world(0,Vec3::new(0.,0.,6.)),Vec3::new(12.,0.,-6.)));
  assert!(near(world(3,Vec3::new(-0.785,0.32,1.39)),Vec3::new(48.785,0.32,-1.39)));
  info!("OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390");
+ crate::collision::verify(&box_proxies(records));
+ crate::convex_collision::verify(&collision_vertices(&records[0],"continuous-prism"),&collision_vertices(&records[4],"stem"));
  state.records=records.clone();
  state.bounds=records.iter().enumerate().map(|(i,a)|overlay_bounds(i,a)).collect();
  state.ready=true;
+}
+
+// Unique local vertices from checksum-verified diagnostic edges.
+fn collision_vertices(a:&Interface,id:&str)->Vec<Vec3>{
+ let mut vertices=Vec::new();
+ for e in a.edges.iter().filter(|e|!e.clearance){
+  assert_eq!(e.id,id);
+  for p in [e.a,e.b]{if !vertices.contains(&p){vertices.push(p);}}
+ }
+ vertices
+}
+
+// Only exact archived box shapes, excluding clearance and non-box proxies.
+fn box_proxies(records:&[Interface])->Vec<crate::collision::BoxProxy>{
+ let mut out=Vec::new();
+ for (i,a) in records.iter().enumerate().take(4).skip(1){
+  let mut groups:BTreeMap<&str,Vec<&Edge>>=BTreeMap::new();
+  for e in a.edges.iter().filter(|e|!e.clearance){groups.entry(e.id.as_str()).or_default().push(e);}
+  for (id,edges) in groups{
+   assert_eq!(edges.len(),12);
+   let (mut lo,mut hi)=(Vec3::splat(f32::INFINITY),Vec3::splat(f32::NEG_INFINITY));
+   for e in &edges{for p in [world(i,e.a),world(i,e.b)]{lo=lo.min(p);hi=hi.max(p);}}
+   assert!(lo.cmplt(hi).all());
+   let corner=|p:Vec3|->u8{
+    let mut mask=0;
+    for k in 0..3{if p[k]==hi[k]{mask|=1<<k;}else{assert_eq!(p[k],lo[k]);}}
+    mask
+   };
+   let mut pairs=BTreeSet::new();
+   for e in edges{
+    let (a,b)=(corner(world(i,e.a)),corner(world(i,e.b)));
+    assert_eq!((a^b).count_ones(),1);
+    assert!(pairs.insert((a.min(b),a.max(b))));
+   }
+   assert_eq!(pairs.len(),12);
+   out.push(crate::collision::BoxProxy{asset:i,id:id.into(),min:lo,max:hi});
+  }
+ }
+ out
 }
 
 // Unlit diagnostic cuboids, shared unit mesh; no new physics dependency.
