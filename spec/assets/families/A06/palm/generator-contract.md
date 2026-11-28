@@ -27,3 +27,7 @@ Validate station order and radius profile, logical winding and cap topology, fin
 ## Frond refinement
 
 See [petiole and blade deformation study](frond-study.md) for explicit arc, taper, pleat/droop and split boundary conventions. Actual topology, wind, dry skirt and calibration remain open.
+
+## Static technical review
+
+[Proposed trimmed static topology and tolerances](technical-review.md) defines a shared proximal fan and separated distal sectors, trunk/petiole tessellation and candidate counts. No actual mesh, wind or retained skirt. Analytical checks remain pending.

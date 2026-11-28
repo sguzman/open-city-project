@@ -35,3 +35,5 @@ Size-optimized browser package 46086519246 and browser execution 46087781567 pas
 Storefront technical review: [bounded shell assembly and reference recheck](../../spec/assets/families/A08/commercial/technical-review.md). Proposed 32 closed solids; analytical overlap checks and dimensioned drawings pending. Diagram regeneration correction 46087897692 passed.
 
 Sedan technical review: [source recheck, static wheel and loft proposal](../../spec/assets/families/A02/car/technical-review.md). Analytical profile and cutout checks remain pending. No G1 promotion.
+
+Palm technical review: [bounded static topology and tolerances](../../spec/assets/families/A06/palm/technical-review.md). No new source recheck in this iteration; candidate counts and shared edge design remain to be checked analytically. Sedan polygon CI 46088910750 passed.

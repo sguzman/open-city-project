@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A06.palm",
-  "revision": 5,
+  "revision": 6,
   "stage": "spec-draft",
   "selected_types": [
     "A06.palm.01"
@@ -45,7 +45,7 @@
         "spec/assets/families/A06/palm/blade-profile.md",
         "spec/assets/families/A06/palm/frond-study.md"
       ],
-      "note": "Synthetic elliptical profile, petiole arc/taper and bounded proximal/distal blade deformation; analytical tests pending."
+      "note": "Elliptical profile and petiole deformation analytical checks passed CI 46087294402; topology sampling proposal pending implementation."
     },
     "appearance": {
       "status": "draft",
@@ -59,7 +59,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
-        "spec/assets/families/A06/palm/generator-contract.md"
+        "spec/assets/families/A06/palm/generator-contract.md",
+        "spec/assets/families/A06/palm/technical-review.md"
       ],
       "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
     },
@@ -67,7 +68,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
-        "spec/assets/families/A06/palm/generator-contract.md"
+        "spec/assets/families/A06/palm/generator-contract.md",
+        "spec/assets/families/A06/palm/technical-review.md"
       ],
       "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
     },
@@ -75,9 +77,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A06/palm/README.md",
-        "spec/assets/families/A06/palm/generator-contract.md"
+        "spec/assets/families/A06/palm/generator-contract.md",
+        "spec/assets/families/A06/palm/technical-review.md"
       ],
-      "note": "Draft construction and interface design; biological calibration, geometric and runtime verification pending."
+      "note": "Provisional trimmed static topology, deterministic shared blade boundaries and local inspection budgets; actual geometry unverified."
     }
   },
   "blockers": [
