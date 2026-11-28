@@ -1,10 +1,11 @@
 name: Integrated browser dependency notices
 on:
   pull_request:
-    paths: ['.github/workflows/integrated-notices.yml','experiments/browser-package/collect-notices.sh','experiments/browser-package/collect-upstream-notices.sh','experiments/browser-package/prepare-notice-exceptions.mjs','experiments/browser-package/notices/integrated-selection.json']
+    paths: ['.github/workflows/integrated-notices.yml','experiments/browser-package/collect-notices.sh','experiments/browser-package/collect-upstream-notices.sh','experiments/browser-package/prepare-notice-exceptions.mjs','experiments/browser-package/notices/integrated-selection.json','experiments/browser-package/audit-embedded-material.mjs','experiments/browser-package/verify-review-package.sh']
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -42,6 +43,15 @@ jobs:
               cat "$RUNNER_TEMP/integrated-upstream/$f"
             fi
           done
+      - name: Audit embedded material and nested attribution
+        run: |
+          node review-tools/experiments/browser-package/audit-embedded-material.mjs "$RUNNER_TEMP/integrated-notices" "$RUNNER_TEMP/embedded-audit"
+      - name: Verify exact selected browser artifact (review only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd review-tools
+          bash experiments/browser-package/verify-review-package.sh "$RUNNER_TEMP/package-audit"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,4 +59,8 @@ jobs:
           path: |
             ${{ runner.temp }}/integrated-notices
             ${{ runner.temp }}/integrated-upstream
+            ${{ runner.temp }}/embedded-audit
+            ${{ runner.temp }}/package-audit/*.json
+            ${{ runner.temp }}/package-audit/*.log
+            ${{ runner.temp }}/package-audit/*.tsv
           if-no-files-found: error
