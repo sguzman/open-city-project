@@ -4,12 +4,20 @@ on:
     branches: [main]
     paths: ['experiments/browser-package/package.sh','experiments/browser-package/index.html','experiments/runtime-smoke/src/**','experiments/runtime-smoke/Cargo.*','experiments/runtime-smoke/prepare-fixture.sh','experiments/geometry-fixtures/src/**','experiments/data-reload/src/scene.rs','experiments/data-reload/fixtures/**','.github/workflows/runtime-browser.yml']
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Browser build profile
+        type: choice
+        options: [size, debug]
+        default: size
 permissions:
   contents: read
 jobs:
   package:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      OCP_BROWSER_PROFILE: ${{ inputs.profile || 'size' }}
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
@@ -20,7 +28,9 @@ jobs:
             ~/.cargo/git
             ~/.cache/open-city/wasm-bindgen-0.2.130
             experiments/runtime-smoke/target
-          key: runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+          key: runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}${{ env.OCP_BROWSER_PROFILE == 'size' && '-size-v1' || '' }}
+          restore-keys: |
+            runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
       - name: Build and package locked WebGL2 candidate
         run: nix develop .#runtime --no-write-lock-file -c bash experiments/browser-package/package.sh
       - uses: actions/upload-artifact@v4

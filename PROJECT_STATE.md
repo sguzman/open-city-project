@@ -10,7 +10,7 @@ Active: M01 Asset laboratory. M00 complete ([record](milestones/M00-foundation/R
 | T02 | Native software Vulkan smoke 46084433414; 120 fixed ticks, controlled exit, warm rebuild 14.72s; explicit Nix lavapipe ICD |
 | T03 | Browser actual WebGL candidate smoke 46085162380, nested static path; software Chrome; WebGPU separate pending |
 | T04 | Native 46085754868 and browser 46085872260 passed actual data apply/invalid retention; native live file reload, browser staged fetch. No pixel QA |
-| T05 | mlua 0.12.3 native 46085824705 passed independent MemoryError and recovery; exact lock committed. Browser requires WASI/allocator/exceptions. Lunita 0.1.2 raw browser and native flags=15 passed 46085913295, exact lock committed. Expanded Rust callback/range/count/memory/recovery flags=127 passed 46086128864; locked baseline 46086063893 passed. Added eight shared integer semantics vectors and separate locked license inventory; CI 46086349748/46086349701/46086349706 running at initial check. Direct MIT license, transitive review pending. No production interpreter selected |
+| T05 | mlua 0.12.3 native 46085824705 passed independent MemoryError and recovery; exact lock committed. Browser requires WASI/allocator/exceptions. Lunita 0.1.2 raw browser and native flags=15 passed 46085913295, exact lock committed. Expanded Rust callback/range/count/memory/recovery flags=127 passed 46086128864; locked baseline 46086063893 passed. Added eight shared integer semantics vectors and separate locked license inventory; mlua shared vectors 46086349701 passed; license inventory 46086349706 passed, exact declarations persisted; Lunita vectors 46086349748 running at initial check. Direct MIT license, transitive review pending. No production interpreter selected |
 | T06 | Geometry fixture 46085089794, native 46085480492 and browser 46085328037 passed directional GLB import; explicit native BEVY_ASSET_ROOT and Y half-turn; actual transforms, not visual/material acceptance |
 | T07 | Integer seed parity native/browser 46085350409 passed; FNV-1a64 versioned domain-separated three vectors; not physics determinism |
 | T08 | Versioned metadata, page loading/error states, initialization time marker added 52e7ca0; package run 46086188671 passed; browser execution 46086286885 passed metadata checksum and initialization 3037 ms; compressed artifact 25174570 bytes (15239171893). Auto execution follows successful exact package. Public deployment not yet done |
@@ -25,7 +25,7 @@ Five selected draft representatives only: A02.car.01 sedan, A06.palm.01 fan palm
 ## Next action
 
 1. Inspect shared Lua semantics and license inventory CI; correct observed failures; review declared licenses and choose candidate only with bounded evidence.
-2. Plan optimized browser profile and exact verified artifact staging without replacing dashboard; T08 package/initialization baseline passed.
+2. Verify optimized browser package and automatic browser execution, compare sizes, then stage exact verified artifact without replacing dashboard; T08 baseline passed.
 3. Verify bench specification CI, continue G1 family construction/assembly and appearance/runtime specifications, maintaining bounded M01. Integrate human placeholder, audio study, WebGPU and T09 measurement as independent work permits.
 4. Consolidate QA only after acceptance gates; no human action presently required.
 

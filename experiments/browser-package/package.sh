@@ -4,6 +4,12 @@ cd "$(dirname "$0")/../.."
 root="$PWD"
 crate="$root/experiments/runtime-smoke"
 output="$root/experiments/browser-package/dist"
+profile="${OCP_BROWSER_PROFILE:-debug}"
+case "$profile" in
+  debug) build_args=(); cargo_dir=debug; label=debug-webgl2-candidate ;;
+  size) build_args=(--release); cargo_dir=release; label=size-webgl2-candidate; export CARGO_PROFILE_RELEASE_OPT_LEVEL=s CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_RELEASE_STRIP=debuginfo ;;
+  *) echo "Unknown browser profile: $profile" >&2; exit 2 ;;
+esac
 cli_root="${OCP_BINDGEN_ROOT:-$HOME/.cache/open-city/wasm-bindgen-0.2.130}"
 expected=$(awk '/^name = "wasm-bindgen"$/ { getline; gsub(/"/, "", $3); print $3; exit }' "$crate/Cargo.lock")
 test "$expected" = "0.2.130"
@@ -21,9 +27,11 @@ fi
 "$cli_root/bin/wasm-bindgen" --version | grep -Fx "wasm-bindgen $expected"
 bash "$crate/prepare-fixture.sh"
 cd "$crate"
-cargo build --locked --target wasm32-unknown-unknown
+start=$SECONDS
+cargo build --locked --target wasm32-unknown-unknown "${build_args[@]}"
+echo "OCP_BROWSER_BUILD_SECONDS=$((SECONDS-start))"
 mkdir -p "$output"
-"$cli_root/bin/wasm-bindgen" --target web --out-dir "$output" --out-name smoke target/wasm32-unknown-unknown/debug/open-city-runtime-smoke.wasm
+"$cli_root/bin/wasm-bindgen" --target web --out-dir "$output" --out-name smoke "target/wasm32-unknown-unknown/$cargo_dir/open-city-runtime-smoke.wasm"
 cp "$root/experiments/browser-package/index.html" "$output/index.html"
 mkdir -p "$output/assets"
 cp "$crate/assets/directional.glb" "$output/assets/directional.glb"
@@ -33,6 +41,6 @@ test -s smoke.js && test -s smoke_bg.wasm
 revision="${GITHUB_SHA:-$(git -C "$root" rev-parse HEAD)}"
 wasm_bytes=$(wc -c < smoke_bg.wasm)
 js_bytes=$(wc -c < smoke.js)
-printf '{"revision":"%s","wasm_bytes":%s,"js_bytes":%s,"profile":"debug-webgl2-candidate"}\n' "$revision" "$wasm_bytes" "$js_bytes" > build.json
+printf '{"revision":"%s","wasm_bytes":%s,"js_bytes":%s,"profile":"%s"}\n' "$revision" "$wasm_bytes" "$js_bytes" "$label" > build.json
 sha256sum index.html smoke.js smoke_bg.wasm build.json assets/directional.glb assets/reload-*.ocp > SHA256SUMS
 wc -c index.html smoke.js smoke_bg.wasm
