@@ -28,12 +28,12 @@ Each artifact carries metre units, semantic pivot and attachment frames, logical
 | --- | ---: | ---: |
 | Four-module sidewalk strip | 20 / 36 | 36 logical triangles; at most 2 material roles |
 | Rectangular bench, either backrest | 144 / 216 | 216 logical triangles; 2 material roles |
-| Storefront | 256 / 384 before surface splits | 384 base triangles; report material-split count separately |
-| Sedan | 42 / 80 uncut body + 1,544 / 3,072 wheel assemblies | Exact wheel counts; clipped body count pending clipping design; do not assert final total yet |
+| Storefront | 280 / 432 after six perimeter splits | 432 logical triangles; seven material roles |
+| Sedan | 764 / 1,524 clipped body + 1,544 / 3,072 wheel assemblies | 4,596 logical triangles for nominal face-center-fan candidate; 2,308 logical vertices before render splits |
 | Palm, reduced crown | 9,626 / 14,400 | 14,400 logical triangles; at most 3 material roles |
 | Palm, fuller crown | 12,802 / 19,136 | 19,136 logical triangles; at most 3 material roles |
 
-All counts refer to specific proposed construction and are not measured mesh performance. Storefront material-split and sedan clipped limits must be established after their bounded algorithms are specified, before G1. One inspection LOD per fixture (LOD0); no claim of city-scale batching or final LOD distance. Use metre-based UV phase on slab and architectural surfaces, cylindrical seam on trunk and wheels, radial blade UVs, and explicit chart ownership for remaining surfaces. Use original neutral material candidates, no external textures, branded media or final palette selection. Report GLB bytes, logical/render vertices, triangles, material slots, primitives, load time, measured frame time and environment separately. No arbitrary FPS threshold inferred from software Chrome. Any city-wide budget is a separate D13 decision.
+All counts refer to specific proposed construction and are not measured mesh performance. Storefront and sedan nominal budgets now derive from the bounded [surface study](families/A08/commercial/surface-study.md) and [wheelhouse clipping study](families/A02/car/wheelhouse-clipping.md). Sedan 764 body vertices are derived from 357 boundary vertices plus 407 face centers; this is not a decoded mesh count. Both recent isolated fixtures passed in the agent JS runtime; Nix execution remains unverified. One inspection LOD per fixture (LOD0); no claim of city-scale batching or final LOD distance. Use metre-based UV phase on slab and architectural surfaces, cylindrical seam on trunk and wheels, radial blade UVs, and explicit chart ownership for remaining surfaces. Use original neutral material candidates, no external textures, branded media or final palette selection. Report GLB bytes, logical/render vertices, triangles, material slots, primitives, load time, measured frame time and environment separately. No arbitrary FPS threshold inferred from software Chrome. Any city-wide budget is a separate D13 decision.
 
 ## G2 and G3 evidence matrix
 
@@ -51,7 +51,7 @@ For small analytical studies use 1e-9 m comparison tolerance where stated; do no
 
 ## Remaining decisions
 
-The sedan clipping/cap design and palm placement/projection design remain explicit pre-model gaps. Storefront surface partition and bench/sidewalk proxy details require concrete interface checks. Era/fidelity, material palette, bench and palm nominal variants remain owner choices. These are reversible proposals for the five types only, not final game policy. No modeling until formal family review.
+Nominal sedan clipping/cap, palm placement/projection, storefront surface partition and bench/sidewalk proxy feasibility studies are documented. Standalone Nix validation, unresolved variant and contact limitations, and owner review remain open. Era/fidelity, material palette, bench and palm nominal variants remain owner choices. These are reversible proposals for the five types only, not final game policy. No modeling until formal family review.
 
 ## Bench and sidewalk static proxy evidence
 
@@ -62,3 +62,11 @@ Sidewalk: a single closed sloped prism collision proxy (8 vertices, 12 triangles
 Bench: use ten closed axis-aligned proxy boxes (continuous seat, continuous back, two extended rails, two uprights and four legs). Seat/back proxy fills only respective visual slat gaps, with nominal projected gap-fill area 0.102 m² seat and 0.0765/0.102 m² back baseline/lower-back. Back proxy lower gap remains 0.105/0.050 m. Both variants retain the same 1.20 m clear width between supports, 0.37 m height below rails, four grounded feet and three anchors at x=-0.48,0,+0.48, y=0.45,z=0. Anchors refer to continuous proxy seat (z=0 falls in a decorative slat gap), not a character pose. All 45 proxy-box pairs per variant reject positive-volume overlap; all seat/back slats contained by respective proxy, out-of-seat anchor negative rejected. Use stable semantic negative/positive support IDs in final assembly, not floating-point coordinate strings as production identities. Do not block the entire underside with an enclosing box. No load, accessibility or actual physics claim.
 
 Both studies preserve fixed geometry, named frames and collision regardless of material/wear seeds. Use shared OCP-SEED-V1 geometry/materials/wear domains; reserve geometry stream for approved variants only. Ground pivot and orientation conversion are as specified in existing family contracts; actual Bevy import, traversal, collision and character tests remain G2/G3. These are reversible inspection candidates and no G1 approval.
+
+## Storefront and sedan static runtime candidates
+
+Storefront: two axis-aligned collision boxes, above-grade [-3,0,-8] to [3,4.2,0] and foundation [-3,-0.12,-8] to [3,0,0], with no access and no encroachment beyond the parcel footprint. The roof/parapet void is intentionally included by the conservative nonenterable proxy; this proxy is not a walkable roof or structural model. Threshold remains (0,0,0), normal +Z, sign reference (0,3.375,0), roof reference (0,3.75,-4). These are analytic candidate bounds, not an executed collision test.
+
+Sedan: one stationary conservative exterior box [-0.91,0,-2.47] to [0.91,1.43,2.33]. Includes wheelhouse void, ground clearance and inter-wheel space intentionally; no rolling, steering, entry or underbody traversal in this inspection candidate. Ground axle midpoint stays origin, front axle Z=+1.39, rear -1.39, wheel center Y=0.32 and X=±0.785/±0.795 respectively. Four named wheel frames use +X spin axis and explicit side convention; runtime transforms visual and proxy together. No physics library selection or actual collision behavior demonstrated.
+
+Both candidate boxes follow unchanged dimensional inputs, and independent material/wear streams leave structural geometry and placement unchanged. These proxy choices and inspection ceilings are proposals for review, not city-wide policy or runtime performance targets.
