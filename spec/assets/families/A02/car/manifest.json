@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 12,
+  "revision": 13,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -65,9 +65,10 @@
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
         "spec/assets/families/A02/car/generator-contract.md",
-        "spec/assets/families/A02/car/technical-review.md"
+        "spec/assets/families/A02/car/technical-review.md",
+        "spec/assets/static-lab-contract.md"
       ],
-      "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
+      "note": "Conservative static envelope proxy and named attachment frames proposed; runtime imports and actual collision unverified."
     },
     "generator": {
       "status": "draft",
@@ -93,23 +94,23 @@
   "blockers": [
     {
       "id": "B01",
-      "description": "Reference dimensions gathered; wider sampling, specific shape/clearance evidence and final correlated ranges remain missing.",
+      "description": "Nominal shape and wheel references recorded; broader regional and correlated variant calibration remains outside the named fixture.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Coordinate, attachment and geometric construction contracts unresolved.",
+      "description": "Nominal clipping and static frame/proxy candidate specified; exact edge provenance, variant robustness, standalone CI and production checks remain.",
       "status": "open"
     },
     {
       "id": "B03",
-      "description": "Art style and era unresolved; no production appearance approved.",
+      "description": "Era, visual direction and rectangular static arch treatment require owner review.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
     "evidence": [],
-    "note": "Draft example; no approval or readiness claim."
+    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
   }
 }
