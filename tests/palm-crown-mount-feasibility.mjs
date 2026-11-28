@@ -207,4 +207,6 @@ function surfaceContacts(g){
 }
 
 const p=JSON.parse(readFileSync(process.argv[2] ?? "spec/assets/families/A06/palm/parameters.json","utf8"));
-if(process.argv[3]==='--contacts')console.log(JSON.stringify(surfaceContacts(study(p,true)),null,2));else if(process.argv[3]){const q=JSON.parse(readFileSync(process.argv[3],"utf8"));const c=compare(p,q);if(process.argv.includes("--svg"))process.stdout.write(c.svg);else console.log(JSON.stringify(c.results,null,2));}else console.log(JSON.stringify(study(p),null,2));
+if(process.argv[3]==='--mesh'){
+ const g=study(p,true);console.log(JSON.stringify({geometry:g.geometry,localBlade:g.localBlade,faces:g.faces,contacts:g.contacts}));
+}else if(process.argv[3]==='--contacts')console.log(JSON.stringify(surfaceContacts(study(p,true)),null,2));else if(process.argv[3]){const q=JSON.parse(readFileSync(process.argv[3],"utf8"));const c=compare(p,q);if(process.argv.includes("--svg"))process.stdout.write(c.svg);else console.log(JSON.stringify(c.results,null,2));}else console.log(JSON.stringify(study(p),null,2));
