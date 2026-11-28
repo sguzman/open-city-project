@@ -22,6 +22,8 @@ The milestone registry is authoritative for progress. See [technical plan](../..
 
 ## Representative readiness
 
-[Consolidated readiness review](consolidated-readiness.md) records the five current candidates, verified analytical evidence, remaining G1 blockers and finite review sequence. [Initial technical gap review](readiness-review.md) preserves earlier evidence. No production readiness promotion.
+[Consolidated readiness review](consolidated-readiness.md) records the historical G1 review and completed G1/G2 checkpoints. [Initial technical gap review](readiness-review.md) preserves earlier evidence. All five selected nominal types are now prototype stage; G3 and M01 remain open.
 
 [Shared static manufacturing and inspection contract](../../spec/assets/static-lab-contract.md) specifies proposed inputs, assembly, failure semantics, inspection ceilings and evidence requirements for the five selected representatives.
+
+[Consolidated G2 acceptance](../../spec/assets/g2-acceptance.md) records the five immutable static artifacts, validated checksums and remaining G3 obligations. [Interface reconciliation](../../spec/assets/g2-interfaces.md) defines the v1 adapters.
