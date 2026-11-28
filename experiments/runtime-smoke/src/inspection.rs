@@ -7,7 +7,7 @@ use bevy::render::view::screenshot::{Screenshot,save_to_disk};
 #[derive(Component)]pub struct InspectionCamera;
 #[derive(Component)]pub struct InspectionLabel;
 #[derive(Component)]pub struct SmokeDisplay;
-#[derive(Component)]struct InspectionDisplay(usize);
+#[derive(Component)]pub(crate) struct InspectionDisplay(usize);
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]enum View{Front,Rear,Right,Left,Top,Orbit}
 const VIEWS:[View;6]=[View::Front,View::Rear,View::Right,View::Left,View::Top,View::Orbit];
 impl View{
@@ -22,7 +22,9 @@ impl Default for InspectionState{fn default()->Self{Self{ready:false,checked:0,a
 impl InspectionState{pub fn complete(&self)->bool{self.checked==30&&self.capture.complete()}}
 struct CaptureState{
  #[cfg(not(target_arch="wasm32"))] directory:Option<std::path::PathBuf>,
- index:usize,settle:usize,pending:bool,
+ index:usize,
+ #[cfg(not(target_arch="wasm32"))] settle:usize,
+ #[cfg(not(target_arch="wasm32"))] pending:bool,
 }
 impl CaptureState{
  fn new()->Self{
@@ -30,7 +32,7 @@ impl CaptureState{
  let directory=std::env::var_os("OCP_CAPTURE_DIR").map(|p|{
  let p=std::path::PathBuf::from(p);assert!(p.is_dir()&&std::fs::read_dir(&p).expect("capture directory").next().is_none(),"OCP_CAPTURE_FAILED require existing empty directory");p
  });
- Self{#[cfg(not(target_arch="wasm32"))]directory,index:0,settle:0,pending:false}
+ Self{#[cfg(not(target_arch="wasm32"))]directory,index:0,#[cfg(not(target_arch="wasm32"))]settle:0,#[cfg(not(target_arch="wasm32"))]pending:false}
  }
  fn enabled(&self)->bool{
  #[cfg(not(target_arch="wasm32"))]{self.directory.is_some()}
