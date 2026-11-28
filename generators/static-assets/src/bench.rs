@@ -10,8 +10,8 @@ impl Part{
     pub fn json(&self)->String{format!(r#"{{"id":"{}","min":{:?},"max":{:?},"material":{}}}"#,self.id,self.min,self.max,self.material)}
     pub fn mesh(&self)->Result<(Mesh,Render),&'static str>{
         if (0..3).any(|i|!self.min[i].is_finite()||!self.max[i].is_finite()||self.max[i]<=self.min[i]){return Err("invalid box");}
-        let [x,y,z]=self.min;let [X,Y,Z]=self.max;
-        let vertices=vec![[x,y,z],[X,y,z],[X,Y,z],[x,Y,z],[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]];
+        let [x,y,z]=self.min;let [x_hi,y_hi,z_hi]=self.max;
+        let vertices=vec![[x,y,z],[x_hi,y,z],[x_hi,y_hi,z],[x,y_hi,z],[x,y,z_hi],[x_hi,y,z_hi],[x_hi,y_hi,z_hi],[x,y_hi,z_hi]];
         let surfaces=vec![
           Surface{role:"top",normal:[0.,1.,0.],faces:vec![[3,7,6,2]]},
           Surface{role:"bottom",normal:[0.,-1.,0.],faces:vec![[0,1,5,4]]},
