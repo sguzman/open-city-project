@@ -2,8 +2,8 @@
 import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
 import {join} from "node:path";
 import {setTimeout as wait} from "node:timers/promises";
-const [port,dir,logPath,densityArg='1',mode='viewport',overlayArg='false']=process.argv.slice(2);
-const density=Number(densityArg),legacy=mode==='legacy',overlay=overlayArg==='true';
+const [port,dir,logPath,densityArg='1',mode='viewport',overlayArg='false',humanArg='false']=process.argv.slice(2);
+const density=Number(densityArg),legacy=mode==='legacy',overlay=overlayArg==='true',human=humanArg==='true';
 const need=(v,m)=>{if(!v)throw Error(m)};
 need(port&&dir&&logPath,"usage: capture-browser.mjs PORT DIR LOG");
 mkdirSync(dir);
@@ -112,6 +112,13 @@ try{
  await acknowledge("Digit6","6",()=>log().slice(before).includes("OCP_OVERLAY_OFF"),n+" overlay off");
  }
  }
- console.log("OCP_BROWSER_CAPTURE_COMPLETE images="+(overlay?15:5));
+ if(human){
+ await acknowledge("KeyH","h",()=>lastSelection()?.startsWith("human/"),"human selected");
+ await acknowledge("KeyF","f",()=>lastSelection()==="human/Front","human Front");
+ await capture("human","front");
+ await acknowledge("KeyO","o",()=>lastSelection()==="human/Orbit","human Orbit");
+ await capture("human","orbit");
+ }
+ console.log("OCP_BROWSER_CAPTURE_COMPLETE images="+((overlay?15:5)+(human?2:0)));
  if(!legacy)console.log("OCP_BROWSER_VIEWPORT_COMPLETE dpr="+density);
 }finally{ws.close();}
