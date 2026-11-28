@@ -37,20 +37,20 @@ function describe(bytes,m){
  need(g.nodes.every((v,i)=>v.mesh===i),"unique mesh ownership");
  need(g.materials.every(x=>typeof x.name==="string")&&eq(g.materials.map(x=>x.name),m.material_roles),"material identity mismatch");
  need((g.images??[]).every(x=>x.bufferView!==undefined&&!x.uri),"external image rejected");
- const all=[];let triangles=0,vertices=0;
+ const all=[],positionAccessors=new Set();let triangles=0,vertices=0,primitiveVertices=0;
  for(let i=0;i<g.nodes.length;i++){
  const node=g.nodes[i],mesh=g.meshes[node.mesh];need(typeof node.name==="string"&&node.name.length>0,"unnamed node");
  const primitives=mesh.primitives.map((pr,j)=>{
  const a=g.accessors[pr.attributes.POSITION],idx=g.accessors[pr.indices];
  need(a?.type==="VEC3"&&a.componentType===5126&&finite(a.min)&&finite(a.max)&&a.min.length===3&&a.max.length===3&&idx?.type==="SCALAR"&&idx.count%3===0&&(pr.mode??4)===4&&Number.isInteger(pr.material)&&g.materials[pr.material],"invalid primitive description");
- const p={index:j,vertices:a.count,indices:idx.count,material:g.materials[pr.material].name,min:a.min,max:a.max};all.push(p);vertices+=p.vertices;triangles+=p.indices/3;return p;
+ const p={index:j,vertices:a.count,indices:idx.count,material:g.materials[pr.material].name,min:a.min,max:a.max};all.push(p);primitiveVertices+=p.vertices;if(!positionAccessors.has(pr.attributes.POSITION)){positionAccessors.add(pr.attributes.POSITION);vertices+=p.vertices;}triangles+=p.indices/3;return p;
  });
  need(primitives.length>0,"empty mesh");
  }
  const lo=[0,1,2].map(k=>Math.min(...all.map(p=>p.min[k]))),hi=[0,1,2].map(k=>Math.max(...all.map(p=>p.max[k])));
  need(lo.every((x,i)=>x>=m.bounds.min[i]-1e-5&&hi[i]<=m.bounds.max[i]+1e-5),"manifest bounds mismatch");
  need(triangles===m.render_triangles&&vertices===m.render_vertices,"manifest geometry counts mismatch");
- return {nodes:g.nodes.map((node,i)=>({name:node.name,primitives:g.meshes[i].primitives.map(pr=>{const a=g.accessors[pr.attributes.POSITION],idx=g.accessors[pr.indices];return {vertices:a.count,indices:idx.count,material:g.materials[pr.material].name,min:a.min,max:a.max}})})),materials:g.materials.map(x=>x.name),embedded_images:(g.images??[]).length,primitives:all.length,vertices,triangles,actual_bounds:{min:lo,max:hi}};
+ return {nodes:g.nodes.map((node,i)=>({name:node.name,primitives:g.meshes[i].primitives.map(pr=>{const a=g.accessors[pr.attributes.POSITION],idx=g.accessors[pr.indices];return {vertices:a.count,indices:idx.count,material:g.materials[pr.material].name,min:a.min,max:a.max}})})),materials:g.materials.map(x=>x.name),embedded_images:(g.images??[]).length,primitives:all.length,vertices,primitive_vertices:primitiveVertices,triangles,actual_bounds:{min:lo,max:hi}};
 }
 function restore(output){
  need(!existsSync(output),"refuse existing output: "+output);
@@ -79,8 +79,8 @@ function restore(output){
  writeFileSync(join(assetDir,filename),bytes);writeFileSync(join(assetDir,"manifest.json"),metadata);writeFileSync(join(assetDir,"validation.json"),validation);
  assets.push({name,type_id:id,variant:m.variant,root_seed:m.root_seed,source_revision:m.source_revision,asset_sha256:digest,manifest_sha256:hash(metadata),validation_sha256:hash(validation),glb_bytes:size,pivot:m.pivot,declared_bounds:m.bounds,...description});
  }
- const total={assets:assets.length,glb_bytes:assets.reduce((s,a)=>s+a.glb_bytes,0),vertices:assets.reduce((s,a)=>s+a.vertices,0),triangles:assets.reduce((s,a)=>s+a.triangles,0),primitives:assets.reduce((s,a)=>s+a.primitives,0)};
- need(total.assets===5&&total.glb_bytes===2587636&&total.vertices===72540&&total.triangles===24416,"inventory totals");
+ const total={assets:assets.length,glb_bytes:assets.reduce((s,a)=>s+a.glb_bytes,0),vertices:assets.reduce((s,a)=>s+a.vertices,0),triangles:assets.reduce((s,a)=>s+a.triangles,0),primitives:assets.reduce((s,a)=>s+a.primitives,0),primitive_vertices:assets.reduce((s,a)=>s+a.primitive_vertices,0)};
+ need(total.assets===5&&total.glb_bytes===2587636&&total.vertices===72540&&total.primitive_vertices===72588&&total.triangles===24416,"inventory totals");
  writeFileSync(join(tmp,"inventory.json"),JSON.stringify({schema_version:1,scope:"exact archived static inspection assets; no runtime import claim",total,assets},null,2)+"\n");
  // Generate small, deterministic dependency-free runtime assertions. The
  // source is data from the exact archive, not a replacement for its G2 checks.
