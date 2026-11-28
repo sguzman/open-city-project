@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 10,
+  "revision": 11,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -76,7 +76,7 @@
         "spec/assets/families/A02/car/technical-review.md",
         "spec/assets/families/A02/car/wheelhouse-clipping.md"
       ],
-      "note": "Bounded tetrahedral partition and grid clipping proposal; analytical proof-of-concept pending, no production mesh."
+      "note": "Nominal bounded partition/clipping fixture passed in agent JS runtime; topology and exterior attribution checked. Pinned Nix CI integration pending verification; no production mesh."
     },
     "acceptance": {
       "status": "draft",
@@ -86,7 +86,7 @@
         "spec/assets/families/A02/car/technical-review.md",
         "spec/assets/families/A02/car/wheelhouse-clipping.md"
       ],
-      "note": "Strict clockwise convexity checks for tire meridian, seven body rings and six interpolated midpoints; negative polygon fixtures, CI pending. Not continuous loft proof."
+      "note": "Nominal clearance, conservation, exterior attribution, closed connected edge/vertex topology and four negative clipping tests passed in agent JS runtime; CI and variant robustness pending."
     }
   },
   "blockers": [
