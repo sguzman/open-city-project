@@ -1,0 +1,17 @@
+# G3 — Exact static asset import fixture
+
+Scope: five G2 v1 archives only. This is a technical inspection fixture, not a city layout or visual acceptance. Keep the existing runtime smoke (T02/T03/T04/T06/T07/T08) and pinned Bevy 0.19.1/Rust 1.95.0 environment. No new dependencies or art decisions.
+
+## Increment 1 — archive staging
+
+`node tools/restore-lab-assets.mjs NEW_DIRECTORY` restores the five exact GLBs and original manifests/validation reports into per-asset subdirectories. Pin the original SHA-256, verify archive checksums, metadata identity and sizes; enforce ordered gzip parts and bounded decompression. Parse the immutable GLB JSON to generate a deterministic inventory and line-based expected import fixture. This is an inventory of already decoded G2 output, not an independent geometry validator. Refuse an existing output directory; cleanup only the invocation's temporary sibling on failure, publish completed directory by rename. Same-input staging files must match across two runs. Four negative parser/integrity tests and existing-output rejection run in specification CI.
+
+A sidewalk GLB uses a shared POSITION accessor for two material primitives. The archive totals 72,540 distinct accessor vertices, but per-primitive position accessor counts sum to 72,588. Do not mistake the additional 48 for changed geometry or a verified Bevy GPU allocation. Expected runtime bounds refer to all positions held by each primitive's accessor; actual referenced surface bounds can be smaller. Preserve this distinction.
+
+## Increment 2 — actual import
+
+Extend the shared Bevy smoke fixture without weakening directional and reload regressions. Generate/load the same staged inventory and exact GLBs on both targets; package every referenced file with integrity checks. Use one explicit Y half-turn at each asset's placement root (T06 default loader flags false/false), with distinct test positions and no negative scales. Place route datum intentionally; no city placement approval implied. Use scene descendants and/or loaded glTF asset data to identify names and primitives, actual mesh position/index counts, material association, transformed positions and bounds. Verify finite transforms and the exact expected mapping including sidewalk accessor sharing, palm double-sided material and embedded sidewalk texture. Reject missing/invalid fixture and loader failure; timeout cannot count as success. Record actual import markers and time separately from WASM initialization. Keep native Xvfb/software Vulkan and browser software WebGL2 evidence clearly labeled. New G3 asset checks must be required in native controlled exit and browser execution evidence, not merely optional logs.
+
+## Increment 3 — inspection
+
+After actual import passes, implement an inspection scene with scale reference, labeled IDs/variants, cameras (front/rear/side/top/orbit), conservative proxy and attachment overlays; derive semantic adapters from [v1 interface reconciliation](../../spec/assets/g2-interfaces.md). Check static placement, physics/traversal at the bounded proxy level and placeholder human integration; distinguish descriptor from collider. Capture actual native/browser views, collect resource/load/frame timing and environment. No target FPS, final palette, wind, driving, interior access, new family or city map approved. Batch owner QA once executable evidence is available. Preserve richer color preference. Remaining runtime and release requirements tracked in registry and PROJECT_STATE.md; no public redistribution until notice review.
