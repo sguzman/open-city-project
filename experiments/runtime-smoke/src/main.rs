@@ -6,6 +6,7 @@ mod inspection;
 mod interfaces;
 mod collision;
 mod convex_collision;
+mod human;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);
@@ -44,14 +45,15 @@ fn main() {
         .init_asset::<interfaces::InterfaceData>()
         .init_asset_loader::<interfaces::InterfaceLoader>()
         .init_resource::<inspection::InspectionState>()
+        .init_resource::<human::HumanState>()
         .init_asset::<lab::LabData>()
         .init_asset_loader::<lab::LabLoader>()
         .init_asset::<reload::FixtureData>()
         .init_asset_loader::<reload::FixtureLoader>()
         .insert_resource(Time::<Fixed>::from_hz(60.0))
-        .add_systems(Startup, (setup,lab::setup,inspection::setup,interfaces::setup))
+        .add_systems(Startup, (setup,lab::setup,inspection::setup,interfaces::setup,human::setup))
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, interfaces::verify, inspection::drive, interfaces::draw, finish_smoke).chain())
+        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, interfaces::verify, human::verify, inspection::drive, interfaces::draw, finish_smoke).chain())
         .run();
 }
 
