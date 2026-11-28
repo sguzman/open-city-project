@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 10,
-  "stage": "spec-draft",
+  "revision": 11,
+  "stage": "spec-ready",
   "selected_types": [
     "A08.commercial.01"
   ],
@@ -85,16 +85,17 @@
       "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "acceptance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
         "spec/assets/families/A08/commercial/technical-review.md",
         "spec/assets/families/A08/commercial/surface-study.md",
         "spec/assets/families/A08/commercial/g1-review.md",
-        "tests/storefront-placement-study.mjs"
+        "tests/storefront-placement-study.mjs",
+        "spec/assets/g1-acceptance.md"
       ],
-      "note": "Nominal assembly/material/placement studies passed in agent JS runtime; corrected schematic and standalone Nix CI unverified."
+      "note": "Bounded specification CI passed run 46094628367 on x86_64-linux; G2/G3 artifact and runtime checks not yet performed."
     }
   },
   "blockers": [
@@ -113,14 +114,16 @@
     {
       "id": "B03",
       "description": "Standalone updated specification CI and schematic regeneration remain unverified; actual export/import are G2/G3 obligations.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Standalone specification CI succeeded (46094628367); actual artifact/target checks remain subsequent gates."
     }
   ],
   "review": {
-    "status": "pending",
+    "status": "passed",
     "evidence": [
-      "spec/assets/families/A08/commercial/g1-review.md"
+      "spec/assets/families/A08/commercial/g1-review.md",
+      "spec/assets/g1-acceptance.md"
     ],
-    "note": "Eight nominal sections reviewed; acceptance and CI pending. Stage remains spec-draft."
+    "note": "G1 nominal specification review passed for selected type only; G2/G3 pending. Promotion metadata subject to branch CI."
   }
 }
