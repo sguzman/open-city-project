@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 5,
+  "revision": 6,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -79,7 +79,7 @@
         "spec/assets/families/A08/commercial/generator-contract.md",
         "spec/assets/families/A08/commercial/technical-review.md"
       ],
-      "note": "Proposed bounded shell ownership, component counts and local tolerances; actual G2/G3 verification pending."
+      "note": "Analytical 32-component AABB partition, 496 pair intersection tests and injected overlap negative fixture; CI pending, actual geometry unverified."
     }
   },
   "blockers": [
