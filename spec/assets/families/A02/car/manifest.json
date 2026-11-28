@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 8,
+  "revision": 9,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -35,9 +35,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A02/car/schematics/envelope.svg",
-        "spec/assets/families/A02/car/dimensions.md"
+        "spec/assets/families/A02/car/dimensions.md",
+        "spec/assets/families/A02/car/schematics/dimensioned.svg"
       ],
-      "note": "Original conceptual side and plan views; not fully dimensioned orthographic geometry."
+      "note": "Side, plan and roof-center ring projections from validated analytical reports; deterministic regeneration CI pending."
     },
     "parameters": {
       "status": "draft",
@@ -48,7 +49,7 @@
         "spec/assets/families/A02/car/section-study.md",
         "spec/assets/families/A02/car/technical-review.md"
       ],
-      "note": "Typed wheel meridian, rim, segment count, sill-width and static cutout clearance; analytic CI pending."
+      "note": "Typed wheel and static cutout analytical checks passed CI 46088826844; polygon validation pending."
     },
     "appearance": {
       "status": "draft",

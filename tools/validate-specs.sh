@@ -232,3 +232,6 @@ cmp "$tmp/diagram.svg" "spec/assets/families/A09/furniture/schematics/lower-back
 
 jq -r -f tools/render-study-schematic.jq "$storefront" > "$tmp/diagram.svg"
 cmp "$tmp/diagram.svg" "spec/assets/families/A08/commercial/schematics/dimensioned.svg"
+
+jq -r --slurpfile wheel "$tmp/sedan-wheel-report.json" -f tools/render-sedan-schematic.jq "$tmp/sedan-report.json" > "$tmp/diagram.svg"
+cmp "$tmp/diagram.svg" "spec/assets/families/A02/car/schematics/dimensioned.svg"

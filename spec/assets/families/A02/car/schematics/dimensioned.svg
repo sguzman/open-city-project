@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5400 6750">
+<rect width="100%" height="100%" fill="#f8fafb"/>
+<text x="200" y="160" font-size="100" fill="#263746">Sedan analytical envelope — mm</text>
+<text x="200" y="340" font-size="100" fill="#263746">Side / length 4800, height 1430, wheel diameter 640</text>
+<polygon points="200,1050 1280,893 1880,736 2648,650 3368,736 4060,922 5000,1122 5000,1940 4060,1940 3368,1940 2648,1940 1880,1940 1280,1940 200,1940" fill="#b8c7d0" stroke="#344654" stroke-width="8"/>
+<line x1="200" y1="650" x2="200" y2="2080" stroke="#8999a4" stroke-width="5" stroke-dasharray="22 18"/>
+<line x1="1280" y1="650" x2="1280" y2="2080" stroke="#8999a4" stroke-width="5" stroke-dasharray="22 18"/>
+<line x1="1880" y1="650" x2="1880" y2="2080" stroke="#8999a4" stroke-width="5" stroke-dasharray="22 18"/>
+<line x1="2648" y1="650" x2="2648" y2="2080" stroke="#8999a4" stroke-width="5" stroke-dasharray="22 18"/>
+<line x1="3368" y1="650" x2="3368" y2="2080" stroke="#8999a4" stroke-width="5" stroke-dasharray="22 18"/>
+<line x1="4060" y1="650" x2="4060" y2="2080" stroke="#8999a4" stroke-width="5" stroke-dasharray="22 18"/>
+<line x1="5000" y1="650" x2="5000" y2="2080" stroke="#8999a4" stroke-width="5" stroke-dasharray="22 18"/>
+<circle cx="4060" cy="1760" r="320" fill="#53616a" stroke="#344654" stroke-width="8"/>
+<circle cx="1280" cy="1760" r="320" fill="#53616a" stroke="#344654" stroke-width="8"/>
+<text x="200" y="2330" font-size="100" fill="#263746">Uncut envelope; wheelhouse clipping not represented</text>
+<polygon points="200,2894 1280,2739 1880,2748 2648,2757 3368,2748 4060,2730 5000,2885 5000,4395 4060,4550 3368,4532 2648,4523 1880,4532 1280,4541 200,4386" fill="#b8c7d0" stroke="#344654" stroke-width="8"/>
+<polygon points="200,3230 1280,3045 1880,2971 2648,2969 3368,2971 4060,3048 5000,3225 5000,4055 4060,4232 3368,4309 2648,4311 1880,4309 1280,4235 200,4050" fill="#dce4e8" stroke="#344654" stroke-width="8"/>
+<text x="200" y="4800" font-size="100" fill="#263746">Plan / max width 1820</text>
+<polygon points="404,6390 227,5443 439,5100 1781,5100 1993,5443 1816,6390" fill="#b8c7d0" stroke="#344654" stroke-width="8"/>
+<text x="2260" y="5150" font-size="100" fill="#263746">Roof-center ring</text>
+<text x="2260" y="5320" font-size="100" fill="#263746">Six vertices; flat crown</text>
+</svg>

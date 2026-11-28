@@ -44,3 +44,5 @@ See [dimensional study](dimensions.md) and [measurements](measurements.json) for
 ## Construction contract
 
 See [construction and interface design](generator-contract.md) for the derived static wheel envelopes, component roles, section-loft design, material boundaries and runtime acceptance fixtures. Dynamic clearance and detailed section parameters remain unresolved.
+
+[Dimensioned analytical side, plan and roof-center cross-section](schematics/dimensioned.svg) derives from the two validated study reports. Uncut body envelope only; no wheelhouse clipping or generated mesh. Exact regeneration checked in specification CI.
