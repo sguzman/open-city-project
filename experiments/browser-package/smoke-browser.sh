@@ -66,7 +66,13 @@ curl -fsSI "${url}smoke_bg.wasm" >>"$evidence/http-headers.log"
   --enable-logging=stderr --user-data-dir="$1/chrome-ocp-smoke-$density" \
   --window-size=1024,768 "$url" >"$evidence/browser.log" 2>&1 &
 browser_pid=$!
-for i in {1..150}; do
+# The measurement capability adds 216 rendered updates. On software
+# rendering at DPR2 this can exceed the historical readiness polling budget.
+# Bound wall time explicitly; retain the full sample count and all gates.
+readiness_seconds=150
+if [[ "$require_measurement" == true ]]; then readiness_seconds=420; fi
+deadline=$((SECONDS+readiness_seconds))
+while (( SECONDS < deadline )); do
   if grep -Fq OCP_SMOKE_SCENE_CREATED "$evidence/browser.log" &&
      grep -Fq OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log" &&
      { [[ "$require_import" == false ]] || grep -Fq OCP_GLB_DIRECTION_VERIFIED "$evidence/browser.log"; } &&
@@ -134,5 +140,5 @@ for i in {1..150}; do
   sleep 1
 done
 tail -n 100 "$evidence/browser.log"
-echo "Browser smoke markers missing" >&2
+echo "Browser smoke markers missing (readiness budget: ${readiness_seconds}s)" >&2
 exit 1
