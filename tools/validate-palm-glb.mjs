@@ -165,7 +165,19 @@ function mesh(d,m,p,R,full=true){
  need(m.attachments.length===32&&m.attachments.every((a,i)=>{const h=R.g.geometry[i],v=R.m.mounts[i];return a.id==="crown/frond/"+i&&near(a.reference_height,v.reference_height)&&vec(a.surface_anchor,v.anchor)&&vec(a.root,h.root)&&vec(a.tip,h.tip)&&frameEq(a.root_frame,h.stationFrames[0])&&frameEq(a.tip_frame,h.end);}),"attachment frames");
  need(eq(m.parameters,p)&&near(m.margins_m.root_cap,R.m.min_cap_margin_m,1e-9)&&near(m.margins_m.capsules,R.g.contacts.min_tube_capsule_gap_m,1e-9),"parameter/margin provenance");
  const result={components:65,closed_components:33,open_blades:32,logical_vertices:logical,render_vertices:render,triangles,role_triangles:Object.fromEntries(roles.map((r,i)=>[r,counts[i]])),max_reference_error_m:maxError,min_tube_volume_m3:minTubeVolume,blade_boundary_edges_each:196,stem_proxy:true,root_tip_frame_pairs:32};
- if(full)result.contacts=contacts(R,actual);return result;
+ if(full){
+  result.contacts=contacts(R,actual);
+  // Every decoded tube triangle lies in its reference interval capsule
+  // enlarged by the maximum measured position error, by convexity.
+  // A tip lies in its own tube envelope, which is disjoint from all
+  // foreign envelopes. Connected blades and the surface tests then
+  // exclude foreign containment under the closed-tube model.
+  const margin=R.g.contacts.min_tube_capsule_gap_m-2*maxError;
+  need(margin>1e-6&&R.g.contacts.unresolved_capsule_pairs===0,"decoded capsule separation");
+  result.contacts.conservative_capsule_gap_m=margin;
+  result.contacts.foreign_containment_pairs=32*31;
+ }
+ return result;
 }
 const pBytes=readFileSync(paramPath),p=JSON.parse(pBytes),R=reference(p);
 function load(dir,full){
