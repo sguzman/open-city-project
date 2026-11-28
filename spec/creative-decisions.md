@@ -6,8 +6,8 @@ Approved: Original fictional LA-inspired city, not a literal municipal reconstru
 |---|---|---|---|---|
 | D01 | Playable footprint | partially decided | R01 coastal district approved; exact footprint, later regions and boundaries remain open. | R01 layout review before M02 |
 | D02 | Map fidelity | decided | Original fictional LA-inspired city; neighborhood identity over coordinate fidelity. | Apply throughout |
-| D03 | Era | open | Present day, historical year, or fictional contemporary baseline; affects data, vehicles, clothing, signs and culture. | Before production assets |
-| D04 | Art direction | open | Photoreal, stylized realism, painterly, or another consistent style; visual targets and palette. | Before M01 final visual QA |
+| D03 | Era | partially decided | E1 fictional contemporary accepted provisionally for M01; final city-wide era open. | Before broader production |
+| D04 | Art direction | partially decided | V1 grounded stylized realism accepted as temporary M01 direction; owner uncertain about final style and wants more colorful expression or the capability for it. Final palette/style open. | Before M01 final visual QA |
 | D05 | Camera and controls | open | Third person, first person or switchable; keyboard/controller; movement feel. | Before M03 |
 | D06 | Player activities | open | Driving, walking, exploration, social interaction, jobs, combat or other sandbox verbs; none assumed. | Before M05 |
 | D07 | Simulation realism | open | Arcade vs realistic driving, NPC reactions, consequences, time scale, persistence and destruction. | Before M03/M05 |
@@ -27,6 +27,12 @@ No literal reconstruction. Invent the map and its extensions; use Venice as insp
 
 ## M01 review preparation
 
-[Visual direction options](../milestones/M01-asset-laboratory/visual-direction-options.md) compare D03 era and D04 rendering/shape-language candidates and their effects on the five selected assets. Recommendations remain unapproved; D03/D04/D08/D09/D13 status unchanged.
+[Visual direction options](../milestones/M01-asset-laboratory/visual-direction-options.md) compare D03 era and D04 rendering/shape-language candidates and their effects on the five selected assets. Historical comparison of the options; current decision recorded below.
 
-The [consolidated owner decision batch](../milestones/M01-asset-laboratory/consolidated-readiness.md#consolidated-owner-decision-batch) is prepared for the five static inspection representatives. E1/V1, lower-back bench, fuller crown and bounded static simplifications are recommendations only. No creative decision has been made on the owner's behalf; all open IDs retain their status.
+The [consolidated owner decision batch](../milestones/M01-asset-laboratory/consolidated-readiness.md#consolidated-owner-decision-batch) is prepared for the five static inspection representatives. The six-item batch was provisionally accepted by the owner on 2026-11-27 local time (2026-11-28 UTC).
+
+## Owner decision — 2026-11-28 UTC
+
+Owner accepted the six-item M01 bundle **for now**, while expressing uncertainty about the eventual art style and a preference for a more colorful or color-expressive aesthetic. E1 and V1 are working laboratory directions, not final city-wide commitments. Select the lower-back bench and fuller crown for the first inspection candidates, preserving the prior baselines. Approve the stated static simplifications, inspection ceilings and measurement protocol for this limited scope; no final hardware target or broader gameplay restrictions.
+
+The eight neutral swatches are diagnostic starting values, not a maximum saturation, mandatory uniform palette or permanent aesthetic. Keep color/material parameters independent of geometry; support richer accent and surface colors without remeshing, and preserve the option of more expressive color grading and lighting. These are reversible implementation implications, not approved new palettes or renderer features. Revisit D04 with actual visual evidence before final M01 visual QA. Do not interpret acceptance as G1 technical approval or as closure of D08/D09/D13.
