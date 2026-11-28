@@ -18,3 +18,7 @@ Source rows remain local (+Y up; +Z route/front). Runtime adapter must apply one
 ## Acceptance
 
 Deterministic repeated restoration, negative tests for missing/duplicate/invalid records, native/WASM import and world transform checks, actual overlay and ordinary screenshots, no unsupported physics claims. Continue static placement/traversal separately. Keep owner QA batched.
+
+## Adapter implementation checkpoint
+
+Added tools/lab-interfaces.mjs (ffeea1f) and integrated it in exact archive restoration (7ee1d60). Expects 390 line segments: sidewalk 18 unique triangulation edges, bench 120 box edges, storefront 24, sedan 12 envelope + 48 clearance edges, palm 168 ring/longitudinal edges. Shape, frame and point counts per asset are asserted. Stages interfaces.ocpiface and interfaces.json from exact manifest bytes, with source digest and 38 cloned negative mutations covering topology, bounds, quaternion/basis, identity, clearance and spin direction. No geometry changed. Runtime adapter and graphical overlays pending. CI and actual source adapter execution pending at this checkpoint; do not claim pass from code inspection.
