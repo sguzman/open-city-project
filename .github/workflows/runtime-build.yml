@@ -31,7 +31,14 @@ jobs:
             bash experiments/runtime-smoke/prepare-fixture.sh
             cd experiments/runtime-smoke
             cargo test --locked
+            start=$(date +%s%3N)
             cargo build --locked
+            echo "OCP_T09_NATIVE_BUILD_MS=$(( $(date +%s%3N)-start ))" | tee "$RUNNER_TEMP/native-build-measurements.log"
+            start=$(date +%s%3N)
+            cargo build --locked
+            echo "OCP_T09_NATIVE_NOOP_MS=$(( $(date +%s%3N)-start ))" | tee -a "$RUNNER_TEMP/native-build-measurements.log"
+            echo "OCP_T09_NATIVE_EXECUTABLE_BYTES=$(wc -c < target/debug/open-city-runtime-smoke)" | tee -a "$RUNNER_TEMP/native-build-measurements.log"
+            { uname -a; lscpu; free -b; rustc --version; cargo --version; } > "$RUNNER_TEMP/native-environment.log"
             ls -lh target/debug/open-city-runtime-smoke
           '
       - name: Execute graphical smoke with software renderer
@@ -82,6 +89,8 @@ jobs:
               done
             done
             node ../../tools/verify-inspection-captures.mjs "$OCP_CAPTURE_DIR" 42
+            grep -F "OCP_T09_FRAME_INTERVAL_COMPLETE cases=3 samples_per_case=60" "$RUNNER_TEMP/native-smoke.log"
+            for phase in 0 1 2; do grep -F "OCP_T09_DATA_RELOAD phase=$phase" "$RUNNER_TEMP/native-smoke.log"; done
             grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
           ' 
       - uses: actions/upload-artifact@v4
@@ -91,4 +100,6 @@ jobs:
           path: |
             ${{ runner.temp }}/native-smoke.log
             ${{ runner.temp }}/native-captures
+            ${{ runner.temp }}/native-build-measurements.log
+            ${{ runner.temp }}/native-environment.log
           if-no-files-found: ignore
