@@ -1,0 +1,91 @@
+//! Neutral orthographic inspection controls, not game controls.
+use bevy::{camera::ScalingMode,prelude::*};
+use crate::lab::{LabState,InspectionAsset};
+
+#[derive(Component)]pub struct InspectionCamera;
+#[derive(Component)]pub struct InspectionLabel;
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]enum View{Front,Rear,Right,Left,Top,Orbit}
+const VIEWS:[View;6]=[View::Front,View::Rear,View::Right,View::Left,View::Top,View::Orbit];
+impl View{
+ fn name(self)->&'static str{match self{Self::Front=>"Front",Self::Rear=>"Rear",Self::Right=>"Right",Self::Left=>"Left",Self::Top=>"Top",Self::Orbit=>"Orbit"}}
+ fn basis(self,yaw:f32)->(Vec3,Vec3){match self{
+ Self::Front=>(Vec3::NEG_Z,Vec3::Y),Self::Rear=>(Vec3::Z,Vec3::Y),Self::Right=>(Vec3::X,Vec3::Y),Self::Left=>(Vec3::NEG_X,Vec3::Y),Self::Top=>(Vec3::Y,Vec3::NEG_Z),
+ Self::Orbit=>(Vec3::new(yaw.sin(),0.6,-yaw.cos()).normalize(),Vec3::Y)
+ }}
+}
+#[derive(Resource)]pub struct InspectionState{ready:bool,checked:usize,asset:usize,view:View,yaw:f32}
+impl Default for InspectionState{fn default()->Self{Self{ready:false,checked:0,asset:0,view:View::Orbit,yaw:0.65}}}
+impl InspectionState{pub fn complete(&self)->bool{self.checked==30}}
+fn reference(a:&InspectionAsset)->Vec3{Vec3::new(a.min.x-0.85,0.5,(a.min.z+a.max.z)*0.5)}
+fn envelope(a:&InspectionAsset)->(Vec3,Vec3){let c=reference(a);(a.min.min(c-Vec3::splat(0.5)),a.max.max(c+Vec3::splat(0.5)))}
+fn corners(lo:Vec3,hi:Vec3)->[Vec3;8]{std::array::from_fn(|i|Vec3::new(if i&1==0{lo.x}else{hi.x},if i&2==0{lo.y}else{hi.y},if i&4==0{lo.z}else{hi.z}))}
+fn fit(lo:Vec3,hi:Vec3,view:View,yaw:f32,aspect:f32)->Option<(Transform,f32)>{
+ if !lo.is_finite()||!hi.is_finite()||!lo.cmple(hi).all()||!aspect.is_finite()||aspect<=0.||!yaw.is_finite(){return None;}
+ let center=(lo+hi)*0.5;let radius=(hi-lo).length()*0.5;
+ if radius<=0.{return None;}
+ let(dir,up)=view.basis(yaw);
+ let t=Transform::from_translation(center+dir*(radius*3.+2.)).looking_at(center,up);
+ let x=t.rotation*Vec3::X;let y=t.rotation*Vec3::Y;
+ let(mut w,mut h)=(0f32,0f32);
+ for c in corners(lo,hi){let d=c-center;w=w.max(d.dot(x).abs());h=h.max(d.dot(y).abs());}
+ let height=(2.4*h.max(w/aspect)).max(0.2);
+ if !height.is_finite(){return None;}Some((t,height))
+}
+fn verify_fit(t:&Transform,height:f32,lo:Vec3,hi:Vec3,aspect:f32)->bool{
+ let inv=t.rotation.inverse();
+ corners(lo,hi).iter().all(|p|{let v=inv*(*p-t.translation);v.is_finite()&&v.x.abs()<=height*aspect/2.4+1e-4&&v.y.abs()<=height/2.4+1e-4&&v.z< -0.01&&v.z> -999.})
+}
+pub fn setup(mut commands:Commands){
+ commands.insert_resource(GlobalAmbientLight{color:Color::WHITE,brightness:200.,..default()});
+ commands.spawn((DirectionalLight{illuminance:12000.,..default()},Transform::from_xyz(-10.,15.,-10.).looking_at(Vec3::ZERO,Vec3::Y)));
+ commands.spawn((InspectionLabel,Text::new("Asset laboratory — verifying archived imports…"),TextColor(Color::WHITE),Node{position_type:PositionType::Absolute,left:px(12),top:px(12),padding:UiRect::all(px(10)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.9))));
+}
+pub fn drive(
+ mut commands:Commands,lab:Res<LabState>,mut state:ResMut<InspectionState>,
+ keys:Res<ButtonInput<KeyCode>>,windows:Query<&Window>,
+ mut camera:Query<(&mut Transform,&mut Projection),With<InspectionCamera>>,
+ mut label:Query<&mut Text,With<InspectionLabel>>,
+ mut meshes:ResMut<Assets<Mesh>>,mut materials:ResMut<Assets<StandardMaterial>>,
+){
+ if !lab.complete(){return;}
+ let Ok(window)=windows.single() else{return;};let aspect=window.width()/window.height();
+ if !aspect.is_finite()||aspect<=0.{return;}
+ let Ok((mut transform,mut projection))=camera.single_mut() else{return;};
+ let Ok(mut text)=label.single_mut() else{return;};
+ if !state.ready{
+ let floor=materials.add(Color::srgb(0.36,0.39,0.40));let reference_mat=materials.add(Color::srgb(0.72,0.73,0.70));
+ let cube=meshes.add(Cuboid::new(1.,1.,1.));
+ for a in &lab.inspection{
+ let(lo,hi)=envelope(a);let d=hi-lo;let c=(lo+hi)*0.5;
+ commands.spawn((Name::new(format!("inspection/{}/stand",a.name)),Mesh3d(meshes.add(Cuboid::new(d.x+0.6,0.08,d.z+0.6))),MeshMaterial3d(floor.clone()),Transform::from_xyz(c.x,lo.y-0.06,c.z)));
+ commands.spawn((Name::new(format!("inspection/{}/1m-cube",a.name)),Mesh3d(cube.clone()),MeshMaterial3d(reference_mat.clone()),Transform::from_translation(reference(a))));
+ }
+ state.ready=true;
+ }
+ // Automatic technical preset sweep on both targets; returns to default
+ // after verifying all 30 settings, without requiring interactive input.
+ let automated=state.checked<30;
+ if automated{state.asset=state.checked/6;state.view=VIEWS[state.checked%6];state.yaw=0.65;}else{
+ for(i,k)in [KeyCode::Digit1,KeyCode::Digit2,KeyCode::Digit3,KeyCode::Digit4,KeyCode::Digit5].into_iter().enumerate(){if keys.just_pressed(k){state.asset=i;}}
+ for(k,v)in [(KeyCode::KeyF,View::Front),(KeyCode::KeyB,View::Rear),(KeyCode::KeyR,View::Right),(KeyCode::KeyL,View::Left),(KeyCode::KeyT,View::Top),(KeyCode::KeyO,View::Orbit)]{if keys.just_pressed(k){state.view=v;}}
+ if keys.just_pressed(KeyCode::ArrowLeft){state.view=View::Orbit;state.yaw-=std::f32::consts::PI/12.;}
+ if keys.just_pressed(KeyCode::ArrowRight){state.view=View::Orbit;state.yaw+=std::f32::consts::PI/12.;}
+ state.yaw=state.yaw.rem_euclid(std::f32::consts::TAU);
+ }
+ let a=&lab.inspection[state.asset];let(lo,hi)=envelope(a);
+ let(t,height)=fit(lo,hi,state.view,state.yaw,aspect).expect("OCP_INSPECTION_FAILED fit");
+ *transform=t;*projection=Projection::from(OrthographicProjection{scaling_mode:ScalingMode::FixedVertical{viewport_height:height},..OrthographicProjection::default_3d()});
+ assert!(verify_fit(&transform,height,lo,hi,aspect),"OCP_INSPECTION_FAILED framing");
+ let size=a.max-a.min;
+ **text=format!("ASSET LAB / {} — {}\n{} | seed 42 | {} triangles\n{:.2} × {:.2} × {:.2} m (X/Y/Z) | {}\nNeutral cube = 1 m per side\n1–5 asset • F front • B rear • R/L sides • T top • O orbit • arrows rotate",a.id,a.name,a.variant,a.triangles,size.x,size.y,size.z,state.view.name());
+ if automated{
+ info!("OCP_INSPECTION_VIEW_VERIFIED asset={} view={} height_m={:.4}",a.name,state.view.name(),height);
+ state.checked+=1;
+ if state.checked==30{state.asset=0;state.view=View::Orbit;state.yaw=0.65;info!("OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30");}
+ }
+}
+#[cfg(test)]mod tests{
+ use super::*;
+ #[test]fn all_views_and_aspects(){let lo=Vec3::new(-3.,-0.12,-8.);let hi=Vec3::new(3.,20.,2.);for aspect in [0.5,1.,1.777,3.]{for v in VIEWS{let(t,h)=fit(lo,hi,v,0.65,aspect).unwrap();assert!(verify_fit(&t,h,lo,hi,aspect));}}}
+ #[test]fn invalid(){assert!(fit(Vec3::ONE,Vec3::ZERO,View::Top,0.,1.).is_none());assert!(fit(Vec3::ZERO,Vec3::ONE,View::Orbit,0.,0.).is_none());assert!(fit(Vec3::ZERO,Vec3::ONE,View::Orbit,f32::NAN,1.).is_none());}
+}
