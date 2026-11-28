@@ -40,3 +40,7 @@ Propose two or three seat anchor positions, but human rig/animation and wheelcha
 [Study parameters](parameters.json) and [schema](../../../../schemas/bench-study.schema.json) formalize the initial envelope. Six seat slat centers are derived from seat depth, count, slat width and gap, not independently sampled. Supports at ±0.63 m with proposed 0.06 m width must remain within the seat envelope and distinct. Three proposed seat anchors at x=-0.48, 0, +0.48 m, y=0.45 m, z=0 are inspection references, not rigged seating poses. Analytical checks reject incompatible partitions, misplaced supports and out-of-envelope anchors. Study bounds are original engineering choices and not structural or accessibility certification. Backrest geometry, final attachment frames, appearance, LOD and runtime acceptance remain open.
 
 The analytical validator is `tools/validate-bench-study.jq`; the manifest cites this specification and schema, preserving the existing evidence path allowlist.
+
+## Construction contract
+
+See [construction and interface design](generator-contract.md) for component hierarchy, seat contact frames, material roles, runtime anchors and acceptance fixtures. Frame/backrest parameter completion remains a prerequisite to generation.
