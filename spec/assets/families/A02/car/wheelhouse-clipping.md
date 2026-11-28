@@ -26,3 +26,21 @@ A coarse combinatorial guard per convex fragment is 16 extreme vertices and 10 f
 4. After G1 only, generate real body and wheel GLB, validate imported bounds, positive area, normal orientation, body/tire separation and actual material/UV splits on both targets.
 
 This is a finite specification proposal. No production geometry or G1 approval.
+
+## Nominal feasibility result — 2026-11-28 UTC
+
+The isolated [fixture](../../../../../tests/sedan-partition-feasibility.mjs) (commit c9051bf) was executed as a JavaScript function in the agent tool runtime against the exact committed parameters. No npm packages, renderer or GLB generation. Standalone reproduction from repository root: `node tests/sedan-partition-feasibility.mjs`. Standalone Node invocation and CI integration have not yet been executed; Node is a temporary feasibility harness, not a production runtime selection.
+
+| Metric | Observed |
+| --- | ---: |
+| Input tetrahedra / boundary triangles | 72 / 80 |
+| Pairwise tetrahedron separating-axis checks | 2556 |
+| Grid planes / total positive-volume fragments | 9 / 594 |
+| Retained / discarded fragments | 528 / 66 |
+| Input solid volume | 7.979901081716196 m³ |
+| Retained solid volume | 7.8279158376615845 m³ |
+| Discarded solid volume | 0.15198524405461605 m³ |
+| Retained boundary polygons (body / wheelhouse) | 407 (296 / 111) |
+| Face-center fan triangles (body / wheelhouse) | 1524 (1112 / 412) |
+
+All nominal assertions passed: positive tetrahedra and fragments, pairwise SAT separation within 1e-9 m, opposing matched face cycles, input boundary volume agreement, per-tetra conservation, retained/removed balance, discarded-cell containment and retained-cell box separation, boundary volume agreement, opposite two-use boundary edges, nondegenerate face fans, and rejection of a deleted cap and mismatched polygon subdivision. Coordinate quantization at 1e-9 m is a provisional matching method, not exact predicates or canonical edge provenance; volume epsilon 1e-9 m³ and small positive volume threshold 1e-12 m³. Independent singleton-face attribution to original exterior triangles, explicit vertex-link topology, variant robustness and cross-section/silhouette drawings remain to be checked. No production GLB or G1 approval. Nominal total including 3072 proposed wheel triangles is 4596 before any material/UV/normal splits; not an approved ceiling.
