@@ -1,0 +1,29 @@
+{
+  "logical_vertices": 20,
+  "render_vertices": 48,
+  "triangles": 36,
+  "collision_triangles": 12,
+  "volume_m3": 1.07999994724989,
+  "dark_texel_rows": [
+    599,
+    600,
+    1199,
+    1200,
+    1799,
+    1800
+  ],
+  "material_roles": 2,
+  "glb_bytes": 13892,
+  "sha256": "87fc42a4ff7e184c606131ddfcc072f8721317c673c824c541cfbb659dc404b1",
+  "repeatability": true,
+  "material_geometry_independence": true,
+  "negative_tests": [
+    "bad GLB length",
+    "index range",
+    "reversed winding",
+    "UV phase",
+    "PNG corruption",
+    "collision gap"
+  ],
+  "scope": "bounded decoded staging artifact; not general glTF conformance or runtime import"
+}
