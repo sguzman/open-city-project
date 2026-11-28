@@ -10,3 +10,7 @@ Reviewed 2026-11-27. Reference facts only; no photographs, branded signs, drawin
 | R4 | [US Access Board, entrances and doors](https://www.access-board.gov/ada/guides/chapter-4-entrances-doors-and-gates/) | Accessible doorway clear opening at least 815 mm in ordinary applicable conditions; deeper openings can require greater clearance. | Use as an ergonomic reference; no compliance certification. |
 
 The original 6 m bay is a synthetic engineering study, not a measured property. Detailed Venice architectural reference sampling remains future work under C14. No third-party visual assets authorized.
+
+## Recheck — 2026-11-28 UTC
+
+R1 NPS transcript directly opened: common entrance, fenestration, signs and ornament; variation over time. R2 direct page timed out; official indexed Div. 3B.4 text confirms near-grade floors, transparency and frequent entrances; requirements vary by frontage district, no specific parcel checked. R3 direct city page Objectives 1–3 confirms street orientation, human-scale entrances, visual interior/exterior connection and pedestrian amenities; lighting appears in streetscape guidance, not a measured building dimension. R4 direct guide §404.2.3 confirms 32-inch clear width measured between stop and open door face at 90 degrees, with depth and other conditions. Closed visual insert cannot establish compliance. No photos, drawings or branded media reused; no Venice field measurements.

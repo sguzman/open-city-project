@@ -29,3 +29,7 @@ G1 remains open: aperture/frame, roof/parapet parameters, regional reference sam
 ## Section refinement
 
 See [section and aperture study](section-study.md) for typed provisional roof, floor, parapet and aperture sections. Door hardware, wall/roof panel ownership and final appearance remain open. The floor support envelope extends below grade; threshold datum is unchanged.
+
+## Technical review
+
+[Bounded assembly and tolerances](technical-review.md) resolves proposed shell corner/roof ownership and temporary closed insert for the initial static study. Analytical component check and dimensioned drawings remain pending; no G1 promotion.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 4,
+  "revision": 5,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -20,7 +20,7 @@
       "evidence": [
         "campaigns/C04-assets/research/A08/commercial/references.md"
       ],
-      "note": "Initial study; not a production readiness claim."
+      "note": "NPS, LA urban design and Access Board directly rechecked; LA zoning official indexed text used after direct timeout. No local parcel applicability or media rights."
     },
     "ontology": {
       "status": "draft",
@@ -58,7 +58,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
-        "spec/assets/families/A08/commercial/generator-contract.md"
+        "spec/assets/families/A08/commercial/generator-contract.md",
+        "spec/assets/families/A08/commercial/technical-review.md"
       ],
       "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
     },
@@ -66,7 +67,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
-        "spec/assets/families/A08/commercial/generator-contract.md"
+        "spec/assets/families/A08/commercial/generator-contract.md",
+        "spec/assets/families/A08/commercial/technical-review.md"
       ],
       "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
     },
@@ -74,9 +76,10 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
-        "spec/assets/families/A08/commercial/generator-contract.md"
+        "spec/assets/families/A08/commercial/generator-contract.md",
+        "spec/assets/families/A08/commercial/technical-review.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
+      "note": "Proposed bounded shell ownership, component counts and local tolerances; actual G2/G3 verification pending."
     }
   },
   "blockers": [

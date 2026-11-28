@@ -31,3 +31,5 @@ Bench technical review: [reference comparison and proposed topology/tolerances](
 Visual direction: [era and fidelity alternatives](visual-direction-options.md) prepared for consolidated owner review; no decisions changed. Lower-back comparative fixture CI 46087630333 passed; parameter-driven diagrams CI 46087724558 running at check.
 
 Size-optimized browser package 46086519246 and browser execution 46087781567 passed. Diagram regeneration 46087724558 failed because jq reserves `label`; helper renamed `svg_text`, retry pending. No production readiness promotion.
+
+Storefront technical review: [bounded shell assembly and reference recheck](../../spec/assets/families/A08/commercial/technical-review.md). Proposed 32 closed solids; analytical overlap checks and dimensioned drawings pending. Diagram regeneration correction 46087897692 passed.
