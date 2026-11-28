@@ -1,0 +1,547 @@
+{
+  "asset_sha256": "69f6c38230869553057b2d8501688574f624a3a28113977e10bfad5bb0d0b46d",
+  "attachments": [
+    {
+      "id": "seat/anchor/0",
+      "position": [
+        -0.48,
+        0.45,
+        0.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "seat/anchor/1",
+      "position": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "seat/anchor/2",
+      "position": [
+        0.48,
+        0.45,
+        0.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "bounds": {
+    "max": [
+      0.85,
+      0.92,
+      0.27
+    ],
+    "min": [
+      -0.85,
+      0,
+      -0.37
+    ]
+  },
+  "collision": {
+    "boxes": [
+      {
+        "id": "seat",
+        "material": 0,
+        "max": [
+          0.85,
+          0.45,
+          0.27
+        ],
+        "min": [
+          -0.85,
+          0.41500000000000004,
+          -0.27
+        ]
+      },
+      {
+        "id": "back",
+        "material": 0,
+        "max": [
+          0.85,
+          0.92,
+          -0.29500000000000004
+        ],
+        "min": [
+          -0.85,
+          0.5,
+          -0.33
+        ]
+      },
+      {
+        "id": "frame/negative/rail",
+        "material": 1,
+        "max": [
+          -0.6,
+          0.41500000000000004,
+          0.27
+        ],
+        "min": [
+          -0.66,
+          0.37000000000000005,
+          -0.37
+        ]
+      },
+      {
+        "id": "frame/negative/upright",
+        "material": 1,
+        "max": [
+          -0.6,
+          0.92,
+          -0.33
+        ],
+        "min": [
+          -0.66,
+          0.41500000000000004,
+          -0.37
+        ]
+      },
+      {
+        "id": "frame/negative/leg/rear",
+        "material": 1,
+        "max": [
+          -0.6,
+          0.37000000000000005,
+          -0.165
+        ],
+        "min": [
+          -0.66,
+          0.0,
+          -0.215
+        ]
+      },
+      {
+        "id": "frame/negative/leg/front",
+        "material": 1,
+        "max": [
+          -0.6,
+          0.37000000000000005,
+          0.215
+        ],
+        "min": [
+          -0.66,
+          0.0,
+          0.165
+        ]
+      },
+      {
+        "id": "frame/positive/rail",
+        "material": 1,
+        "max": [
+          0.66,
+          0.41500000000000004,
+          0.27
+        ],
+        "min": [
+          0.6,
+          0.37000000000000005,
+          -0.37
+        ]
+      },
+      {
+        "id": "frame/positive/upright",
+        "material": 1,
+        "max": [
+          0.66,
+          0.92,
+          -0.33
+        ],
+        "min": [
+          0.6,
+          0.41500000000000004,
+          -0.37
+        ]
+      },
+      {
+        "id": "frame/positive/leg/rear",
+        "material": 1,
+        "max": [
+          0.66,
+          0.37000000000000005,
+          -0.165
+        ],
+        "min": [
+          0.6,
+          0.0,
+          -0.215
+        ]
+      },
+      {
+        "id": "frame/positive/leg/front",
+        "material": 1,
+        "max": [
+          0.66,
+          0.37000000000000005,
+          0.215
+        ],
+        "min": [
+          0.6,
+          0.0,
+          0.165
+        ]
+      }
+    ],
+    "kind": "ten-box-proxy"
+  },
+  "components": [
+    {
+      "id": "seat/slat/0",
+      "material": 0,
+      "max": [
+        0.85,
+        0.45,
+        -0.19
+      ],
+      "min": [
+        -0.85,
+        0.41500000000000004,
+        -0.27
+      ]
+    },
+    {
+      "id": "seat/slat/1",
+      "material": 0,
+      "max": [
+        0.85,
+        0.45,
+        -0.09800000000000002
+      ],
+      "min": [
+        -0.85,
+        0.41500000000000004,
+        -0.17800000000000002
+      ]
+    },
+    {
+      "id": "seat/slat/2",
+      "material": 0,
+      "max": [
+        0.85,
+        0.45,
+        -0.006000000000000019
+      ],
+      "min": [
+        -0.85,
+        0.41500000000000004,
+        -0.08600000000000002
+      ]
+    },
+    {
+      "id": "seat/slat/3",
+      "material": 0,
+      "max": [
+        0.85,
+        0.45,
+        0.08600000000000001
+      ],
+      "min": [
+        -0.85,
+        0.41500000000000004,
+        0.006000000000000005
+      ]
+    },
+    {
+      "id": "seat/slat/4",
+      "material": 0,
+      "max": [
+        0.85,
+        0.45,
+        0.178
+      ],
+      "min": [
+        -0.85,
+        0.41500000000000004,
+        0.09799999999999998
+      ]
+    },
+    {
+      "id": "seat/slat/5",
+      "material": 0,
+      "max": [
+        0.85,
+        0.45,
+        0.26999999999999996
+      ],
+      "min": [
+        -0.85,
+        0.41500000000000004,
+        0.18999999999999995
+      ]
+    },
+    {
+      "id": "back/slat/0",
+      "material": 0,
+      "max": [
+        0.85,
+        0.59,
+        -0.29500000000000004
+      ],
+      "min": [
+        -0.85,
+        0.5,
+        -0.33
+      ]
+    },
+    {
+      "id": "back/slat/1",
+      "material": 0,
+      "max": [
+        0.85,
+        0.7,
+        -0.29500000000000004
+      ],
+      "min": [
+        -0.85,
+        0.61,
+        -0.33
+      ]
+    },
+    {
+      "id": "back/slat/2",
+      "material": 0,
+      "max": [
+        0.85,
+        0.8099999999999999,
+        -0.29500000000000004
+      ],
+      "min": [
+        -0.85,
+        0.72,
+        -0.33
+      ]
+    },
+    {
+      "id": "back/slat/3",
+      "material": 0,
+      "max": [
+        0.85,
+        0.92,
+        -0.29500000000000004
+      ],
+      "min": [
+        -0.85,
+        0.8300000000000001,
+        -0.33
+      ]
+    },
+    {
+      "id": "frame/negative/rail",
+      "material": 1,
+      "max": [
+        -0.6,
+        0.41500000000000004,
+        0.27
+      ],
+      "min": [
+        -0.66,
+        0.37000000000000005,
+        -0.37
+      ]
+    },
+    {
+      "id": "frame/negative/upright",
+      "material": 1,
+      "max": [
+        -0.6,
+        0.92,
+        -0.33
+      ],
+      "min": [
+        -0.66,
+        0.41500000000000004,
+        -0.37
+      ]
+    },
+    {
+      "id": "frame/negative/leg/rear",
+      "material": 1,
+      "max": [
+        -0.6,
+        0.37000000000000005,
+        -0.165
+      ],
+      "min": [
+        -0.66,
+        0.0,
+        -0.215
+      ]
+    },
+    {
+      "id": "frame/negative/leg/front",
+      "material": 1,
+      "max": [
+        -0.6,
+        0.37000000000000005,
+        0.215
+      ],
+      "min": [
+        -0.66,
+        0.0,
+        0.165
+      ]
+    },
+    {
+      "id": "frame/positive/rail",
+      "material": 1,
+      "max": [
+        0.66,
+        0.41500000000000004,
+        0.27
+      ],
+      "min": [
+        0.6,
+        0.37000000000000005,
+        -0.37
+      ]
+    },
+    {
+      "id": "frame/positive/upright",
+      "material": 1,
+      "max": [
+        0.66,
+        0.92,
+        -0.33
+      ],
+      "min": [
+        0.6,
+        0.41500000000000004,
+        -0.37
+      ]
+    },
+    {
+      "id": "frame/positive/leg/rear",
+      "material": 1,
+      "max": [
+        0.66,
+        0.37000000000000005,
+        -0.165
+      ],
+      "min": [
+        0.6,
+        0.0,
+        -0.215
+      ]
+    },
+    {
+      "id": "frame/positive/leg/front",
+      "material": 1,
+      "max": [
+        0.66,
+        0.37000000000000005,
+        0.215
+      ],
+      "min": [
+        0.6,
+        0.0,
+        0.165
+      ]
+    }
+  ],
+  "coordinate_convention": "right-handed +Y up +Z front -X right",
+  "feet": [
+    [
+      -0.63,
+      0.0,
+      -0.19
+    ],
+    [
+      -0.63,
+      0.0,
+      0.19
+    ],
+    [
+      0.63,
+      0.0,
+      -0.19
+    ],
+    [
+      0.63,
+      0.0,
+      0.19
+    ]
+  ],
+  "generator_version": "bench-v1",
+  "lod": 0,
+  "logical_triangles": 216,
+  "logical_vertices": 144,
+  "material_roles": [
+    "timber",
+    "coated-metal"
+  ],
+  "nix_lock_sha256": "ce6b204c4e6bfa1defbfa52fca0239c8353138b9fcb9968787b6bc1660c8fce1",
+  "parameter_sha256": "cf4344cc5e1f4ed28e91ce9dfdd0a5d2e0527703a15d4d73b42ea0839c7e4ecd",
+  "parameters": {
+    "anchor_count": 3,
+    "anchor_spacing": 0.48,
+    "back_height": 0.92,
+    "back_lower_edge": 0.5,
+    "back_reach": 0.37,
+    "back_slat_count": 4,
+    "back_slat_gap": 0.02,
+    "back_slat_height": 0.09,
+    "back_slat_thickness": 0.035,
+    "back_upright_depth": 0.04,
+    "foot_offset": 0.19,
+    "leg_depth": 0.05,
+    "rail_height": 0.045,
+    "schema_version": 1,
+    "seat_depth": 0.54,
+    "seat_height": 0.45,
+    "slat_count": 6,
+    "slat_gap": 0.012,
+    "slat_thickness": 0.035,
+    "slat_width": 0.08,
+    "status": "study-only",
+    "support_offset": 0.63,
+    "support_width": 0.06,
+    "type_id": "A09.furniture.02",
+    "units": "m",
+    "width": 1.7
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_kind": "ground",
+  "provenance": {
+    "geometry": "original procedural",
+    "license": "repository LICENSE",
+    "material": "original diagnostic colors; metre UVs"
+  },
+  "render_triangles": 216,
+  "render_vertices": 432,
+  "root_seed": "42",
+  "seed_stream_version": "OCP-SEED-V1",
+  "seeds": {
+    "geometry": "17070833223019536342",
+    "materials": "2568208897991819627",
+    "wear": "10679142823399896439"
+  },
+  "source_revision": "77f2c247c8d15ecffbf92ae001d354df9d675f83",
+  "spec_revision": 13,
+  "status": "staging-unaccepted",
+  "toolchain": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+  "type_id": "A09.furniture.02",
+  "units": "m",
+  "validation": "candidate-unaccepted",
+  "variant": "lower-back"
+}

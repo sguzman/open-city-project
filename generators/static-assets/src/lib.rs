@@ -164,3 +164,5 @@ mod tests {
     #[test] fn invalid(){let mut a=p();a.slope=0.016;assert!(logical(a,4).is_err());assert!(logical(p(),2).is_err());}
     #[test] fn deterministic(){let a=glb(p(),42,streams(42)[1]).unwrap();assert_eq!(a,glb(p(),42,streams(42)[1]).unwrap());assert_ne!(a,glb(p(),42,streams(43)[1]).unwrap());assert_eq!(&a[..4],b"glTF");assert_eq!(u32::from_le_bytes(a[8..12].try_into().unwrap()) as usize,a.len());}
 }
+
+pub mod bench;
