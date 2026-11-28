@@ -34,6 +34,11 @@ fi
 viewport_mode=legacy
 if [[ -f "$root/open-city-project/demo/assets/lab/viewport-v1.txt" ]]; then viewport_mode=viewport; fi
 if [[ "$density" == 2 && "$viewport_mode" == legacy ]]; then echo "Historical package has no viewport capability; density check not applicable"; exit 0; fi
+require_overlay=false
+if [[ -f "$root/open-city-project/demo/assets/lab/overlay-v1.txt" ]]; then
+  require_overlay=true
+  test -s "$root/open-city-project/demo/assets/lab/interfaces.ocpiface"
+fi
 require_captures=false
 if [[ -f "$root/open-city-project/demo/assets/lab/capture-v1.txt" ]]; then require_captures=true; fi
 require_inspection=false
@@ -80,9 +85,15 @@ for i in {1..150}; do
       grep -F OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"
       if grep -Fq OCP_PACKAGE_INIT_FAILED "$evidence/browser.log"; then exit 1; fi
     fi
+    if [[ "$require_overlay" == true ]]; then
+      grep -F "OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390" "$evidence/browser.log"
+      grep -F "OCP_OVERLAY_GEOMETRY_READY assets=5 segments=751" "$evidence/browser.log"
+    fi
     if [[ "$require_captures" == true ]]; then
-      node "$(dirname "$0")/capture-browser.mjs" "$debug_port" "$evidence/captures" "$evidence/browser.log" "$density" "$viewport_mode"
-      node "$(dirname "$0")/../../tools/verify-inspection-captures.mjs" "$evidence/captures" 5
+      node "$(dirname "$0")/capture-browser.mjs" "$debug_port" "$evidence/captures" "$evidence/browser.log" "$density" "$viewport_mode" "$require_overlay"
+      count=5
+      if [[ "$require_overlay" == true ]]; then count=15; fi
+      node "$(dirname "$0")/../../tools/verify-inspection-captures.mjs" "$evidence/captures" "$count"
     fi
     echo "OCP_BROWSER_SMOKE_PASSED"
     exit 0
