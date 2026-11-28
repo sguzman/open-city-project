@@ -99,6 +99,32 @@ pub fn streams(root:u64)->[u64;3]{
     let id=format!("{TYPE_ID}/{VARIANT}");
     ["geometry","materials","wear"].map(|d|seed_v1(root,d,&id))
 }
+
+/// Original diagnostic joint texture: 1 x 2400 RGB texels, 2.5 mm/row.
+/// PNG uses a single uncompressed DEFLATE block; no external image assets.
+pub fn joint_png(p: Sidewalk) -> Vec<u8> {
+    let rows=(p.total()/0.0025).round() as usize;
+    let mut raw=Vec::with_capacity(rows*4);
+    for i in 0..rows {
+        let z=(i as f64+0.5)*p.total()/rows as f64;
+        let joint=(1..p.modules).any(|j|(z-j as f64*p.length).abs()<p.joint_width/2.0);
+        let value=if joint {135u8} else {255u8};
+        raw.extend([0,value,value,value]);
+    }
+    fn chunk(out:&mut Vec<u8>,kind:&[u8;4],data:&[u8]){
+        out.extend((data.len() as u32).to_be_bytes());
+        out.extend(kind);out.extend(data);
+        let mut crc=0xffffffffu32;
+        for &b in kind.iter().chain(data){crc^=u32::from(b);for _ in 0..8{crc=if crc&1!=0{(crc>>1)^0xedb88320}else{crc>>1};}}
+        out.extend((!crc).to_be_bytes());
+    }
+    let mut out=b"\x89PNG\r\n\x1a\n".to_vec();
+    let mut header=1u32.to_be_bytes().to_vec();header.extend((rows as u32).to_be_bytes());header.extend([8,2,0,0,0]);chunk(&mut out,b"IHDR",&header);
+    let len=u16::try_from(raw.len()).expect("bounded texture size");
+    let mut zlib=vec![0x78,0x01,0x01];zlib.extend(len.to_le_bytes());zlib.extend((!len).to_le_bytes());zlib.extend(&raw);
+    let(mut a,mut b)=(1u32,0u32);for &x in &raw{a=(a+u32::from(x))%65521;b=(b+a)%65521;}zlib.extend(((b<<16)|a).to_be_bytes());
+    chunk(&mut out,b"IDAT",&zlib);chunk(&mut out,b"IEND",&[]);out
+}
 pub fn glb(p:Sidewalk,root:u64,material_seed:u64)->Result<Vec<u8>, &'static str>{
     let (m,s)=logical(p,p.modules)?;
     let r=render(&m,&s)?;
@@ -109,15 +135,19 @@ pub fn glb(p:Sidewalk,root:u64,material_seed:u64)->Result<Vec<u8>, &'static str>
     for v in &r.normals {for x in v {bin.extend(x.to_le_bytes());}}
     let uv_offset=bin.len();
     for v in &r.uv {for x in v {bin.extend(x.to_le_bytes());}}
-    let index_offset=bin.len();
-    for i in &r.indices {bin.extend(i.to_le_bytes());}
+    let texture_uv_offset=bin.len();
+    for v in &r.positions {for x in [0.5f32,v[2]/p.total() as f32] {bin.extend(x.to_le_bytes());}}
+    let top_index_offset=bin.len();
+    let top_count=p.modules*6;
+    for i in &r.indices[..top_count] {bin.extend(i.to_le_bytes());}
+    let rest_index_offset=bin.len();
+    for i in &r.indices[top_count..] {bin.extend(i.to_le_bytes());}
+    let image_offset=bin.len();
+    let png=joint_png(p);let image_len=png.len();bin.extend(png);
     let nv=r.positions.len();let ni=r.indices.len();
-    // Base colour only; material-space joint signal is the next bounded step.
-    // Seed controls diagnostic concrete tone, never the geometry.
     let tone=0.45+((material_seed>>56) as f64/255.0)*0.1;
-    let json=format!(r#"{{"asset":{{"version":"2.0","generator":"OCP {VERSION}"}},"scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"name":"sidewalk-strip","mesh":0}}],"meshes":[{{"primitives":[{{"attributes":{{"POSITION":0,"NORMAL":1,"TEXCOORD_0":2}},"indices":3,"material":0}}]}}],"materials":[{{"name":"concrete","pbrMetallicRoughness":{{"baseColorFactor":[{tone},{tone},{tone},1],"metallicFactor":0,"roughnessFactor":0.9}}}}],"buffers":[{{"byteLength":{}}}],"bufferViews":[{{"buffer":0,"byteOffset":0,"byteLength":{},"target":34962}},{{"buffer":0,"byteOffset":{normal_offset},"byteLength":{},"target":34962}},{{"buffer":0,"byteOffset":{uv_offset},"byteLength":{},"target":34962}},{{"buffer":0,"byteOffset":{index_offset},"byteLength":{},"target":34963}}],"accessors":[{{"bufferView":0,"componentType":5126,"count":{nv},"type":"VEC3","min":{:?},"max":{:?}}},{{"bufferView":1,"componentType":5126,"count":{nv},"type":"VEC3"}},{{"bufferView":2,"componentType":5126,"count":{nv},"type":"VEC2"}},{{"bufferView":3,"componentType":5123,"count":{ni},"type":"SCALAR","min":[0],"max":[{}]}}],"extras":{{"type_id":"{TYPE_ID}","variant":"{VARIANT}","root_seed":"{root}","joint_material_pending":true}}}}"#,
-        bin.len(),normal_offset,uv_offset-normal_offset,index_offset-uv_offset,bin.len()-index_offset,
-        lo.map(|x|x as f32),hi.map(|x|x as f32),nv-1);
+    let json=format!(r#"{{"asset":{{"version":"2.0","generator":"OCP {VERSION}"}},"scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"name":"sidewalk-strip","mesh":0}}],"meshes":[{{"primitives":[{{"attributes":{{"POSITION":0,"NORMAL":1,"TEXCOORD_0":2,"TEXCOORD_1":3}},"indices":4,"material":0}},{{"attributes":{{"POSITION":0,"NORMAL":1,"TEXCOORD_0":2,"TEXCOORD_1":3}},"indices":5,"material":1}}]}}],"materials":[{{"name":"concrete-top","pbrMetallicRoughness":{{"baseColorFactor":[{tone},{tone},{tone},1],"baseColorTexture":{{"index":0,"texCoord":1}},"metallicFactor":0,"roughnessFactor":0.9}}}},{{"name":"concrete-support","pbrMetallicRoughness":{{"baseColorFactor":[{tone},{tone},{tone},1],"metallicFactor":0,"roughnessFactor":0.9}}}}],"samplers":[{{"magFilter":9728,"minFilter":9728,"wrapS":33071,"wrapT":33071}}],"textures":[{{"sampler":0,"source":0}}],"images":[{{"bufferView":6,"mimeType":"image/png"}}],"buffers":[{{"byteLength":{bin_len}}}],"bufferViews":[{{"buffer":0,"byteOffset":0,"byteLength":{normal_offset},"target":34962}},{{"buffer":0,"byteOffset":{normal_offset},"byteLength":{normal_len},"target":34962}},{{"buffer":0,"byteOffset":{uv_offset},"byteLength":{uv_len},"target":34962}},{{"buffer":0,"byteOffset":{texture_uv_offset},"byteLength":{texuv_len},"target":34962}},{{"buffer":0,"byteOffset":{top_index_offset},"byteLength":{top_len},"target":34963}},{{"buffer":0,"byteOffset":{rest_index_offset},"byteLength":{rest_len},"target":34963}},{{"buffer":0,"byteOffset":{image_offset},"byteLength":{image_len}}}],"accessors":[{{"bufferView":0,"componentType":5126,"count":{nv},"type":"VEC3","min":{lo:?},"max":{hi:?}}},{{"bufferView":1,"componentType":5126,"count":{nv},"type":"VEC3"}},{{"bufferView":2,"componentType":5126,"count":{nv},"type":"VEC2"}},{{"bufferView":3,"componentType":5126,"count":{nv},"type":"VEC2"}},{{"bufferView":4,"componentType":5123,"count":{top_count},"type":"SCALAR","min":[0],"max":[{top_max}]}},{{"bufferView":5,"componentType":5123,"count":{rest_count},"type":"SCALAR","min":[{rest_min}],"max":[{rest_max}]}}],"extras":{{"type_id":"{TYPE_ID}","variant":"{VARIANT}","root_seed":"{root}","joint_signal":"embedded-base-color","joint_centers_m":[1.5,3.0,4.5],"joint_width_m":0.005}}}}"#,
+        bin_len=bin.len(),normal_len=uv_offset-normal_offset,uv_len=texture_uv_offset-uv_offset,texuv_len=top_index_offset-texture_uv_offset,top_len=rest_index_offset-top_index_offset,rest_len=image_offset-rest_index_offset,lo=lo.map(|x|x as f32),hi=hi.map(|x|x as f32),top_max=r.indices[..top_count].iter().max().unwrap(),rest_count=ni-top_count,rest_min=r.indices[top_count..].iter().min().unwrap(),rest_max=r.indices[top_count..].iter().max().unwrap());
     let mut json=json.into_bytes();while json.len()%4!=0{json.push(b' ');}
     while bin.len()%4!=0{bin.push(0);}
     let mut out=Vec::new();
