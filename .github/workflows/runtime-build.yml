@@ -72,13 +72,16 @@ jobs:
             grep -F "OCP_STATIC_BOX_QUERIES_VERIFIED boxes=13 assets=3 clearance_excluded=4" "$RUNNER_TEMP/native-smoke.log"
             grep -F "OCP_OVERLAY_GEOMETRY_READY assets=5 segments=751" "$RUNNER_TEMP/native-smoke.log"
             grep -F "OCP_CAPTURE_NORMAL_COMPLETE images=30" "$RUNNER_TEMP/native-smoke.log"
-            grep -F "OCP_CAPTURE_COMPLETE images=40" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_HUMAN_PLACEHOLDER_VERIFIED id=P-HUMAN-01 height_m=1.75 radius_m=0.25 eye_m=1.62 anchors=4 collision=disabled" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_HUMAN_INSPECTION_PRESETS_VERIFIED views=6" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_CAPTURE_STATIC_COMPLETE images=40" "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_CAPTURE_COMPLETE images=42" "$RUNNER_TEMP/native-smoke.log"
             for asset in sidewalk bench storefront sedan palm; do
               for mode in 1 2; do
                 grep -F "OCP_OVERLAY_SELECTED asset=$asset mode=$mode segments=" "$RUNNER_TEMP/native-smoke.log"
               done
             done
-            node ../../tools/verify-inspection-captures.mjs "$OCP_CAPTURE_DIR" 40
+            node ../../tools/verify-inspection-captures.mjs "$OCP_CAPTURE_DIR" 42
             grep -F OCP_SMOKE_CONTROLLED_EXIT "$RUNNER_TEMP/native-smoke.log"
           ' 
       - uses: actions/upload-artifact@v4
