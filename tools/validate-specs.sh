@@ -265,6 +265,15 @@ done
 jq -e '.fronds==24 and ((.max_sample_radial_m-1.6371925005712908)|fabs)<1e-9' "$tmp/palm-mount.json" >/dev/null
 jq -e '.fronds==32 and ((.max_sample_radial_m-2.22930864286789)|fabs)<1e-9' "$tmp/full-palm-mount.json" >/dev/null
 
+# Same-scale static crown occupancy projections and tube emergence.
+for report in "$tmp/palm-mount.json" "$tmp/full-palm-mount.json"; do
+  jq -e '.blade_triangles==(.fronds*448) and .tube_triangles==(.fronds*144) and .min_tip_cap_side_margin_m>0 and .max_tube_sample_radius_m<.conservative_radial_bound_m' "$report" >/dev/null
+done
+node tests/palm-crown-mount-feasibility.mjs "$palm" "$full_palm" > "$tmp/palm-projection.json"
+jq -e 'map(.union_cells)==[16182,8001,26317,12297] and all(.[]; .union_cells>=.blade_cells and .union_cells>=.tube_cells and .union_cells<=.blade_cells+.tube_cells)' "$tmp/palm-projection.json" >/dev/null
+node tests/palm-crown-mount-feasibility.mjs "$palm" "$full_palm" --svg > "$tmp/palm-crown-comparison.svg"
+cmp "$tmp/palm-crown-comparison.svg" "spec/assets/families/A06/palm/schematics/crown-comparison.svg"
+
 # Planned audio records remain artifact-free until rights review.
 audio=spec/audio/catalog.json
 check-jsonschema --schemafile "$schemas/audio-plan.schema.json" "$audio"
