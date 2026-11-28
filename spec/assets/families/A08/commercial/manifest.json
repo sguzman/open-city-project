@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 8,
+  "revision": 9,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -61,9 +61,10 @@
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
-        "spec/assets/families/A08/commercial/technical-review.md"
+        "spec/assets/families/A08/commercial/technical-review.md",
+        "spec/assets/static-lab-contract.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
+      "note": "Conservative static envelope proxy and named attachment frames proposed; runtime imports and actual collision unverified."
     },
     "generator": {
       "status": "draft",
@@ -89,23 +90,23 @@
   "blockers": [
     {
       "id": "B01",
-      "description": "Regional sample and correlated variant ranges incomplete.",
+      "description": "Nominal factual reference evidence recorded; wider regional and correlated variation sampling remains open.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Art direction, era and interior access not approved.",
+      "description": "Era, art direction and bounded closed opaque storefront treatment require owner review; city-wide access separate.",
       "status": "open"
     },
     {
       "id": "B03",
-      "description": "Wall and aperture interfaces, numerical tolerances and target budgets not validated.",
+      "description": "Nominal adjacency, material split and conservative proxy candidate specified; standalone CI and actual export/import remain.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
     "evidence": [],
-    "note": "No production readiness or visual approval."
+    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
   }
 }
