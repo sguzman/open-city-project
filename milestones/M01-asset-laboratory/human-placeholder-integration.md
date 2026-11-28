@@ -1,0 +1,9 @@
+# P-HUMAN-01 integration checkpoint
+
+Scope: existing [contract](../../spec/humans/README.md) and [parameters](../../spec/humans/placeholder.json). Synthetic capsule 1.75 m height, 0.25 m radius, 1.25 m cylinder, ground-centered pivot, 0.875 m visual center, 1.62 m eye anchor, +Z facing marker. No production human, NPC, rig, movement or collision. No family promotion. Neutral diagnostic material and yellow/cyan markers are reversible technical choices. Bevy primitive, no external assets or new dependency.
+
+Implementation commits fcd3c58/d232688/06eb95b: inspect actual generated mesh bounds and index count; verify four anchor positions plus capsule center and one half-turn via propagated transforms. H selects human; six orthographic presets; separate HUD explicitly labels scale-only fixture and disabled collision. A 1 m cube and stand remain. Static overlays disabled for this selection; five archived asset identities, collision tests and normal/diagnostic captures unchanged. Human has two additional captures (Front and Orbit), native 42 and browser 17 per density. Browser real key acknowledgment, package capability marker and exact PNG inventory added in fb65a11/26cbc4b/4600d6a/ccc0753/f1ad38d. Prior packages keep existing capture count paths.
+
+Acceptance pending: compile and execute exact PR head on native and WASM, require human geometry/anchor and six preset markers, inspect actual native and browser Front/Orbit PNGs and verify label/markers/scale. Do not mark M01-03 complete or claim visual approval before evidence. Owner visual QA remains batched. The runtime test body used in prior collision fixtures is separate from this display capsule. No public deployment.
+
+Resumption: check draft PR and exact-head CI; fix failures, inspect visual evidence, persist acceptance and update registry when appropriate. Continue T09 and remaining milestone obligations only.

@@ -39,6 +39,8 @@ if [[ -f "$root/open-city-project/demo/assets/lab/overlay-v1.txt" ]]; then
   require_overlay=true
   test -s "$root/open-city-project/demo/assets/lab/interfaces.ocpiface"
 fi
+require_human=false
+if [[ -f "$root/open-city-project/demo/assets/lab/human-v1.txt" ]]; then require_human=true; fi
 require_static_volume=false
 if [[ -f "$root/open-city-project/demo/assets/lab/static-volume-v1.txt" ]]; then require_static_volume=true; fi
 require_static_convex=false
@@ -68,6 +70,7 @@ for i in {1..150}; do
      { [[ "$require_reload" == false ]] || grep -Fq OCP_RELOAD_INVALID_RETAINED "$evidence/browser.log"; } &&
      { [[ "$require_lab" == false ]] || grep -Fq "OCP_LAB_IMPORT_VERIFIED assets=5 primitives=135 primitive_vertices=72588 triangles=24416" "$evidence/browser.log"; } &&
      { [[ "$require_inspection" == false ]] || grep -Fq "OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30" "$evidence/browser.log"; } &&
+     { [[ "$require_human" == false ]] || grep -Fq "OCP_HUMAN_INSPECTION_PRESETS_VERIFIED views=6" "$evidence/browser.log"; } &&
      { [[ "$require_metadata" == false ]] || grep -Fq OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"; }; then
     grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
     grep -F OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"
@@ -95,6 +98,10 @@ for i in {1..150}; do
       grep -F "OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390" "$evidence/browser.log"
       grep -F "OCP_OVERLAY_GEOMETRY_READY assets=5 segments=751" "$evidence/browser.log"
     fi
+    if [[ "$require_human" == true ]]; then
+      grep -F "OCP_HUMAN_PLACEHOLDER_VERIFIED id=P-HUMAN-01 height_m=1.75 radius_m=0.25 eye_m=1.62 anchors=4 collision=disabled" "$evidence/browser.log"
+      grep -F "OCP_HUMAN_INSPECTION_PRESETS_VERIFIED views=6" "$evidence/browser.log"
+    fi
     if [[ "$require_static_volume" == true ]]; then
       grep -F "OCP_VOLUME_SUPPORT_VERIFIED samples=178 segments=174 stem=true" "$evidence/browser.log"
       grep -F "OCP_VOLUME_BOX_QUERIES_VERIFIED boxes=13 assets=3" "$evidence/browser.log"
@@ -106,9 +113,10 @@ for i in {1..150}; do
       grep -F "OCP_STATIC_BOX_QUERIES_VERIFIED boxes=13 assets=3 clearance_excluded=4" "$evidence/browser.log"
     fi
     if [[ "$require_captures" == true ]]; then
-      node "$(dirname "$0")/capture-browser.mjs" "$debug_port" "$evidence/captures" "$evidence/browser.log" "$density" "$viewport_mode" "$require_overlay"
+      node "$(dirname "$0")/capture-browser.mjs" "$debug_port" "$evidence/captures" "$evidence/browser.log" "$density" "$viewport_mode" "$require_overlay" "$require_human"
       count=5
       if [[ "$require_overlay" == true ]]; then count=15; fi
+      if [[ "$require_human" == true ]]; then count=$((count+2)); fi
       node "$(dirname "$0")/../../tools/verify-inspection-captures.mjs" "$evidence/captures" "$count"
     fi
     echo "OCP_BROWSER_SMOKE_PASSED"
