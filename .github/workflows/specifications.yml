@@ -2,9 +2,9 @@ name: Specification validation
 on:
   push:
     branches: [main]
-    paths: ['spec/**','project/**','tools/**','flake.nix','flake.lock','.github/workflows/specifications.yml']
+    paths: ['spec/**','project/**','tools/**','tests/**','flake.nix','flake.lock','.github/workflows/specifications.yml']
   pull_request:
-    paths: ['spec/**','project/**','tools/**','flake.nix','flake.lock','.github/workflows/specifications.yml']
+    paths: ['spec/**','project/**','tools/**','tests/**','flake.nix','flake.lock','.github/workflows/specifications.yml']
   workflow_dispatch:
 permissions:
   contents: read
