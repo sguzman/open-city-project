@@ -6,7 +6,7 @@ Status: baseline engineering specification, not yet implemented or tested. Appli
 
 Use metres, right-handed coordinates and +Y up. Generated object-local GLB geometry follows glTF 2.0: +Z forward, -X right. Bevy's runtime forward is -Z. The import boundary must convert directional objects exactly once (a 180-degree rotation about +Y maps asset forward to runtime forward); choose loader settings or an explicit adapter after T06 confirms behavior, never both. Cameras/lights have distinct glTF conventions and are excluded from this generic asset rule. World region plan east/south coordinates map to world +X/+Z respectively; elevation is +Y. Geographic origin is explicit and distinct from model pivots.
 
-Grounded objects use a ground-contact pivot at the declared reference position, moving parts use joint pivots, suspended/flying objects use a documented body reference. Store attachment frames (position, unit quaternion in XYZW, semantic role, compatible interface). Preserve physical scale; avoid negative scale in produced artifacts.
+Grounded discrete objects use a ground-contact pivot at the declared reference position. Continuous route modules may instead declare a route-surface datum at an interface, provided the datum, support envelope and assembly translation are explicit in the family contract; this is not a ground-contact pivot. Moving parts use joint pivots; suspended/flying objects use a documented body reference. Store attachment frames (position, unit quaternion in XYZW, semantic role, compatible interface). Preserve physical scale; avoid negative scale in produced artifacts.
 
 ## Manufacturing data flow
 

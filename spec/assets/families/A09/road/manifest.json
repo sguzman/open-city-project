@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.road",
-  "revision": 3,
+  "revision": 4,
   "stage": "spec-draft",
   "selected_types": [
     "A09.road.04"

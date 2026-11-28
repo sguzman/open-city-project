@@ -1,6 +1,6 @@
 # A09.road — Sidewalk slab
 
-Status: specification draft 02. M01 candidate A09.road.04. A straight concrete walking-surface module only; curbs, curb ramps, driveway aprons, crossings, utility covers and intersections have separate interfaces and future work. [References](../../../../../campaigns/C04-assets/research/A09/road/references.md) · [Study parameters](parameters.json) · [Manifest](manifest.json).
+Status: specification draft 03. M01 candidate A09.road.04. A straight concrete walking-surface module only; curbs, curb ramps, driveway aprons, crossings, utility covers and intersections have separate interfaces and future work. [References](../../../../../campaigns/C04-assets/research/A09/road/references.md) · [Study parameters](parameters.json) · [Manifest](manifest.json).
 
 ![Original module and seam study](schematics/sidewalk.svg)
 
@@ -10,7 +10,7 @@ Roadside pedestrian facility contains walking route, furnishing zone, frontage i
 
 ## Synthetic module
 
-Length 1.50 m along +Z; width 1.80 m along X; nominal visual thickness 0.10 m; cross slope 1.5% toward nominated +X side. Total height difference is 0.027 m across width. Origin at near-edge midpoint at nominal top elevation; top surface y=-0.015x (symmetric about x=0). Keep both longitudinal boundary profiles identical; tile by translation +1.50 m along Z. Proposed four-module inspection strip spans 6 m. All dimensions are provisional game study values. The 1.5% slope is below the ordinary 1:48 reference threshold, not a compliance guarantee. Visual joints: 5 mm wide and 2 mm deep appearance suggestion, not a collision gap; no actual open void between walkable surfaces.
+Length 1.50 m along +Z; width 1.80 m along X; nominal visual thickness 0.10 m; cross slope 1.5% toward nominated +X side. Total height difference is 0.027 m across width. Origin at near-edge midpoint (z=0, x=0) at nominal top elevation: explicitly a route-surface interface datum, not a ground-contact pivot. Top surface y=-0.015x (symmetric about x=0); underside y=-0.015x-0.10 for the nominal study. Support envelope is below the route surface and must be resolved against terrain independently. This uses the continuous-route exception in the shared geometry contract. Keep both longitudinal boundary profiles identical; tile by translation +1.50 m along Z. Proposed four-module inspection strip spans 6 m. All dimensions are provisional game study values. The 1.5% slope is below the ordinary 1:48 reference threshold, not a compliance guarantee. Visual joints: 5 mm wide and 2 mm deep appearance suggestion, not a collision gap; no actual open void between walkable surfaces.
 
 ## Attachment and assembly
 

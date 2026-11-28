@@ -9,3 +9,5 @@ Browser options: first assess tagged mlua allocator/import/link requirements in 
 Native candidate [46085680519](https://github.com/sguzman/open-city-project/actions/runs/46085680519) succeeded (14.36s compile; result=43). Exact lock captured between CI markers and committed. Subsequent workflow only builds locked dependencies, checks explicit success markers and pipe failures. Added independent memory rejection fixture via exponential string concatenation and a fresh VM recovery test. These new checks await CI. Browser WASI integration not yet demonstrated.
 
 A second, separately isolated pure-Rust candidate is under `experiments/lunita-probe`. It compares basic raw-WASM browser portability before any commitment to a WASI adapter. mlua's native work remains intact. No production decision yet.
+
+Locked native run 46085824705 passed independent MemoryError and recovery checks (actual OCP_LUA_MEMORY_LIMIT_PASSED and result=43). Browser compatibility remains unproven; alternative candidate running.

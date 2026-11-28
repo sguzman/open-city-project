@@ -77,3 +77,7 @@ mlua 0.12.3 native run 46085680519 passed, compile 14.36s, result=43. Exact Carg
 ## T05 pure-Rust alternative probe
 
 At initial check, Lua memory run 46085824705 and T04 retry native 46085754868/WASM 46085754951 running; standalone reload passed 46085754904. Verified current lunita 0.1.2 docs for raw WASM panic-abort, fuel, and memory API. Added separate native and raw-WASM browser probe for four flags, no imports intended. Local Lua emit stand-in, no host callback or independent memory rejection proof; initial lock/compilation/license review pending. This is candidate comparison, not selecting or replacing mlua. Next verify active runs, capture exact new lock and fix observed failures, test independent resource limits and true host binding. No Bevy changes.
+
+## Integrated T04 and native memory ceiling passed
+
+Native 46085754868 and browser 46085872260 passed actual GLB, data update x_mm=1500 and invalid state retention markers. T04 functional pass, no pixel QA. Locked native mlua 46085824705 passed independent MemoryError and recovery markers. Lunita 46085913295 running at last check. Corrected A09 sidewalk pivot ambiguity with explicit route-surface datum exception (no numeric fixture change); revision 03, still draft. New spec CI pending. Next check Lunita and persist exact lock; continue T05 and T08/T09, deepen G1 family specs. No production assets or final readiness promotion.
