@@ -1,0 +1,32 @@
+name: Lua 5.4 candidate native probe
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/lua-parity/**','.github/workflows/lua-parity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Resolve and execute initial isolated candidate
+        run: |
+          nix develop .#runtime --no-write-lock-file -c bash -euc '
+            cd experiments/lua-parity
+            cargo generate-lockfile
+            echo OCP_LUA_LOCK_BEGIN
+            cat Cargo.lock
+            echo OCP_LUA_LOCK_END
+            timeout 60s cargo run --locked
+          ' | tee "$RUNNER_TEMP/lua-native.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lua-candidate-evidence
+          path: |
+            experiments/lua-parity/Cargo.lock
+            ${{ runner.temp }}/lua-native.log

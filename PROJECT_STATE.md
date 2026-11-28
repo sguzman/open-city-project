@@ -61,3 +61,7 @@ Browser import 46085328037 passed checksum, direction and 120 ticks, automation 
 ## T04 Bevy reload integration
 
 Native T06 retry 46085480492 in progress at initial check. Integrated custom Bevy asset loader and shared parser into runtime smoke; native CI modifies generated live asset and requests reload, browser loads staged data via asset server. Update cube transform/material and verify retained state on invalid file; require markers on both. No new dependency/lock changes. New builds pending. Next verify native T06 retry, new native and browser T04 runs, fix observed errors; T05 Lua feasibility research can proceed independently. No actual visual QA or production asset promotion.
+
+## Native GLB and T05 candidate
+
+Native GLB retry 46085480492 passed; both native and browser directional coordinate verification now observed (browser 46085328037). Integrated T04 native 46085572212 and browser package 46085572211 running at initial check. T05 isolated mlua 0.12.3 lua54 vendored candidate: tagged Rust 1.88 and WASI C-runtime/allocator/import/exceptions requirements verified. Added native budget/error probe and lock capture CI. No production Lua dependency; first candidate CI pending, persist resolved lock from logs before subsequent changes. Browser approach remains experimental; pure-Rust alternatives piccolo/lunita if needed. Next inspect T04 and T05 results, persist exact Lua lock, prove hard memory limit separately. No visual QA or cache changes.
