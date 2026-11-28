@@ -1,0 +1,191 @@
+{
+  "source_run": 46088373614,
+  "source_job": 140803217432,
+  "artifact_id": 15239544760,
+  "artifact_sha256": "f1d971932568d5bd54dd65eceee38b16adfd60c6816e1e2cf4708d88bdf75962",
+  "exceptions": [
+    {
+      "id": "accesskit-0.24.1",
+      "nested": [],
+      "name": "accesskit",
+      "version": "0.24.1",
+      "repository": "https://github.com/AccessKit/accesskit",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969"
+        },
+        "path_in_vcs": "common"
+      }
+    },
+    {
+      "id": "accesskit_winit-0.32.2",
+      "nested": [],
+      "name": "accesskit_winit",
+      "version": "0.32.2",
+      "repository": "https://github.com/AccessKit/accesskit",
+      "license": "Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "1bbcf100942bac96c2c3a4a91cb67b0b20201a24"
+        },
+        "path_in_vcs": "platforms/winit"
+      }
+    },
+    {
+      "id": "bevy_scene_macros-0.19.1",
+      "nested": [],
+      "name": "bevy_scene_macros",
+      "version": "0.19.1",
+      "repository": "https://github.com/bevyengine/bevy",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "b56fc29d3016e641754765244b5ba3f9cc504671"
+        },
+        "path_in_vcs": "crates/bevy_scene/macros"
+      }
+    },
+    {
+      "id": "constgebra-0.1.4",
+      "nested": [],
+      "name": "constgebra",
+      "version": "0.1.4",
+      "repository": "https://github.com/knickish/constgebra",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "eae8e094e5779f42f1db2a7adf9036aa33744bc8"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "id": "encase_derive-0.12.1",
+      "nested": [],
+      "name": "encase_derive",
+      "version": "0.12.1",
+      "repository": "https://github.com/teoxoy/encase",
+      "license": "MIT-0",
+      "vcs": {
+        "git": {
+          "sha1": "561121cd17298355de74c07a7206eb8329fd8347"
+        },
+        "path_in_vcs": "derive"
+      }
+    },
+    {
+      "id": "encase_derive_impl-0.12.1",
+      "nested": [],
+      "name": "encase_derive_impl",
+      "version": "0.12.1",
+      "repository": "https://github.com/teoxoy/encase",
+      "license": "MIT-0",
+      "vcs": {
+        "git": {
+          "sha1": "561121cd17298355de74c07a7206eb8329fd8347"
+        },
+        "path_in_vcs": "derive/impl"
+      }
+    },
+    {
+      "id": "gilrs-0.11.2",
+      "nested": [
+        "SDL_GameControllerDB/LICENSE"
+      ],
+      "name": "gilrs",
+      "version": "0.11.2",
+      "repository": "https://gitlab.com/gilrs-project/gilrs",
+      "license": "Apache-2.0/MIT",
+      "vcs": {
+        "git": {
+          "sha1": "07e286e24b046cf39e5c367daa2770b805a64692"
+        },
+        "path_in_vcs": "gilrs"
+      }
+    },
+    {
+      "id": "gilrs-core-0.6.8",
+      "nested": [],
+      "name": "gilrs-core",
+      "version": "0.6.8",
+      "repository": "https://gitlab.com/gilrs-project/gilrs",
+      "license": "Apache-2.0/MIT",
+      "vcs": {
+        "git": {
+          "sha1": "07e286e24b046cf39e5c367daa2770b805a64692"
+        },
+        "path_in_vcs": "gilrs-core"
+      }
+    },
+    {
+      "id": "hexf-parse-0.2.1",
+      "nested": [],
+      "name": "hexf-parse",
+      "version": "0.2.1",
+      "repository": "https://github.com/lifthrasiir/hexf",
+      "license": "CC0-1.0",
+      "vcs": {
+        "git": {
+          "sha1": "4225763d744183d720f575ae96d04161b4d08ea0"
+        }
+      }
+    },
+    {
+      "id": "profiling-1.0.18",
+      "nested": [],
+      "name": "profiling",
+      "version": "1.0.18",
+      "repository": "https://github.com/aclysma/profiling",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "8271551172eb6fa4cba47369aedd93790c623df9"
+        },
+        "path_in_vcs": "profiling"
+      }
+    },
+    {
+      "id": "spirv-0.4.0+sdk-1.4.341.0",
+      "nested": [],
+      "name": "spirv",
+      "version": "0.4.0+sdk-1.4.341.0",
+      "repository": "https://github.com/gfx-rs/rspirv",
+      "license": "Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "8afc3d0ac8e158128cd1410bb2e4b4c26ab11bb4"
+        },
+        "path_in_vcs": "spirv"
+      }
+    },
+    {
+      "id": "svg_fmt-0.4.5",
+      "nested": [],
+      "name": "svg_fmt",
+      "version": "0.4.5",
+      "repository": "https://github.com/nical/rust_debug",
+      "license": "MIT/Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "93f414cd572b5c2781df93dbdc068ed13443d05a"
+        },
+        "path_in_vcs": "svg_fmt"
+      }
+    },
+    {
+      "id": "taffy-0.10.1",
+      "nested": [],
+      "name": "taffy",
+      "version": "0.10.1",
+      "repository": "https://github.com/DioxusLabs/taffy",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "639f0acdd20f914f847abffbeaa903d66cae4882"
+        },
+        "path_in_vcs": ""
+      }
+    }
+  ]
+}
