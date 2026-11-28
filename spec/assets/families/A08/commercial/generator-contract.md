@@ -25,3 +25,7 @@ Attachment frames: threshold (0,0,0), front plane normal +Z; sign center (0,3.37
 Validate exact partition, positive dimensions, opening containment, sign/roof ordering, logical topology, no duplicate coplanar panels, contact interfaces, exterior collision closure, doorway visual restriction, material/UV validity, deterministic export, native/browser transform and adjacency. Nominal facade five bay boundaries: -3,-2.65,-0.65,0.65,2.65,3. Negative tests: partition gap/overlap, impossible clear aperture, sign overlaps roof, duplicate backing wall at glazing, misaligned side/rear corner, missing threshold frame, reversed facing, parcel encroachment. Batch visual review from street, oblique corner and overhead. No claim of structural engineering, zoning or accessibility certification.
 
 G1 remains open: aperture/frame, roof/parapet parameters, regional reference sampling, finish/era, collision, transparency and performance evidence.
+
+## Section refinement
+
+See [section and aperture study](section-study.md) for typed provisional roof, floor, parapet and aperture sections. Door hardware, wall/roof panel ownership and final appearance remain open. The floor support envelope extends below grade; threshold datum is unchanged.

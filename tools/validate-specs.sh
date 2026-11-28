@@ -120,15 +120,15 @@ storefront=spec/assets/families/A08/commercial/parameters.json
 storefront_schema="$schemas/storefront-study.schema.json"
 check-jsonschema --schemafile "$storefront_schema" "$storefront"
 jq -e -f tools/validate-storefront-study.jq "$storefront" > "$tmp/storefront-report.json"
-jq -e '(.bays|length)==5 and .threshold==[0,0,0] and (.bays[4].x_max-3|fabs)<1e-9' "$tmp/storefront-report.json" >/dev/null
+jq -e '(.bays|length)==5 and .threshold==[0,0,0] and (.bays[4].x_max-3|fabs)<1e-9 and (.display_clear|length)==2 and (.sections.door_rough_x[1]-0.5|fabs)<1e-9 and (.sections.roof_bottom-3.57|fabs)<1e-9' "$tmp/storefront-report.json" >/dev/null
 cat "$tmp/storefront-report.json"
-for fixture in '.width=7' '.facade.door_clear_target=1.4' '.facade.sign_band_top=4'; do
+for fixture in '.width=7' '.facade.door_clear_target=1.4' '.facade.sign_band_top=4' '.facade.door_clear_target=1.25' '.facade.glazing_recess=0.12' '.parapet_thickness=0.3'; do
   jq "$fixture" "$storefront" > "$tmp/invalid-storefront.json"
   check-jsonschema --schemafile "$storefront_schema" "$tmp/invalid-storefront.json"
   if jq -e -f tools/validate-storefront-study.jq "$tmp/invalid-storefront.json" > "$tmp/storefront-error.log" 2>&1; then
     echo "Invalid facade accepted: $fixture" >&2; exit 1
   fi
-  grep -E 'facade partition mismatch|door envelope mismatch|vertical band mismatch' "$tmp/storefront-error.log"
+  grep -E 'facade partition mismatch|door envelope mismatch|vertical band mismatch|frame aperture mismatch|frame depth mismatch|shell section mismatch' "$tmp/storefront-error.log"
 done
 
 # Sedan study: nominal static wheel and body envelopes, not vehicle dynamics.

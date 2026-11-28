@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 3,
+  "revision": 4,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -41,9 +41,10 @@
       "evidence": [
         "spec/assets/families/A08/commercial/parameters.json",
         "spec/assets/families/A08/commercial/README.md",
-        "spec/schemas/storefront-study.schema.json"
+        "spec/schemas/storefront-study.schema.json",
+        "spec/assets/families/A08/commercial/section-study.md"
       ],
-      "note": "Provisional study bounds and correlated facade constraints; CI pending."
+      "note": "Synthetic roof/floor/parapet and aperture frame dimensions, correlated analytical envelope; CI pending."
     },
     "appearance": {
       "status": "draft",

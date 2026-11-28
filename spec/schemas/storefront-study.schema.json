@@ -15,7 +15,10 @@
     "wall_thickness",
     "parapet_height",
     "facade",
-    "note"
+    "note",
+    "roof_thickness",
+    "parapet_thickness",
+    "floor_thickness"
   ],
   "properties": {
     "schema_version": {
@@ -67,7 +70,11 @@
         "bulkhead_height",
         "glazing_top",
         "sign_band_bottom",
-        "sign_band_top"
+        "sign_band_top",
+        "frame_width",
+        "frame_depth",
+        "glazing_thickness",
+        "glazing_recess"
       ],
       "properties": {
         "pier_width": {
@@ -114,12 +121,47 @@
           "type": "number",
           "minimum": 2.6,
           "maximum": 5
+        },
+        "frame_width": {
+          "type": "number",
+          "minimum": 0.025,
+          "maximum": 0.12
+        },
+        "frame_depth": {
+          "type": "number",
+          "minimum": 0.04,
+          "maximum": 0.2
+        },
+        "glazing_thickness": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.025
+        },
+        "glazing_recess": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.12
         }
       }
     },
     "note": {
       "type": "string",
       "minLength": 1
+    },
+    "roof_thickness": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.4
+    },
+    "parapet_thickness": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.3
+    },
+    "floor_thickness": {
+      "type": "number",
+      "minimum": 0.06,
+      "maximum": 0.3
     }
   }
 }

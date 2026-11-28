@@ -17,7 +17,14 @@
     "bulkhead_height": 0.45,
     "glazing_top": 2.9,
     "sign_band_bottom": 3.1,
-    "sign_band_top": 3.65
+    "sign_band_top": 3.65,
+    "frame_width": 0.05,
+    "frame_depth": 0.08,
+    "glazing_thickness": 0.012,
+    "glazing_recess": 0.035
   },
-  "note": "Original proposed shell and exterior facade; not a code-compliant building or final approved art."
+  "note": "Original proposed shell and exterior facade; not a code-compliant building or final approved art.",
+  "roof_thickness": 0.18,
+  "parapet_thickness": 0.18,
+  "floor_thickness": 0.12
 }
