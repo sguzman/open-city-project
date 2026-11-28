@@ -23,12 +23,12 @@ Street furniture → seating → bench → seat assembly + support assembly + ba
 | Slat thickness | 0.035 m | Proposed visual dimension |
 | Support frame X centers | ±0.63 m | Proposed original layout |
 
-All values are study inputs, not structural engineering specifications or approved production ranges. Game geometry is not physical construction guidance. Front +Z, Y up, origin at ground-plane center per shared geometry contract. Seat interval z=-0.27 to +0.27, back top z=-0.37 (rearward lean); overall depth from -0.37 to +0.27. Seat top y=0.45, underside y=0.415. Back top y=0.92. Exact backrest slat layout and frame clearances pending.
+All values are study inputs, not structural engineering specifications or approved production ranges. Game geometry is not physical construction guidance. Front +Z, Y up, origin at ground-plane center per shared geometry contract. Seat interval z=-0.27 to +0.27, rear upright extent z=-0.37 (vertical back for the selected fixture); overall depth from -0.37 to +0.27. Seat top y=0.45, underside y=0.415. Back top y=0.92. Selected lower-back vertical geometry and frame clearances are defined in frame-study.md and variants/lower-back.json.
 
 ## Generator plan
 
 1. Validate correlated dimensions and topology; derive seat slat positions from depth, count and gap. No independent random width/depth inconsistency.
-2. Assemble end frames and underside rails using named attachment frames; use closed beveled profiles and shared geometry.
+2. Assemble end frames and underside rails using named attachment frames; use closed rectangular profiles without bevel for the first inspection candidate.
 3. Place repeated slats along X, attach optional back support and back slats; align surface grain along length, assign timber and metal material slots.
 4. Generate collision primitives, seat interaction anchors and simplified LOD; keep seating and approach envelopes distinct.
 5. Export GLB plus metadata; test correct pivot, scale, attachment alignment, dimensions, no floating parts, no visible unintended intersections, valid material slots, repeatability, and native/browser import.
@@ -46,3 +46,7 @@ The analytical validator is `tools/validate-bench-study.jq`; the manifest cites 
 See [construction and interface design](generator-contract.md) for component hierarchy, seat contact frames, material roles, runtime anchors and acceptance fixtures. Frame/backrest parameter completion remains a prerequisite to generation.
 
 [Parameter-driven front, side and seat plan](schematics/dimensioned.svg) · [Lower-back comparison](schematics/lower-back.svg). Regenerate using `jq -r -f tools/render-study-schematic.jq` and the respective parameter file; CI compares output exactly. Drawings are provisional orthographic studies, not manufacturing certification.
+
+## Selected M01 candidate
+
+Owner provisionally selected [lower-back](variants/lower-back.json), zero bevel, no hardware, retaining the baseline. The vertical back is authoritative for this fixture; a leaned-back alternative is not authorized here. Use the technical review and shared static-lab contract for final nominal construction inputs, not the historical proposal above. Final color and aesthetic remain open.
