@@ -66,7 +66,7 @@ pub(crate) struct InspectionAsset{pub name:&'static str,pub id:&'static str,pub 
 pub fn setup(mut commands:Commands,server:Res<AssetServer>,mut state:ResMut<LabState>,time:Res<Time<Real>>){
  state.start=time.elapsed_secs_f64();state.inventory=Some(server.load("lab/expected.ocplab"));
  for (i,a) in ASSETS.iter().enumerate(){let path=format!("lab/{0}/{0}.glb",a.0);
- state.handles.push(server.load(path.clone()));commands.spawn((Name::new(format!("lab/{}",a.0)),WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),Transform::from_translation(placement(i)).with_rotation(Quat::from_rotation_y(std::f32::consts::PI))));}
+ state.handles.push(server.load(path.clone()));commands.spawn((Name::new(format!("lab/{}",a.0)),Visibility::Inherited,WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),Transform::from_translation(placement(i)).with_rotation(Quat::from_rotation_y(std::f32::consts::PI))));}
  info!("OCP_LAB_IMPORT_REQUESTED=5");
 }
 fn near(a:Vec3,b:Vec3)->bool{a.is_finite()&&b.is_finite()&&a.distance(b)<1e-4}

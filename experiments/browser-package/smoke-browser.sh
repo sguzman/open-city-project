@@ -30,6 +30,8 @@ if [[ -d "$root/open-city-project/demo/assets/lab" ]]; then
   test -s "$root/open-city-project/demo/assets/lab/expected.ocplab"
   require_lab=true
 fi
+require_captures=false
+if [[ -f "$root/open-city-project/demo/assets/lab/capture-v1.txt" ]]; then require_captures=true; fi
 require_inspection=false
 if [[ -f "$root/open-city-project/demo/assets/lab/inspection-v1.txt" ]]; then require_inspection=true; fi
 for i in {1..30}; do
@@ -40,6 +42,7 @@ curl -fsSI "$url" >"$evidence/http-headers.log"
 curl -fsSI "${url}smoke_bg.wasm" >>"$evidence/http-headers.log"
 "$browser" --headless --no-sandbox --disable-dev-shm-usage --no-first-run \
   --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader \
+  --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 \
   --enable-logging=stderr --user-data-dir="$1/chrome-ocp-smoke" \
   --window-size=1024,768 "$url" >"$evidence/browser.log" 2>&1 &
 browser_pid=$!
@@ -72,6 +75,10 @@ for i in {1..150}; do
     if [[ "$require_metadata" == true ]]; then
       grep -F OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"
       if grep -Fq OCP_PACKAGE_INIT_FAILED "$evidence/browser.log"; then exit 1; fi
+    fi
+    if [[ "$require_captures" == true ]]; then
+      node "$(dirname "$0")/capture-browser.mjs" 9222 "$evidence/captures" "$evidence/browser.log"
+      node "$(dirname "$0")/../../tools/verify-inspection-captures.mjs" "$evidence/captures" 5
     fi
     echo "OCP_BROWSER_SMOKE_PASSED"
     exit 0

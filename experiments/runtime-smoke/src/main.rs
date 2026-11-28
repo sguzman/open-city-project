@@ -53,14 +53,18 @@ fn setup(
         MeshMaterial3d(materials.add(Color::srgb(0.30, 0.55, 0.85))),
         Transform::from_xyz(0.0, 0.5, 0.0),
         reload::ReloadCube,
+        inspection::SmokeDisplay,
     ));
     commands.spawn((
+        inspection::SmokeDisplay,
         Mesh3d(meshes.add(Plane3d::default().mesh().size(8.0, 8.0))),
         MeshMaterial3d(materials.add(Color::srgb(0.65, 0.65, 0.65))),
     ));
     commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 4.0)));
     // v0.19.1 GltfConvertCoordinates defaults to false/false; rotate once here.
     commands.spawn((
+        inspection::SmokeDisplay,
+        Visibility::Inherited,
         WorldAssetRoot(asset_server.load(GltfAssetLabel::Scene(0).from_asset("directional.glb"))),
         Transform::from_xyz(2.0, 0.0, 0.0).with_rotation(Quat::from_rotation_y(std::f32::consts::PI)),
     ));
