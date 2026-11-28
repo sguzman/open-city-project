@@ -136,15 +136,15 @@ sedan=spec/assets/families/A02/car/parameters.json
 sedan_schema="$schemas/sedan-study.schema.json"
 check-jsonschema --schemafile "$sedan_schema" "$sedan"
 jq -e -f tools/validate-sedan-study.jq "$sedan" > "$tmp/sedan-report.json"
-jq -e '(.wheels|length)==4 and (.axle_centers|length)==2 and ((.bounds.z[1]-.bounds.z[0]-4.8)|fabs)<1e-9' "$tmp/sedan-report.json" >/dev/null
+jq -e '(.wheels|length)==4 and (.axle_centers|length)==2 and (.body_sections|length)==7 and (.static_wheel_keepouts|length)==4 and ((.body_sections[3].crown_y-1.43)|fabs)<1e-9 and ((.bounds.z[1]-.bounds.z[0]-4.8)|fabs)<1e-9' "$tmp/sedan-report.json" >/dev/null
 cat "$tmp/sedan-report.json"
-for fixture in '.length=4.9' '.front_track=1.69' '.wheelbase=2.6 | .front_overhang=1.17 | .rear_overhang=1.08 | .length=4.85'; do
+for fixture in '.length=4.9' '.front_track=1.69' '.wheelbase=2.6 | .front_overhang=1.17 | .rear_overhang=1.08 | .length=4.85' '.body_stations[2].u=0.2' '.body_stations[1].u=0.24' '.body_stations[3].shoulder_fraction=0.85 | .body_stations[3].crown_height_fraction=0.8'; do
   jq "$fixture" "$sedan" > "$tmp/invalid-sedan.json"
   check-jsonschema --schemafile "$sedan_schema" "$tmp/invalid-sedan.json"
   if jq -e -f tools/validate-sedan-study.jq "$tmp/invalid-sedan.json" > "$tmp/sedan-error.log" 2>&1; then
     echo "Invalid sedan envelope accepted: $fixture" >&2; exit 1
   fi
-  grep -E 'longitudinal partition mismatch|nominal tire envelope exceeds body width|wheelbase proportion outside study' "$tmp/sedan-error.log"
+  grep -E 'longitudinal partition mismatch|nominal tire envelope exceeds body width|wheelbase proportion outside study|body station order mismatch|body axle station mismatch|body section envelope mismatch' "$tmp/sedan-error.log"
 done
 
 # Fan palm study: analytical trunk and crown parameters, no generated meshes.

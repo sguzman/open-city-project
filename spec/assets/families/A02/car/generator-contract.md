@@ -23,3 +23,7 @@ Candidate tire and rim use rotational profiles around the X axis; define cross-s
 Runtime owns physics, wheel state, steering and animation; generator exports named pivots and transforms. Static inspection uses no vehicle dynamics. LOD candidates preserve roof/body silhouette and wheel placement, reduce small trim and rim detail before changing major volumes. Verify bounds, logical topology, section order, cross-section symmetry, wheel/body intersections, clearance, winding, material/UV references, pivot positions, seed repeatability and target imports. Negative fixtures: broken length partition, track/tire exceeds body, reversed side labels, unordered stations, collapsed cross-section, wheelhouse intrusion, missing pivots, mirrored winding error and conflicting material ownership. Verify actual wheel-center positions and facing in both targets, then inspect silhouette from front/side/top and oblique angles in batched QA.
 
 G1 remains open: section parameters and orthographic evidence, wheel profile and dynamic clearance, era/style, final component scope and performance/LOD budgets. The static study is not roadworthiness or structural engineering certification.
+
+## Section refinement
+
+See [section and static wheel exclusion study](section-study.md) for the typed seven-station envelope and four conservative static tire exclusion boxes. Actual wheelhouse topology and moving clearances remain open.

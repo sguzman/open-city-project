@@ -13,5 +13,63 @@
   "rear_track": 1.59,
   "wheel_radius": 0.32,
   "tire_width": 0.215,
-  "ground_clearance": 0.14
+  "ground_clearance": 0.14,
+  "body_stations": [
+    {
+      "id": "tail",
+      "u": 0,
+      "width_fraction": 0.82,
+      "shoulder_fraction": 0.42,
+      "crown_width_fraction": 0.55,
+      "crown_height_fraction": 0.72
+    },
+    {
+      "id": "rear-axle",
+      "u": 0.225,
+      "width_fraction": 0.99,
+      "shoulder_fraction": 0.6,
+      "crown_width_fraction": 0.66,
+      "crown_height_fraction": 0.83
+    },
+    {
+      "id": "rear-cabin",
+      "u": 0.35,
+      "width_fraction": 0.98,
+      "shoulder_fraction": 0.73,
+      "crown_width_fraction": 0.75,
+      "crown_height_fraction": 0.94
+    },
+    {
+      "id": "roof-center",
+      "u": 0.51,
+      "width_fraction": 0.97,
+      "shoulder_fraction": 0.76,
+      "crown_width_fraction": 0.76,
+      "crown_height_fraction": 1
+    },
+    {
+      "id": "front-cabin",
+      "u": 0.66,
+      "width_fraction": 0.98,
+      "shoulder_fraction": 0.72,
+      "crown_width_fraction": 0.75,
+      "crown_height_fraction": 0.94
+    },
+    {
+      "id": "front-axle",
+      "u": 0.8041666666666667,
+      "width_fraction": 1,
+      "shoulder_fraction": 0.58,
+      "crown_width_fraction": 0.65,
+      "crown_height_fraction": 0.81
+    },
+    {
+      "id": "nose",
+      "u": 1,
+      "width_fraction": 0.83,
+      "shoulder_fraction": 0.43,
+      "crown_width_fraction": 0.55,
+      "crown_height_fraction": 0.67
+    }
+  ]
 }

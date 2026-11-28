@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 4,
+  "revision": 5,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -44,9 +44,10 @@
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
         "spec/assets/families/A02/car/parameters.json",
-        "spec/schemas/sedan-study.schema.json"
+        "spec/schemas/sedan-study.schema.json",
+        "spec/assets/families/A02/car/section-study.md"
       ],
-      "note": "Nominal paired dimensional study and correlated static envelope; steering, suspension, clearance and final production ranges pending."
+      "note": "Synthetic ordered section table and static wheel exclusion boxes; dynamic clearance, detailed topology and calibration pending."
     },
     "appearance": {
       "status": "draft",

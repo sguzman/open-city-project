@@ -19,7 +19,8 @@
     "rear_track",
     "wheel_radius",
     "tire_width",
-    "ground_clearance"
+    "ground_clearance",
+    "body_stations"
   ],
   "properties": {
     "schema_version": {
@@ -88,6 +89,61 @@
       "type": "number",
       "minimum": 0.1,
       "maximum": 0.19
+    },
+    "body_stations": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "u",
+          "width_fraction",
+          "shoulder_fraction",
+          "crown_width_fraction",
+          "crown_height_fraction"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "tail",
+              "rear-axle",
+              "rear-cabin",
+              "roof-center",
+              "front-cabin",
+              "front-axle",
+              "nose"
+            ]
+          },
+          "u": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "width_fraction": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1
+          },
+          "shoulder_fraction": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 0.85
+          },
+          "crown_width_fraction": {
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 1
+          },
+          "crown_height_fraction": {
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 1
+          }
+        }
+      }
     }
   }
 }
