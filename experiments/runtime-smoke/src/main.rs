@@ -8,6 +8,7 @@ mod collision;
 mod convex_collision;
 mod human;
 mod measurement;
+mod lua_fixture;
 
 #[derive(Resource, Default)]
 struct SmokeTicks(u32);
@@ -38,6 +39,7 @@ fn main() {
         .add_plugins(plugins)
         .insert_resource(AutoExit(auto_exit))
         .init_resource::<SmokeTicks>()
+        .init_resource::<lua_fixture::LuaState>()
         .init_resource::<ImportVerified>()
         .init_resource::<reload::ReloadState>()
         .init_resource::<lab::LabState>()
@@ -52,9 +54,9 @@ fn main() {
         .init_asset::<reload::FixtureData>()
         .init_asset_loader::<reload::FixtureLoader>()
         .insert_resource(Time::<Fixed>::from_hz(60.0))
-        .add_systems(Startup, (setup,lab::setup,inspection::setup,interfaces::setup,human::setup))
+        .add_systems(Startup, (setup,lab::setup,inspection::setup,interfaces::setup,human::setup,lua_fixture::setup))
         .add_systems(FixedUpdate, count_ticks)
-        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, interfaces::verify, human::verify, inspection::drive, interfaces::draw, finish_smoke).chain())
+        .add_systems(Update, (verify_import, reload::drive_reload, lab::verify, interfaces::verify, human::verify, inspection::drive, interfaces::draw, lua_fixture::drive, finish_smoke).chain())
         .run();
 }
 
@@ -135,9 +137,10 @@ fn finish_smoke(
     lab: Res<lab::LabState>,
     inspection: Res<inspection::InspectionState>,
     interfaces: Res<interfaces::InterfaceState>,
+    lua: Res<lua_fixture::LuaState>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() && lab.complete() && interfaces.ready && inspection.complete() {
+    if auto_exit.0 && ticks.0 == 120 && verified.0 && reload.complete() && lab.complete() && interfaces.ready && inspection.complete() && lua.complete() {
         info!("OCP_SMOKE_CONTROLLED_EXIT");
         exit.write(AppExit::Success);
     }
