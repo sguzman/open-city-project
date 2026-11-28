@@ -9,11 +9,11 @@ const ASSETS:[(&str,&str,&str,usize,usize,usize,usize);5]=[
  ("sedan","A02.car.01","1fe125e55633f7b1e508e14f90c13abf5385bef9b06c5bd66b96231bdc983c44",9,10,13788,4596),
  ("palm","A06.palm.01","ef82321717b226175be4464597b671fa40ed5054727b9fc5dd631570133bf1cf",65,65,57408,19136),
 ];
-fn placement(i:usize)->Vec3{Vec3::new(12.+i as f32*12.,0.,0.)}
+pub(crate) fn placement(i:usize)->Vec3{Vec3::new(12.+i as f32*12.,0.,0.)}
 #[derive(Clone,Debug)]
 struct Primitive{node:String, index:usize, vertices:usize, indices:usize, material:String,min:Vec3,max:Vec3}
 #[derive(Clone,Debug)]
-struct Expected{nodes:usize,primitives:Vec<Primitive>}
+struct Expected{variant:String,nodes:usize,primitives:Vec<Primitive>}
 fn num(s:&str)->Result<usize,&'static str>{s.parse().map_err(|_|"bad count")}
 fn v3(s:&[&str])->Result<Vec3,&'static str>{
  let v=Vec3::new(s[0].parse().map_err(|_|"bad coordinate")?,s[1].parse().map_err(|_|"bad coordinate")?,s[2].parse().map_err(|_|"bad coordinate")?);
@@ -28,7 +28,7 @@ fn parse(s:&str)->Result<Vec<Expected>,&'static str>{
  Some("asset") if a.len()==9=>{
  let i=result.len();let want=ASSETS.get(i).ok_or("extra asset")?;
  if a[1]!=want.0||a[2]!=want.1||a[3].is_empty()||a[4]!=want.2||num(a[5])?!=want.3||num(a[6])?!=want.4||num(a[7])?!=want.5||num(a[8])?!=want.6{return Err("asset identity/count mismatch");}
- result.push(Expected{nodes:want.3,primitives:Vec::new()});current=Some(i);
+ result.push(Expected{variant:a[3].into(),nodes:want.3,primitives:Vec::new()});current=Some(i);
  }
  Some("primitive") if a.len()==13=>{
  let i=current.ok_or("primitive without asset")?;if a[1]!=ASSETS[i].0||a[2].is_empty()||a[6].is_empty(){return Err("bad primitive identity");}
@@ -58,8 +58,11 @@ impl AssetLoader for LabLoader{
  fn extensions(&self)->&[&str]{&["ocplab"]}
 }
 #[derive(Resource,Default)]
-pub struct LabState{inventory:Option<Handle<LabData>>,handles:Vec<Handle<Gltf>>,done:bool,start:f64}
+pub struct LabState{inventory:Option<Handle<LabData>>,handles:Vec<Handle<Gltf>>,done:bool,start:f64,pub(crate) inspection:Vec<InspectionAsset>}
 impl LabState{pub fn complete(&self)->bool{self.done}}
+#[derive(Clone,Debug)]
+pub(crate) struct InspectionAsset{pub name:&'static str,pub id:&'static str,pub variant:String,pub triangles:usize,pub min:Vec3,pub max:Vec3}
+
 pub fn setup(mut commands:Commands,server:Res<AssetServer>,mut state:ResMut<LabState>,time:Res<Time<Real>>){
  state.start=time.elapsed_secs_f64();state.inventory=Some(server.load("lab/expected.ocplab"));
  for (i,a) in ASSETS.iter().enumerate(){let path=format!("lab/{0}/{0}.glb",a.0);
@@ -130,6 +133,12 @@ pub fn verify(
  assert_eq!((total,world_vertices,triangles),(135,72588,24416),"OCP_LAB_IMPORT_FAILED totals");
  for a in ASSETS{info!("OCP_LAB_ASSET_VERIFIED name={} sha256={} nodes={} primitives={} triangles={}",a.0,a.2,a.3,a.4,a.6);}
  info!("OCP_LAB_IMPORT_VERIFIED assets=5 primitives={total} primitive_vertices={world_vertices} triangles={triangles} elapsed_ms={:.3}",(time.elapsed_secs_f64()-state.start)*1000.);
+ state.inspection=expected.iter().enumerate().map(|(i,a)|{
+ let lo=a.primitives.iter().map(|p|p.min).fold(Vec3::splat(f32::INFINITY),Vec3::min);
+ let hi=a.primitives.iter().map(|p|p.max).fold(Vec3::splat(f32::NEG_INFINITY),Vec3::max);
+ let t=placement(i);
+ InspectionAsset{name:ASSETS[i].0,id:ASSETS[i].1,variant:a.variant.clone(),triangles:ASSETS[i].6,min:t+Vec3::new(-hi.x,lo.y,-hi.z),max:t+Vec3::new(-lo.x,hi.y,-lo.z)}
+ }).collect();
  state.done=true;
 }
 #[cfg(test)]
