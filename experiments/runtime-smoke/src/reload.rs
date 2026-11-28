@@ -25,6 +25,7 @@ pub struct ReloadCube;
 #[derive(Resource, Default)]
 pub struct ReloadState {
     phase: u8,
+    requested_at: f64,
     handle: Option<Handle<FixtureData>>,
     last: Option<scene::SceneData>,
 }
@@ -39,12 +40,14 @@ pub fn drive_reload(
     mut cube: Query<(&mut Transform, &MeshMaterial3d<StandardMaterial>), With<ReloadCube>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
     auto_exit: Res<super::AutoExit>,
+    time: Res<Time<Real>>,
 ) {
     if state.complete(){return;}
     // Native automated smoke edits a generated live file. Interactive native
     // runs and browser use explicit fetches of separate immutable fixtures.
     let native_live=cfg!(not(target_arch="wasm32")) && auto_exit.0;
     if state.handle.is_none(){
+        state.requested_at=time.elapsed_secs_f64();
         state.handle=Some(server.load("reload-initial.ocp"));
         return;
     }
@@ -62,7 +65,9 @@ pub fn drive_reload(
             material.base_color=Color::srgb_u8(got.color[0],got.color[1],got.color[2]);
             state.last=Some(*got);
             info!("OCP_RELOAD_APPLIED phase={} x_mm={}",state.phase,got.x_mm);
+            info!("OCP_T09_DATA_RELOAD phase={} elapsed_ms={:.6} native_live={}",state.phase,(time.elapsed_secs_f64()-state.requested_at)*1000.,native_live);
             state.phase+=1;
+            state.requested_at=time.elapsed_secs_f64();
             let next=if state.phase==1 {"reload-updated.ocp"} else {"reload-invalid.ocp"};
             #[cfg(not(target_arch="wasm32"))]
             if native_live {
@@ -81,6 +86,7 @@ pub fn drive_reload(
             if state.last==Some(scene::SceneData{x_mm:1500,color:[192,64,32]})
                 && (transform.translation.x-1.5).abs()<1e-5
                 && material.base_color==Color::srgb_u8(192,64,32) {
+                info!("OCP_T09_DATA_RELOAD phase=2 elapsed_ms={:.6} native_live={}",(time.elapsed_secs_f64()-state.requested_at)*1000.,native_live);
                 state.phase=3;
                 info!("OCP_RELOAD_INVALID_RETAINED");
             }
