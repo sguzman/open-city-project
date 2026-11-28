@@ -170,3 +170,5 @@ pub mod bench;
 pub mod storefront;
 
 pub mod sedan;
+
+pub mod palm;
