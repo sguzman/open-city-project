@@ -34,6 +34,7 @@ impl Convex {
         assert!(vertices.iter().all(|&v|self.planes.iter().all(|p|p.distance(v)<=EPS)));
     }
 }
+fn xz(p:Vec3)->Vec2{Vec2::new(p.x,p.z)}
 fn center(v:&[Vec3])->Vec3{v.iter().copied().sum::<Vec3>()/(v.len() as f32)}
 fn prism(v:&[Vec3])->Convex{
     assert_eq!(v.len(),8);
@@ -62,10 +63,10 @@ fn stem(v:&[Vec3])->Vec<Convex>{
     for ring in &mut rings{
         assert_eq!(ring.len(),24);
         ring.sort_by(|a,b|a.z.atan2(a.x).total_cmp(&b.z.atan2(b.x)));
-        let radius=ring[0].xz().length();
+        let radius=xz(ring[0]).length();
         assert!(radius>0.);
         for i in 0..24{
-            let a=ring[i].xz();let b=ring[(i+1)%24].xz();
+            let a=xz(ring[i]);let b=xz(ring[(i+1)%24]);
             assert!((a.length()-radius).abs()<EPS);
             assert!((a.normalize().dot(b.normalize())-(std::f32::consts::TAU/24.).cos()).abs()<EPS);
         }
@@ -77,7 +78,7 @@ fn stem(v:&[Vec3])->Vec<Convex>{
         let mut planes=vec![Plane{normal:Vec3::NEG_Y,point:lo[0]},Plane{normal:Vec3::Y,point:hi[0]}];
         for i in 0..24{
             let j=(i+1)%24;
-            assert!(lo[i].xz().normalize().distance(hi[i].xz().normalize())<EPS);
+            assert!(xz(lo[i]).normalize().distance(xz(hi[i]).normalize())<EPS);
             let p=Plane::face(lo[i],lo[j],hi[i],inside).expect("stem face");
             assert!(p.distance(hi[j]).abs()<EPS);
             planes.push(p);
