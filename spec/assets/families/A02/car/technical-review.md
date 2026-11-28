@@ -21,3 +21,7 @@ Seven provisional manufacturing parameters now define the tire meridian, rim, an
 ## Polygon checks
 
 For each six-vertex polygon in its own 2D plane, require six unique vertices, strictly negative signed shoelace area and every non-edge vertex strictly on the clockwise inner side of each directed edge (1e-9 m² numerical epsilon). Check the tire meridian, all seven station rings and six linearly interpolated midpoint rings. Report positive geometric areas. Negative fixtures reverse tire and body winding and introduce a concave body point. Midpoint sampling is not proof of all continuous intermediate sections; no triangulation, cutout or actual mesh claim. CI pending.
+
+## Bounded clipping proposal
+
+[Wheelhouse clipping specification](wheelhouse-clipping.md) defines a conforming 72-tetrahedron input partition and fixed cut-plane grid, retained-face extraction and convex cap triangulation. No production geometry; isolated feasibility fixture and actual count remain pending.

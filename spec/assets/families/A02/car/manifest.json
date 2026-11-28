@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 9,
+  "revision": 10,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -38,7 +38,7 @@
         "spec/assets/families/A02/car/dimensions.md",
         "spec/assets/families/A02/car/schematics/dimensioned.svg"
       ],
-      "note": "Side, plan and roof-center ring projections from validated analytical reports; deterministic regeneration CI pending."
+      "note": "Report-driven drawing regeneration passed CI 46089008279; clipped section study pending."
     },
     "parameters": {
       "status": "draft",
@@ -49,7 +49,7 @@
         "spec/assets/families/A02/car/section-study.md",
         "spec/assets/families/A02/car/technical-review.md"
       ],
-      "note": "Typed wheel and static cutout analytical checks passed CI 46088826844; polygon validation pending."
+      "note": "Typed wheel/cutout and polygon checks passed CI 46088826844 and 46088910750."
     },
     "appearance": {
       "status": "draft",
@@ -73,16 +73,18 @@
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
         "spec/assets/families/A02/car/generator-contract.md",
-        "spec/assets/families/A02/car/technical-review.md"
+        "spec/assets/families/A02/car/technical-review.md",
+        "spec/assets/families/A02/car/wheelhouse-clipping.md"
       ],
-      "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
+      "note": "Bounded tetrahedral partition and grid clipping proposal; analytical proof-of-concept pending, no production mesh."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
         "spec/assets/families/A02/car/generator-contract.md",
-        "spec/assets/families/A02/car/technical-review.md"
+        "spec/assets/families/A02/car/technical-review.md",
+        "spec/assets/families/A02/car/wheelhouse-clipping.md"
       ],
       "note": "Strict clockwise convexity checks for tire meridian, seven body rings and six interpolated midpoints; negative polygon fixtures, CI pending. Not continuous loft proof."
     }

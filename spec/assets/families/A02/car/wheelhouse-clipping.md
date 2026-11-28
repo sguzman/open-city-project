@@ -1,0 +1,28 @@
+# Sedan wheelhouse clipping — bounded algorithm proposal
+
+Scope: fixed static rectangular cutouts in the existing seven-ring sedan study. Preserve all typed dimensions, four clearance boxes and wheel counts. No curves, dynamics, final exterior styling, or production mesh. Compare direct surface boolean subtraction (requires robust nonconvex cap loops) against a bounded convex-cell partition (preferred for this small fixed study because every cap is convex and ownership explicit).
+
+## Define the input solid
+
+The six-point clockwise XY ring at each Z station is strictly convex at nominal stations. Define each interval as a triangulated loft rather than an unspecified curved or bilinear surface. Fan-triangulate ring indices (0,1,2), (0,2,3), (0,3,4), (0,4,5). For each pair of consecutive rings, use sorted local triangle indices i<j<k and matching upper indices I,J,K. Partition the triangular prism into three tetrahedra [i,j,k,K], [i,j,J,K], [i,I,J,K]. This fixes the shared side diagonal from lower smaller index to upper larger index for every shared edge. Orient tetrahedra by signed volume. Reject a zero-volume tetrahedron, inverted correspondence, nonmatching shared faces or positive-volume overlap. The nominal input contains 6*4*3=72 tetrahedra, 42 original ring vertices, and 80 exposed boundary triangles before cutting. Nonparallel section edges mean this defines a specific piecewise-planar interpretation of the loft; do not silently mix it with bilinear interpolation.
+
+## Partition by cut planes
+
+Use the unique cutout boundary planes that intersect the body envelope: four X coordinates (-0.6725,-0.6625,0.6625,0.6725), Y=0.655, four Z coordinates (-1.725,-1.055,1.055,1.725). Outboard and below-ground box planes are outside the body and need not split it. Sort exact derived planes by axis and coordinate; deduplicate with analytical 1e-9 m epsilon. Thus at most 5*2*5=50 grid regions intersect any input tetrahedron, at most 3600 candidate convex fragments. This is an algorithmic upper bound, not a render budget.
+
+Clip each tetrahedron by the common grid in the same plane order. For edge intersection use signed distances and linear interpolation, snap to the relevant plane, preserve canonical vertex/edge provenance, and deduplicate matching intersection points at 1e-9 m. A fragment lying entirely inside one cutout (interior classification at a strictly interior representative point) is discarded. Empty or zero-volume boundary-only cells contribute no solid. The retained fragments are a partition, not independent overlapping render solids. Refuse ambiguous classification, unexpected coincident points or inconsistent subdivisions; no silent geometry repair.
+
+## Cap and boundary extraction
+
+Each retained convex fragment has at most ten supporting planes (four tetrahedron plus six grid-region boundaries). Construct each face by ordering its boundary vertices in its own plane, including shared collinear edge subdivision points. Canonicalize by stable ordered vertex IDs, ensure opposite orientation on matching internal faces. Remove internal retained/retained faces; retained/discarded faces are the inward wheelhouse caps, with outward normal from retained solid into void. Exposed original-body fragments retain body role; cut caps get explicit wheelhouse role. No duplicate panel or interior faces. Use deterministic triangulation of each convex face with a face-center vertex and a fan over all consecutive boundary edges; this retains collinear edge split points without zero-area triangles. Face center must be strictly inside nondegenerate polygon. Shared boundary segmentation must conform even across original tetrahedra; reject T-junctions or an unpaired internal face. Do not rely on approximate centroid coincidence as the sole proof of matching face geometry.
+
+A coarse combinatorial guard per convex fragment is 16 extreme vertices and 10 faces; collinear subdivision points require an additional conforming-edge check and may increase counts. Do not use that guard as a final mesh triangle budget. Establish the nominal actual retained boundary count with isolated analytical partition fixture before G1; record actual subdivision and topology rather than invent a cap count. Production generator may simplify coplanar faces only if equivalent geometry and ownership are demonstrated.
+
+## Required feasibility evidence
+
+1. Validate 72 input tetrahedra, positive volume, consistent face pairing and expected original boundary, with numerical volume agreement and no positive-volume overlap.
+2. Test fixed cut-plane partition and retained/removed volume balance, exact cutout clearance containment, face incidence, caps and closed exposed boundary; reject a deliberately missing cap and mismatched subdivision.
+3. Document nominal boundary triangles, material ownership and clipped cross-sections; compare side silhouette to the rectangular candidate. No claim of curved fender or moving clearance.
+4. After G1 only, generate real body and wheel GLB, validate imported bounds, positive area, normal orientation, body/tire separation and actual material/UV splits on both targets.
+
+This is a finite specification proposal. No production geometry or G1 approval.

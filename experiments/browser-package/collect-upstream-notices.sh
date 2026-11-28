@@ -20,10 +20,10 @@ jq -c '.exceptions[]' "$selection" | while IFS= read -r e; do
   target="$out/$id"
   mkdir -p "$target"
   printf '%s\n' "$e" > "$target/provenance.json"
-  if [[ ! -d "$src/.git" ]]; then
+  if ! git -C "$src" rev-parse --verify HEAD >/dev/null 2>&1; then
     mkdir -p "$src"
     git -C "$src" init -q
-    if ! git -C "$src" -c protocol.file.allow=never fetch --depth=1 "$repo" "$sha" > "$target/fetch.log" 2>&1; then
+    if ! timeout 120s git -C "$src" -c protocol.file.allow=never fetch --depth=1 "$repo" "$sha" > "$target/fetch.log" 2>&1; then
       printf '%s\n' "$id" >> "$out/fetch-failed.txt"
       continue
     fi
@@ -32,7 +32,10 @@ jq -c '.exceptions[]' "$selection" | while IFS= read -r e; do
   fi
   test "$(git -C "$src" rev-parse HEAD)" = "$sha"
   # Inspect conventional legal files at crate and ancestor roots, not unrelated sibling packages.
-  dir="$src/$path"
+  dir="$src"
+  if [[ -n "$path" ]]; then dir="$src/$path"; fi
+  dir=$(realpath -m "$dir")
+  case "$dir" in "$src"|"$src/"*) ;; *) echo "invalid crate path: $path" >&2; exit 1;; esac
   if [[ ! -d "$dir" ]]; then printf '%s\n' "$id" >> "$out/path-missing.txt"; continue; fi
   found=0
   while :; do
@@ -44,7 +47,9 @@ jq -c '.exceptions[]' "$selection" | while IFS= read -r e; do
       found=1
     done < <(find "$dir" -maxdepth 1 -type f \( -iname 'license*' -o -iname 'licence*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'copyright*' -o -iname 'unlicense*' \) -print0)
     [[ "$dir" == "$src" ]] && break
-    dir=$(dirname "$dir")
+    next=$(dirname "$dir")
+    [[ "$next" != "$dir" ]] || { echo "ancestor traversal escaped root" >&2; exit 1; }
+    dir="$next"
   done
   if (( found )); then
     echo "OCP_UPSTREAM_NOTICE_FOUND $id"
