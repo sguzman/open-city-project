@@ -59,3 +59,7 @@ All five named nominal candidates have eight of nine sections reviewed and verif
 ## Verified specification acceptance
 
 [Run 46094628367](https://github.com/sguzman/open-city-project/actions/runs/46094628367) passed the complete x86_64-linux Nix specification check; logs inspected. See [bounded G1 acceptance](../../spec/assets/g1-acceptance.md). All 45 nominal sections are now reviewed with evidence. The five named spec-ready promotions are prepared on this branch, subject to a second CI run validating the changed manifests, catalog, registry and negative readiness fixture. No broader branch types promoted and no production mesh or visual acceptance claimed.
+
+## G1 completed — 2026-11-28 UTC
+
+Promotion revalidation [46094897270](https://github.com/sguzman/open-city-project/actions/runs/46094897270) passed; PR #1 merged at c6880acb. Main readback confirmed all five spec-ready manifests, 45 verified sections, no open blockers, and catalog/registry agreement. M01-06 complete. Earlier draft statements above are historical snapshots. Proceed to bounded G2 manufacturing, starting with sidewalk. No actual asset validation or final M01 acceptance claimed.
