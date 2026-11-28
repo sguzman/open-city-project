@@ -55,3 +55,7 @@ Owner's provisional creative direction is recorded; no M01 acceptance, technical
 ## Technical gate checkpoint
 
 All five named nominal candidates have eight of nine sections reviewed and verified as specifications, with acceptance draft and one open standalone CI blocker each. See [sidewalk and bench](../../spec/assets/A09-static-g1-review.md), [storefront](../../spec/assets/families/A08/commercial/g1-review.md), [sedan](../../spec/assets/families/A02/car/g1-review.md) and [palm](../../spec/assets/families/A06/palm/g1-review.md). Review state on main at 9febf74: 40/45 sections, 0/5 G1 promotions. Actual mesh and runtime checks are G2/G3. This update is prepared on a validation branch to obtain a traceable pull-request CI run; no production approval is implied.
+
+## Verified specification acceptance
+
+[Run 46094628367](https://github.com/sguzman/open-city-project/actions/runs/46094628367) passed the complete x86_64-linux Nix specification check; logs inspected. See [bounded G1 acceptance](../../spec/assets/g1-acceptance.md). All 45 nominal sections are now reviewed with evidence. The five named spec-ready promotions are prepared on this branch, subject to a second CI run validating the changed manifests, catalog, registry and negative readiness fixture. No broader branch types promoted and no production mesh or visual acceptance claimed.
