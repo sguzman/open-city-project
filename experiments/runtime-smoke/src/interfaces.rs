@@ -90,9 +90,20 @@ pub fn verify(lab:Res<crate::lab::LabState>,mut state:ResMut<InterfaceState>,ser
  assert!(near(world(3,Vec3::new(-0.785,0.32,1.39)),Vec3::new(48.785,0.32,-1.39)));
  info!("OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390");
  crate::collision::verify(&box_proxies(records));
+ crate::convex_collision::verify(&collision_vertices(&records[0],"continuous-prism"),&collision_vertices(&records[4],"stem"));
  state.records=records.clone();
  state.bounds=records.iter().enumerate().map(|(i,a)|overlay_bounds(i,a)).collect();
  state.ready=true;
+}
+
+// Unique local vertices from checksum-verified diagnostic edges.
+fn collision_vertices(a:&Interface,id:&str)->Vec<Vec3>{
+ let mut vertices=Vec::new();
+ for e in a.edges.iter().filter(|e|!e.clearance){
+  assert_eq!(e.id,id);
+  for p in [e.a,e.b]{if !vertices.contains(&p){vertices.push(p);}}
+ }
+ vertices
 }
 
 // Only exact archived box shapes, excluding clearance and non-box proxies.
