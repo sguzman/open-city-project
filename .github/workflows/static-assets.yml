@@ -1,10 +1,10 @@
 name: Static asset manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','tools/stage-sidewalk.sh','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','tools/stage-sidewalk.sh','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
+    paths: ['generators/static-assets/**','tools/stage-sidewalk.sh','tools/validate-sidewalk-glb.mjs','spec/assets/families/A09/road/**','flake.nix','flake.lock','.github/workflows/static-assets.yml','experiments/geometry-fixtures/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,9 @@ jobs:
           nix develop --no-write-lock-file -c bash tools/stage-sidewalk.sh "$RUNNER_TEMP/sidewalk-b" 42
           cmp "$RUNNER_TEMP/sidewalk-a/sidewalk.glb" "$RUNNER_TEMP/sidewalk-b/sidewalk.glb"
           cmp "$RUNNER_TEMP/sidewalk-a/manifest.json" "$RUNNER_TEMP/sidewalk-b/manifest.json"
+          nix develop --no-write-lock-file -c bash tools/stage-sidewalk.sh "$RUNNER_TEMP/sidewalk-c" 43
+          nix develop --no-write-lock-file -c node tools/validate-sidewalk-glb.mjs "$RUNNER_TEMP/sidewalk-a" "$RUNNER_TEMP/sidewalk-b" "$RUNNER_TEMP/sidewalk-c" | tee "$RUNNER_TEMP/sidewalk-a/validation.json"
+          (cd "$RUNNER_TEMP/sidewalk-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/sidewalk-a/manifest.json"
           cat "$RUNNER_TEMP/sidewalk-a/SHA256SUMS"
       - uses: actions/upload-artifact@v4
