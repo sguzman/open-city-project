@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 14,
-  "stage": "spec-draft",
+  "revision": 15,
+  "stage": "spec-ready",
   "selected_types": [
     "A02.car.01"
   ],
@@ -89,16 +89,17 @@
       "note": "Reviewed as bounded nominal specification evidence; see g1-review.md. No production mesh or runtime verification claim."
     },
     "acceptance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A02/car/dimensions.md",
         "spec/assets/families/A02/car/generator-contract.md",
         "spec/assets/families/A02/car/technical-review.md",
         "spec/assets/families/A02/car/wheelhouse-clipping.md",
         "spec/assets/families/A02/car/g1-review.md",
-        "tests/sedan-partition-feasibility.mjs"
+        "tests/sedan-partition-feasibility.mjs",
+        "spec/assets/g1-acceptance.md"
       ],
-      "note": "Nominal agent JS topology, clearance and vertex identity audit passed; standalone Nix CI unverified."
+      "note": "Bounded specification CI passed run 46094628367 on x86_64-linux; G2/G3 artifact and runtime checks not yet performed."
     }
   },
   "blockers": [
@@ -111,7 +112,8 @@
     {
       "id": "B02",
       "description": "Updated standalone CI and drawing regeneration unverified; canonical identity implementation and actual geometry/runtime checks are G2/G3 obligations for fixed input.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Standalone specification CI succeeded (46094628367); actual artifact/target checks remain subsequent gates."
     },
     {
       "id": "B03",
@@ -121,10 +123,11 @@
     }
   ],
   "review": {
-    "status": "pending",
+    "status": "passed",
     "evidence": [
-      "spec/assets/families/A02/car/g1-review.md"
+      "spec/assets/families/A02/car/g1-review.md",
+      "spec/assets/g1-acceptance.md"
     ],
-    "note": "Eight nominal specification sections reviewed; acceptance and CI pending, spec-draft retained."
+    "note": "G1 nominal specification review passed for selected type only; G2/G3 pending. Promotion metadata subject to branch CI."
   }
 }
