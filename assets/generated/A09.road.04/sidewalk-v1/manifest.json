@@ -1,0 +1,224 @@
+{
+  "asset_sha256": "87fc42a4ff7e184c606131ddfcc072f8721317c673c824c541cfbb659dc404b1",
+  "attachments": [
+    {
+      "id": "near",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "far",
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "bounds": {
+    "max": [
+      0.9,
+      0.0135,
+      6
+    ],
+    "min": [
+      -0.9,
+      -0.1135,
+      0
+    ]
+  },
+  "collision": {
+    "kind": "continuous-prism",
+    "triangles": [
+      [
+        3,
+        7,
+        6
+      ],
+      [
+        3,
+        6,
+        2
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        5,
+        4
+      ],
+      [
+        1,
+        2,
+        6
+      ],
+      [
+        1,
+        6,
+        5
+      ],
+      [
+        0,
+        4,
+        7
+      ],
+      [
+        0,
+        7,
+        3
+      ],
+      [
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        4,
+        6,
+        7
+      ]
+    ],
+    "vertices": [
+      [
+        -0.9,
+        -0.08650000000000001,
+        0.0
+      ],
+      [
+        0.9,
+        -0.1135,
+        0.0
+      ],
+      [
+        0.9,
+        -0.0135,
+        0.0
+      ],
+      [
+        -0.9,
+        0.0135,
+        0.0
+      ],
+      [
+        -0.9,
+        -0.08650000000000001,
+        6.0
+      ],
+      [
+        0.9,
+        -0.1135,
+        6.0
+      ],
+      [
+        0.9,
+        -0.0135,
+        6.0
+      ],
+      [
+        -0.9,
+        0.0135,
+        6.0
+      ]
+    ]
+  },
+  "coordinate_convention": "right-handed +Y up +Z route +X downhill",
+  "generator_version": "sidewalk-v1",
+  "joint_signal": {
+    "centers_m": [
+      1.5,
+      3.0,
+      4.5
+    ],
+    "depth_appearance_intent_m": 0.002,
+    "depth_geometry_m": 0,
+    "kind": "embedded-base-color",
+    "texel_m": 0.0025,
+    "width_m": 0.005
+  },
+  "lod": 0,
+  "logical_triangles": 36,
+  "logical_vertices": 20,
+  "material_roles": [
+    "concrete-top",
+    "concrete-support"
+  ],
+  "nix_lock_sha256": "ce6b204c4e6bfa1defbfa52fca0239c8353138b9fcb9968787b6bc1660c8fce1",
+  "parameter_sha256": "5949c0a30de2d08ca5ba474e4def7be30fe43fd1644af0737bb66178b4c57000",
+  "parameters": {
+    "coordinate_convention": "local +Z along route, +X toward nominated downhill side, +Y up",
+    "cross_slope": 0.015,
+    "joint_visual_depth": 0.002,
+    "joint_visual_width": 0.005,
+    "length": 1.5,
+    "modules_per_fixture": 4,
+    "note": "Synthetic game study dimensions, not public works construction guidance.",
+    "schema_version": 1,
+    "status": "study-only",
+    "thickness": 0.1,
+    "type_id": "A09.road.04",
+    "units": "m",
+    "width": 1.8
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_kind": "route-surface-datum",
+  "provenance": {
+    "geometry": "original procedural",
+    "license": "repository LICENSE",
+    "material": "original procedural diagnostic color and embedded joint PNG"
+  },
+  "render_triangles": 36,
+  "render_vertices": 48,
+  "root_seed": "42",
+  "seed_stream_version": "OCP-SEED-V1",
+  "seeds": {
+    "geometry": "10236045300732666223",
+    "materials": "11154750324045892414",
+    "wear": "16622474207044438914"
+  },
+  "source_revision": "37aeb875925cb7a126c98a4e9f5caa80d9cba4bf",
+  "spec_revision": 11,
+  "status": "staging-unaccepted",
+  "toolchain": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+  "top_normal": [
+    0.01499831278471224,
+    0.9998875189808161,
+    0.0
+  ],
+  "type_id": "A09.road.04",
+  "units": "m",
+  "validation": "candidate-unaccepted",
+  "variant": "nominal-four-module",
+  "volume_m3": 1.08
+}
