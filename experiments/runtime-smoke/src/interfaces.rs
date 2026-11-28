@@ -61,7 +61,7 @@ impl AssetLoader for InterfaceLoader{
  }
  fn extensions(&self)->&[&str]{&["ocpiface"]}
 }
-#[derive(Resource,Default)]pub struct InterfaceState{handle:Option<Handle<InterfaceData>>,pub(crate) ready:bool}
+#[derive(Resource,Default)]pub struct InterfaceState{handle:Option<Handle<InterfaceData>>,pub(crate) ready:bool,records:Vec<Interface>,pub(crate) bounds:Vec<(Vec3,Vec3)>}
 pub fn setup(server:Res<AssetServer>,mut state:ResMut<InterfaceState>){state.handle=Some(server.load("lab/interfaces.ocpiface"));}
 fn rotate(v:Vec3)->Vec3{Vec3::new(-v.x,v.y,-v.z)}
 fn world(i:usize,p:Vec3)->Vec3{crate::lab::placement(i)+rotate(p)}
@@ -89,7 +89,56 @@ pub fn verify(lab:Res<crate::lab::LabState>,mut state:ResMut<InterfaceState>,ser
  assert!(near(world(0,Vec3::new(0.,0.,6.)),Vec3::new(12.,0.,-6.)));
  assert!(near(world(3,Vec3::new(-0.785,0.32,1.39)),Vec3::new(48.785,0.32,-1.39)));
  info!("OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390");
+ state.records=records.clone();
+ state.bounds=records.iter().enumerate().map(|(i,a)|overlay_bounds(i,a)).collect();
  state.ready=true;
+}
+
+// Unlit diagnostic cuboids, shared unit mesh; no new physics dependency.
+// World-coordinate geometry is depth-tested. Isolated mode exposes occluded frames.
+#[derive(Component)]pub struct OverlayPart(usize);
+#[derive(Resource,Default)]pub struct OverlayState{spawned:bool,last:Option<(usize,u8)>}
+fn axis_length(i:usize)->f32{[0.18,0.13,0.30,0.25,0.22][i]}
+fn thickness(i:usize)->f32{[0.016,0.008,0.024,0.016,0.04][i]}
+fn segments(i:usize,a:&Interface)->Vec<(usize,Vec3,Vec3,f32)>{
+ let t=thickness(i);let l=axis_length(i);let mut out=Vec::new();
+ for e in &a.edges{out.push((if e.clearance{1}else{0},world(i,e.a),world(i,e.b),t));}
+ for f in &a.frames{let p=world(i,f.p);for(k,v)in f.axes.iter().enumerate(){out.push((2+k,p,p+rotate(*v)*l,t*0.85));}
+ // Spin is +X in local frame for all four archived wheel anchors.
+ if let Some(s)=f.spin{out.push((5,p,p+rotate(s)*(l*1.5),t*0.55));}}
+ for p in &a.points{let w=world(i,p.p);let h=l*0.17;for v in [Vec3::X,Vec3::Y,Vec3::Z]{out.push((6,w-v*h,w+v*h,t));}}
+ out
+}
+fn overlay_bounds(i:usize,a:&Interface)->(Vec3,Vec3){
+ let mut lo=Vec3::splat(f32::INFINITY);let mut hi=Vec3::splat(f32::NEG_INFINITY);
+ for(_,a,b,t)in segments(i,a){lo=lo.min(a.min(b)-Vec3::splat(t));hi=hi.max(a.max(b)+Vec3::splat(t));}
+ assert!(lo.is_finite()&&hi.is_finite()&&lo.cmple(hi).all());(lo,hi)
+}
+pub fn draw(mut commands:Commands,interfaces:Res<InterfaceState>,inspection:Res<crate::inspection::InspectionState>,mut state:ResMut<OverlayState>,mut meshes:ResMut<Assets<Mesh>>,mut materials:ResMut<Assets<StandardMaterial>>,mut parts:Query<(&OverlayPart,&mut Visibility)>){
+ if !interfaces.ready{return;}
+ if !state.spawned{
+ let unit=meshes.add(Cuboid::new(1.,1.,1.));
+ let palette=[Color::srgb(0.05,0.9,1.),Color::srgb(1.,0.55,0.06),Color::srgb(1.,0.12,0.12),Color::srgb(0.15,1.,0.15),Color::srgb(0.28,0.45,1.),Color::srgb(1.,0.25,0.75),Color::srgb(1.,1.,0.15)];
+ let mats=palette.map(|color|materials.add(StandardMaterial{base_color:color,unlit:true,..default()}));
+ let mut total=0;
+ for(i,a)in interfaces.records.iter().enumerate(){for(k,p,q,t)in segments(i,a){
+ let d=q-p;let n=d.length();assert!(n.is_finite()&&n>0.);
+ commands.spawn((OverlayPart(i),Visibility::Hidden,Mesh3d(unit.clone()),MeshMaterial3d(mats[k].clone()),Transform::from_translation((p+q)*0.5).with_rotation(Quat::from_rotation_arc(Vec3::Y,d/n)).with_scale(Vec3::new(t,n,t))));
+ total+=1;
+ }}
+ assert_eq!(total,751,"OCP_OVERLAY_FAILED segment count");
+ info!("OCP_OVERLAY_GEOMETRY_READY assets=5 segments={total}");
+ state.spawned=true;
+ }
+ let (selected,mode)=inspection.overlay_selection();
+ let mut visible=0;
+ for(part,mut v)in &mut parts{let show=mode!=0&&part.0==selected;let target=if show{Visibility::Inherited}else{Visibility::Hidden};if *v!=target{*v=target;}if show{visible+=1;}}
+ if mode!=0&&state.last!=Some((selected,mode)){
+ assert_eq!(visible,segments(selected,&interfaces.records[selected]).len(),"OCP_OVERLAY_FAILED visible count");
+ info!("OCP_OVERLAY_SELECTED asset={} mode={} segments={visible}",SOURCE[selected].0,mode);
+ }
+ if mode==0&&state.last.is_some_and(|(_,m)|m!=0){info!("OCP_OVERLAY_OFF");}
+ state.last=Some((selected,mode));
 }
 #[cfg(test)]mod tests{
  use super::*;
