@@ -30,5 +30,9 @@ cp "$crate/assets/directional.glb" "$output/assets/directional.glb"
 cp "$crate/assets/"reload-*.ocp "$output/assets/"
 cd "$output"
 test -s smoke.js && test -s smoke_bg.wasm
-sha256sum index.html smoke.js smoke_bg.wasm assets/directional.glb assets/reload-*.ocp > SHA256SUMS
+revision="${GITHUB_SHA:-$(git -C "$root" rev-parse HEAD)}"
+wasm_bytes=$(wc -c < smoke_bg.wasm)
+js_bytes=$(wc -c < smoke.js)
+printf '{"revision":"%s","wasm_bytes":%s,"js_bytes":%s,"profile":"debug-webgl2-candidate"}\n' "$revision" "$wasm_bytes" "$js_bytes" > build.json
+sha256sum index.html smoke.js smoke_bg.wasm build.json assets/directional.glb assets/reload-*.ocp > SHA256SUMS
 wc -c index.html smoke.js smoke_bg.wasm

@@ -17,6 +17,8 @@ cleanup() {
 }
 trap cleanup EXIT
 url=http://127.0.0.1:8765/open-city-project/demo/
+require_metadata=false
+if [[ -f "$root/open-city-project/demo/build.json" ]]; then require_metadata=true; fi
 require_reload=false
 if [[ -f "$root/open-city-project/demo/assets/reload-initial.ocp" ]]; then require_reload=true; fi
 require_import=false
@@ -38,7 +40,8 @@ for i in {1..150}; do
   if grep -Fq OCP_SMOKE_SCENE_CREATED "$evidence/browser.log" &&
      grep -Fq OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log" &&
      { [[ "$require_import" == false ]] || grep -Fq OCP_GLB_DIRECTION_VERIFIED "$evidence/browser.log"; } &&
-     { [[ "$require_reload" == false ]] || grep -Fq OCP_RELOAD_INVALID_RETAINED "$evidence/browser.log"; }; then
+     { [[ "$require_reload" == false ]] || grep -Fq OCP_RELOAD_INVALID_RETAINED "$evidence/browser.log"; } &&
+     { [[ "$require_metadata" == false ]] || grep -Fq OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"; }; then
     grep -F OCP_SMOKE_SCENE_CREATED "$evidence/browser.log"
     grep -F OCP_SMOKE_FIXED_TICKS=120 "$evidence/browser.log"
     if [[ "$require_import" == true ]]; then
@@ -47,6 +50,10 @@ for i in {1..150}; do
     if [[ "$require_reload" == true ]]; then
       grep -F "OCP_RELOAD_APPLIED phase=1 x_mm=1500" "$evidence/browser.log"
       grep -F OCP_RELOAD_INVALID_RETAINED "$evidence/browser.log"
+    fi
+    if [[ "$require_metadata" == true ]]; then
+      grep -F OCP_PACKAGE_INITIALIZED_MS= "$evidence/browser.log"
+      if grep -Fq OCP_PACKAGE_INIT_FAILED "$evidence/browser.log"; then exit 1; fi
     fi
     echo "OCP_BROWSER_SMOKE_PASSED"
     exit 0

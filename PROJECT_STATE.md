@@ -89,3 +89,7 @@ Lunita 0.1.2 [46085913295](https://github.com/sguzman/open-city-project/actions/
 ## Lunita bounded host parity extension
 
 Spec validation 46085984323 passed. Locked Lunita rerun 46086063893 still running at initial check. Extended raw WASM/native probe with Rust callback, bounded event range/count, typed memory failure under separate high fuel, and fresh VM recovery (flags 127). Direct MIT license verified in versioned docs; transitive licenses and compatibility review pending. New CI pending, no production choice or Bevy changes. Next verify expanded probe and correct observed issues; then T08 package presentation and asset gate work.
+
+## T08 presentation candidate
+
+Lunita expanded 46086128864 and locked baseline 46086063893 running at initial check. Added versioned browser build metadata, responsive lab entry page, loading/error states, raw size and initialization time, checksum coverage and package-specific browser marker. No public deployment or performance claim; new packaging/execution CI pending. Next inspect Lua expanded run and correct observed failures, verify T08 artifact, then evaluate public demo staging and performance. No lock or cache changes.
