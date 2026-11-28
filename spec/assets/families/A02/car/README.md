@@ -40,3 +40,7 @@ Next: gather rights-reviewed generic reference examples, prepare dimensioned sid
 ## Dimensional study 02
 
 See [dimensional study](dimensions.md) and [measurements](measurements.json) for paired source measurements, synthetic envelope, component interfaces and original side/plan schematic. This remains spec-draft.
+
+## Construction contract
+
+See [construction and interface design](generator-contract.md) for the derived static wheel envelopes, component roles, section-loft design, material boundaries and runtime acceptance fixtures. Dynamic clearance and detailed section parameters remain unresolved.

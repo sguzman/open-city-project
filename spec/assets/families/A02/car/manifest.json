@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 3,
+  "revision": 4,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -51,30 +51,34 @@
     "appearance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A02/car/dimensions.md"
+        "spec/assets/families/A02/car/dimensions.md",
+        "spec/assets/families/A02/car/generator-contract.md"
       ],
-      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
+      "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
     },
     "runtime": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A02/car/dimensions.md"
+        "spec/assets/families/A02/car/dimensions.md",
+        "spec/assets/families/A02/car/generator-contract.md"
       ],
-      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
+      "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
     },
     "generator": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A02/car/dimensions.md"
+        "spec/assets/families/A02/car/dimensions.md",
+        "spec/assets/families/A02/car/generator-contract.md"
       ],
-      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
+      "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A02/car/dimensions.md"
+        "spec/assets/families/A02/car/dimensions.md",
+        "spec/assets/families/A02/car/generator-contract.md"
       ],
-      "note": "Preliminary design and analytical envelope; no production readiness or geometry verification."
+      "note": "Draft manufacturing and interface design; detailed shape parameters, geometry and runtime validation pending."
     }
   },
   "blockers": [
