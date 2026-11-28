@@ -74,10 +74,10 @@ pub fn setup(mut commands:Commands){
  commands.insert_resource(GlobalAmbientLight{color:Color::WHITE,brightness:400.,..default()});
  commands.spawn((DirectionalLight{illuminance:12000.,..default()},Transform::from_xyz(-10.,15.,-10.).looking_at(Vec3::ZERO,Vec3::Y)));
  commands.spawn((DirectionalLight{illuminance:8500.,..default()},Transform::from_xyz(10.,10.,10.).looking_at(Vec3::ZERO,Vec3::Y)));
- commands.spawn((InspectionLabel,Text::new("Asset laboratory — verifying archived imports…"),TextColor(Color::WHITE),Node{position_type:PositionType::Absolute,left:px(12),top:px(12),padding:UiRect::all(px(10)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.9))));
+ commands.spawn((InspectionLabel,Text::new("Asset laboratory - verifying archived imports..."),TextColor(Color::WHITE),Node{position_type:PositionType::Absolute,left:px(12),top:px(12),padding:UiRect::all(px(10)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.9))));
 }
 pub fn drive(
- mut commands:Commands,lab:Res<LabState>,mut state:ResMut<InspectionState>,
+ mut commands:Commands,lab:Res<LabState>,mut state:ResMut<InspectionState>,interfaces:Res<crate::interfaces::InterfaceState>,
  keys:Res<ButtonInput<KeyCode>>,windows:Query<&Window>,
  mut camera:Query<(&mut Transform,&mut Projection),With<InspectionCamera>>,
  mut label:Query<&mut Text,With<InspectionLabel>>,
@@ -86,7 +86,7 @@ pub fn drive(
  mut smoke:Query<&mut Visibility,With<SmokeDisplay>>,
  mut roots:Query<(&Name,&mut Visibility),(Without<InspectionDisplay>,Without<SmokeDisplay>)>,
 ){
- if !lab.complete(){return;}
+ if !lab.complete()||!interfaces.ready{return;}
  let Ok(window)=windows.single() else{return;};
  // Reserve a fixed label band (or at least one fifth on small windows).
  let band=(150./window.height()).max(0.20).min(0.55);
@@ -130,7 +130,7 @@ pub fn drive(
  }
  for mut visibility in &mut smoke{*visibility=Visibility::Hidden;}
  let size=a.max-a.min;
- **text=format!("ASSET LAB / {} — {}\n{} | seed 42 | {} triangles\n{:.2} × {:.2} × {:.2} m (X/Y/Z) | {}\nNeutral cube = 1 m per side\n1–5 asset • F front • B rear • R/L sides • T top • O orbit • arrows rotate",a.id,a.name,a.variant,a.triangles,size.x,size.y,size.z,state.view.name());
+ **text=format!("ASSET LAB / {} - {}\n{} | seed 42 | {} triangles\n{:.2} x {:.2} x {:.2} m (X/Y/Z) | {}\nNeutral cube = 1 m per side\n1-5 asset | F front | B rear | R/L sides | T top | O orbit | arrows rotate",a.id,a.name,a.variant,a.triangles,size.x,size.y,size.z,state.view.name());
  if !automated&&state.last_report!=Some((state.asset,state.view)){
  info!("OCP_INSPECTION_SELECTED asset={} view={}",a.name,state.view.name());state.last_report=Some((state.asset,state.view));
  }
