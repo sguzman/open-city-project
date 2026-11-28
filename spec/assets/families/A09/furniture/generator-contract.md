@@ -25,3 +25,7 @@ Collision proxies: continuous seat slab covering the visual gaps, back proxy and
 Validate dimensions and seat partition, stable component IDs, two contact frames per slat (12 nominal), slat gaps, ground-contact feet, back/seat clearances, support envelope, material/UV semantics, positive volume per closed part, deterministic export, native/browser transform and anchor mapping. Negative cases: mismatched count/width/gap; support outside seat; bevel erases gap; missing attachment; noncontact/floating rail; reversed mirrored winding; back beyond envelope; seat anchors outside usable surface. Human interaction pose and collision verification remain separate. Batched visual review at eye level and overhead.
 
 No G1 promotion. Backrest and frame parameters, finish, reference sampling, collision and performance evidence remain open. No production mesh created.
+
+## Frame dimension refinement
+
+See [support and backrest study](frame-study.md) for a typed vertical-back alternative and derived rail/foot/slat positions. The connecting member from rear frame to upright remains explicitly unresolved; no readiness promotion.

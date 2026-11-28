@@ -1,0 +1,7 @@
+# Bench support and backrest study
+
+Synthetic rectangular-profile study only, not structural engineering or approved style. Retain six seat slats and two support frames. Each frame rail is 0.06 m wide (existing support width), 0.045 m high, runs the full seat depth and contacts seat underside y=0.415 m; rail bottom y=0.370 m. Four vertical legs have 0.05 m fore-aft depth and ground centers at x=±0.63,z=±0.19. Leg tops meet rail bottom; feet remain within seat plan. No separate foot pads in this draft. 
+
+Back is four horizontal slats of height 0.08 m, separated by 0.015 m, spanning y=0.555 to 0.920. Thickness 0.035 m, full bench width. For this simplified vertical back variant, rear upright occupies z=-0.37 to -0.33, slat occupies z=-0.33 to -0.295. The nominal back front face is 0.025 m behind the seat rear edge; back uprights require explicit connecting members to the rear frame (not yet dimensioned), since the vertical back cannot directly contact the rail. No claim of ergonomic back angle or complete support connectivity. The earlier leaned-back silhouette remains a distinct alternative, not the geometry of this fixture. Do not generate either until its attachment path is defined.
+
+Analytical checks enforce rail and foot envelope, back partition and clearance, and emit four feet and four back slat centers. Negative examples reject feet outside seat, wrong back count and insufficient clearance. The final back support connection, bevels, tolerances, art direction and runtime evidence remain open. No model created.

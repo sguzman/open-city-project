@@ -103,15 +103,15 @@ bench=spec/assets/families/A09/furniture/parameters.json
 bench_schema="$schemas/bench-study.schema.json"
 check-jsonschema --schemafile "$bench_schema" "$bench"
 jq -e -f tools/validate-bench-study.jq "$bench" > "$tmp/bench-report.json"
-jq -e '(.slats|length)==6 and (.anchors|length)==3 and .supports==[-0.63,0.63]' "$tmp/bench-report.json" >/dev/null
+jq -e '(.slats|length)==6 and (.anchors|length)==3 and .supports==[-0.63,0.63] and (.back_slats|length)==4 and (.frame.feet|length)==4' "$tmp/bench-report.json" >/dev/null
 cat "$tmp/bench-report.json"
-for fixture in '.slat_count=7' '.support_offset=0.85' '.anchor_count=4 | .anchor_spacing=0.65'; do
+for fixture in '.slat_count=7' '.support_offset=0.85' '.anchor_count=4 | .anchor_spacing=0.65' '.foot_offset=0.25 | .leg_depth=0.09' '.back_slat_count=5' '.back_reach=0.3'; do
   jq "$fixture" "$bench" > "$tmp/invalid-bench.json"
   check-jsonschema --schemafile "$bench_schema" "$tmp/invalid-bench.json"
   if jq -e -f tools/validate-bench-study.jq "$tmp/invalid-bench.json" > "$tmp/bench-error.log" 2>&1; then
     echo "Invalid bench assembly accepted: $fixture" >&2; exit 1
   fi
-  grep -E 'slat partition mismatch|support outside seat envelope|anchor outside seat envelope' "$tmp/bench-error.log"
+  grep -E 'slat partition mismatch|support outside seat envelope|anchor outside seat envelope|invalid frame envelope|back partition mismatch|back support clearance' "$tmp/bench-error.log"
 done
 
 # Storefront study: analytic facade partition and aperture envelopes.

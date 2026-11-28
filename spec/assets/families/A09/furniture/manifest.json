@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 4,
+  "revision": 5,
   "stage": "spec-draft",
   "selected_types": [
     "A09.furniture.02"
@@ -41,9 +41,10 @@
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
         "spec/assets/families/A09/furniture/parameters.json",
-        "spec/schemas/bench-study.schema.json"
+        "spec/schemas/bench-study.schema.json",
+        "spec/assets/families/A09/furniture/frame-study.md"
       ],
-      "note": "Provisional ranges and relational checks; no production calibration."
+      "note": "Synthetic support and backrest section dimensions, correlated back partition and contact frames; analytical CI pending."
     },
     "appearance": {
       "status": "draft",
