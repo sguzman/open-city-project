@@ -7,7 +7,7 @@
   in {
     devShells = eachSystem (pkgs: {
       default = pkgs.mkShell {
-        packages = with pkgs; [ bash jq yq-go check-jsonschema rustc cargo rustfmt clippy ];
+        packages = with pkgs; [ bash jq yq-go check-jsonschema nodejs rustc cargo rustfmt clippy ];
       };
       runtime = pkgs.mkShell {
         OCP_MESA_PATH = "${pkgs.mesa}";
@@ -18,7 +18,7 @@
     });
     checks = eachSystem (pkgs: {
       specifications = pkgs.runCommand "open-city-specifications" {
-        nativeBuildInputs = with pkgs; [ bash jq yq-go check-jsonschema ];
+        nativeBuildInputs = with pkgs; [ bash jq yq-go check-jsonschema nodejs ];
         src = self;
       } ''
         cp -r "$src" source
