@@ -131,8 +131,8 @@ jq -e '(.bays|length)==5 and .threshold==[0,0,0] and (.bays[4].x_max-3|fabs)<1e-
 cat "$tmp/storefront-report.json"
 jq --slurpfile report "$tmp/storefront-report.json" -f tools/storefront-study-boxes.jq "$storefront" > "$tmp/storefront-boxes.json"
 jq -e -f tools/validate-storefront-boxes.jq "$tmp/storefront-boxes.json" > "$tmp/storefront-box-report.json"
-jq -e '.component_count==32 and .pairs_checked==496 and .base_triangles==384 and .bounds.min==[-3,-0.12,-8] and .bounds.max==[3,4.2,0]' "$tmp/storefront-box-report.json" >/dev/null
 cat "$tmp/storefront-box-report.json"
+jq -e 'def near($a;$b): (($a-$b)|fabs)<1e-9; . as $r | .component_count==32 and .pairs_checked==496 and .base_triangles==384 and all(range(0;3); . as $i | near($r.bounds.min[$i];[-3,-0.12,-8][$i]) and near($r.bounds.max[$i];[3,4.2,0][$i]))' "$tmp/storefront-box-report.json" >/dev/null
 jq '.[1].min[1]=0' "$tmp/storefront-boxes.json" > "$tmp/storefront-overlap.json"
 if jq -e -f tools/validate-storefront-boxes.jq "$tmp/storefront-overlap.json" > "$tmp/storefront-box-error.log" 2>&1; then
   echo "Overlapping storefront components accepted" >&2; exit 1

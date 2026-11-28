@@ -17,3 +17,5 @@ Provisional local coordinate/attachment tolerance 0.1 mm; unit normal length err
 ## Analytical assembly fixture
 
 The parameter-derived box report uses the existing validated aperture partition and enumerates the 32 nominal solids. A separate validator checks IDs, positive dimensions and all 496 unordered pairs for positive-volume intersection, with 1e-9 m analytical epsilon. A negative fixture extends the roof into the walls and must be rejected. CI asserts nominal aggregate bounds, count and topology budget. This is not a proof of watertight render geometry, face adjacency closure, collision or actual mesh acceptance. CI pending.
+
+First assembly CI 46088283150 failed at the silent exact aggregate-bound assertion following successful box report generation. The earlier aperture report shows floating point accumulation (2.6000000000000005 m); use the specified 1e-9 m analytical tolerance for aggregate coordinates rather than exact binary equality and print the report before asserting. Retry pending; overlap rejection not yet verified.
