@@ -35,8 +35,49 @@ function study(p){
  function closed(bs){const m=new Map();for(const {f} of bs)for(let i=0;i<f.length;i++){const a=id(f[i]),b=id(f[(i+1)%f.length]),k=[a,b].sort().join(";");if(!m.has(k))m.set(k,[]);m.get(k).push(a<b?1:-1)}return [...m.values()].every(a=>a.length===2&&a[0]+a[1]===0)}
  must(closed(boundary),"boundary open or nonconforming");
  const capIndex=boundary.findIndex(x=>x.role==="wheelhouse");must(capIndex>=0,"no caps");must(!closed(boundary.filter((x,i)=>i!==capIndex)),"missing cap negative failed");const cap=boundary.find(x=>x.role==="wheelhouse"&&x.f.length>3);must(cap&&!closed(boundary.map(x=>x===cap?{...x,f:x.f.slice(1)}:x)),"subdivision negative failed");
+
+// Independently locate each singleton in one original exterior triangle;
+// use normalized plane distance and oriented edge half-spaces.
+function containsTriangle(t,f){
+ const n=cross(sub(t[1],t[0]),sub(t[2],t[0])), l=norm(n);
+ return f.every(v=>Math.abs(dot(sub(v,t[0]),n)/l)<=e &&
+ t.every((a,i)=>{const edge=sub(t[(i+1)%3],a);return dot(cross(edge,sub(v,a)),n)/(l*norm(edge))>=-e;}));
+}
+let singletonCount=0;
+for(const a of map.values())if(a.length===1){
+ must(rawBoundary.filter(t=>containsTriangle(t,a[0].f)).length===1,"unattributed singleton face");
+ singletonCount++;
+}
+// A link around every boundary vertex must be one connected cycle.
+// A pair of otherwise closed shells sharing only a vertex fails this.
+function topology(bs){
+ const links=new Map(), edges=new Set();
+ for(const {f} of bs)for(let i=0;i<f.length;i++){
+ const v=id(f[i]), a=id(f[(i+f.length-1)%f.length]), b=id(f[(i+1)%f.length]);
+ if(!links.has(v))links.set(v,new Map());
+ const g=links.get(v);for(const [u,w] of [[a,b],[b,a]]){if(!g.has(u))g.set(u,[]);g.get(u).push(w);}
+ edges.add([v,b].sort().join(";"));
+ }
+ function cycle(g){
+ if([...g.values()].some(a=>a.length!==2))return false;
+ const seen=new Set(), queue=[g.keys().next().value];
+ while(queue.length){const v=queue.pop();if(seen.has(v))continue;seen.add(v);queue.push(...g.get(v));}
+ return seen.size===g.size;
+ }
+ const bad=[...links.values()].filter(g=>!cycle(g)).length;
+ const graph=new Map();for(const {f} of bs)for(let i=0;i<f.length;i++){const a=id(f[i]),b=id(f[(i+1)%f.length]);if(!graph.has(a))graph.set(a,new Set());graph.get(a).add(b);}
+ const seen=new Set(), queue=[graph.keys().next().value];
+ while(queue.length){const v=queue.pop();if(seen.has(v))continue;seen.add(v);queue.push(...graph.get(v));}
+ return {vertices:links.size,edges:edges.size,faces:bs.length,euler:links.size-edges.size+bs.length,bad_vertex_links:bad,connected:seen.size===links.size};
+}
+const topo=topology(boundary);must(topo.bad_vertex_links===0&&topo.connected&&topo.euler===2,"boundary topology mismatch");
+const touchA=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],touchB=[[0,0,0],[-1,0,0],[0,-1,0],[0,0,-1]];
+const pinch=[...faces(touchA),...faces(touchB)].map(f=>({f,role:"test"}));
+must(closed(pinch)&&topology(pinch).bad_vertex_links===1,"pinched vertex negative failed");
+must(!rawBoundary.some(t=>containsTriangle(t,faces(touchA)[0])),"unattributed singleton negative failed");
+
  let triangles={body:0,wheelhouse:0};for(const {f,role} of boundary){const m=avg(f);for(let i=0;i<f.length;i++)must(norm(cross(sub(f[i],m),sub(f[(i+1)%f.length],m)))>ve,"degenerate face fan");triangles[role]+=f.length}
- return {input_tetrahedra:tets.length,input_boundary_triangles:rawBoundary.length,pairwise_sat_checks:pairs,planes,fragments:cells.length,retained:retained.length,removed:removed.length,volume_m3:{input:rawVolume,retained:rv,removed:dv},boundary_polygons:boundary.length,body_polygons:boundary.filter(x=>x.role==="body").length,wheelhouse_polygons:boundary.filter(x=>x.role==="wheelhouse").length,fan_triangles:triangles,negative_tests:["missing cap","mismatched subdivision"]};
+ return {input_tetrahedra:tets.length,input_boundary_triangles:rawBoundary.length,pairwise_sat_checks:pairs,planes,fragments:cells.length,retained:retained.length,removed:removed.length,volume_m3:{input:rawVolume,retained:rv,removed:dv},boundary_polygons:boundary.length,body_polygons:boundary.filter(x=>x.role==="body").length,wheelhouse_polygons:boundary.filter(x=>x.role==="wheelhouse").length,fan_triangles:triangles,singleton_faces_checked:singletonCount,boundary_topology:topo,negative_tests:["missing cap","mismatched subdivision","pinched vertex","unattributed singleton"]};
 }
 const p=JSON.parse(readFileSync(process.argv[2] ?? "spec/assets/families/A02/car/parameters.json","utf8"));
 console.log(JSON.stringify(study(p),null,2));
