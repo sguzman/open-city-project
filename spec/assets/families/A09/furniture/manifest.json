@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A09.furniture",
-  "revision": 11,
+  "revision": 12,
   "stage": "spec-draft",
   "selected_types": [
     "A09.furniture.02"
@@ -9,71 +9,79 @@
   "target_milestone": "M01",
   "sections": {
     "scope": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A09/furniture/README.md"
+        "spec/assets/families/A09/furniture/README.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Initial candidate; evidence and constraints remain subject to review."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "references": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "campaigns/C04-assets/research/A09/furniture/references.md"
+        "campaigns/C04-assets/research/A09/furniture/references.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "All five public source pages directly checked; ergonomic lower-back discrepancy and third-party listing ambiguity documented. No local survey or image reuse rights."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "ontology": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
-        "spec/assets/families/A09/furniture/README.md"
+        "spec/assets/families/A09/furniture/README.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Initial candidate; evidence and constraints remain subject to review."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "schematics": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/furniture/schematics/bench.svg",
         "spec/assets/families/A09/furniture/schematics/dimensioned.svg",
-        "spec/assets/families/A09/furniture/schematics/lower-back.svg"
+        "spec/assets/families/A09/furniture/schematics/lower-back.svg",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Parameter-derived orthographic study SVGs, deterministic regeneration check in specification CI; review pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "parameters": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
         "spec/assets/families/A09/furniture/parameters.json",
         "spec/schemas/bench-study.schema.json",
         "spec/assets/families/A09/furniture/frame-study.md",
-        "spec/assets/families/A09/furniture/variants/lower-back.json"
+        "spec/assets/families/A09/furniture/variants/lower-back.json",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Original nominal and separate lower-back candidate, analytical reference dimension comparison and unchanged frame/seat/anchors assertions; CI pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "appearance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
-        "spec/assets/families/A09/furniture/generator-contract.md"
+        "spec/assets/families/A09/furniture/generator-contract.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry and runtime verification pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "runtime": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
         "spec/assets/families/A09/furniture/generator-contract.md",
-        "spec/assets/static-lab-contract.md"
+        "spec/assets/static-lab-contract.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Ten-box proxy, continuous seat/back surfaces and four grounded feet specified for both variants; anchors and underside clearance checked analytically; actual physics/import pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "generator": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A09/furniture/README.md",
         "spec/assets/families/A09/furniture/generator-contract.md",
-        "spec/assets/families/A09/furniture/technical-review.md"
+        "spec/assets/families/A09/furniture/technical-review.md",
+        "spec/assets/A09-static-g1-review.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry and runtime verification pending."
+      "note": "Reviewed as a bounded nominal specification only; see A09-static-g1-review.md. No actual artifact or runtime verification claim."
     },
     "acceptance": {
       "status": "draft",
@@ -81,31 +89,37 @@
         "spec/assets/families/A09/furniture/README.md",
         "spec/assets/families/A09/furniture/generator-contract.md",
         "spec/assets/families/A09/furniture/technical-review.md",
-        "spec/assets/static-lab-contract.md"
+        "spec/assets/static-lab-contract.md",
+        "spec/assets/A09-static-g1-review.md",
+        "tests/bench-component-contact-study.mjs"
       ],
-      "note": "Nominal JS interface fixture passed; Nix CI reproduction and actual G2/G3 tests remain unverified. No G1 approval."
+      "note": "Latest standalone Nix suite unverified; nominal agent JS fixtures passed. G1 pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
       "description": "Nominal frame and back variants specified; selected backrest and zero-bevel scope require review; broader calibration remains.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Named nominal fixture and constraints reviewed; broader regional calibration deferred outside this narrow gate."
     },
     {
       "id": "B02",
       "description": "Era, art direction and material finish require owner review.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Provisional M01 creative direction accepted; final artistic expression remains open for visual review."
     },
     {
       "id": "B03",
-      "description": "Nominal ten-box collision study complete analytically; standalone CI, actual contact, import and runtime tests remain.",
+      "description": "Latest standalone specification CI remains unverified; actual runtime tests are separate G2/G3 obligations.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
-    "evidence": [],
-    "note": "Consolidated nominal evidence recorded; bounded owner decisions and technical G1 review pending. No approval or stage promotion."
+    "evidence": [
+      "spec/assets/A09-static-g1-review.md"
+    ],
+    "note": "Eight sections reviewed for bounded nominal candidate; acceptance/CI and final G1 promotion pending."
   }
 }
