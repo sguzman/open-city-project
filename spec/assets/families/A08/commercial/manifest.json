@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.commercial",
-  "revision": 7,
+  "revision": 8,
   "stage": "spec-draft",
   "selected_types": [
     "A08.commercial.01"
@@ -51,7 +51,8 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
-        "spec/assets/families/A08/commercial/generator-contract.md"
+        "spec/assets/families/A08/commercial/generator-contract.md",
+        "spec/assets/families/A08/commercial/surface-study.md"
       ],
       "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
     },
@@ -69,18 +70,20 @@
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
-        "spec/assets/families/A08/commercial/technical-review.md"
+        "spec/assets/families/A08/commercial/technical-review.md",
+        "spec/assets/families/A08/commercial/surface-study.md"
       ],
-      "note": "Draft manufacturing and interface design; geometry, calibration and runtime checks pending."
+      "note": "32-box assembly, six conforming perimeter cuts and seven material roles specified; analytical logical budget 280 vertices/432 triangles; actual mesh/UV export pending."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/commercial/README.md",
         "spec/assets/families/A08/commercial/generator-contract.md",
-        "spec/assets/families/A08/commercial/technical-review.md"
+        "spec/assets/families/A08/commercial/technical-review.md",
+        "spec/assets/families/A08/commercial/surface-study.md"
       ],
-      "note": "Analytical 32 boxes, 496 pairs and negative overlap fixture passed CI 46088461537; actual mesh and runtime checks pending."
+      "note": "Nominal agent JS study: 496 pairs, 86 face adjacencies, connected assembly, 130 section cells, missing glazing strip rejected. Nix reproduction and actual artifact checks pending."
     }
   },
   "blockers": [
