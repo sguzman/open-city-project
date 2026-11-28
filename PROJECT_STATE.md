@@ -2,6 +2,17 @@
 
 Active: M01 Asset laboratory. M00 complete ([record](milestones/M00-foundation/README.md)). Fictional LA-inspired world, Venice-inspired R01; exact layout open, story deferred. Public README stable. Owner-approved Rust/Bevy candidate, Lua, Nix, YAML, WGSL/glTF, native and WASM; no npm. Keep caches; use CI, never clear owner caches. No production asset before family G1 review. Earlier checkpoints and failure chronology preserved in Git history (previous checkpoint at 52e7ca0bde40210b68b5e229d11e471441fe1f6e).
 
+## Restart entry point
+
+Recovered after the 2026-11-27 local-time conversation limit. The preceding technical head is [34cde42](https://github.com/sguzman/open-city-project/commit/34cde4277a538f21ace3f192fe933a6660729db0), verified against the repository. This checkpoint is a navigation record, not a replacement for the authoritative specs.
+
+- Start with [AGENTS.md](AGENTS.md), [registry](project/registry.json), [creative decisions](spec/creative-decisions.md), [specification index](spec/README.md), [asset taxonomy](spec/assets/README.md), [family gate](spec/assets/family-contract.md) and [M01 consolidated readiness](milestones/M01-asset-laboratory/consolidated-readiness.md). The taxonomy contains 13 families, 47 branches and 238 candidate types; this is not a commitment to produce all of them.
+- Preserve original fictional LA-inspired geography, compressed rather than literal reconstruction, neighborhood identity and the Venice-inspired R01 first region. Exact scale/layout remain unapproved; see [R01](spec/world/regions/R01/README.md). Keep creative choices distinct from technical proposals. Professional public README; PCL for project-authored material; no npm; public playable access free with voluntary support.
+- **Next authorized task:** isolated analytical sedan partition feasibility fixture, following [wheelhouse clipping proposal](spec/assets/families/A02/car/wheelhouse-clipping.md). Validate the 72 proposed tetrahedra, 80 original boundary triangles, volume and face pairing; partition by the nine specified unique cut planes, remove the four static wheelhouse voids, check volume balance, clearance, watertight boundary and deliberately invalid cases, derive actual retained boundary/cap/material counts. Report actual checks separately from estimates. No production mesh or G1 approval.
+- Then close palm attachment/placement/projection, storefront material split/adjacency and remaining per-family runtime proxy/seed/inspection gaps; batch owner choices and formal G1 review before any production assets. Keep both bench and palm alternatives until approved. Preserve placeholder-human policy.
+- Independent browser upstream-notice collector correction at 34cde42 remains unverified in this recovery; do not infer a successful run or deploy before redistribution review. Runtime, audio and human work remain separate as described below.
+- No human action required at this checkpoint. On continuation inspect live repo/CI evidence before changing status. No entire-chat transcript is required; any consequential newly recovered decisions must be written to canonical records, and genuinely missing context must be disclosed.
+
 ## Runtime evidence
 
 | Spike | Current evidence / remaining |
