@@ -39,6 +39,8 @@ if [[ -f "$root/open-city-project/demo/assets/lab/overlay-v1.txt" ]]; then
   require_overlay=true
   test -s "$root/open-city-project/demo/assets/lab/interfaces.ocpiface"
 fi
+require_static_box=false
+if [[ -f "$root/open-city-project/demo/assets/lab/static-box-v1.txt" ]]; then require_static_box=true; fi
 require_captures=false
 if [[ -f "$root/open-city-project/demo/assets/lab/capture-v1.txt" ]]; then require_captures=true; fi
 require_inspection=false
@@ -88,6 +90,9 @@ for i in {1..150}; do
     if [[ "$require_overlay" == true ]]; then
       grep -F "OCP_INTERFACES_VERIFIED assets=5 collision_shapes=15 clearance_shapes=4 frames=78 points=41 edges=390" "$evidence/browser.log"
       grep -F "OCP_OVERLAY_GEOMETRY_READY assets=5 segments=751" "$evidence/browser.log"
+    fi
+    if [[ "$require_static_box" == true ]]; then
+      grep -F "OCP_STATIC_BOX_QUERIES_VERIFIED boxes=13 assets=3 clearance_excluded=4" "$evidence/browser.log"
     fi
     if [[ "$require_captures" == true ]]; then
       node "$(dirname "$0")/capture-browser.mjs" "$debug_port" "$evidence/captures" "$evidence/browser.log" "$density" "$viewport_mode" "$require_overlay"
