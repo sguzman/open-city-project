@@ -20,7 +20,14 @@
     "wheel_radius",
     "tire_width",
     "ground_clearance",
-    "body_stations"
+    "body_stations",
+    "wheel_bore_radius",
+    "wheel_shoulder_radius",
+    "wheel_tread_half_width",
+    "rim_half_width",
+    "wheel_segments",
+    "static_cutout_clearance",
+    "sill_width_fraction"
   ],
   "properties": {
     "schema_version": {
@@ -144,6 +151,42 @@
           }
         }
       }
+    },
+    "wheel_bore_radius": {
+      "type": "number",
+      "minimum": 0.16,
+      "maximum": 0.25
+    },
+    "wheel_shoulder_radius": {
+      "type": "number",
+      "minimum": 0.23,
+      "maximum": 0.34
+    },
+    "wheel_tread_half_width": {
+      "type": "number",
+      "minimum": 0.065,
+      "maximum": 0.12
+    },
+    "rim_half_width": {
+      "type": "number",
+      "minimum": 0.06,
+      "maximum": 0.12
+    },
+    "wheel_segments": {
+      "type": "integer",
+      "minimum": 24,
+      "maximum": 96,
+      "multipleOf": 4
+    },
+    "static_cutout_clearance": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.04
+    },
+    "sill_width_fraction": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.95
     }
   }
 }

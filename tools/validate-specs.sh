@@ -154,6 +154,19 @@ check-jsonschema --schemafile "$sedan_schema" "$sedan"
 jq -e -f tools/validate-sedan-study.jq "$sedan" > "$tmp/sedan-report.json"
 jq -e '(.wheels|length)==4 and (.axle_centers|length)==2 and (.body_sections|length)==7 and (.static_wheel_keepouts|length)==4 and ((.body_sections[3].crown_y-1.43)|fabs)<1e-9 and ((.bounds.z[1]-.bounds.z[0]-4.8)|fabs)<1e-9' "$tmp/sedan-report.json" >/dev/null
 cat "$tmp/sedan-report.json"
+# Static sedan manufacturing study, separate from primary envelope validation.
+jq --slurpfile report "$tmp/sedan-report.json" -e -f tools/validate-sedan-wheel-study.jq "$sedan" > "$tmp/sedan-wheel-report.json"
+cat "$tmp/sedan-wheel-report.json"
+jq -e '. as $r | .wheel_assemblies.logical_vertices==1544 and .wheel_assemblies.triangles==3072 and (.meridian|length)==6 and (.loft.sections|length)==7 and .loft.triangles==80 and (.cutouts|length)==4 and ((.cutouts[0].max[0]+0.6625)|fabs)<1e-9 and ((.cutouts[2].max[0]+0.6725)|fabs)<1e-9 and ((.cutouts[0].max[1]-0.655)|fabs)<1e-9 and ((.cutouts[0].min[2]-1.055)|fabs)<1e-9' "$tmp/sedan-wheel-report.json" >/dev/null
+jq -e --slurpfile keep "$tmp/sedan-report.json" '. as $r | all(range(0;4); . as $i | all(range(0;3); . as $k | $r.cutouts[$i].min[$k]<$keep[0].static_wheel_keepouts[$i].min[$k] and $r.cutouts[$i].max[$k]>$keep[0].static_wheel_keepouts[$i].max[$k]))' "$tmp/sedan-wheel-report.json" >/dev/null
+for fixture in '.wheel_shoulder_radius=0.32' '.wheel_tread_half_width=0.11' '.rim_half_width=0.12'; do
+  jq "$fixture" "$sedan" > "$tmp/invalid-sedan-wheel.json"
+  check-jsonschema --schemafile "$sedan_schema" "$tmp/invalid-sedan-wheel.json"
+  if jq --slurpfile report "$tmp/sedan-report.json" -e -f tools/validate-sedan-wheel-study.jq "$tmp/invalid-sedan-wheel.json" > "$tmp/sedan-wheel-error.log" 2>&1; then
+    echo "Invalid wheel profile accepted: $fixture" >&2; exit 1
+  fi
+  grep -F "invalid static wheel meridian" "$tmp/sedan-wheel-error.log"
+done
 for fixture in '.length=4.9' '.front_track=1.69' '.wheelbase=2.6 | .front_overhang=1.17 | .rear_overhang=1.08 | .length=4.85' '.body_stations[2].u=0.2' '.body_stations[1].u=0.24' '.body_stations[3].shoulder_fraction=0.85 | .body_stations[3].crown_height_fraction=0.8'; do
   jq "$fixture" "$sedan" > "$tmp/invalid-sedan.json"
   check-jsonschema --schemafile "$sedan_schema" "$tmp/invalid-sedan.json"

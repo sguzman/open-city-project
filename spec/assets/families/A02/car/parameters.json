@@ -71,5 +71,12 @@
       "crown_width_fraction": 0.55,
       "crown_height_fraction": 0.67
     }
-  ]
+  ],
+  "wheel_bore_radius": 0.2032,
+  "wheel_shoulder_radius": 0.285,
+  "wheel_tread_half_width": 0.085,
+  "rim_half_width": 0.085,
+  "wheel_segments": 48,
+  "static_cutout_clearance": 0.015,
+  "sill_width_fraction": 0.8
 }

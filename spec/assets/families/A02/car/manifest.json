@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A02.car",
-  "revision": 6,
+  "revision": 7,
   "stage": "spec-draft",
   "selected_types": [
     "A02.car.01"
@@ -45,9 +45,10 @@
         "spec/assets/families/A02/car/dimensions.md",
         "spec/assets/families/A02/car/parameters.json",
         "spec/schemas/sedan-study.schema.json",
-        "spec/assets/families/A02/car/section-study.md"
+        "spec/assets/families/A02/car/section-study.md",
+        "spec/assets/families/A02/car/technical-review.md"
       ],
-      "note": "Synthetic ordered section table and static wheel exclusion boxes; dynamic clearance, detailed topology and calibration pending."
+      "note": "Typed wheel meridian, rim, segment count, sill-width and static cutout clearance; analytic CI pending."
     },
     "appearance": {
       "status": "draft",
