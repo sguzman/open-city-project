@@ -296,6 +296,8 @@ node tests/palm-crown-mount-feasibility.mjs "$palm" --contacts > "$tmp/palm-cont
 node tests/palm-crown-mount-feasibility.mjs "$full_palm" --contacts > "$tmp/full-palm-contacts.json"
 jq -e '.self_tests==5 and .blade_blade.component_pairs==276 and .blade_blade.triangle_contacts==205 and (.blade_blade.frond_pairs|length)==19 and .blade_tube.component_pairs==552 and .blade_tube.narrow_tests==0' "$tmp/palm-contacts.json" >/dev/null
 jq -e '.self_tests==5 and .blade_blade.component_pairs==496 and .blade_blade.triangle_contacts==0 and (.blade_blade.frond_pairs|length)==0 and .blade_tube.component_pairs==992 and .blade_tube.narrow_tests==0' "$tmp/full-palm-contacts.json" >/dev/null
+jq -e '.self.blade_projected_pairs==100128 and .self.closed_tubes==24 and .self.station_checks==13824 and .self.nonincident_tube_pairs==226944 and .self.own_tip_plane_checks==24 and .self.foreign_containment_pairs==552 and .self.min_tube_volume_m3>0 and .self.min_station_separation_m>0 and .self.min_blade_forward_m>0' "$tmp/palm-contacts.json" >/dev/null
+jq -e '.self.blade_projected_pairs==100128 and .self.closed_tubes==32 and .self.station_checks==18432 and .self.nonincident_tube_pairs==302592 and .self.own_tip_plane_checks==32 and .self.foreign_containment_pairs==992 and .self.min_tube_volume_m3>0 and .self.min_station_separation_m>0 and .self.min_blade_forward_m>0' "$tmp/full-palm-contacts.json" >/dev/null
 cat "$tmp/palm-contacts.json" "$tmp/full-palm-contacts.json"
 
 # Same-scale static crown occupancy projections and tube emergence.
