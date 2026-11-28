@@ -209,6 +209,7 @@ done
 # Isolated sedan clipping feasibility: nominal partition, not production geometry.
 node tests/sedan-partition-feasibility.mjs "$sedan" > "$tmp/sedan-partition.json"
 cat "$tmp/sedan-partition.json"
+jq -e '.provenance.observations==4040 and .provenance.canonical_vertices==592 and .provenance.boundary_vertices==357 and .provenance.max_scatter_m<1e-9 and .provenance.max_reconstruction_error_m<1e-9 and .provenance.negative_tests==["unrelated vertex"]' "$tmp/sedan-partition.json" >/dev/null
 jq -e '.input_tetrahedra==72 and .input_boundary_triangles==80 and .pairwise_sat_checks==2556 and .fragments==594 and .retained==528 and .removed==66 and .singleton_faces_checked==330 and .fan_triangles=={body:1112,wheelhouse:412} and .boundary_topology=={vertices:357,edges:762,faces:407,euler:2,bad_vertex_links:0,connected:true} and (.negative_tests|length)==4' "$tmp/sedan-partition.json" >/dev/null
 
 jq -e '(.sections|length)==4 and .sections[0].section_solid_area_m2==null and all(.sections[1:][]; .section_solid_area_m2>0 and .section_void_area_m2>0) and ((.sections[1].section_void_area_m2-0.6821645385594167)|fabs)<1e-9 and ((.sections[2].section_void_area_m2-0.11622403802228415)|fabs)<1e-9 and ((.sections[3].section_void_area_m2-0.13748378445024656)|fabs)<1e-9' "$tmp/sedan-partition.json" >/dev/null
