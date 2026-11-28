@@ -62,3 +62,19 @@ The existing Nix specification check now includes the pinned nixpkgs Node runtim
 | Front axle Z=+1.390 m | 1.485597 | 0.137484 |
 
 Convex cell intersections with each plane are projected to 2D, hull-ordered, and duplicate polygons removed by quantized vertex key. The section void polygons have positive area and every vertex lies inside a clearance box; these are area sums of nominal partition sections, not physical measurements. No claim of visible exterior arch shape, curved fenders or real-vehicle fidelity. The section X=0.700 m is an inspection choice, not a new production parameter. The SVG was generated from the committed parameters in the agent JS runtime; standalone Nix CI byte-comparison is wired but not yet confirmed. Reproduce: `nix develop -c node tests/sedan-partition-feasibility.mjs spec/assets/families/A02/car/parameters.json --svg`. Visual inspection, variant robustness and exact edge provenance remain open.
+
+## Canonical vertex identity audit
+
+Fixture d94660c adds independent nominal provenance classification: the minimal original tetrahedral simplex containing a vertex (nonzero barycentric weights, original ring/station indices) together with all active grid-plane IDs. The active-plane constraints must have full rank on that simplex's affine span; two distinct support/plane keys must never merge in the same coordinate bin, nor may one key occupy multiple bins. Check all unique cell-local vertices, reconstruct the point from barycentric weights and independently confirm exterior boundary identity. This establishes a nominal tolerance-based identity correspondence; it does not implement exact arithmetic or replace the clipping fixture's coordinate-keyed face pairing.
+
+| Metric | Result |
+| --- | ---: |
+| Cell-local vertex observations | 4040 |
+| Canonical identities | 592 |
+| Exterior boundary identities | 357 |
+| Maximum repeated-coordinate scatter | 6.24e-16 m |
+| Maximum barycentric reconstruction error | 1.65e-15 m |
+| Minimum positive barycentric weight | 0.001883345 |
+| Unrelated vertex negative | rejected |
+
+Executed in agent JS runtime against the unchanged nominal parameter object. Previous topology and triangle counts unchanged. For G2 use the support/plane key as logical vertex identity, validate its rank and residuals, and reject ambiguous classification, unmatched subdivisions or numerical disagreement. Canonical face cycles must use these identities; coordinate binning alone is not an acceptable production substitute. Exact-predicate generalization and parameter variation are not established: the first laboratory candidate is restricted to the named nominal input, and new variants require separate correlated-domain evidence and review. Standalone CI remains unverified.
