@@ -1,5 +1,5 @@
 //! Isolated T01/T02/T06 feasibility fixture, not production game code.
-use bevy::{app::AppExit, prelude::*};
+use bevy::{app::AppExit, core_pipeline::tonemapping::Tonemapping, prelude::*};
 mod reload;
 mod lab;
 mod inspection;
@@ -68,6 +68,7 @@ fn setup(
 ) {
     commands.spawn((
         Camera3d::default(),
+        Tonemapping::ReinhardLuminance,
         inspection::InspectionCamera,
         Transform::from_xyz(-2.5, 4.5, 9.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
@@ -91,6 +92,7 @@ fn setup(
         WorldAssetRoot(asset_server.load(GltfAssetLabel::Scene(0).from_asset("directional.glb"))),
         Transform::from_xyz(2.0, 0.0, 0.0).with_rotation(Quat::from_rotation_y(std::f32::consts::PI)),
     ));
+    info!("OCP_LUT_FREE_CAMERA tonemapping=ReinhardLuminance");
     info!("OCP_SMOKE_SCENE_CREATED");
 }
 
