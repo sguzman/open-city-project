@@ -1,10 +1,10 @@
 name: Bench manufacturing
 on:
   pull_request:
-    paths: ['generators/static-assets/**','tools/stage-bench.sh','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
+    paths: ['generators/static-assets/**','tools/stage-bench.sh','tools/validate-bench-glb.mjs','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
   push:
     branches: [main]
-    paths: ['generators/static-assets/**','tools/stage-bench.sh','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
+    paths: ['generators/static-assets/**','tools/stage-bench.sh','tools/validate-bench-glb.mjs','spec/assets/families/A09/furniture/**','.github/workflows/bench-manufacturing.yml','flake.nix','flake.lock']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +23,11 @@ jobs:
           nix develop --no-write-lock-file -c bash tools/stage-bench.sh "$RUNNER_TEMP/bench-b" 42
           cmp "$RUNNER_TEMP/bench-a/bench.glb" "$RUNNER_TEMP/bench-b/bench.glb"
           cmp "$RUNNER_TEMP/bench-a/manifest.json" "$RUNNER_TEMP/bench-b/manifest.json"
+          nix develop --no-write-lock-file -c bash tools/stage-bench.sh "$RUNNER_TEMP/bench-c" 43
+          nix develop --no-write-lock-file -c node tools/validate-bench-glb.mjs "$RUNNER_TEMP/bench-a" "$RUNNER_TEMP/bench-b" "$RUNNER_TEMP/bench-c" | tee "$RUNNER_TEMP/bench-a/validation.json"
+          (cd "$RUNNER_TEMP/bench-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
           cat "$RUNNER_TEMP/bench-a/manifest.json"
+          cat "$RUNNER_TEMP/bench-a/SHA256SUMS"
       - uses: actions/upload-artifact@v4
         with:
           name: bench-staging-candidate
