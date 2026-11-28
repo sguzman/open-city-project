@@ -122,6 +122,11 @@ for fixture in '.slat_count=7' '.support_offset=0.85' '.anchor_count=4 | .anchor
   grep -E 'slat partition mismatch|support outside seat envelope|anchor outside seat envelope|invalid frame envelope|back partition mismatch|back support clearance' "$tmp/bench-error.log"
 done
 
+# Bench and sidewalk nominal static proxies, no physics engine.
+node tests/sidewalk-bench-interface-study.mjs "$sidewalk" "$bench" "$bench_lower" > "$tmp/static-interfaces.json"
+jq -e '.sidewalk.proxy_triangles==12 and .sidewalk.visual_triangles==36 and .sidewalk.seam_samples==9 and .sidewalk.max_height_jump_m<1e-9 and (.sidewalk.bands|length)==3 and all([.bench,.lower_back][]; .proxy_count==10 and .proxy_triangles==120 and (.feet|length)==4 and (.anchors|length)==3 and ((.underseat_clear_width_m-1.2)|fabs)<1e-9 and ((.underseat_clear_height_m-0.37)|fabs)<1e-9) and .bench.anchors==.lower_back.anchors and .bench.feet==.lower_back.feet' "$tmp/static-interfaces.json" >/dev/null
+jq 'del(.bench.proxies,.lower_back.proxies)' "$tmp/static-interfaces.json"
+
 # Storefront study: analytic facade partition and aperture envelopes.
 storefront=spec/assets/families/A08/commercial/parameters.json
 storefront_schema="$schemas/storefront-study.schema.json"
