@@ -375,6 +375,38 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "C15",
+      "title": "Structural damage and destruction",
+      "description": "Incremental material-aware fracture, component failure, deformation, bounded physics and persistent damage research",
+      "tasks": [
+        {
+          "id": "C15-01",
+          "title": "Research methods and define material/assembly ontology",
+          "status": "pending"
+        },
+        {
+          "id": "C15-02",
+          "title": "Specify optional damage representation and geometry contracts",
+          "status": "pending"
+        },
+        {
+          "id": "C15-03",
+          "title": "Compare small reproducible fracture and deformation fixtures",
+          "status": "pending"
+        },
+        {
+          "id": "C15-04",
+          "title": "Evaluate native/browser runtime budgets and persistence",
+          "status": "pending"
+        },
+        {
+          "id": "C15-05",
+          "title": "Propose bounded integration fixture and review",
+          "status": "pending"
+        }
+      ]
     }
   ],
   "milestones": [
@@ -643,14 +675,14 @@
       "id": "D03",
       "title": "Era",
       "status": "partially-decided",
-      "question": "E1 fictional contemporary accepted provisionally for M01; final city-wide era open.",
+      "question": "E1 fictional contemporary is laboratory-only; owner considering 2026 versus 1990s, exact era undecided.",
       "gate": "Before broader production"
     },
     {
       "id": "D04",
       "title": "Art direction",
       "status": "partially-decided",
-      "question": "V1 grounded stylized realism accepted provisionally; owner uncertain of final style and wants more colorful expression or capability. Final palette remains open.",
+      "question": "V1 grounded stylized realism provisional; owner wants greater color expression without sacrificing realism. Final palette and style open.",
       "gate": "Before M01 final visual QA"
     },
     {
@@ -671,7 +703,7 @@
       "id": "D07",
       "title": "Simulation realism",
       "status": "open",
-      "question": "Arcade vs realistic driving, NPC reactions, consequences, time scale, persistence and destruction.",
+      "question": "Owner approved gradual structural damage research C15; destruction fidelity and scope, driving, NPC reactions, persistence and time scale remain open.",
       "gate": "Before M03/M05"
     },
     {
