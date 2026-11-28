@@ -1,6 +1,6 @@
 # M01 representative readiness — consolidated review
 
-Snapshot: 2026-11-28 UTC, incorporating the isolated analytical work through 6fb5377. The preceding verified specification CI [46089574222](https://github.com/sguzman/open-city-project/actions/runs/46089574222) passed, including the fuller-crown comparison. Newer fixtures executed in the agent JavaScript runtime; their Nix CI integration is committed but standalone execution has not been verified. Earlier review in [readiness-review.md](readiness-review.md) remains historical evidence. All five manifests remain spec-draft, all nine required sections remain draft; no G1 promotion.
+Historical G1 snapshot (superseded by the completed G1/G2 checkpoints below): 2026-11-28 UTC, incorporating the isolated analytical work through 6fb5377. The preceding verified specification CI [46089574222](https://github.com/sguzman/open-city-project/actions/runs/46089574222) passed, including the fuller-crown comparison. Newer fixtures executed in the agent JavaScript runtime; their Nix CI integration is committed but standalone execution has not been verified. Earlier review in [readiness-review.md](readiness-review.md) remains historical evidence. All five manifests remain spec-draft, all nine required sections remain draft; no G1 promotion.
 
 | Type | Nominal analytical evidence (not production mesh) | Remaining review / limitations |
 | --- | --- | --- |
@@ -63,3 +63,8 @@ All five named nominal candidates have eight of nine sections reviewed and verif
 ## G1 completed — 2026-11-28 UTC
 
 Promotion revalidation [46094897270](https://github.com/sguzman/open-city-project/actions/runs/46094897270) passed; PR #1 merged at c6880acb. Main readback confirmed all five spec-ready manifests, 45 verified sections, no open blockers, and catalog/registry agreement. M01-06 complete. Earlier draft statements above are historical snapshots. Proceed to bounded G2 manufacturing, starting with sidewalk. No actual asset validation or final M01 acceptance claimed.
+
+
+## G2 completed — 2026-11-28 UTC
+
+All five bounded static prototypes merged. See [consolidated G2 acceptance](../../spec/assets/g2-acceptance.md) and [v1 interface reconciliation](../../spec/assets/g2-interfaces.md). Final common exact-head CI static 46098822718, bench 46098822754, storefront 46098822743 and spec 46098822729 passed. Permanent archives retain original validated bytes. All stages prototype; AV12 and runtime aspects of collision/attachments/LOD remain pending. Proceed to G3 native/browser import and inspection. Owner's color preference and final art/budget decisions remain open. Earlier statements above are historical, not current instructions.
