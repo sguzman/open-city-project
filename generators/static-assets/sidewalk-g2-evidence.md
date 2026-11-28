@@ -39,3 +39,5 @@
 AV01–AV07 and AV09–AV11 bounded checks passed in the independent decoder, including SHA-256 comparison, repeated output, and fixed geometry/collision/attachment invariance across root seeds. AV08 not applicable (no rig). AV12 native/browser import and visual QA pending G3. No general glTF conformance, runtime physics traversal or final artistic quality claimed. The depth is appearance intent only; material color is diagnostic. No real-world construction guidance.
 
 Durable archival still pending: workflow step de71d31 emits the small original GLB, manifest and report in base64 for copying exact bytes into versioned repository storage and independently checking hashes. Do not promote main until the archive is verified. Actual accepted asset path and final stage promotion are not yet recorded.
+
+Archival run 46095612273 passed; exact GLB, manifest and validation bytes now preserved in assets/generated/A09.road.04/sidewalk-v1, independently hash-verified and read back. See spec/assets/families/A09/road/g2-review.md. Earlier pending archival statement is historical. Stage promotion prepared, awaiting branch revalidation.
