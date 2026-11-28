@@ -1,0 +1,338 @@
+{
+  "head": "4a772026fe4e493147cceb53fc3189f54378af4c",
+  "native": {
+    "run": 46102398303,
+    "job": 140847539665,
+    "artifact": 15246341075,
+    "zip_sha256": "297979dadc1fd8ff6feb11f7970febc02dfd9532001d29eb31708e9da80c363c",
+    "scope": "mechanical PNG and variation checks; visual approval pending",
+    "count": 30,
+    "files": [
+      {
+        "file": "bench-front.png",
+        "sha256": "e48255b7499c48f40191131ba61be45516bafd98f3f6dca90b0d8dbf80de592b",
+        "bytes": 237966,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 288,
+        "lower_region_sampled_rgb": 71
+      },
+      {
+        "file": "bench-left.png",
+        "sha256": "b9503243a91593085375826691fc81288cb0c9c896e7616664c03631fd0bb734",
+        "bytes": 267206,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 296,
+        "lower_region_sampled_rgb": 80
+      },
+      {
+        "file": "bench-orbit.png",
+        "sha256": "ce6918b0af0906e7d2b7bb952f566f82c75862c429ba2a51bc798adf466b01e1",
+        "bytes": 188213,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 618,
+        "lower_region_sampled_rgb": 400
+      },
+      {
+        "file": "bench-rear.png",
+        "sha256": "338dec5d2e85575fc0d1b3af723afb5349ab6cf74d2d86ad38657e2efabdf1c8",
+        "bytes": 206882,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 284,
+        "lower_region_sampled_rgb": 61
+      },
+      {
+        "file": "bench-right.png",
+        "sha256": "4d29ebb4fd3fe522ce8afc14d88a239c9648b5190ed65cd527653ab21039932e",
+        "bytes": 218368,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 283,
+        "lower_region_sampled_rgb": 68
+      },
+      {
+        "file": "bench-top.png",
+        "sha256": "839459f985b0f23866052bc92023d10e5da223db17921740ec9c008578b0b73c",
+        "bytes": 405099,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 303,
+        "lower_region_sampled_rgb": 90
+      },
+      {
+        "file": "palm-front.png",
+        "sha256": "754dcc683e1c94a8c9b8a2c8b40ddb5b359ddab5ba6047d3af1ab5ef0d50eec6",
+        "bytes": 70806,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1518,
+        "lower_region_sampled_rgb": 189
+      },
+      {
+        "file": "palm-left.png",
+        "sha256": "ef8b5e31a478d89532f884899a8d10acd1031d33631dde5d4f894b2b053c48a9",
+        "bytes": 70467,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1477,
+        "lower_region_sampled_rgb": 174
+      },
+      {
+        "file": "palm-orbit.png",
+        "sha256": "71513071c6ca4dc257379b323eba5d97ecc3df7306eb43a89115f60a1a48a034",
+        "bytes": 81274,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1349,
+        "lower_region_sampled_rgb": 268
+      },
+      {
+        "file": "palm-rear.png",
+        "sha256": "d82a872f064645d47cf0183cc6d4e322043fa74c87c0e005e8d3e90503a0ef57",
+        "bytes": 71119,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1517,
+        "lower_region_sampled_rgb": 174
+      },
+      {
+        "file": "palm-right.png",
+        "sha256": "242d7723d15dd014530ab2e7968df7f030414dd675af81961b7c08e7040fcb65",
+        "bytes": 71141,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1491,
+        "lower_region_sampled_rgb": 157
+      },
+      {
+        "file": "palm-top.png",
+        "sha256": "8714cbf239716da83914350122b95d436ded718e7bdbb2af4c394c724e4e6c2c",
+        "bytes": 340837,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 2082,
+        "lower_region_sampled_rgb": 1802
+      },
+      {
+        "file": "sedan-front.png",
+        "sha256": "4e9e53a713e002b3578ea498246c6b759b2ef96dcf82bbce21cd392a31555b57",
+        "bytes": 360537,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1219,
+        "lower_region_sampled_rgb": 870
+      },
+      {
+        "file": "sedan-left.png",
+        "sha256": "dae5c41ffc9b9ba302edade7fd6cb2c5108ba0c515486a0b5e7c4112c53471a9",
+        "bytes": 232023,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1088,
+        "lower_region_sampled_rgb": 893
+      },
+      {
+        "file": "sedan-orbit.png",
+        "sha256": "276bdee1cf3a41699a5533af4c934683193f8772412be60da5ca3c4f5d554468",
+        "bytes": 173508,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1283,
+        "lower_region_sampled_rgb": 1096
+      },
+      {
+        "file": "sedan-rear.png",
+        "sha256": "54ba31b461e02f012bd284cf2c1ef94f51245e1dcc5e08f1edbf252fbd3506a7",
+        "bytes": 335702,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1158,
+        "lower_region_sampled_rgb": 800
+      },
+      {
+        "file": "sedan-right.png",
+        "sha256": "6c9337b9ce429e60d04a1271e0b1a321adfeef313d03d80bd4f4229e6b7dc245",
+        "bytes": 230305,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 1092,
+        "lower_region_sampled_rgb": 887
+      },
+      {
+        "file": "sedan-top.png",
+        "sha256": "a38f9b74108ea8b484197d8a507fe276b497943513e022b2b7a45320b13a0f8d",
+        "bytes": 154307,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 703,
+        "lower_region_sampled_rgb": 429
+      },
+      {
+        "file": "sidewalk-front.png",
+        "sha256": "f4e16005dc85838564ad81c783f1988f4253d2c84eec6471216ffcff3a06f321",
+        "bytes": 182003,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 278,
+        "lower_region_sampled_rgb": 73
+      },
+      {
+        "file": "sidewalk-left.png",
+        "sha256": "c34c74fe17c6f225546abac21a7f59f905cca9998e19bcb06fffb9399f59cffb",
+        "bytes": 96766,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 306,
+        "lower_region_sampled_rgb": 107
+      },
+      {
+        "file": "sidewalk-orbit.png",
+        "sha256": "610ded50575702cf25735cff81d7c7eeaada2da3cb217bf40927664ab50155bb",
+        "bytes": 145268,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 556,
+        "lower_region_sampled_rgb": 361
+      },
+      {
+        "file": "sidewalk-rear.png",
+        "sha256": "d0edb9ec0fe6e399c9be74d9b3a882e8d703db239c3552f97bb2838a9b05455a",
+        "bytes": 165959,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 291,
+        "lower_region_sampled_rgb": 76
+      },
+      {
+        "file": "sidewalk-right.png",
+        "sha256": "ab017a074390ec589bc7ebfd61083640575fb9f2e9a3e4c93c3ecf9f723a7e44",
+        "bytes": 94457,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 255,
+        "lower_region_sampled_rgb": 48
+      },
+      {
+        "file": "sidewalk-top.png",
+        "sha256": "11f49b645e60aa7ff22cd4cefc2c368e62d5d91ec26912a5e5fa5d1226f1fe0c",
+        "bytes": 139471,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 270,
+        "lower_region_sampled_rgb": 53
+      },
+      {
+        "file": "storefront-front.png",
+        "sha256": "497d714642b2d1adcb942acee6ecbe14505a8533f8973795f35385cf13f093ce",
+        "bytes": 345654,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 404,
+        "lower_region_sampled_rgb": 147
+      },
+      {
+        "file": "storefront-left.png",
+        "sha256": "2a33c075aa590d661e0c8de1d8a65b78723b7704c1af11a92c4bd084f085d0ca",
+        "bytes": 443664,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 279,
+        "lower_region_sampled_rgb": 44
+      },
+      {
+        "file": "storefront-orbit.png",
+        "sha256": "6e914af90f46096e4ac9e36f7ffc531f7f00a109f200d2ede0257ade1653c4c5",
+        "bytes": 211192,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 757,
+        "lower_region_sampled_rgb": 529
+      },
+      {
+        "file": "storefront-rear.png",
+        "sha256": "bcc0e55a47cd8b4542ce0728d9edbba58e2f0b712998b571e7307327d48a6077",
+        "bytes": 358172,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 271,
+        "lower_region_sampled_rgb": 36
+      },
+      {
+        "file": "storefront-right.png",
+        "sha256": "bd535258c28ee7cfdc8bc5ce9ea2310c807fe71f7ff6e26fe069588bb1f10227",
+        "bytes": 455035,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 271,
+        "lower_region_sampled_rgb": 36
+      },
+      {
+        "file": "storefront-top.png",
+        "sha256": "42534d95bc89870764249c69e48f1fa86638d1af664f157e1dc18355f2ad6e14",
+        "bytes": 216875,
+        "width": 1280,
+        "height": 720,
+        "unique_sampled_rgb": 274,
+        "lower_region_sampled_rgb": 63
+      }
+    ]
+  },
+  "browser": {
+    "run": 46102398282,
+    "job": 140847868222,
+    "artifact": 15245951858,
+    "zip_sha256": "0c42912e4a5a9094089840fed4ae4ac4cfcd64e044734024f2eff89b9cc9b9bd",
+    "scope": "mechanical PNG and variation checks; visual approval pending",
+    "count": 5,
+    "files": [
+      {
+        "file": "bench-orbit.png",
+        "sha256": "c87c7f1d9b312b0d6806ac53f0035468ad03a79fff7b21ca27b39b640ad7eaeb",
+        "bytes": 110738,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 484,
+        "lower_region_sampled_rgb": 284
+      },
+      {
+        "file": "palm-orbit.png",
+        "sha256": "68ef19f84f590b6c033a76a7c406573fdd01dee1f5dfbb279b83d7eaecfa7ff0",
+        "bytes": 48469,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 1643,
+        "lower_region_sampled_rgb": 457
+      },
+      {
+        "file": "sedan-orbit.png",
+        "sha256": "568cac9b6171ccf2a04a1264585a6e482374edb8a44756db303175adfea67e84",
+        "bytes": 114398,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 1278,
+        "lower_region_sampled_rgb": 1091
+      },
+      {
+        "file": "sidewalk-orbit.png",
+        "sha256": "bde7f57d24e5ef6f83fd08f84b8547e4c59f53a4c5baa1dbd65b80fcf528eef3",
+        "bytes": 91024,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 544,
+        "lower_region_sampled_rgb": 354
+      },
+      {
+        "file": "storefront-orbit.png",
+        "sha256": "bfbe06144c9cfa067f630fd33e773a33a80658c4b26121547962f0746abe27d9",
+        "bytes": 138663,
+        "width": 1024,
+        "height": 625,
+        "unique_sampled_rgb": 649,
+        "lower_region_sampled_rgb": 445
+      }
+    ]
+  }
+}
