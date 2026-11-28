@@ -162,6 +162,11 @@ node tests/storefront-surface-study.mjs "$storefront" "$tmp/storefront-boxes.jso
 jq -e '.component_count==32 and .pairs==496 and .face_adjacencies==86 and .connected_components==1 and .facade_section.cells==130 and ((.facade_section.area_m2-25.92)|fabs)<1e-9 and ((.contact_area_m2-25.4398)|fabs)<1e-9 and .material_splits==6 and .logical_vertices==280 and .logical_triangles==432 and .roles=={opaque_wall:230,roof:18,trim:132,glazing:24,door:12,base_panel:4,sign_backing:12} and .negative_tests==["missing glazing strip"]' "$tmp/storefront-surface.json" >/dev/null
 jq 'del(.items,.adj)' "$tmp/storefront-surface.json"
 
+# Static storefront frontage placement and parcel edge checks.
+node tests/storefront-placement-study.mjs "$storefront" > "$tmp/storefront-placement.json"
+jq -e '.poses==3 and .corner_checks==48 and .adjacent_edge_checks==3 and (.frames|length)==5 and (.boxes|length)==2 and .negative_tests==["reflected frontage frame"]' "$tmp/storefront-placement.json" >/dev/null
+cat "$tmp/storefront-placement.json"
+
 # Sedan study: nominal static wheel and body envelopes, not vehicle dynamics.
 sedan=spec/assets/families/A02/car/parameters.json
 sedan_schema="$schemas/sedan-study.schema.json"
