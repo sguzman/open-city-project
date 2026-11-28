@@ -29,7 +29,7 @@ function study(p,draw=false){
  const world=blade.map(v=>map(tip,end,v));assert(norm(sub(world[0],tip))<eps,"blade detached");samples.push(...world);
  const tipMargin=Math.max(...normals.map(n=>dot(n,tip)-ap-p.petiole_tip_radius*Math.hypot(dot(n,end.X),dot(n,end.Y))));
  assert(tipMargin>eps,"tip cap not fully outside stem side");
- geometry.push({tube,centers,blade:world,root,tip,tipMargin,R:f.R});
+ geometry.push({tube,centers,blade:world,root,tip,tipMargin,R:f.R,end,stationFrames:Array.from({length:9},(_,j)=>frame(a,b+bend*j/8))});
  mounts.push({id:"frond-"+i,reference_height:H-D*u,anchor,root,pitch_deg:25-40*u,azimuth_deg:a/deg,cap_margin_m:margin,tip});
  }
  let minSpacing=Infinity;
@@ -47,8 +47,8 @@ function study(p,draw=false){
  const bladeTriangles=geometry.flatMap(g=>faces.map(f=>f.map(i=>g.blade[i])));
  const tubeTriangles=[];
  for(const g of geometry){
- for(let j=0;j<8;j++)for(let k=0;k<8;k++){const l=(k+1)%8,a=g.tube[j][k],b=g.tube[j][l],c=g.tube[j+1][k],d=g.tube[j+1][l];tubeTriangles.push([a,c,d],[a,d,b]);}
- for(const [j,center] of [[0,g.root],[8,g.tip]])for(let k=0;k<8;k++)tubeTriangles.push([center,g.tube[j][k],g.tube[j][(k+1)%8]]);
+ for(let j=0;j<8;j++)for(let k=0;k<8;k++){const l=(k+1)%8,a=g.tube[j][k],b=g.tube[j][l],c=g.tube[j+1][k],d=g.tube[j+1][l];tubeTriangles.push([a,d,c],[a,b,d]);}
+ for(const [j,center] of [[0,g.root],[8,g.tip]])for(let k=0;k<8;k++)tubeTriangles.push(j===0?[center,g.tube[j][(k+1)%8],g.tube[j][k]]:[center,g.tube[j][k],g.tube[j][(k+1)%8]]);
  }
  const tubePoints=geometry.flatMap(g=>g.tube.flat()), meshSamples=samples.concat(tubePoints);
  const tubeRadius=Math.max(...tubePoints.map(v=>Math.hypot(v[0],v[2])));
@@ -90,7 +90,7 @@ function study(p,draw=false){
  assert(minBladeStemGap>eps,"blade stem separation failed");
  const contacts={capsule_pairs:capsulePairs,min_tube_capsule_gap_m:minTubeGap,unresolved_capsule_pairs:unresolvedTubePairs,unresolved_frond_pairs:tubePairIds,min_blade_stem_halfspace_gap_m:minBladeStemGap,min_post_root_ring_halfspace_gap_m:minPostRootGap,static_crown_radius_m:runtimeRadius,static_crown_y_m:runtimeY};
 
- if(draw)return {bladeTriangles,tubeTriangles,H,reachBound,fronds:p.frond_count};
+ if(draw)return {bladeTriangles,tubeTriangles,H,reachBound,fronds:p.frond_count,geometry,localBlade:blade,faces,contacts};
 
  return {contacts,blade_triangles:bladeTriangles.length,tube_triangles:tubeTriangles.length,min_tip_cap_side_margin_m:Math.min(...geometry.map(g=>g.tipMargin)),max_tube_sample_radius_m:tubeRadius,combined_sample_height_m:[Math.min(...meshSamples.map(v=>v[1])),Math.max(...meshSamples.map(v=>v[1]))],fronds:mounts.length,blade_samples_per_frond:blade.length,world_samples:samples.length,root_frames:mounts.length,tip_frames:mounts.length,min_cap_margin_m:Math.min(...mounts.map(m=>m.cap_margin_m)),min_root_center_spacing_m:minSpacing,max_sample_radial_m:maxR,sample_height_m:[minY,maxY],conservative_radial_bound_m:reachBound,negative_checks:["detached root cap","left-handed frame"],mounts};
 }
@@ -163,7 +163,47 @@ function surfaceContacts(g){
  for(const x of a.tris)for(const y of b.tris)if(overlap(x.b,y.b)){o.narrow_tests++;if(hit(x,y))count++;}
  if(count){o.triangle_contacts+=count;o.frond_pairs.push({a:a.i,a_role:a.role,b:b.i,b_role:b.role,triangle_contacts:count});}
  }
- return {fronds:g.fronds,epsilon_m:eps,self_tests:cases.length,...report};
+
+ // The local XZ projection of each blade is a piecewise-linear graph.
+ // Check all pairs for overlap other than their actual common simplex.
+ const point2=v=>[v[0],v[2]], orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const on=(a,b,c)=>Math.abs(orient(a,b,c))<=1e-12&&[0,1].every(k=>c[k]>=Math.min(a[k],b[k])-eps&&c[k]<=Math.max(a[k],b[k])+eps);
+ const inside=(a,t)=>{const s=Math.sign(orient(...t));return t.every((v,i)=>s*orient(v,t[(i+1)%3],a)>=-1e-12);};
+ const local=g.faces.map(f=>({ids:f,pts:f.map(i=>point2(g.localBlade[i]))}));
+ let bladePairs=0,bladeAdjacent=0;
+ for(const a of local)if(Math.abs(orient(...a.pts))<=1e-12)throw Error("degenerate projected blade");
+ for(let i=0;i<local.length;i++)for(let j=i+1;j<local.length;j++){
+ const a=local[i],b=local[j];bladePairs++;
+ const shared=a.ids.filter(x=>b.ids.includes(x));if(shared.length)bladeAdjacent++;
+ for(const [x,y] of [[a,b],[b,a]])for(let k=0;k<3;k++)if(!shared.includes(x.ids[k])&&inside(x.pts[k],y.pts))throw Error("unexpected projected blade vertex contact");
+ for(let k=0;k<3;k++)for(let l=0;l<3;l++){
+ const A=a.pts[k],B=a.pts[(k+1)%3],C=b.pts[l],D=b.pts[(l+1)%3],u=orient(A,B,C),v=orient(A,B,D),w=orient(C,D,A),z=orient(C,D,B);
+ if(u*v<0&&w*z<0&&Math.min(Math.abs(u),Math.abs(v),Math.abs(w),Math.abs(z))>1e-12)throw Error("crossing projected blade edges");
+ }
+ }
+ let stationChecks=0,minStationGap=Infinity,minOwnBlade=Infinity,ownRootTests=0,closedTubes=0,nonincidentPairs=0,narrowSelf=0,minTubeVolume=Infinity;
+ for(let i=0;i<g.geometry.length;i++){
+ const h=g.geometry[i],tris=g.tubeTriangles.slice(i*144,(i+1)*144),verts=[...h.tube.flat(),h.root,h.tip],ids=new Map(verts.map((v,i)=>[v,i])),edges=new Map();
+ let vol=0;
+ for(const t of tris){const p=t.map(v=>sub(v,h.root));vol+=dot(p[0],cross(p[1],p[2]))/6;
+ for(let k=0;k<3;k++){const a=ids.get(t[k]),b=ids.get(t[(k+1)%3]),key=[a,b].sort((a,b)=>a-b).join(",");if(!edges.has(key))edges.set(key,[]);edges.get(key).push(a<b?1:-1);}}
+ if(edges.size!==216||[...edges.values()].some(a=>a.length!==2||a[0]+a[1]!==0)||vol<=eps)throw Error("tube winding/closure");
+ closedTubes++;minTubeVolume=Math.min(minTubeVolume,vol);
+ for(let j=0;j<9;j++)for(let k=0;k<9;k++)if(j!==k)for(const v of h.tube[k]){
+ const d=Math.sign(k-j)*dot(sub(v,h.centers[j]),h.stationFrames[j].Z);if(d<=eps)throw Error("tube station ordering");minStationGap=Math.min(minStationGap,d);stationChecks++;}
+ for(const v of h.blade.slice(1)){const d=dot(sub(v,h.tip),h.end.Z);if(d<=eps)throw Error("blade behind tip plane");minOwnBlade=Math.min(minOwnBlade,d);}
+ ownRootTests++;
+ const t=tris.map(prepare);
+ for(let j=0;j<t.length;j++)for(let k=j+1;k<t.length;k++)if(!tris[j].some(v=>tris[k].includes(v))){
+ nonincidentPairs++;if(overlap(t[j].b,t[k].b)){narrowSelf++;if(hit(t[j],t[k]))throw Error("nonincident tube self-contact");}}
+ }
+ // Foreign containment: disjoint capsule envelopes put every tip root
+ // outside every foreign tube; connected blade plus zero surface contacts
+ // rules out wholly contained blade for the closed nominal tube surface.
+ if(g.contacts.unresolved_capsule_pairs!==0||report.blade_tube.triangle_contacts!==0)throw Error("foreign containment unresolved");
+ const self={blade_projected_pairs:bladePairs,blade_incident_pairs:bladeAdjacent,closed_tubes:closedTubes,min_tube_volume_m3:minTubeVolume,station_checks:stationChecks,min_station_separation_m:minStationGap,nonincident_tube_pairs:nonincidentPairs,narrow_tube_tests:narrowSelf,own_tip_plane_checks:ownRootTests,min_blade_forward_m:minOwnBlade,foreign_containment_pairs:g.fronds*(g.fronds-1)};
+
+ return {fronds:g.fronds,epsilon_m:eps,self_tests:cases.length,self,...report};
 }
 
 const p=JSON.parse(readFileSync(process.argv[2] ?? "spec/assets/families/A06/palm/parameters.json","utf8"));
