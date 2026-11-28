@@ -1005,12 +1005,12 @@
         {
           "id": "A08.commercial",
           "title": "Commercial",
-          "status": "spec-ready",
+          "status": "prototype",
           "types": [
             {
               "id": "A08.commercial.01",
               "label": "storefront",
-              "status": "spec-ready"
+              "status": "prototype"
             },
             {
               "id": "A08.commercial.02",

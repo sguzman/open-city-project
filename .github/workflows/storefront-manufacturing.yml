@@ -1,0 +1,43 @@
+name: Storefront manufacturing
+on:
+  pull_request:
+    paths: ['generators/static-assets/**','assets/generated/A08.commercial.01/**','tools/stage-storefront.sh','tools/validate-storefront-glb.mjs','tools/storefront-study-boxes.jq','tools/validate-storefront*.jq','tests/storefront-*.mjs','spec/assets/families/A08/commercial/**','.github/workflows/storefront-manufacturing.yml','flake.nix','flake.lock']
+  push:
+    branches: [main]
+    paths: ['generators/static-assets/**','assets/generated/A08.commercial.01/**','tools/stage-storefront.sh','tools/validate-storefront-glb.mjs','tools/storefront-study-boxes.jq','tools/validate-storefront*.jq','tests/storefront-*.mjs','spec/assets/families/A08/commercial/**','.github/workflows/storefront-manufacturing.yml','flake.nix','flake.lock']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Compile and test
+        run: nix develop --no-write-lock-file -c cargo test --locked --manifest-path generators/static-assets/Cargo.toml
+      - name: Stage and compare
+        run: |
+          nix develop --no-write-lock-file -c bash tools/stage-storefront.sh "$RUNNER_TEMP/storefront-a" 42
+          nix develop --no-write-lock-file -c bash tools/stage-storefront.sh "$RUNNER_TEMP/storefront-b" 42
+          cmp "$RUNNER_TEMP/storefront-a/storefront.glb" "$RUNNER_TEMP/storefront-b/storefront.glb"
+          cmp "$RUNNER_TEMP/storefront-a/manifest.json" "$RUNNER_TEMP/storefront-b/manifest.json"
+          nix develop --no-write-lock-file -c bash tools/stage-storefront.sh "$RUNNER_TEMP/storefront-c" 43
+          nix develop --no-write-lock-file -c node tools/validate-storefront-glb.mjs "$RUNNER_TEMP/storefront-a" "$RUNNER_TEMP/storefront-b" "$RUNNER_TEMP/storefront-c" | tee "$RUNNER_TEMP/storefront-a/validation.json"
+          (cd "$RUNNER_TEMP/storefront-a" && sha256sum validation.json >> SHA256SUMS && sha256sum -c SHA256SUMS)
+          cat "$RUNNER_TEMP/storefront-a/manifest.json"
+          cat "$RUNNER_TEMP/storefront-a/SHA256SUMS"
+      - name: Verify permanent storefront archive
+        run: |
+          archive=assets/generated/A08.commercial.01/storefront-v1
+          mkdir "$RUNNER_TEMP/storefront-archive"
+          base64 -d "$archive/storefront.glb.b64" > "$RUNNER_TEMP/storefront-archive/storefront.glb"
+          cp "$archive/manifest.json" "$archive/validation.json" "$archive/SHA256SUMS" "$RUNNER_TEMP/storefront-archive/"
+          (cd "$RUNNER_TEMP/storefront-archive" && sha256sum -c SHA256SUMS)
+          cmp "$RUNNER_TEMP/storefront-archive/storefront.glb" "$RUNNER_TEMP/storefront-a/storefront.glb"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storefront-staging-candidate
+          path: ${{ runner.temp }}/storefront-a
+          if-no-files-found: error

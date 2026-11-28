@@ -1,0 +1,612 @@
+{
+  "asset_sha256": "9ba66a11af879a9d0067f2cddbc02dc20a03c31a913ce9cb75268a1ea661b980",
+  "attachments": [
+    {
+      "id": "threshold",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "sign",
+      "position": [
+        0.0,
+        3.375,
+        0.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "roof",
+      "position": [
+        0.0,
+        3.75,
+        -4.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "edge/negative-x",
+      "position": [
+        -3.0,
+        0.0,
+        0.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "edge/positive-x",
+      "position": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "bounds": {
+    "max": [
+      3,
+      4.2,
+      0
+    ],
+    "min": [
+      -3,
+      -0.12,
+      -8
+    ]
+  },
+  "collision": {
+    "boxes": [
+      {
+        "id": "shell",
+        "max": [
+          3,
+          4.2,
+          0
+        ],
+        "min": [
+          -3,
+          0,
+          -8
+        ]
+      },
+      {
+        "id": "foundation",
+        "max": [
+          3,
+          0,
+          0
+        ],
+        "min": [
+          -3,
+          -0.12,
+          -8
+        ]
+      }
+    ],
+    "kind": "closed-exterior-proxy"
+  },
+  "components": [
+    {
+      "id": "floor",
+      "max": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "min": [
+        -3.0,
+        -0.12,
+        -8.0
+      ]
+    },
+    {
+      "id": "roof",
+      "max": [
+        3.0,
+        3.75,
+        0.0
+      ],
+      "min": [
+        -3.0,
+        3.57,
+        -8.0
+      ]
+    },
+    {
+      "id": "rear",
+      "max": [
+        3.0,
+        3.57,
+        -7.75
+      ],
+      "min": [
+        -3.0,
+        0.0,
+        -8.0
+      ]
+    },
+    {
+      "id": "side-negative",
+      "max": [
+        -2.75,
+        3.57,
+        -0.25
+      ],
+      "min": [
+        -3.0,
+        0.0,
+        -7.75
+      ]
+    },
+    {
+      "id": "side-positive",
+      "max": [
+        3.0,
+        3.57,
+        -0.25
+      ],
+      "min": [
+        2.75,
+        0.0,
+        -7.75
+      ]
+    },
+    {
+      "id": "parapet-front",
+      "max": [
+        3.0,
+        4.2,
+        0.0
+      ],
+      "min": [
+        -3.0,
+        3.75,
+        -0.18
+      ]
+    },
+    {
+      "id": "parapet-rear",
+      "max": [
+        3.0,
+        4.2,
+        -7.82
+      ],
+      "min": [
+        -3.0,
+        3.75,
+        -8.0
+      ]
+    },
+    {
+      "id": "parapet-negative",
+      "max": [
+        -2.82,
+        4.2,
+        -0.18
+      ],
+      "min": [
+        -3.0,
+        3.75,
+        -7.82
+      ]
+    },
+    {
+      "id": "parapet-positive",
+      "max": [
+        3.0,
+        4.2,
+        -0.18
+      ],
+      "min": [
+        2.82,
+        3.75,
+        -7.82
+      ]
+    },
+    {
+      "id": "pier-left",
+      "max": [
+        -2.65,
+        3.57,
+        0.0
+      ],
+      "min": [
+        -3.0,
+        0.0,
+        -0.25
+      ]
+    },
+    {
+      "id": "display-left/bulkhead",
+      "max": [
+        -0.6499999999999999,
+        0.45,
+        0.0
+      ],
+      "min": [
+        -2.65,
+        0.0,
+        -0.25
+      ]
+    },
+    {
+      "id": "display-left/header",
+      "max": [
+        -0.6499999999999999,
+        3.57,
+        0.0
+      ],
+      "min": [
+        -2.65,
+        2.9,
+        -0.25
+      ]
+    },
+    {
+      "id": "display-left/jamb-a",
+      "max": [
+        -2.6,
+        2.9,
+        0.0
+      ],
+      "min": [
+        -2.65,
+        0.45,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-left/jamb-b",
+      "max": [
+        -0.6499999999999999,
+        2.9,
+        0.0
+      ],
+      "min": [
+        -0.7,
+        0.45,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-left/sill",
+      "max": [
+        -0.7,
+        0.5,
+        0.0
+      ],
+      "min": [
+        -2.6,
+        0.45,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-left/head",
+      "max": [
+        -0.7,
+        2.9,
+        0.0
+      ],
+      "min": [
+        -2.6,
+        2.85,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-left/glass",
+      "max": [
+        -0.7,
+        2.85,
+        -0.035
+      ],
+      "min": [
+        -2.6,
+        0.5,
+        -0.047
+      ]
+    },
+    {
+      "id": "entry/wall-a",
+      "max": [
+        -0.5,
+        2.25,
+        0.0
+      ],
+      "min": [
+        -0.6499999999999999,
+        0.0,
+        -0.25
+      ]
+    },
+    {
+      "id": "entry/wall-b",
+      "max": [
+        0.6500000000000001,
+        2.25,
+        0.0
+      ],
+      "min": [
+        0.5,
+        0.0,
+        -0.25
+      ]
+    },
+    {
+      "id": "entry/header",
+      "max": [
+        0.6500000000000001,
+        3.57,
+        0.0
+      ],
+      "min": [
+        -0.6499999999999999,
+        2.25,
+        -0.25
+      ]
+    },
+    {
+      "id": "entry/jamb-a",
+      "max": [
+        -0.45,
+        2.25,
+        0.0
+      ],
+      "min": [
+        -0.5,
+        0.0,
+        -0.08
+      ]
+    },
+    {
+      "id": "entry/jamb-b",
+      "max": [
+        0.5,
+        2.25,
+        0.0
+      ],
+      "min": [
+        0.45,
+        0.0,
+        -0.08
+      ]
+    },
+    {
+      "id": "entry/head",
+      "max": [
+        0.45,
+        2.25,
+        0.0
+      ],
+      "min": [
+        -0.45,
+        2.2,
+        -0.08
+      ]
+    },
+    {
+      "id": "entry/leaf",
+      "max": [
+        0.45,
+        2.2,
+        -0.035
+      ],
+      "min": [
+        -0.45,
+        0.0,
+        -0.047
+      ]
+    },
+    {
+      "id": "display-right/bulkhead",
+      "max": [
+        2.6500000000000004,
+        0.45,
+        0.0
+      ],
+      "min": [
+        0.6500000000000001,
+        0.0,
+        -0.25
+      ]
+    },
+    {
+      "id": "display-right/header",
+      "max": [
+        2.6500000000000004,
+        3.57,
+        0.0
+      ],
+      "min": [
+        0.6500000000000001,
+        2.9,
+        -0.25
+      ]
+    },
+    {
+      "id": "display-right/jamb-a",
+      "max": [
+        0.7000000000000002,
+        2.9,
+        0.0
+      ],
+      "min": [
+        0.6500000000000001,
+        0.45,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-right/jamb-b",
+      "max": [
+        2.6500000000000004,
+        2.9,
+        0.0
+      ],
+      "min": [
+        2.6000000000000005,
+        0.45,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-right/sill",
+      "max": [
+        2.6000000000000005,
+        0.5,
+        0.0
+      ],
+      "min": [
+        0.7000000000000002,
+        0.45,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-right/head",
+      "max": [
+        2.6000000000000005,
+        2.9,
+        0.0
+      ],
+      "min": [
+        0.7000000000000002,
+        2.85,
+        -0.08
+      ]
+    },
+    {
+      "id": "display-right/glass",
+      "max": [
+        2.6000000000000005,
+        2.85,
+        -0.035
+      ],
+      "min": [
+        0.7000000000000002,
+        0.5,
+        -0.047
+      ]
+    },
+    {
+      "id": "pier-right",
+      "max": [
+        3.0000000000000004,
+        3.57,
+        0.0
+      ],
+      "min": [
+        2.6500000000000004,
+        0.0,
+        -0.25
+      ]
+    }
+  ],
+  "coordinate_convention": "right-handed +Y up +Z front -X right",
+  "generator_version": "storefront-v1",
+  "interior_access": false,
+  "lod": 0,
+  "logical_triangles": 432,
+  "logical_vertices": 280,
+  "material_roles": [
+    "opaque_wall",
+    "roof",
+    "trim",
+    "glazing",
+    "door",
+    "base_panel",
+    "sign_backing"
+  ],
+  "nix_lock_sha256": "ce6b204c4e6bfa1defbfa52fca0239c8353138b9fcb9968787b6bc1660c8fce1",
+  "parameter_sha256": "804c3fa2b58deb582980b60f6721928300dda17a21c69f40a665377c49ad0934",
+  "parameters": {
+    "depth": 8,
+    "facade": {
+      "bulkhead_height": 0.45,
+      "door_clear_target": 0.9,
+      "door_height": 2.2,
+      "entrance_bay_width": 1.3,
+      "frame_depth": 0.08,
+      "frame_width": 0.05,
+      "glazing_recess": 0.035,
+      "glazing_thickness": 0.012,
+      "glazing_top": 2.9,
+      "pier_width": 0.35,
+      "sign_band_bottom": 3.1,
+      "sign_band_top": 3.65,
+      "window_width": 2
+    },
+    "floor_thickness": 0.12,
+    "height": 4.2,
+    "note": "Original proposed shell and exterior facade; not a code-compliant building or final approved art.",
+    "parapet_height": 0.45,
+    "parapet_thickness": 0.18,
+    "roof_thickness": 0.18,
+    "schema_version": 1,
+    "status": "study-only",
+    "type_id": "A08.commercial.01",
+    "units": "m",
+    "wall_thickness": 0.25,
+    "width": 6
+  },
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "pivot_kind": "frontage-ground",
+  "primitives": 40,
+  "provenance": {
+    "geometry": "original procedural",
+    "license": "repository LICENSE",
+    "material": "original diagnostic colors; metre UVs; opaque inserts"
+  },
+  "render_triangles": 432,
+  "render_vertices": 864,
+  "root_seed": "42",
+  "seed_stream_version": "OCP-SEED-V1",
+  "seeds": {
+    "geometry": "13676972463329274111",
+    "materials": "1780242373545462176",
+    "wear": "10653233748043900628"
+  },
+  "source_revision": "89a808b97d87d506a03cb691d90a8430fa1c748d",
+  "spec_revision": 11,
+  "status": "staging-unaccepted",
+  "toolchain": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+  "type_id": "A08.commercial.01",
+  "units": "m",
+  "validation": "candidate-unaccepted",
+  "variant": "nominal-closed"
+}
