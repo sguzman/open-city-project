@@ -1,0 +1,899 @@
+{
+  "schema_version": 1,
+  "status": "approved-scope-increment-a-study",
+  "id": "R01-coastal-frontage-A",
+  "source_block_blob": "66ec8166a76217d61f82f24b14079c3ab41e7759",
+  "source_region_blob": "0d093a0aec44cdcfeafc889c434a37a34f960b1a",
+  "bounds": [
+    0,
+    66,
+    112,
+    246
+  ],
+  "ocean_preview": {
+    "bounds": [
+      -96,
+      66,
+      96,
+      246
+    ],
+    "playable": false,
+    "kind": "flat diagnostic color surface"
+  },
+  "zones": [
+    {
+      "id": "beach",
+      "bounds": [
+        0,
+        66,
+        49,
+        246
+      ]
+    },
+    {
+      "id": "promenade",
+      "bounds": [
+        49,
+        66,
+        29,
+        246
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "V0",
+      "edge": "RD01",
+      "parcel": "P01",
+      "start": 90,
+      "length": 48,
+      "source": true
+    },
+    {
+      "id": "V1",
+      "edge": "RD02",
+      "parcel": "P03",
+      "start": 162,
+      "length": 54
+    },
+    {
+      "id": "V2",
+      "edge": "RD03",
+      "parcel": "P05",
+      "start": 242,
+      "length": 42
+    }
+  ],
+  "intersection_reservations": [
+    {
+      "bounds": [
+        78,
+        66,
+        26,
+        24
+      ],
+      "status": "flat diagnostic reservation; no crossings or lane topology"
+    },
+    {
+      "bounds": [
+        78,
+        138,
+        26,
+        24
+      ],
+      "status": "flat diagnostic reservation; no crossings or lane topology"
+    },
+    {
+      "bounds": [
+        78,
+        218,
+        26,
+        24
+      ],
+      "status": "flat diagnostic reservation; no crossings or lane topology"
+    },
+    {
+      "bounds": [
+        78,
+        288,
+        26,
+        24
+      ],
+      "status": "flat diagnostic reservation; no crossings or lane topology"
+    }
+  ],
+  "tail_reservations": [
+    {
+      "bounds": [
+        78,
+        216,
+        26,
+        2
+      ],
+      "status": "unmodeled road-end buffer"
+    },
+    {
+      "bounds": [
+        78,
+        284,
+        26,
+        4
+      ],
+      "status": "unmodeled road-end buffer"
+    }
+  ],
+  "strips": [
+    {
+      "id": "promenade-buffer",
+      "x_min": 78,
+      "x_max": 82.8
+    },
+    {
+      "id": "west-walk",
+      "x_min": 82.8,
+      "x_max": 84.6
+    },
+    {
+      "id": "west-furnishing",
+      "x_min": 84.6,
+      "x_max": 86.1
+    },
+    {
+      "id": "west-parking",
+      "x_min": 86.1,
+      "x_max": 88.5
+    },
+    {
+      "id": "travel",
+      "x_min": 88.5,
+      "x_max": 95.5
+    },
+    {
+      "id": "east-parking",
+      "x_min": 95.5,
+      "x_max": 97.9
+    },
+    {
+      "id": "east-furnishing",
+      "x_min": 97.9,
+      "x_max": 99.4
+    },
+    {
+      "id": "east-walk",
+      "x_min": 99.4,
+      "x_max": 101.2
+    },
+    {
+      "id": "frontage-buffer",
+      "x_min": 101.2,
+      "x_max": 104
+    }
+  ],
+  "instances": [
+    {
+      "id": "walk-west-1",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 90,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-west-2",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 96,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-west-3",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 102,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-west-4",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 108,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-west-5",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 114,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-west-6",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 120,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-west-7",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 126,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-west-8",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 132,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-1",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 96,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-2",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 102,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-3",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 108,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-4",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 114,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-5",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 120,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-6",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 126,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-7",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 132,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "walk-east-8",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 138,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "shop-96",
+      "asset": "storefront",
+      "x": 104,
+      "y": 96,
+      "heading_deg": 270,
+      "section": "V0"
+    },
+    {
+      "id": "shop-108",
+      "asset": "storefront",
+      "x": 104,
+      "y": 108,
+      "heading_deg": 270,
+      "section": "V0"
+    },
+    {
+      "id": "shop-120",
+      "asset": "storefront",
+      "x": 104,
+      "y": 120,
+      "heading_deg": 270,
+      "section": "V0"
+    },
+    {
+      "id": "shop-132",
+      "asset": "storefront",
+      "x": 104,
+      "y": 132,
+      "heading_deg": 270,
+      "section": "V0"
+    },
+    {
+      "id": "bench-99",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 99,
+      "heading_deg": 90,
+      "section": "V0"
+    },
+    {
+      "id": "bench-123",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 123,
+      "heading_deg": 90,
+      "section": "V0"
+    },
+    {
+      "id": "palm-85.35-111",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 111,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "palm-85.35-135",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 135,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "palm-98.65-96",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 96,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "palm-98.65-120",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 120,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "car-87.3-102",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 102,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "car-87.3-126",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 126,
+      "heading_deg": 180,
+      "section": "V0"
+    },
+    {
+      "id": "car-96.7-108",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 108,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "car-96.7-132",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 132,
+      "heading_deg": 0,
+      "section": "V0"
+    },
+    {
+      "id": "V1-walk-west-1",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 162,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-2",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 168,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-3",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 174,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-4",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 180,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-5",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 186,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-6",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 192,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-7",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 198,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-8",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 204,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-west-9",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 210,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-1",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 168,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-2",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 174,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-3",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 180,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-4",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 186,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-5",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 192,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-6",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 198,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-7",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 204,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-8",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 210,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-walk-east-9",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 216,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-shop-1",
+      "asset": "storefront",
+      "x": 104,
+      "y": 168,
+      "heading_deg": 270,
+      "section": "V1"
+    },
+    {
+      "id": "V1-shop-2",
+      "asset": "storefront",
+      "x": 104,
+      "y": 180,
+      "heading_deg": 270,
+      "section": "V1"
+    },
+    {
+      "id": "V1-shop-3",
+      "asset": "storefront",
+      "x": 104,
+      "y": 192,
+      "heading_deg": 270,
+      "section": "V1"
+    },
+    {
+      "id": "V1-shop-4",
+      "asset": "storefront",
+      "x": 104,
+      "y": 210,
+      "heading_deg": 270,
+      "section": "V1"
+    },
+    {
+      "id": "V1-bench-1",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 171,
+      "heading_deg": 90,
+      "section": "V1"
+    },
+    {
+      "id": "V1-bench-2",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 201,
+      "heading_deg": 90,
+      "section": "V1"
+    },
+    {
+      "id": "V1-palm-west-1",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 174,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-palm-west-2",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 213,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-palm-east-1",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 168,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-palm-east-2",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 198,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-car-west-1",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 174,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-car-west-2",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 204,
+      "heading_deg": 180,
+      "section": "V1"
+    },
+    {
+      "id": "V1-car-east-1",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 180,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V1-car-east-2",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 210,
+      "heading_deg": 0,
+      "section": "V1"
+    },
+    {
+      "id": "V2-walk-west-1",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 242,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-west-2",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 248,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-west-3",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 254,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-west-4",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 260,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-west-5",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 266,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-west-6",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 272,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-west-7",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 278,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-east-1",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 248,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-east-2",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 254,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-east-3",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 260,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-east-4",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 266,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-east-5",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 272,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-east-6",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 278,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-walk-east-7",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 284,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-shop-1",
+      "asset": "storefront",
+      "x": 104,
+      "y": 248,
+      "heading_deg": 270,
+      "section": "V2"
+    },
+    {
+      "id": "V2-shop-2",
+      "asset": "storefront",
+      "x": 104,
+      "y": 260,
+      "heading_deg": 270,
+      "section": "V2"
+    },
+    {
+      "id": "V2-shop-3",
+      "asset": "storefront",
+      "x": 104,
+      "y": 272,
+      "heading_deg": 270,
+      "section": "V2"
+    },
+    {
+      "id": "V2-shop-4",
+      "asset": "storefront",
+      "x": 104,
+      "y": 278,
+      "heading_deg": 270,
+      "section": "V2"
+    },
+    {
+      "id": "V2-bench-1",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 251,
+      "heading_deg": 90,
+      "section": "V2"
+    },
+    {
+      "id": "V2-bench-2",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 269,
+      "heading_deg": 90,
+      "section": "V2"
+    },
+    {
+      "id": "V2-palm-west-1",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 254,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-palm-west-2",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 281,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-palm-east-1",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 248,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-palm-east-2",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 266,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-car-west-1",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 254,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-car-west-2",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 272,
+      "heading_deg": 180,
+      "section": "V2"
+    },
+    {
+      "id": "V2-car-east-1",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 260,
+      "heading_deg": 0,
+      "section": "V2"
+    },
+    {
+      "id": "V2-car-east-2",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 278,
+      "heading_deg": 0,
+      "section": "V2"
+    }
+  ],
+  "limitations": [
+    "No new production mesh, water shader, physics, accessible routes, buildings beyond the approved frontage or gameplay.",
+    "Beach and promenade are flat original diagnostic surfaces. Ocean plane is visual-only, not a simulation.",
+    "Current V0 assets and placements unchanged. Surface placement and world camera are reversible implementation choices."
+  ]
+}
