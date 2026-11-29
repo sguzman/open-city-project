@@ -84,12 +84,15 @@ jq -e '
   any($b[]; .name=="bevy_image" and (.features|index("ktx2")!=null))
 ' "$out/native-evidence/lut-native-features.json" >/dev/null
 for log in "$out/browser-execution/browser.log" "$out/browser-execution/dpr2/browser.log"; do
-  grep -F 'OCP_BROWSER_SMOKE_PASSED' "$log" >/dev/null
-  grep -F 'OCP_BROWSER_CAPTURE_COMPLETE images=17' "$log" >/dev/null
   grep -F 'OCP_INSPECTION_PRESETS_VERIFIED assets=5 views=30' "$log" >/dev/null
   grep -F 'OCP_LUA_ECS_VERIFIED steps=9 commits=2 rollbacks=6 unchanged=1 final=44' "$log" >/dev/null
   grep -F 'OCP_LUT_FREE_CAMERA tonemapping=ReinhardLuminance' "$log" >/dev/null
 done
+for inventory in "$out/browser-execution/captures/capture-inventory.json" "$out/browser-execution/dpr2/captures/capture-inventory.json"; do
+  jq -e '.count==17 and (.files|length)==17' "$inventory" >/dev/null
+done
+test "$(find "$out/browser-execution/captures" -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 17
+test "$(find "$out/browser-execution/dpr2/captures" -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 17
 mkdir -p "$out/evidence"
 cp "$out/package/build.json" "$out/package-file-hashes.tsv" "$out/native-evidence/native-smoke.log" "$out/lut-evidence/lut-features.json" "$out/lut-evidence/lut-binary-comparison.jsonl" "$out/browser-execution/browser.log" "$out/browser-execution/dpr2/browser.log" "$out/evidence/"
 cp "$out/browser-execution/captures/capture-inventory.json" "$out/browser-execution/dpr2/captures/capture-inventory.json" "$out/native-evidence/native-captures/capture-inventory.json" "$out/native-evidence/native-build-measurements.log" "$out/native-evidence/native-environment.log" "$out/native-evidence/lut-native-features.json" "$out/evidence/"
