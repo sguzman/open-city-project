@@ -63,3 +63,7 @@ Owner asked whether procedural asset construction can encode realistic fracture 
 ## Long-term gameplay success benchmark — 2026-11-28
 
 Owner stated that an original game comparable to or better than GTA: San Andreas would itself be a successful outcome and requested a distant milestone, not immediate implementation. Record [M06 — Open-world sandbox benchmark](../milestones/M06-open-world-sandbox/README.md) after the existing M00–M05 sequence. San Andreas is a gameplay/experience comparator, not a source of assets or a literal map/story recreation. The alternate 2026 original city and previously approved creative direction remain intact. Specific gameplay verbs, factions, narrative, world footprint and feature parity requirements remain open; approve a bounded feature matrix and acceptance scenarios at M06 entry. No production or current M01 scope expansion authorized by this milestone.
+
+## Bounded R01 assembly approval — 2026-11-29
+
+Owner approved the [34 × 48 m RD01/P01 test layout](world/regions/R01/street-block-v0.md). Reuse the 30 archived prototype instances at original scale. Approval is limited to this static integration fixture; full R01 footprint, production layout, D05/D08/D13, new production assets and final palette remain open. Proceed to native/browser scene assembly, not city-wide manufacturing.
