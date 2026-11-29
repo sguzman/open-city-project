@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "isolated-diagnostic-not-production",
+  "region": "R01",
+  "sources": {
+    "region_blob": "0d093a0aec44cdcfeafc889c434a37a34f960b1a",
+    "weather_blob": "e97b3bd5f36c8039691cf7ff2c54f0436f8fc70a",
+    "catalog_blob": "eb0001999aea0f134e17ad58eb16db0bc621511c",
+    "original_pcm_generator_blob": "ccdd314cf972def0e4d7bff28eda8874bb322e72"
+  },
+  "listener_coordinates": "region x,y metres, not renderer-local z",
+  "cues": [
+    {
+      "id": "SND-001",
+      "zone": "Z01",
+      "max_gain": 0.14,
+      "fade_m": 90
+    },
+    {
+      "id": "SND-002",
+      "zone": "Z02",
+      "max_gain": 0.12,
+      "fade_m": 110
+    }
+  ],
+  "gain_cap": 0.26,
+  "wind_reference_mps": 10,
+  "wind_floor": 0.3,
+  "clip_policy": "Existing original synthetic bed is a combined wave/wind diagnostic. Do not duplicate it as two independent correlated clips. Until two distinct rights-cleared cues exist, combine logical gains into one isolated test bed; no production catalog promotion.",
+  "fixtures": [
+    {
+      "id": "beach",
+      "x": 25,
+      "y": 150
+    },
+    {
+      "id": "promenade",
+      "x": 60,
+      "y": 150
+    },
+    {
+      "id": "frontage",
+      "x": 92,
+      "y": 150
+    },
+    {
+      "id": "inland",
+      "x": 180,
+      "y": 150
+    },
+    {
+      "id": "far",
+      "x": 295,
+      "y": 150
+    }
+  ]
+}

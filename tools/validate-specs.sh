@@ -353,3 +353,6 @@ echo 'OCP_LAB_ARCHIVE_STAGE_VERIFIED'
 
 # R01 bounded diagnostic weather snapshots and transition invariants.
 node tests/r01-weather-study-v0.mjs
+
+# R01 diagnostic zone audio gain invariants; no production artifacts.
+node tests/r01-audio-zone-study-v0.mjs
