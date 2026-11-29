@@ -4,7 +4,7 @@ Approved: Original fictional LA-inspired city, not a literal municipal reconstru
 
 | ID | Choice | Status | Question | Decision gate |
 |---|---|---|---|---|
-| D01 | Playable footprint | partially decided | R01 coastal district approved; exact footprint, later regions and boundaries remain open. | R01 layout review before M02 |
+| D01 | Playable footprint | partially decided | R01 300 × 340 m test footprint and six-parcel program approved; later regions and final city boundaries remain open. | Subsequent expansion review |
 | D02 | Map fidelity | decided | Original fictional LA-inspired city; neighborhood identity over coordinate fidelity. | Apply throughout |
 | D03 | Era | decided | Fictional alternate 2026 with contemporary technology and 1990s-inspired gangster/social dynamics. | Apply throughout |
 | D04 | Art direction | partially decided | Expressive realism approved: richer color while preserving physically believable geometry, materials and lighting. Exact palette, grading and production visual acceptance remain open. | Before M01 final visual QA |
@@ -67,3 +67,7 @@ Owner stated that an original game comparable to or better than GTA: San Andreas
 ## Bounded R01 assembly approval — 2026-11-29
 
 Owner approved the [34 × 48 m RD01/P01 test layout](world/regions/R01/street-block-v0.md). Reuse the 30 archived prototype instances at original scale. Approval is limited to this static integration fixture; full R01 footprint, production layout, D05/D08/D13, new production assets and final palette remain open. Proceed to native/browser scene assembly, not city-wide manufacturing.
+
+## R01 district approval — 2026-11-29
+
+Owner explicitly approved [district footprint V1](world/regions/R01/layout-review-v1.md) and delegated the proposed reversible layout choices: 300 × 340 m, six parcels, corridor reservations, three expansion connections, deferred canal, staged coastal-first integration. Preserve V0. This delegation covers the approved district's technical layout choices, not final art, new production families without readiness gates, player controls, interior access, narrative, other districts, D13 or release. Proceed with A, then B and C subject to existing family and rights gates; batch visual QA at integrated scene milestones.
