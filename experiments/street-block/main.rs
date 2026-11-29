@@ -58,7 +58,7 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  surface("ground foundation",0.,34.,-0.13,Color::srgb(0.62,0.56,0.45));
  for s in &p.strips{
   if s.id.ends_with("-walk"){continue}
-  let (top,color)=if s.id=="travel"||s.id.ends_with("-parking"){(-0.045,Color::srgb(0.23,0.26,0.29))}
+  let (top,color)=if s.id=="travel"||s.id.ends_with("-parking"){(0.,Color::srgb(0.23,0.26,0.29))}
    else if s.id.ends_with("-furnishing"){(0.,Color::srgb(0.48,0.56,0.43))}
    else{(0.,Color::srgb(0.71,0.63,0.48))};
   surface(&s.id,s.a,s.b,top,color);
@@ -66,7 +66,7 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  surface("commercial parcel base",26.,34.,-0.005,Color::srgb(0.63,0.58,0.51));
  // Optional paint dashes are simple diagnostic surfaces, not road assets.
  let dash_mesh=meshes.add(Cuboid::new(0.10,0.005,2.0));let dash_mat=mats.add(Color::srgb(0.87,0.72,0.26));
- for z in (2..48).step_by(5){c.spawn((Mesh3d(dash_mesh.clone()),MeshMaterial3d(dash_mat.clone()),Transform::from_xyz(14.,-0.041,z as f32)));}
+ for z in (2..48).step_by(5){c.spawn((Mesh3d(dash_mesh.clone()),MeshMaterial3d(dash_mat.clone()),Transform::from_xyz(14.,0.003,z as f32)));}
  for (index,i) in p.items.iter().enumerate(){
   let path=format!("lab/{0}/{0}.glb",i.kind);
   c.spawn((Name::new(i.id.clone()),Root(index),Visibility::Inherited,WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),Transform::from_xyz(i.x,0.,i.z).with_rotation(rotation(i.h))));
