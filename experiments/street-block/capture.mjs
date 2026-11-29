@@ -29,4 +29,15 @@ try{
   const b=Buffer.from(s.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320&&b.readUInt32BE(20)>=240,"invalid PNG");
   writeFileSync(dir+"/"+view+".png",b);console.log("OCP_STREET_CAPTURE "+view);
  }
+ // Exercise help visibility both ways and return to perspective after top.
+ for(const visible of ["true","false"]){
+  const offset=log().length;
+  const k={code:"KeyH",key:"h",windowsVirtualKeyCode:72,nativeVirtualKeyCode:72};
+  await call("Input.dispatchKeyEvent",{type:"keyDown",...k});await wait(1200);await call("Input.dispatchKeyEvent",{type:"keyUp",...k});
+  await marker("OCP_STREET_CAPTION visible="+visible,offset);
+ }
+ const offset=log().length,k={code:"Digit1",key:"1",windowsVirtualKeyCode:49,nativeVirtualKeyCode:49};
+ await call("Input.dispatchKeyEvent",{type:"keyDown",...k});await wait(1200);await call("Input.dispatchKeyEvent",{type:"keyUp",...k});
+ await marker("OCP_STREET_VIEW overview",offset);
+ console.log("OCP_STREET_INSPECTION_CONTROLS_VERIFIED");
 }finally{ws.close()}
