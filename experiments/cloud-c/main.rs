@@ -111,13 +111,13 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
  if !transitioning&&w.applied==Some(i){return}
  let (lux,brightness,sky)=weather_params(&p);
  let (mut light,mut transform)=sun.single_mut().expect("one weather sun");
- light.illuminance=lux;*transform=Transform::from_translation(sun_vector(p)*100.).looking_at(Vec3::ZERO,Vec3::Y);
+ light.illuminance=lux;*transform=Transform::from_translation(sun_vector(&p)*100.).looking_at(Vec3::ZERO,Vec3::Y);
  ambient.brightness=brightness;ambient.color=Color::srgb(0.86+0.10*p.cloud,0.93+0.03*p.cloud,1.);
  clear.0=sky;
  let mut f=fog.single_mut().expect("one weather camera");
  f.color=sky;f.falloff=FogFalloff::Exponential{density:p.fog};
  assert!((light.illuminance-lux).abs()<0.001&&(ambient.brightness-brightness).abs()<0.001);
- assert!((*transform.forward()).distance(-sun_vector(p))<0.0001);
+ assert!((*transform.forward()).distance(-sun_vector(&p))<0.0001);
  assert!(matches!(&f.falloff,FogFalloff::Exponential{density} if (*density-p.fog).abs()<0.000001));
  if !transitioning{info!("OCP_WEATHER_APPLIED id={} cloud={} fog={} lux={} ambient={} wind_x={} wind_z={} rain={} wetness={}",p.id,p.cloud,p.fog,lux,brightness,p.wind_x,p.wind_z,p.rain,p.wetness);w.applied=Some(i);}else{w.applied=None;}
 }
