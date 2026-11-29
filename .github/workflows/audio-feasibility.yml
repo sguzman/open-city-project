@@ -1,0 +1,51 @@
+name: Isolated audio feasibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/audio-fixture/**'
+      - '.github/workflows/audio-feasibility.yml'
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Generate deterministic PCM and run native parser tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/audio-evidence" "$RUNNER_TEMP/audio-site/open-city-project/audio" "$RUNNER_TEMP/audio-repeat"
+          nix develop .#runtime --no-write-lock-file -c bash -euo pipefail -c '
+            rustc --version
+            rustc --edition=2024 --test experiments/audio-fixture/generate.rs -o "$RUNNER_TEMP/audio-tests"
+            "$RUNNER_TEMP/audio-tests" | tee "$RUNNER_TEMP/audio-evidence/native-tests.log"
+            rustc --edition=2024 -O experiments/audio-fixture/generate.rs -o "$RUNNER_TEMP/audio-generate"
+            "$RUNNER_TEMP/audio-generate" "$RUNNER_TEMP/audio-site/open-city-project/audio" | tee "$RUNNER_TEMP/audio-evidence/generate.log"
+            "$RUNNER_TEMP/audio-generate" "$RUNNER_TEMP/audio-repeat"
+            diff -r "$RUNNER_TEMP/audio-site/open-city-project/audio" "$RUNNER_TEMP/audio-repeat"
+          '
+          cp experiments/audio-fixture/index.html "$RUNNER_TEMP/audio-site/open-city-project/audio/"
+          (cd "$RUNNER_TEMP/audio-site/open-city-project/audio"; sha256sum *.wav index.html > SHA256SUMS; sha256sum -c SHA256SUMS)
+          git rev-parse HEAD > "$RUNNER_TEMP/audio-evidence/source-revision.txt"
+          echo OCP_AUDIO_NATIVE_PCM_VERIFIED
+      - name: Test browser decode, mix and activation
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory "$RUNNER_TEMP/audio-site" > "$RUNNER_TEMP/audio-evidence/http.log" 2>&1 &
+          server=$!
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$browser" --version | tee "$RUNNER_TEMP/audio-evidence/browser-version.log"
+          "$browser" --headless --no-sandbox --disable-dev-shm-usage --no-first-run --autoplay-policy=document-user-activation-required --remote-debugging-port=9224 --remote-debugging-address=127.0.0.1 --user-data-dir="$RUNNER_TEMP/audio-chrome" --enable-logging=stderr http://127.0.0.1:8767/open-city-project/audio/ > "$RUNNER_TEMP/audio-evidence/browser.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" "$server" 2>/dev/null || true' EXIT
+          nix develop .#runtime --no-write-lock-file -c node experiments/audio-fixture/browser-test.mjs 9224 "$RUNNER_TEMP/audio-evidence/browser-result.json"
+          grep -F OCP_AUDIO_BROWSER_VERIFIED "$RUNNER_TEMP/audio-evidence/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-synthetic-audio-evidence
+          path: |
+            ${{ runner.temp }}/audio-evidence
+            ${{ runner.temp }}/audio-site
+          if-no-files-found: error

@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Open City audio feasibility — diagnostic only</title>
+<button id="activate" disabled>Activate diagnostic audio</button>
+<pre id="report">Preparing…</pre>
+<script type="module">
+const report=document.querySelector("#report"),button=document.querySelector("#activate");
+const need=(v,m)=>{if(!v)throw Error(m)};
+window.result={status:"preparing"};
+const fail=e=>{window.result={status:"failed",error:String(e)};report.textContent=JSON.stringify(window.result);console.error(e)};
+try {
+ const rate=48000, specs=[["bed.wav",2,192000],["step.wav",1,12000],["chirp.wav",1,16800]];
+ const raw=await Promise.all(specs.map(async ([name])=>{const r=await fetch("./"+name);need(r.ok,name+" HTTP");return r.arrayBuffer()}));
+ const offline=new OfflineAudioContext(2,rate*5,rate);
+ const clips=await Promise.all(raw.map(b=>offline.decodeAudioData(b.slice(0))));
+ clips.forEach((b,i)=>{need(b.sampleRate===rate&&b.numberOfChannels===specs[i][1]&&b.length===specs[i][2],"decode metadata "+i)});
+ const make=(ctx,b,when,gain,pan,loop=false)=>{
+   const s=ctx.createBufferSource(),g=ctx.createGain(),p=ctx.createStereoPanner();
+   s.buffer=b;s.loop=loop;g.gain.value=gain;p.pan.value=pan;s.connect(g).connect(p).connect(ctx.destination);s.start(when);
+   if(loop)s.stop(4.75);return s
+ };
+ // Offline test: stereo bed, repeated same one-shot with near/far attenuation,
+ // and a separate chirp panned right. Bounded test scheduler, not an engine.
+ make(offline,clips[0],0,.5,0,true);
+ const admitted=[];const rejected=[];
+ for(const [id,t,g,p] of [["step-near",.5,.8,-.8],["step-far",1.5,.2,.8],["chirp",2.5,.6,.8],["overlap-a",3,.3,-.5],["overlap-b",3,.3,.5],["overlap-c",3,.3,0]]){
+   const duration=id==="chirp"?.35:.25;
+   if(admitted.filter(x=>x.end>t).length>=2){rejected.push(id);continue}
+   admitted.push({id,end:t+duration});
+   make(offline,id==="chirp"?clips[2]:clips[1],t,g,p);
+ }
+ need(rejected.length===1&&rejected[0]==="overlap-c","voice policy");
+ const rendered=await offline.startRendering();
+ let peak=0,energy=0;
+ for(let c=0;c<2;c++)for(const x of rendered.getChannelData(c)){need(Number.isFinite(x),"nonfinite");peak=Math.max(peak,Math.abs(x));energy+=x*x}
+ need(peak>0.001&&peak<.95&&energy>0,"mix energy/clipping");
+ // Isolated one-shot renders check gain and stereo panning, without the bed.
+ async function isolated(gain,pan){
+   const ctx=new OfflineAudioContext(2,rate/2,rate);
+   make(ctx,clips[1],0,gain,pan);
+   const b=await ctx.startRendering();
+   return [0,1].map(c=>b.getChannelData(c).reduce((a,x)=>a+x*x,0));
+ }
+ const near=await isolated(.8,-.8),far=await isolated(.2,.8);
+ need(near[0]>near[1]*4&&far[1]>far[0]*4,"panning");
+ const ratio=(near[0]+near[1])/(far[0]+far[1]);need(ratio>15.9&&ratio<16.1,"gain ratio");
+ const live=new AudioContext({sampleRate:rate});
+ const preState=live.state,preTime=live.currentTime;
+ need(preState==="suspended","unexpected autoplay state "+preState);
+ window.result={status:"ready",decoded:clips.map(b=>({rate:b.sampleRate,channels:b.numberOfChannels,frames:b.length})),peak,energy,near,far,ratio,admitted:admitted.length,rejected,preState,preTime};
+ report.textContent=JSON.stringify(window.result,null,2);button.disabled=false;
+ button.addEventListener("click",async e=>{
+   try{
+     need(e.isTrusted&&navigator.userActivation.isActive,"untrusted activation");
+     button.disabled=true;
+     await live.resume();need(live.state==="running","resume failed");
+     const clip=await live.decodeAudioData(raw[1].slice(0));
+     const start=live.currentTime,s=live.createBufferSource(),g=live.createGain();
+     s.buffer=clip;g.gain.value=.1;s.connect(g).connect(live.destination);
+     await new Promise(resolve=>{s.onended=resolve;s.start()});
+     const elapsed=live.currentTime-start;need(elapsed>=.20,"audio clock not advancing");
+     await live.close();
+     window.result={...window.result,status:"passed",trusted:true,elapsed,liveState:live.state};
+     report.textContent=JSON.stringify(window.result,null,2);console.info("OCP_AUDIO_BROWSER_VERIFIED",JSON.stringify(window.result));
+   }catch(e){fail(e)}
+ },{once:true});
+}catch(e){fail(e)}
+</script>
