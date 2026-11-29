@@ -1,6 +1,6 @@
 # R01 — Coastal district
 
-**Status:** planning draft 01. Theme approved; exact layout and scale not approved. Original fictional environment inspired by Venice, Los Angeles. First shared integration region; no other district required.
+**Status:** bounded district footprint and program approved; implementation underway. Original fictional environment inspired by Venice, Los Angeles. First shared integration region; no other district required.
 
 ![Region planning schematic](schematics/plan.svg)
 
@@ -8,7 +8,7 @@
 
 ## Intent
 
-A pedestrian-friendly beach and promenade beside an active commercial strip and quieter residential blocks. The district should support visual, audio, weather, walking, vehicle and NPC experiments without story dependencies. No real addresses or real businesses. Draft extent 300 × 340 m (excluding visual ocean horizon), six conceptual parcels, twelve road nodes and three reserved expansion connections. These are proposed test dimensions, not approved production scale. Canal inclusion, exact street profiles, production palette and interior accessibility remain open; the alternate 2026 era and expressive-realism direction are approved.
+A pedestrian-friendly beach and promenade beside an active commercial strip and quieter residential blocks. The district should support visual, audio, weather, walking, vehicle and NPC experiments without story dependencies. No real addresses or real businesses. Draft extent 300 × 340 m (excluding visual ocean horizon), six conceptual parcels, twelve road nodes and three reserved expansion connections. These are approved initial test dimensions, not final city-wide scale. Canal inclusion, exact street profiles, production palette and interior accessibility remain open; the alternate 2026 era and expressive-realism direction are approved.
 
 ## Acceptance gates
 
@@ -20,6 +20,6 @@ The draft JSON and SVG are authored together from the same node/parcel table; a 
 
 ## First bounded assembly proposal
 
-[Street-block V0](street-block-v0.md) proposes a 34 × 48 m slice of RD01/P01 using 30 instances of the five existing laboratory assets. Owner approved V0 and liked its rendered captures. Native/browser assembly passed in PR #26; see the executed evidence. The full region remains a draft.
+[Street-block V0](street-block-v0.md) proposes a 34 × 48 m slice of RD01/P01 using 30 instances of the five existing laboratory assets. Owner approved V0 and liked its rendered captures. Native/browser assembly passed in PR #26; see the executed evidence. The executed block is preserved; wider district layout is approved in the review below.
 
-[District footprint review V1](layout-review-v1.md) recommends retaining the original 300 × 340 m layout and specifies provisional corridor reservations, expansion connections and a staged integration sequence. Owner approval pending; analytical checks passed in the agent JS environment, standalone CI and production geometry unverified.
+[District footprint review V1](layout-review-v1.md) recommends retaining the original 300 × 340 m layout and specifies provisional corridor reservations, expansion connections and a staged integration sequence. Owner approved the proposed footprint and delegated reversible layout choices; analytical checks passed in the agent JS environment, standalone CI and production geometry unverified.
