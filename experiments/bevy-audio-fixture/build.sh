@@ -19,12 +19,10 @@ EOF
  sha256sum -c "$evidence/pcm.sha256"
 )
 cd experiments/bevy-audio-fixture
-if [[ ! -e Cargo.lock ]]; then
- cp ../runtime-smoke/Cargo.lock Cargo.lock
- # One explicitly labeled initial resolution; retain existing versions where possible.
- cargo metadata --format-version 1 > "$evidence/initial-resolution.json"
- echo OCP_BEVY_AUDIO_LOCK_CANDIDATE
-fi
+# Exact lock recovered from successful run 46218525666, artifact 15293301461.
+test -f Cargo.lock
+printf '%s  %s\n' 49f99532558a923e94a7777da75782a8e6b34be28fdd6c8372d6dfc2dfc9405d Cargo.lock | sha256sum -c -
+echo OCP_BEVY_AUDIO_COMMITTED_LOCK_VERIFIED
 cp Cargo.lock "$evidence/Cargo.lock"
 sha256sum Cargo.lock > "$evidence/audio-lock.sha256"
 for target in x86_64-unknown-linux-gnu wasm32-unknown-unknown; do
