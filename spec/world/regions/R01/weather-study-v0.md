@@ -1,0 +1,24 @@
+# C07 — R01 diagnostic weather state contract V0
+
+Status: reversible technical study; no production weather preset, climate calibration, cloud renderer or new creative decision approved. Independent of the district B build; do not modify the exact B candidate while CI is running.
+
+[State data](weather-study-v0.json) · [Validator](../../../../tests/r01-weather-study-v0.mjs)
+
+## State and consumers
+
+One immutable snapshot describes sun elevation/azimuth, cloud fraction, east/south wind, fog extinction, precipitation rate and explicit surface wetness. Units and finite bounded laboratory inputs are in the JSON. Azimuth clockwise from north, east +X, south +Z, up +Y. Sun direction, lighting, sky/fog, material wetness and audio gain consume this snapshot; no renderer, audio mixer or skipped cue can mutate simulation. Weather transitions use explicit simulation elapsed seconds, clamp to endpoints, interpolate continuous parameters linearly and use shortest-arc interpolation for azimuth. Avoid inferring rain accumulation from visual intensity: wetness is a separate diagnostic input. No physical cloud, hydrology, wind interaction or exact cross-platform float determinism promised.
+
+Three synthetic fixtures (clear, overcast, rain) and two transitions are for exercising controls and continuity only; not measured coastal climate, final palette, weather probabilities, day/night cycle, or approved rain implementation. Original clear district default remains unchanged until a distinct C fixture is verified.
+
+## Analytical evidence
+
+Exact validator body executed in agent JavaScript using the authored data: 3 states, 8 fields, 2 transitions, 202 sampled snapshots, wrap/clamp checks and 8 invalid cases rejected. Standalone Node, Rust/WASM and visual checks pending. Run `node tests/r01-weather-study-v0.mjs`.
+
+## C integration sequence
+
+1. Close B using exact native/browser CI, capture and archive verification. Preserve V0/A/B binaries and existing assets.
+2. Compare original procedural sky/background, simple layered clouds and more costly volumetric clouds against native/browser budgets; keep final cloud method open. Begin with reversible lighting/fog parameter binding and separate inspection presets. Validate actual rendered differences, state transitions and unchanged asset transforms. No production art implied.
+3. C06 sound ontology already exists. Review exact rights before using any ComfyUI model/output; if no approved external workflow, use clearly labeled original deterministic wave/wind diagnostic synthesis for isolated feasibility only, not production promotion. Record provenance, loop checks, gain, browser user gesture and audible QA separately. Do not assume owner-local access.
+4. Batch human review of assembled district; rights, family readiness, final colors, hardware/D13 and actual audible testing remain open.
+
+Restart: PR #29 district B is the preceding integration gate; inspect run 46289253651 before promoting C. This document is the independent C preparation checkpoint, not evidence of C07 runtime completion.
