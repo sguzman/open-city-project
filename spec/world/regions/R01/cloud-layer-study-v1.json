@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "edge-tapered-diagnostic",
+  "texture_size": 256,
+  "seed": 159753,
+  "octaves": [
+    {
+      "cells": 4,
+      "weight": 0.5
+    },
+    {
+      "cells": 8,
+      "weight": 0.3
+    },
+    {
+      "cells": 16,
+      "weight": 0.15
+    },
+    {
+      "cells": 32,
+      "weight": 0.05
+    }
+  ],
+  "layers": [
+    {
+      "altitude_m": 60,
+      "extent_m": 1500,
+      "threshold": 0.5,
+      "softness": 0.12,
+      "shift": 0
+    },
+    {
+      "altitude_m": 92,
+      "extent_m": 1800,
+      "threshold": 0.39,
+      "softness": 0.18,
+      "shift": 101
+    }
+  ],
+  "transition_source": "weather-study-v0.json",
+  "edge_fade_fraction": 0.24
+}
