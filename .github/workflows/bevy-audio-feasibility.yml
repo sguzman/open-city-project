@@ -1,0 +1,52 @@
+name: Isolated Bevy audio feasibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/bevy-audio-fixture/**'
+      - '.github/workflows/bevy-audio-feasibility.yml'
+permissions:
+  contents: read
+jobs:
+  engine-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/open-city/wasm-bindgen-0.2.130
+            experiments/bevy-audio-fixture/target
+          key: bevy-audio-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/bevy-audio-fixture/Cargo.*','experiments/runtime-smoke/Cargo.lock') }}
+          restore-keys: |
+            bevy-audio-${{ runner.os }}-
+      - name: Build and test native virtual PCM and WASM candidate
+        run: |
+          set -euo pipefail
+          export OCP_ALSA_DEV="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.dev)"
+          export OCP_ALSA_OUT="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.out)"
+          nix develop .#runtime --no-write-lock-file -c bash experiments/bevy-audio-fixture/build.sh
+      - name: Test actual browser engine audio after trusted activation
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/bevy-audio-evidence"
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory "$RUNNER_TEMP/bevy-audio-site" > "$evidence/http.log" 2>&1 &
+          server=$!
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$browser" --version | tee "$evidence/browser-version.log"
+          "$browser" --headless --no-sandbox --disable-dev-shm-usage --no-first-run --autoplay-policy=document-user-activation-required --remote-debugging-port=9224 --remote-debugging-address=127.0.0.1 --user-data-dir="$RUNNER_TEMP/audio-chrome" --enable-logging=stderr http://127.0.0.1:8767/open-city-project/audio/ > "$evidence/browser.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" "$server" 2>/dev/null || true' EXIT
+          nix develop .#runtime --no-write-lock-file -c node experiments/bevy-audio-fixture/browser-test.mjs 9224 "$evidence/browser-result.json"
+          grep -F OCP_BEVY_AUDIO_BROWSER_VERIFIED "$evidence/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bevy-audio-feasibility-evidence
+          path: |
+            ${{ runner.temp }}/bevy-audio-evidence
+            ${{ runner.temp }}/bevy-audio-site
+          if-no-files-found: warn

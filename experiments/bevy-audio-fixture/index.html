@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Open City — Bevy audio diagnostic</title>
+<button id="activate" disabled>Start diagnostic audio</button>
+<pre id="report">Loading fixture…</pre>
+<script type="module">
+const button=document.querySelector("#activate"),report=document.querySelector("#report");
+const set=value=>{window.result=value;report.textContent=JSON.stringify(value,null,2)};
+const fail=e=>{set({status:"failed",error:String(e)});console.error(e)};
+set({status:"loading"});
+try{
+ const clips=await Promise.all(["bed.wav","step.wav","chirp.wav"].map(async n=>{
+  const r=await fetch("./"+n);if(!r.ok)throw Error(n+" "+r.status);return new Uint8Array(await r.arrayBuffer())
+ }));
+ const wasm=await import("./audio.js");
+ await wasm.default();
+ // The WASM module is loaded; no Bevy app or audio output exists before the click.
+ set({status:"ready",initialized:false});
+ button.disabled=false;
+ button.addEventListener("click",e=>{
+  try{
+   if(!e.isTrusted||!navigator.userActivation.isActive)throw Error("untrusted activation");
+   button.disabled=true;
+   const start=performance.now(),phases=[];
+   // No await before opening the engine's audio device.
+   wasm.begin(...clips);
+   set({status:"running",trusted:true,initialized:true,phases});
+   function frame(){
+    try{
+     if(performance.now()-start>15000)throw Error("engine audio timeout: "+phases.join(","));
+     const p=wasm.advance();
+     if(phases.at(-1)!==p)phases.push(p);
+     if(p===3){
+      wasm.finish();
+      set({status:"passed",trusted:true,initialized:true,phases,elapsed_ms:performance.now()-start});
+      console.info("OCP_BEVY_AUDIO_BROWSER_VERIFIED",JSON.stringify(window.result));
+     }else requestAnimationFrame(frame);
+    }catch(e){fail(e)}
+   }
+   requestAnimationFrame(frame);
+  }catch(e){fail(e)}
+ },{once:true});
+}catch(e){fail(e)}
+</script>
