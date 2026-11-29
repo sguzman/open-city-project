@@ -61,3 +61,7 @@ Native manual inspection, if requested later: from the updated checkout, `nix de
 ### Owner review of rendered captures
 
 2026-11-29: owner praised the assembled scene and said it is shaping up to look good; authorized continuation. Preserve its distinctive character and provisional geometry. This is positive direction feedback, not final art approval, hardware QA or full district approval. Correct the known caption and framing issues without changing the approved block layout or archived assets.
+
+### Inspection refinement accepted
+
+PR #27 merged 29a37f9e865f4f1ce33e9be02ae11d280220931c; exact head 14919978c5f18bc06c11280d11448f5b34ca794c, CI 46283959224 native141412208090/browser141412207793 passed unchanged geometry markers, two Rust tests, three browser views, help toggle both ways and return to overview. Independently checked all three archive SHA256/CRC, four screenshot hashes and all 25 package files (no unlisted files). Native evidence 15319456292 SHA256 20422989669b86c74a4bb0c90056f3bdf7eace6fac519cdc5a52bf7abe9ca4ec; browser evidence 15319057694 SHA256 d6f4d1eca11c3f7673dfa30de7a0bbb9d15485e9f8e4fa941e57a17188891beb; review-only package 15319187203 SHA256 cfae0f4fa8d2c93cb69c280d67142bd7755d736de527bf815ff4f24a474a52ce. Browser top and overview independently opened: all four crowns visible in orthographic overhead, no default caption occlusion. H toggles ASCII caption; optional caption appearance not independently captured. No new geometry/lock, production approval or release.
