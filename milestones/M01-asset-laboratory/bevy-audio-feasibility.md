@@ -1,0 +1,13 @@
+# C06 — Actual Bevy audio feasibility, increment 2
+
+Status: isolated experiment, not a production audio stack or redistribution approval. The previous [original PCM/WebAudio test](audio-feasibility.md) passed. The main runtime has no Bevy audio feature and its lock must remain unchanged.
+
+Exact upstream Bevy v0.19.1 [audio manifest](https://github.com/bevyengine/bevy/blob/v0.19.1/crates/bevy_audio/Cargo.toml) uses rodio 0.22 playback, with wav/hound and wasm-bindgen support. [AudioSource](https://github.com/bevyengine/bevy/blob/v0.19.1/crates/bevy_audio/src/audio_source.rs) decodes bytes through rodio; [AudioOutput](https://github.com/bevyengine/bevy/blob/v0.19.1/crates/bevy_audio/src/audio_output.rs) opens the default device in plugin initialization, creates sinks only when output exists, and updates spatial transforms. [Sink API](https://github.com/bevyengine/bevy/blob/v0.19.1/crates/bevy_audio/src/sinks.rs) exposes pause/play, position, volume and completion. Therefore defer browser Bevy app initialization itself until a trusted click, not only playback.
+
+## Bounded acceptance
+
+- Independent crate pinned Bevy =0.19.1 and wasm-bindgen =0.2.130, seeded from existing lock and first resolution explicitly labeled candidate. Capture full resulting lock and native/wasm target-filtered graphs; all builds thereafter use --locked. Persist reviewed candidate lock before repeatability acceptance; no changes to main runtime lock or feature flags.
+- Reuse original Rust-generated 48 kHz PCM clips and verify against previously recorded SHA256 values. Decode all three via actual Bevy AudioSource/rodio and check sample count, channel count, rate, finite and nonzero samples.
+- Shared ECS fixture with one paused looping bed, one paused nonspatial one-shot and one paused spatial one-shot; assert actual sink creation and paused state, apply gain, resume, move listener/emitter, observe nonempty loop and ended one-shots, stop loop. A bounded timeout is failure, not a substitute for actual output.
+- Native Linux CI uses a disposable ALSA null PCM, not physical sound output. Browser loads WASM and exact clips before interaction; initialize Bevy synchronously on trusted click, update via browser frame callbacks, no autoplay bypass. Report audio sink lifecycle, not measured audible spatial quality or hardware latency.
+- Record exact source, lock, graph and generated clips, native/browser logs, size, environment and failures. No new production audio dependency, real recordings, ComfyUI model or deployment. Follow-up engine integration/rights disposition and consolidated owner audible/hardware QA remain separate.
