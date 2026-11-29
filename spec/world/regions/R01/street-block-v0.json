@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "status": "proposal-only",
+  "id": "R01-RD01-P01-v0",
+  "parent_region": "R01",
+  "parent_region_blob": "0d093a0aec44cdcfeafc889c434a37a34f960b1a",
+  "coordinates": {
+    "x": "east",
+    "y": "south",
+    "unit": "m",
+    "heading": "0=south (+map y), 90=east (+map x), 180=north, 270=west; asset local +Z forward; engine conversion separate"
+  },
+  "bounds": [
+    78,
+    90,
+    34,
+    48
+  ],
+  "street_edge": "RD01",
+  "parcel": "P01",
+  "reserve_intersections": [
+    {
+      "y_min": 78,
+      "y_max": 90
+    },
+    {
+      "y_min": 138,
+      "y_max": 150
+    }
+  ],
+  "strips": [
+    {
+      "id": "promenade-buffer",
+      "x_min": 78,
+      "x_max": 82.8
+    },
+    {
+      "id": "west-walk",
+      "x_min": 82.8,
+      "x_max": 84.6
+    },
+    {
+      "id": "west-furnishing",
+      "x_min": 84.6,
+      "x_max": 86.1
+    },
+    {
+      "id": "west-parking",
+      "x_min": 86.1,
+      "x_max": 88.5
+    },
+    {
+      "id": "travel",
+      "x_min": 88.5,
+      "x_max": 95.5
+    },
+    {
+      "id": "east-parking",
+      "x_min": 95.5,
+      "x_max": 97.9
+    },
+    {
+      "id": "east-furnishing",
+      "x_min": 97.9,
+      "x_max": 99.4
+    },
+    {
+      "id": "east-walk",
+      "x_min": 99.4,
+      "x_max": 101.2
+    },
+    {
+      "id": "frontage-buffer",
+      "x_min": 101.2,
+      "x_max": 104
+    }
+  ],
+  "instances": [
+    {
+      "id": "walk-west-1",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 90,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-west-2",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 96,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-west-3",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 102,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-west-4",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 108,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-west-5",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 114,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-west-6",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 120,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-west-7",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 126,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-west-8",
+      "asset": "sidewalk",
+      "x": 83.7,
+      "y": 132,
+      "heading_deg": 0
+    },
+    {
+      "id": "walk-east-1",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 96,
+      "heading_deg": 180
+    },
+    {
+      "id": "walk-east-2",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 102,
+      "heading_deg": 180
+    },
+    {
+      "id": "walk-east-3",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 108,
+      "heading_deg": 180
+    },
+    {
+      "id": "walk-east-4",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 114,
+      "heading_deg": 180
+    },
+    {
+      "id": "walk-east-5",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 120,
+      "heading_deg": 180
+    },
+    {
+      "id": "walk-east-6",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 126,
+      "heading_deg": 180
+    },
+    {
+      "id": "walk-east-7",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 132,
+      "heading_deg": 180
+    },
+    {
+      "id": "walk-east-8",
+      "asset": "sidewalk",
+      "x": 100.3,
+      "y": 138,
+      "heading_deg": 180
+    },
+    {
+      "id": "shop-96",
+      "asset": "storefront",
+      "x": 104,
+      "y": 96,
+      "heading_deg": 270
+    },
+    {
+      "id": "shop-108",
+      "asset": "storefront",
+      "x": 104,
+      "y": 108,
+      "heading_deg": 270
+    },
+    {
+      "id": "shop-120",
+      "asset": "storefront",
+      "x": 104,
+      "y": 120,
+      "heading_deg": 270
+    },
+    {
+      "id": "shop-132",
+      "asset": "storefront",
+      "x": 104,
+      "y": 132,
+      "heading_deg": 270
+    },
+    {
+      "id": "bench-99",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 99,
+      "heading_deg": 90
+    },
+    {
+      "id": "bench-123",
+      "asset": "bench",
+      "x": 85.35,
+      "y": 123,
+      "heading_deg": 90
+    },
+    {
+      "id": "palm-85.35-111",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 111,
+      "heading_deg": 0
+    },
+    {
+      "id": "palm-85.35-135",
+      "asset": "palm",
+      "x": 85.35,
+      "y": 135,
+      "heading_deg": 0
+    },
+    {
+      "id": "palm-98.65-96",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 96,
+      "heading_deg": 0
+    },
+    {
+      "id": "palm-98.65-120",
+      "asset": "palm",
+      "x": 98.65,
+      "y": 120,
+      "heading_deg": 0
+    },
+    {
+      "id": "car-87.3-102",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 102,
+      "heading_deg": 180
+    },
+    {
+      "id": "car-87.3-126",
+      "asset": "sedan",
+      "x": 87.3,
+      "y": 126,
+      "heading_deg": 180
+    },
+    {
+      "id": "car-96.7-108",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 108,
+      "heading_deg": 0
+    },
+    {
+      "id": "car-96.7-132",
+      "asset": "sedan",
+      "x": 96.7,
+      "y": 132,
+      "heading_deg": 0
+    }
+  ],
+  "notes": [
+    "Original synthetic test geometry, not production map or road design guidance.",
+    "Level grade candidate; sidewalk retains native slope, no rescaling; curb transitions and accessible crossings remain separate.",
+    "Only static parked vehicles, no player, traffic, interiors, final art or ocean geometry."
+  ]
+}
