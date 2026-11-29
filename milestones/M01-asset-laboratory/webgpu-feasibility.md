@@ -1,6 +1,6 @@
 # T03 — Separate WebGPU feasibility fixture
 
-Status: planned isolated CI experiment; no production backend decision. Preserve the working WebGL2/native configuration and its exact review-only staging artifact.
+Status: DPR1 actual execution passed; DPR2 pending; no production backend decision. Preserve the working WebGL2/native configuration and its exact review-only staging artifact.
 
 Use Bevy 0.19.1 and existing locked fixture. The [exact Bevy feature declaration](https://github.com/bevyengine/bevy/blob/v0.19.1/Cargo.toml) says webgpu overrides webgl2 for WASM. [Renderer settings](https://github.com/bevyengine/bevy/blob/v0.19.1/crates/bevy_render/src/settings.rs) select BROWSER_WEBGPU when webgpu is enabled for wasm32. In a disposable CI checkout, add `bevy/webgpu` to the existing locked Cargo build and metadata command. Change only the temporary package profile label and test browser flags; verify original source and lock remain unchanged. Do not silently regenerate the lock if feature resolution requires changes. Record failure, compare lock implications separately. No production runtime or existing package script change.
 
@@ -12,3 +12,9 @@ Acceptance:
 - Record artifact bytes, backend and limitations. No performance superiority or production WebGPU support claim from software CI. No deployment or mixing this package into the already-reviewed WebGL2 stage; fresh redistribution review required for any eventual different package.
 
 Original WebGL2 mainline runtime and asset source remains untouched. PR #22 internal review-only stage passed 751-file checksum verification; publication gate remains independent.
+
+## Verified first execution — 2026-11-29 UTC
+
+Exact PR #23 head 91ce17fbe7d860cd3657def68315866e0e685ad5, build checkout 759bb1acd23b899c6e3284a29adc235e9163f58f, [run 46214395908](https://github.com/sguzman/open-city-project/actions/runs/46214395908), job 141195049433 succeeded. Bevy and bevy_render webgpu enabled, 335 graph nodes, both LUT features absent. Lock unchanged. Chrome 158.0.8127.36, Intel Xeon Platinum 8573C 4 logical CPUs, software SwiftShader launch flags; Bevy adapter reports BrowserWebGpu, Other device type, blank adapter/driver names. Loopback static Python HTTP served HTML and application/wasm, no special COOP/COEP headers. Browser initialization 935 ms; first build 466 s, no-op 255 ms. Full regression passed, 17 captures at physical 1024x625; all hashes/dimensions verified independently. 30 inspection presets, nine Lua transaction phases and 3x60 timing samples passed. No hardware claim.
+
+Package artifact 15291806053: 15,627,133 bytes, SHA256 7210c2b4dc4f98a06558a7957f50f8cd89f352776bb9d06dc5df30d7d7ef1a63; WASM 77,707,745 bytes, JS 157,314; package file total 80,883,033 bytes. Evidence artifact 15290918707: 1,664,543 bytes SHA256 ee08a8e577ce04e4f5857745cae9cc0676d9d02525f2b6168ed00ce1011c2991. Both downloaded, exact archive hashes and CRC verified; all 37 manifest-listed package files and all 17 captures independently verified. Existing inner manifest omits two generated TypeScript declaration files, which are covered by archive digest; DPR2 workflow records an additional complete file hash list. Compared with pinned WebGL2 package 15,561,547 bytes, difference +65,586 bytes (+0.42%); no performance superiority conclusion. Exact package will be reused for DPR2 via .github/workflows/webgpu-dpr2.yml, not rebuilt. Artifact expires February 2027; no public deployment or reviewed WebGPU redistribution package.
