@@ -23,3 +23,5 @@ The draft JSON and SVG are authored together from the same node/parcel table; a 
 [Street-block V0](street-block-v0.md) proposes a 34 × 48 m slice of RD01/P01 using 30 instances of the five existing laboratory assets. Owner approved V0 and liked its rendered captures. Native/browser assembly passed in PR #26; see the executed evidence. The executed block is preserved; wider district layout is approved in the review below.
 
 [District footprint review V1](layout-review-v1.md) recommends retaining the original 300 × 340 m layout and specifies provisional corridor reservations, expansion connections and a staged integration sequence. Owner approved the proposed footprint and delegated reversible layout choices; analytical checks passed in the agent JS environment, standalone CI and production geometry unverified.
+
+[Coastal frontage increment A](coastal-frontage-a.md) is the first approved-scope extension: preserve V0 and assemble the three western commercial segments, beach, promenade and visual-only sea plane. Analytical study passed; implementation pending.
