@@ -17,3 +17,7 @@ M01: representative assets and placeholder humans can be inspected independently
 ## Evidence
 
 The draft JSON and SVG are authored together from the same node/parcel table; a one-off structural check verified uniqueness, road endpoints, place containers, port nodes and connectedness. A repeatable generator, formal schema, polygon/clearance checks, navigation and runtime validation remain pending. Diagram shows conceptual parcels and roads, not building footprints or actual lane widths.
+
+## First bounded assembly proposal
+
+[Street-block V0](street-block-v0.md) proposes a 34 × 48 m slice of RD01/P01 using 30 instances of the five existing laboratory assets. Analytical layout checks passed in the agent JS environment; standalone CI and actual 3D assembly remain pending. Review this bounded proposal before implementation. The full region remains a draft.
