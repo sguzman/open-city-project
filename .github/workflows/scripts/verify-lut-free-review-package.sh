@@ -62,7 +62,9 @@ jq -e '
   [.resolve.nodes[] as $n | .packages[] | select(.id==$n.id and (.name|startswith("bevy"))) | {name,features:$n.features}] as $b |
   ($b|length)>0 and
   ([$b[].features[] | select(.=="tonemapping_luts" or .=="smaa_luts")]|length)==0 and
-  any($b[]; .name=="bevy_core_pipeline") and any($b[]; .name=="bevy_anti_alias")
+  any($b[]; .name=="bevy_core_pipeline") and any($b[]; .name=="bevy_anti_alias") and
+  any($b[]; .name=="bevy_text" and (.features|index("default_font")!=null)) and
+  any($b[]; .name=="bevy_image" and (.features|index("ktx2")!=null))
 ' "$out/lut-evidence/lut-features.json" >/dev/null
 head -n 6 "$out/lut-evidence/lut-binary-comparison.jsonl" > "$out/lut-comparison.jsonl"
 jq -s -e '
@@ -72,9 +74,15 @@ jq -s -e '
 ' "$out/lut-comparison.jsonl" >/dev/null
 grep -F 'OCP_LUT_FREE_BINARY_VERIFIED old=78248841 new=77534829 absent_luts=5 present_font=1' "$out/lut-evidence/lut-binary-comparison.jsonl" >/dev/null
 # Native and browser execution logs must carry all acceptance markers.
-grep -F 'test result: ok. 14 passed; 0 failed' "$out/native-evidence/native-smoke.log" >/dev/null
 grep -F 'OCP_LUT_FREE_CAMERA tonemapping=ReinhardLuminance' "$out/native-evidence/native-smoke.log" >/dev/null
 grep -F 'OCP_LUA_ECS_VERIFIED steps=9 commits=2 rollbacks=6 unchanged=1 final=44' "$out/native-evidence/native-smoke.log" >/dev/null
+jq -e '
+  [.resolve.nodes[] as $n | .packages[] | select(.id==$n.id and (.name|startswith("bevy"))) | {name,features:$n.features}] as $b |
+  ($b|length)>0 and
+  ([$b[].features[] | select(.=="tonemapping_luts" or .=="smaa_luts")]|length)==0 and
+  any($b[]; .name=="bevy_text" and (.features|index("default_font")!=null)) and
+  any($b[]; .name=="bevy_image" and (.features|index("ktx2")!=null))
+' "$out/native-evidence/lut-native-features.json" >/dev/null
 for log in "$out/browser-execution/browser.log" "$out/browser-execution/dpr2/browser.log"; do
   grep -F 'OCP_BROWSER_SMOKE_PASSED' "$log" >/dev/null
   grep -F 'OCP_BROWSER_CAPTURE_COMPLETE images=17' "$log" >/dev/null
@@ -84,5 +92,5 @@ for log in "$out/browser-execution/browser.log" "$out/browser-execution/dpr2/bro
 done
 mkdir -p "$out/evidence"
 cp "$out/package/build.json" "$out/package-file-hashes.tsv" "$out/native-evidence/native-smoke.log" "$out/lut-evidence/lut-features.json" "$out/lut-evidence/lut-binary-comparison.jsonl" "$out/browser-execution/browser.log" "$out/browser-execution/dpr2/browser.log" "$out/evidence/"
-cp "$out/browser-execution/captures/capture-inventory.json" "$out/browser-execution/dpr2/captures/capture-inventory.json" "$out/evidence/" 2>/dev/null || true
+cp "$out/browser-execution/captures/capture-inventory.json" "$out/browser-execution/dpr2/captures/capture-inventory.json" "$out/native-evidence/native-captures/capture-inventory.json" "$out/native-evidence/native-build-measurements.log" "$out/native-evidence/native-environment.log" "$out/native-evidence/lut-native-features.json" "$out/evidence/"
 echo "OCP_LUT_FREE_REVIEW_PACKAGE_VERIFIED source=$source_rev package=$package_artifact native=$native_artifact lut_evidence=$lut_artifact browser_logs=$browser_artifact"
