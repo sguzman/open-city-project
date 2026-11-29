@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "id": "R01-increment-B-massing-study",
+  "status": "reversible-placeholder-study",
+  "source_region_blob": "0d093a0aec44cdcfeafc889c434a37a34f960b1a",
+  "source_layout_blob": "d97c92437c1d19eb9f15ed1e3f322e47203a675a",
+  "source_frontage_blob": "950978a2648f63cf3f6af6f24fd74aa44a7cc390",
+  "extent": [
+    300,
+    340
+  ],
+  "placeholder_masses": [
+    {
+      "id": "B01",
+      "parcel": "P01",
+      "kind": "commercial-placeholder",
+      "bounds": [
+        116,
+        96,
+        18,
+        14
+      ],
+      "height": 5
+    },
+    {
+      "id": "B02",
+      "parcel": "P01",
+      "kind": "commercial-placeholder",
+      "bounds": [
+        140,
+        114,
+        20,
+        16
+      ],
+      "height": 5
+    },
+    {
+      "id": "B03",
+      "parcel": "P02",
+      "kind": "apartment-placeholder",
+      "bounds": [
+        198,
+        96,
+        17,
+        34
+      ],
+      "height": 9
+    },
+    {
+      "id": "B04",
+      "parcel": "P02",
+      "kind": "apartment-placeholder",
+      "bounds": [
+        235,
+        96,
+        17,
+        34
+      ],
+      "height": 9
+    },
+    {
+      "id": "B05",
+      "parcel": "P03",
+      "kind": "commercial-placeholder",
+      "bounds": [
+        116,
+        169,
+        20,
+        16
+      ],
+      "height": 5
+    },
+    {
+      "id": "B06",
+      "parcel": "P03",
+      "kind": "commercial-placeholder",
+      "bounds": [
+        140,
+        194,
+        20,
+        16
+      ],
+      "height": 5
+    },
+    {
+      "id": "B07",
+      "parcel": "P04",
+      "kind": "public-toilet-placeholder",
+      "bounds": [
+        242,
+        201,
+        10,
+        9
+      ],
+      "height": 3.2
+    },
+    {
+      "id": "B08",
+      "parcel": "P05",
+      "kind": "market-placeholder",
+      "bounds": [
+        116,
+        249,
+        24,
+        18
+      ],
+      "height": 5.5
+    },
+    {
+      "id": "B09",
+      "parcel": "P05",
+      "kind": "commercial-placeholder",
+      "bounds": [
+        144,
+        266,
+        17,
+        15
+      ],
+      "height": 4.5
+    },
+    {
+      "id": "B10",
+      "parcel": "P06",
+      "kind": "bungalow-placeholder",
+      "bounds": [
+        199,
+        248,
+        16,
+        14
+      ],
+      "height": 3.8
+    },
+    {
+      "id": "B11",
+      "parcel": "P06",
+      "kind": "bungalow-placeholder",
+      "bounds": [
+        199,
+        267,
+        16,
+        14
+      ],
+      "height": 3.8
+    },
+    {
+      "id": "B12",
+      "parcel": "P06",
+      "kind": "apartment-placeholder",
+      "bounds": [
+        235,
+        248,
+        17,
+        32
+      ],
+      "height": 8
+    }
+  ],
+  "ground_contract": [
+    "Generate full 300×340 m partition from approved zones, road reservations, intersections, ports and parcel bounds.",
+    "Preserve all A instance IDs, positions, surfaces and original assets; add ground only outside A surface coverage, except explicitly lower foundation layers.",
+    "Use union of 24 m reserved corridors; no lane topology or crossing semantics.",
+    "Extend beach/promenade to district ends; visual ocean remains nonplayable.",
+    "Keep P04 park as green diagnostic ground; simple restroom envelope only."
+  ],
+  "limitations": [
+    "Massing rectangles are reversible diagnostic boxes, not production buildings or interiors.",
+    "No runtime, ground partition, road connectivity geometry or actual 3D clearances tested by this study."
+  ]
+}
