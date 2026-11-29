@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic-proposal",
+  "coordinate_system": "east positive X; south positive Z; Y up; azimuth clockwise from north",
+  "units_and_lab_bounds": {
+    "sun_elevation_deg": [
+      -90,
+      90
+    ],
+    "sun_azimuth_deg": [
+      0,
+      360
+    ],
+    "cloud_cover": [
+      0,
+      1
+    ],
+    "wind_east_mps": [
+      -40,
+      40
+    ],
+    "wind_south_mps": [
+      -40,
+      40
+    ],
+    "fog_extinction_per_m": [
+      0,
+      0.1
+    ],
+    "precip_mm_h": [
+      0,
+      100
+    ],
+    "wetness": [
+      0,
+      1
+    ]
+  },
+  "states": [
+    {
+      "id": "clear-diagnostic",
+      "sun_elevation_deg": 45,
+      "sun_azimuth_deg": 225,
+      "cloud_cover": 0.12,
+      "wind_east_mps": 2,
+      "wind_south_mps": 1,
+      "fog_extinction_per_m": 0,
+      "precip_mm_h": 0,
+      "wetness": 0
+    },
+    {
+      "id": "overcast-diagnostic",
+      "sun_elevation_deg": 45,
+      "sun_azimuth_deg": 225,
+      "cloud_cover": 0.85,
+      "wind_east_mps": 5,
+      "wind_south_mps": 2,
+      "fog_extinction_per_m": 0.003,
+      "precip_mm_h": 0,
+      "wetness": 0
+    },
+    {
+      "id": "rain-diagnostic",
+      "sun_elevation_deg": 45,
+      "sun_azimuth_deg": 225,
+      "cloud_cover": 1,
+      "wind_east_mps": 6,
+      "wind_south_mps": 3,
+      "fog_extinction_per_m": 0.008,
+      "precip_mm_h": 8,
+      "wetness": 0.65
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear-diagnostic",
+      "to": "overcast-diagnostic",
+      "duration_s": 20
+    },
+    {
+      "from": "overcast-diagnostic",
+      "to": "rain-diagnostic",
+      "duration_s": 30
+    }
+  ],
+  "notes": [
+    "Values are synthetic lab inputs, not LA climate statistics or approved final weather presets.",
+    "Wetness is an independent explicit input, not accumulated rainfall or physics.",
+    "Rendering and audio consume state independently; neither mutates simulation."
+  ]
+}
