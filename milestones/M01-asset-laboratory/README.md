@@ -1,6 +1,6 @@
 # M01 — Asset laboratory
 
-Status: active. First consolidated executable demo; native and WASM.
+Status: bounded technical feasibility passed; owner QA and release gates remain open. First consolidated inspection laboratory; native and WASM.
 
 The laboratory is an inspection scene, not the R01 production map. It must exercise representative assets selected from the R01 place requirements and keep placeholder humans explicitly labeled. No obligation to build all taxonomy leaves. T01 begins with the [runtime smoke fixture](../../experiments/runtime-smoke/README.md). See the [proposed bounded representative set](representatives.md); applicable creative decisions and readiness are still required; the asset family manifest must be spec-ready before any production generator. Isolated primitive smoke tests are exempt, labeled as feasibility only.
 
@@ -27,3 +27,7 @@ The milestone registry is authoritative for progress. See [technical plan](../..
 [Shared static manufacturing and inspection contract](../../spec/assets/static-lab-contract.md) specifies proposed inputs, assembly, failure semantics, inspection ceilings and evidence requirements for the five selected representatives.
 
 [Consolidated G2 acceptance](../../spec/assets/g2-acceptance.md) records the five immutable static artifacts, validated checksums and remaining G3 obligations. [Interface reconciliation](../../spec/assets/g2-interfaces.md) defines the v1 adapters.
+
+## Current acceptance checkpoint
+
+[Consolidated owner QA](owner-qa.md) is the next gate. Native and WebGL2/WebGPU software execution, inspection, Lua, measurement and separate original/Bevy audio diagnostics passed. No production soundscape or final art/hardware acceptance. Public release remains gated by [redistribution dispositions](../../experiments/browser-package/notices/final-dispositions.md).
