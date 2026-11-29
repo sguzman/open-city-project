@@ -293,6 +293,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
  state.verified=true;
  for(i,item)in p.items.iter().enumerate(){info!("OCP_STREET_INSTANCE id={} primitives={} triangles={} min={:?} max={:?} full_min={:?} full_max={:?}",item.id,counts[i],tris[i],min[i],max[i],full_min[i],full_max[i]);}
  info!("OCP_STREET_VERIFIED instances=90 primitives={} triangles=292992 footprint_pairs={} seams={}",counts.iter().sum::<usize>(),pairs,seams);
+ info!("OCP_COMBINED_SCENE_VERIFIED instances=90 district_boxes=44");
 }
 fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>,mut exit:MessageWriter<AppExit>){
  if !state.verified{return}
@@ -350,6 +351,7 @@ fn audio_drive(keys:Res<ButtonInput<KeyCode>>,config:Res<AudioConfig>,weather:Re
  }
  if state.ready&&state.elapsed>1.0{assert!(sink.position().as_millis()>500&&!sink.empty(),"audio playback did not advance");}
 }
+#[cfg(not(target_arch="wasm32"))]
 fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,audio:Res<AudioState>,mut exit:MessageWriter<AppExit>){
  if !auto.0||!scene.verified||!audio.ready||audio.elapsed<1.5{return}
  if audio.capture_done{info!("OCP_COMBINED_RUNTIME_VERIFIED scene=true audio=true");exit.write(AppExit::Success);return}
@@ -369,3 +371,6 @@ fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,audio:Res<Audi
  #[test]fn wind_changes_only_wind_contribution(){let c=audio_config();let l=&c.listeners[1];let mut w=weather_presets()[0];let a=audio_gain(&c,l,&w);w.wind_x=10.;w.wind_z=0.;let b=audio_gain(&c,l,&w);assert!(b>=a);}
 }
 
+
+#[cfg(target_arch="wasm32")]
+fn finish_combined(){}

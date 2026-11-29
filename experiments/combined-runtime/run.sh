@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../..";root="$PWD";mode="${1:-native}";stage="$root/experiments/combined-runtime/target/stage";mkdir -p "$stage/src" "$stage/assets";
-cp experiments/combined-runtime/Cargo.toml "$stage/Cargo.toml";cp experiments/combined-runtime/Cargo.lock "$stage/Cargo.lock";cp experiments/combined-runtime/lib.rs "$stage/src/lib.rs";cp experiments/combined-runtime/main.rs "$stage/src/main.rs";
+sed "s|path = \"../lunita-probe\"|path = \"$root/experiments/lunita-probe\"|" experiments/combined-runtime/Cargo.toml > "$stage/Cargo.toml";cp experiments/combined-runtime/Cargo.lock "$stage/Cargo.lock";cp experiments/combined-runtime/lib.rs "$stage/src/lib.rs";cp experiments/combined-runtime/main.rs "$stage/src/main.rs";
 node experiments/combined-runtime/prepare-plan.mjs "$stage/src/plan.tsv";restore=$(mktemp -d "$stage/assets/.restore-XXXXXX");trap 'rm -rf "$restore"' EXIT;node tools/restore-lab-assets.mjs "$restore/lab";if [[ -e "$stage/assets/lab" ]];then diff -r "$stage/assets/lab" "$restore/lab";else mv "$restore/lab" "$stage/assets/lab";fi;
-node experiments/cloud-parity/generate-clouds.mjs "$stage/assets/cloud";rustc --edition=2024 -O experiments/audio-fixture/generate.rs -o "$stage/ocp-audio-generate";"$stage/ocp-audio-generate" "$stage/assets/audio";cp "$stage/assets/audio/bed.wav" "$stage/assets/bed.wav";printf '%s  %s\n' 2f510439dd504ba712d2767251c84200660f998b281eb755ef64f45a35d778c0 "$stage/assets/bed.wav" | sha256sum -c -;
-export CARGO_TARGET_DIR="$root/experiments/runtime-smoke/target";case "$mode" in
+node experiments/cloud-parity/generate-clouds.mjs "$stage/assets/cloud";rustc --edition=2024 --test experiments/audio-fixture/generate.rs -o "$stage/ocp-audio-tests";"$stage/ocp-audio-tests";rustc --edition=2024 -O experiments/audio-fixture/generate.rs -o "$stage/ocp-audio-generate";"$stage/ocp-audio-generate" "$stage/assets/audio";cp "$stage/assets/audio/bed.wav" "$stage/assets/bed.wav";printf '%s  %s\n' 2f510439dd504ba712d2767251c84200660f998b281eb755ef64f45a35d778c0 "$stage/assets/bed.wav" | sha256sum -c -;
+export CARGO_TARGET_DIR="$root/experiments/runtime-smoke/target";
+if [[ -n "${OCP_ALSA_DEV:-}" ]]; then export PKG_CONFIG_PATH="$OCP_ALSA_DEV/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"; fi
+if [[ -n "${OCP_ALSA_OUT:-}" ]]; then export LD_LIBRARY_PATH="$OCP_ALSA_OUT/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"; fi
+case "$mode" in
  native)
  cargo test --locked --manifest-path "$stage/Cargo.toml" --lib;cargo build --locked --manifest-path "$stage/Cargo.toml" --bin ocp-combined-runtime;cmp experiments/combined-runtime/Cargo.lock "$stage/Cargo.lock";shift;BEVY_ASSET_ROOT="$stage/assets" "$CARGO_TARGET_DIR/debug/ocp-combined-runtime" "$@";;
  browser)
