@@ -167,7 +167,9 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  }
  drop(surface);
  // Horizontal two-layer alpha textures; visible only from street inspection camera.
- for (i,(height,extent)) in [(72.,1500.),(105.,1800.)].into_iter().enumerate(){
+ let cloud_geometry:Vec<f32>=include_str!("plan.tsv.clouds").split_whitespace().map(|x|x.parse().unwrap()).collect();
+ assert_eq!(cloud_geometry.len(),4);
+ for (i,pair) in cloud_geometry.chunks_exact(2).enumerate(){let (height,extent)=(pair[0],pair[1]);assert!(height>20.&&extent>396.);
   let material=mats.add(StandardMaterial{base_color_texture:Some(server.load(format!("cloud/layer-{i}.png"))),base_color:Color::WHITE,unlit:true,alpha_mode:AlphaMode::Blend,cull_mode:None,fog_enabled:false,..default()});
   c.spawn((Name::new(format!("diagnostic cloud layer {i}")),CloudLayer(i),NotShadowCaster,Mesh3d(meshes.add(Rectangle::new(extent,extent))),MeshMaterial3d(material),Transform::from_xyz(102.,height,104.).with_rotation(Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2)),Visibility::Hidden));
  }

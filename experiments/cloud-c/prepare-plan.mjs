@@ -23,3 +23,6 @@ const fields=["sun_elevation_deg","sun_azimuth_deg","cloud_cover","wind_east_mps
 writeFileSync(out+".weather",["OCP-WEATHER-V0",...weather.states.map(w=>[w.id,...fields.map(k=>w[k])].join("\t"))].join("\n")+"\n");
 
 writeFileSync(out+".transitions",weather.transitions.map(t=>t.duration_s).join("\n")+"\n");
+
+const cloud=JSON.parse(readFileSync("spec/world/regions/R01/cloud-layer-study-v0.json","utf8"));
+writeFileSync(out+".clouds",cloud.layers.map(l=>[l.altitude_m,l.extent_m].join("\t")).join("\n")+"\n");

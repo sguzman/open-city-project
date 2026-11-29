@@ -40,6 +40,7 @@ case "$mode" in
   cp "$stage/src/plan.tsv" "$out/plan.tsv"
   cp "$stage/src/plan.tsv.weather" "$out/plan.tsv.weather"
   cp "$stage/src/plan.tsv.transitions" "$out/plan.tsv.transitions"
+  cp "$stage/src/plan.tsv.clouds" "$out/plan.tsv.clouds"
   cp -a "$stage/assets/cloud" "$out/assets/"
   (cd "$out"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
   ;;
