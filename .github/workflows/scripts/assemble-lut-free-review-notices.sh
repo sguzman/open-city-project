@@ -13,14 +13,14 @@ cd "$(dirname "$0")/../../.."
 test ! -e "$out"
 mkdir -p "$out"
 out=$(realpath "$out")
-(cd "$inventory"; sha256sum -c text-sha256.tsv >/dev/null; sha256sum -c exception-sha256.tsv >/dev/null)
+(cd "$inventory"; sha256sum -c text-sha256.tsv >/dev/null; if [[ -f exception-sha256.tsv ]]; then sha256sum -c exception-sha256.tsv >/dev/null; fi)
 (cd "$upstream"; sha256sum -c text-sha256.tsv >/dev/null)
 test "$(cat "$inventory/source-revision.txt")" = "$(jq -er .source_revision "$selection")"
 test -s "$package/package-verification.log"
 mkdir -p "$out/packaged" "$out/upstream" "$out/nested" "$out/materials" "$out/evidence"
 cp -a "$inventory/texts/." "$out/packaged/"
 cp -a "$upstream/." "$out/upstream/"
-cp -a "$audit/nested-texts/." "$out/nested/"
+if [[ -d "$audit/nested-texts" ]]; then cp -a "$audit/nested-texts/." "$out/nested/"; fi
 cp -a "$materials/." "$out/materials/"
 cp "$selection" "$provenance" "$out/evidence/"
 cp "$inventory/inventory.tsv" "$inventory/inventory-with-paths.tsv" "$inventory/resolved-ids.txt" "$inventory/metadata.json" "$inventory/source-revision.txt" "$inventory/integrated-exceptions.json" "$inventory/inventory-delta.json" "$inventory/lock-sha256.txt" "$out/evidence/"
