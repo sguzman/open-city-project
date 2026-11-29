@@ -1,0 +1,121 @@
+name: R01 cloud visual parity
+on:
+  pull_request:
+    paths:
+      - 'experiments/cloud-parity/**'
+      - 'spec/world/regions/R01/weather-study-v0.json'
+      - 'spec/world/regions/R01/cloud-layer-study-v1.json'
+      - 'tests/r01-weather-study-v0.mjs'
+      - 'spec/world/regions/R01/district-b-*.json'
+      - 'spec/world/regions/R01/coastal-frontage-a.json'
+      - 'spec/world/regions/R01/region.json'
+      - 'spec/world/regions/R01/layout-review-v1.json'
+      - 'tests/r01-district-b-*.mjs'
+      - 'tests/r01-coastal-frontage-study.mjs'
+      - 'tests/r01-layout-review-study.mjs'
+      - '.github/workflows/cloud-parity.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            experiments/runtime-smoke/target
+          key: street-native-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+          restore-keys: |
+            runtime-native-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+            runtime-native-${{ runner.os }}-
+      - name: Execute native assembly on software Vulkan
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/street-native"
+          { uname -a; lscpu; free -b; git rev-parse HEAD; } > "$RUNNER_TEMP/street-native/environment.log"
+          nix develop .#runtime --no-write-lock-file -c bash -euo pipefail -c '
+            icd=$(find "$OCP_MESA_PATH/share/vulkan/icd.d" -name "lvp_icd*.json" -print -quit)
+            test -f "$icd"
+            export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" WGPU_BACKEND=vulkan
+            export OCP_CLOUD_CAPTURE_DIR="$RUNNER_TEMP/street-native"
+            xvfb-run -a -s "-screen 0 1280x720x24" bash experiments/cloud-parity/run.sh native --smoke-exit
+          ' 2>&1 | tee "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_STREET_VERIFIED instances=90 primitives=1584 triangles=292992 footprint_pairs=4005 seams=42" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_DISTRICT_VERIFIED ground=30 ocean_extensions=2 masses=12 boxes=44" "$RUNNER_TEMP/street-native/runtime.log"
+          for state in clear overcast rain; do grep -F "OCP_WEATHER_APPLIED id=$state-diagnostic" "$RUNNER_TEMP/street-native/runtime.log"; done
+          grep -F "OCP_TRANSITION_MID" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_TRANSITION_STAGE2" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_TRANSITION_END" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_CLOUD_VISIBLE true" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_STREET_VIEW street" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_STREET_NATIVE_EXIT" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_STREET_TIMING samples=60" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_NATIVE_CLOUD_COMPARISON_VERIFIED captures=4" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_CLOUD_TEXTURES_READY count=2 size=256x256" "$RUNNER_TEMP/street-native/runtime.log"
+          (cd "$RUNNER_TEMP/street-native"; for f in clear-off.png clear-on.png overcast-off.png overcast-on.png; do test -s "$f"; done; ! cmp -s clear-off.png clear-on.png; ! cmp -s overcast-off.png overcast-on.png; sha256sum clear-off.png clear-on.png overcast-off.png overcast-on.png > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-parity-native-evidence
+          path: ${{ runner.temp }}/street-native
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/open-city/wasm-bindgen-0.2.130
+            experiments/runtime-smoke/target
+          key: street-browser-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+          restore-keys: |
+            runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}-size-v1
+            runtime-wasm-${{ runner.os }}-
+      - name: Build separate locked WASM scene
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/street-browser" "$RUNNER_TEMP/street-site/street"
+          nix develop .#runtime --no-write-lock-file -c bash experiments/cloud-parity/run.sh browser "$RUNNER_TEMP/street-site/street" 2>&1 | tee "$RUNNER_TEMP/street-browser/build.log"
+          (cd "$RUNNER_TEMP/street-site/street"; sha256sum -c SHA256SUMS)
+      - name: Verify actual browser scene and capture three views
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/street-browser"
+          { uname -a; lscpu; free -b; git rev-parse HEAD; } > "$out/environment.log"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/street-site" > "$out/http.log" 2>&1 &
+          server=$!
+          chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$chrome" --version > "$out/chrome-version.log"
+          "$chrome" --headless --no-sandbox --disable-dev-shm-usage --no-first-run --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 --enable-logging=stderr --user-data-dir="$RUNNER_TEMP/street-chrome" --window-size=1024,768 http://127.0.0.1:8765/street/ > "$out/browser.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" "$server" 2>/dev/null || true' EXIT
+          for i in {1..360}; do
+            if grep -Fq "OCP_STREET_TIMING samples=60" "$out/browser.log"; then break; fi
+            if grep -Eq "OCP_STREET_FAILED|OCP_STREET_INIT_FAILED|panicked at" "$out/browser.log"; then cat "$out/browser.log"; exit 1; fi
+            sleep 1
+          done
+          grep -F "OCP_STREET_VERIFIED instances=90 primitives=1584 triangles=292992 footprint_pairs=4005 seams=42" "$out/browser.log"
+          grep -F "OCP_DISTRICT_VERIFIED ground=30 ocean_extensions=2 masses=12 boxes=44" "$out/browser.log"
+          grep -F "OCP_STREET_TIMING samples=60" "$out/browser.log"
+          grep -F "OCP_CLOUD_TEXTURES_READY count=2 size=256x256" "$out/browser.log"
+          node experiments/cloud-parity/capture.mjs 9222 "$out" "$out/browser.log"
+          (cd "$out"; sha256sum overview.png street.png top.png weather-clear.png weather-overcast.png weather-rain.png cloud-off.png cloud-on.png overcast-off.png overcast-on.png > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-parity-browser-evidence
+          path: ${{ runner.temp }}/street-browser
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cloud-parity-browser-review-only
+          path: ${{ runner.temp }}/street-site/street
