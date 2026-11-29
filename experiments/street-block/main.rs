@@ -1,6 +1,7 @@
 //! Approved bounded R01 assembly fixture, not production world or controls.
 use bevy::{app::AppExit, core_pipeline::tonemapping::Tonemapping, mesh::VertexAttributeValues, prelude::*};
 use std::collections::{BTreeMap,BTreeSet};
+use bevy::camera::ScalingMode;
 #[cfg(not(target_arch="wasm32"))]
 use bevy::render::view::screenshot::{Screenshot,ScreenshotCaptured};
 
@@ -51,7 +52,7 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  c.insert_resource(ClearColor(Color::srgb(0.56,0.73,0.84)));
  c.spawn((Camera3d::default(),Tonemapping::ReinhardLuminance,ViewCamera,Transform::from_xyz(-20.,29.,-20.).looking_at(Vec3::new(17.,4.,24.),Vec3::Y)));
  c.spawn((DirectionalLight{illuminance:18000.,shadow_maps_enabled:true,..default()},Transform::from_xyz(-30.,45.,-25.).looking_at(Vec3::ZERO,Vec3::Y)));
- c.spawn((Caption,Text::new("R01 / Static street-block fixture — loading"),TextColor(Color::WHITE),Node{position_type:PositionType::Absolute,left:px(12),top:px(12),padding:UiRect::all(px(10)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.88))));
+ c.spawn((Caption,Text::new("R01 / loading"),TextColor(Color::WHITE),Visibility::Hidden,Node{position_type:PositionType::Absolute,left:px(8),bottom:px(8),padding:UiRect::all(px(6)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.88))));
  let mut surface=|name:&str,a:f32,b:f32,top:f32,color:Color|{
   c.spawn((Name::new(name.to_string()),Mesh3d(meshes.add(Cuboid::new(b-a,0.04,48.))),MeshMaterial3d(mats.add(StandardMaterial{base_color:color,perceptual_roughness:0.9,..default()})),Transform::from_xyz((a+b)/2.,top-0.02,24.)));
  };
@@ -118,7 +119,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
  for(i,item)in p.items.iter().enumerate(){info!("OCP_STREET_INSTANCE id={} primitives={} triangles={} min={:?} max={:?} full_max={:?}",item.id,counts[i],tris[i],min[i],max[i],full_max[i]);}
  info!("OCP_STREET_VERIFIED instances=30 primitives={} triangles=97664 footprint_pairs={} seams={}",counts.iter().sum::<usize>(),pairs,seams);
 }
-fn drive(mut c:Commands,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<&mut Transform,With<ViewCamera>>,mut labels:Query<&mut Text,With<Caption>>,mut exit:MessageWriter<AppExit>){
+fn drive(mut c:Commands,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>,mut exit:MessageWriter<AppExit>){
  if !state.verified{return}
  state.frames+=1;
  if state.frames>12&&state.samples.len()<60{
@@ -127,8 +128,8 @@ fn drive(mut c:Commands,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,t
  }
  if !state.reported {state.reported=true;info!("OCP_STREET_VIEW overview");}
  let next=if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else{None};
- if let Some(v)=next{state.view=v;if let Ok(mut t)=cameras.single_mut(){*t=match v{1=>Transform::from_xyz(14.,2.2,-5.).looking_at(Vec3::new(14.,2.,24.),Vec3::Y),2=>Transform::from_xyz(17.,65.,24.).looking_at(Vec3::new(17.,0.,24.),Vec3::NEG_Z),_=>Transform::from_xyz(-20.,29.,-20.).looking_at(Vec3::new(17.,4.,24.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top"][v as usize]);}}
- if let Ok(mut l)=labels.single_mut(){**l=format!("R01 / APPROVED TEST BLOCK · 34 × 48 m\n30 prototype instances | 1 overview · 2 street · 3 top\nStatic integration only · {}",["overview","street","top"][state.view as usize]);}
+ if let Some(v)=next{state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:42.,min_height:60.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{1=>Transform::from_xyz(14.,2.2,-5.).looking_at(Vec3::new(14.,2.,24.),Vec3::Y),2=>Transform::from_xyz(17.,65.,24.).looking_at(Vec3::new(17.,0.,24.),Vec3::NEG_Z),_=>Transform::from_xyz(-20.,29.,-20.).looking_at(Vec3::new(17.,4.,24.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top"][v as usize]);}}
+ if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 | {} | 1 Overview / 2 Street / 3 Top / H Help",["Overview","Street","Top"][state.view as usize]);if l.0!=label{**l=label;}}
  #[cfg(not(target_arch="wasm32"))]
  if auto.0&&state.samples.len()==60{
   if let Some(path)=std::env::var_os("OCP_STREET_CAPTURE"){
