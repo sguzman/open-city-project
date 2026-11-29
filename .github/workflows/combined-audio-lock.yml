@@ -1,0 +1,31 @@
+name: R01 combined audio dependency candidate
+on:
+  pull_request:
+    paths:
+      - 'experiments/combined-audio-lock/**'
+      - '.github/workflows/combined-audio-lock.yml'
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: combined-audio-lock-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock','experiments/bevy-audio-fixture/Cargo.lock') }}
+          restore-keys: |
+            combined-audio-lock-${{ runner.os }}-
+            bevy-audio-${{ runner.os }}-
+      - name: Resolve isolated graph and audit native and WASM features
+        run: nix develop .#runtime --no-write-lock-file -c bash experiments/combined-audio-lock/resolve.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-audio-lock-evidence
+          path: ${{ runner.temp }}/combined-audio-lock-evidence
