@@ -26,3 +26,15 @@ PR #29 district B gate passed (run 46289253651). This document is the independen
 ## Standalone verification
 
 [PR #30](https://github.com/sguzman/open-city-project/pull/30) merged b4c9e740f7fe719b7708c99341785fa8609493e5. Exact head 4909c0fb76a3f5d262e1cb3d4b458dd66d131056, [specification CI 46289678365](https://github.com/sguzman/open-city-project/actions/runs/46289678365), job 141430190163 passed. Job log explicitly records OCP_WEATHER_STUDY: states=3, transitions=2, samples=202, fields=8, angle_wrap=true, negative=8. C07-01 bounded model complete; C07-02 cloud-method comparison and C07-03 actual rendered demo remain. No production weather or climate calibration.
+
+## First renderer comparison and staged candidate
+
+Three approaches (engineering assessment, not measured comparative benchmarks):
+
+| Method | Expected cost / compatibility | Scope |
+| --- | --- | --- |
+| Background tint + directional/ambient light + exponential distance fog | No cloud meshes or ray marching, existing PBR path; native/WebGL2 compatibility to verify | Selected first diagnostic baseline. Does not depict actual clouds. |
+| Layered textured sky or procedural 2D cloud dome | Additional texture/shader and transparency cost; parallax limited | Next bounded cloud comparison if baseline passes. Original textures only. |
+| Volumetric ray-marched clouds | Many samples per covered pixel, additional noise, temporal stability and backend constraints | Defer until D13 budgets and suitable backend evidence. Not selected for production. |
+
+Use Bevy 0.19.1 distance fog API (https://docs.rs/bevy_pbr/0.19.1/bevy_pbr/struct.DistanceFog.html). Apply immutable snapshot elevation/azimuth to sun direction, cloud fraction to diagnostic light intensity and sky tint, and fog extinction directly to exponential distance fog. Preserve the B geometry/GLBs/lock and create a new staged executable. Clear state's light orientation now follows the explicit weather contract rather than B's arbitrary diagnostic vector; B unchanged. Rain state is a lighting/fog stress fixture only, not falling rain, wet materials or wind simulation. No final weather palette, production cloud method, physical scattering or transition animation claimed. Actual visual comparisons and API compatibility pending CI. Native smoke cycles 4/5/6 equivalents automatically before capture and timing; browser tests real key presses and captures three states from the same street camera. Browser screenshots should be inspected, byte inequality alone is insufficient. C07-02/03 in progress; further cloud comparison and transition runtime work remain. Corrected header for new fixture.
