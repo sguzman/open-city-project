@@ -21,12 +21,12 @@ jobs:
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
-          ref: \${{ steps.pin.outputs.revision }}
+          ref: ${{ steps.pin.outputs.revision }}
           path: verified-source
       - uses: cachix/install-nix-action@v31
       - name: Collect exact candidate locked dependency graph
         env:
-          SOURCE_REVISION: \${{ steps.pin.outputs.revision }}
+          SOURCE_REVISION: ${{ steps.pin.outputs.revision }}
         run: |
           cd verified-source
           nix develop .#runtime --no-write-lock-file -c bash ../review-tools/experiments/browser-package/collect-notices.sh "$RUNNER_TEMP/lut-free-notices" "$SOURCE_REVISION"
@@ -48,7 +48,7 @@ jobs:
           node review-tools/experiments/browser-package/audit-embedded-material.mjs "$RUNNER_TEMP/lut-free-notices" "$RUNNER_TEMP/lut-free-embedded"
       - name: Verify exact selected candidate package
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           bash review-tools/.github/workflows/scripts/verify-lut-free-review-package.sh "$GITHUB_WORKSPACE/review-tools/.github/workflows/lut-free-selection.json" "$RUNNER_TEMP/lut-free-package"
       - name: Assemble checksummed review-only notice bundle
@@ -68,11 +68,11 @@ jobs:
         with:
           name: lut-free-dependency-notice-review
           path: |
-            \${{ runner.temp }}/lut-free-notices
-            \${{ runner.temp }}/lut-free-upstream
-            \${{ runner.temp }}/lut-free-embedded
-            \${{ runner.temp }}/lut-free-package/*.json
-            \${{ runner.temp }}/lut-free-package/*.log
-            \${{ runner.temp }}/lut-free-package/*.tsv
-            \${{ runner.temp }}/lut-free-notice-candidate
+            ${{ runner.temp }}/lut-free-notices
+            ${{ runner.temp }}/lut-free-upstream
+            ${{ runner.temp }}/lut-free-embedded
+            ${{ runner.temp }}/lut-free-package/*.json
+            ${{ runner.temp }}/lut-free-package/*.log
+            ${{ runner.temp }}/lut-free-package/*.tsv
+            ${{ runner.temp }}/lut-free-notice-candidate
           if-no-files-found: error
