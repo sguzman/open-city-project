@@ -1,0 +1,57 @@
+name: WebGPU exact package high-DPI verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/webgpu-dpr2.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  high-dpi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 91ce17fbe7d860cd3657def68315866e0e685ad5
+      - name: Verify exact successful WebGPU package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP"
+          mkdir -p "$root/webgpu-dpr2-evidence" "$root/webroot/open-city-project/demo"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46214395908" > "$root/webgpu-dpr2-evidence/run.json"
+          jq -e '.head_sha=="91ce17fbe7d860cd3657def68315866e0e685ad5" and .conclusion=="success" and .path==".github/workflows/webgpu-feasibility.yml"' "$root/webgpu-dpr2-evidence/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15291806053" > "$root/webgpu-dpr2-evidence/artifact.json"
+          jq -e '.workflow_run.id==46214395908 and .name=="webgpu-experimental-package" and .size_in_bytes==15627133 and .digest=="sha256:7210c2b4dc4f98a06558a7957f50f8cd89f352776bb9d06dc5df30d7d7ef1a63" and .expired==false' "$root/webgpu-dpr2-evidence/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15291806053/zip" > "$root/webgpu.zip"
+          printf '%s  %s\n' 7210c2b4dc4f98a06558a7957f50f8cd89f352776bb9d06dc5df30d7d7ef1a63 "$root/webgpu.zip" | sha256sum -c -
+          test "$(wc -c < "$root/webgpu.zip")" -eq 15627133
+          unzip -q "$root/webgpu.zip" -d "$root/webroot/open-city-project/demo"
+          (
+            cd "$root/webroot/open-city-project/demo"
+            sha256sum -c SHA256SUMS
+            jq -e '.profile=="size-webgpu-candidate" and .revision=="759bb1acd23b899c6e3284a29adc235e9163f58f" and .wasm_bytes==77707745' build.json
+            find . -type f -print0 | sort -z | xargs -0 sha256sum > "$root/webgpu-dpr2-evidence/all-package-files.sha256"
+          )
+      - name: Execute exact package at physical DPR2
+        run: |
+          set -euo pipefail
+          script=experiments/browser-package/smoke-browser.sh
+          test "$(grep -Fc -- '--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader' "$script")" -eq 1
+          sed -i 's/--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader/--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader/' "$script"
+          git diff -- "$script" > "$RUNNER_TEMP/webgpu-dpr2-evidence/browser-script.diff"
+          OCP_BROWSER_DPR=2 bash "$script" "$RUNNER_TEMP" | tee "$RUNNER_TEMP/webgpu-dpr2-evidence/browser-test.log"
+          grep -E 'AdapterInfo.*backend: BrowserWebGpu' "$RUNNER_TEMP/browser-evidence/dpr2/browser.log"
+          grep -F 'OCP_LUT_FREE_CAMERA tonemapping=ReinhardLuminance' "$RUNNER_TEMP/browser-evidence/dpr2/browser.log"
+          git restore -- "$script"
+          echo OCP_WEBGPU_DPR2_VERIFIED
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: webgpu-dpr2-evidence
+          path: |
+            ${{ runner.temp }}/webgpu-dpr2-evidence
+            ${{ runner.temp }}/browser-evidence/dpr2
+          if-no-files-found: warn
