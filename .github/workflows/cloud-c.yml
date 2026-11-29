@@ -79,6 +79,7 @@ jobs:
             runtime-wasm-${{ runner.os }}-
       - name: Build separate locked WASM scene
         run: |
+          set -euo pipefail
           mkdir -p "$RUNNER_TEMP/street-browser" "$RUNNER_TEMP/street-site/street"
           nix develop .#runtime --no-write-lock-file -c bash experiments/cloud-c/run.sh browser "$RUNNER_TEMP/street-site/street" 2>&1 | tee "$RUNNER_TEMP/street-browser/build.log"
           (cd "$RUNNER_TEMP/street-site/street"; sha256sum -c SHA256SUMS)

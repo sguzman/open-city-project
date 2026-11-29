@@ -90,7 +90,8 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
  if auto.0 {match state.frames {1=>w.selected=0,3=>w.selected=1,5=>w.selected=2,9=>w.selected=0,_=>{}}}
  if keys.just_pressed(KeyCode::KeyT)||(auto.0&&state.frames==12){w.transition_start=Some(now);w.transition_done=false;w.midpoint=false;w.second_stage=false;w.applied=None;info!("OCP_TRANSITION_START");}
  let visible=w.clouds&&state.view==1;
- if w.last_visibility!=Some(visible){w.last_visibility=Some(visible);info!("OCP_CLOUD_VISIBLE {}",visible);}
+ let visibility_changed=w.last_visibility!=Some(visible);
+ if visibility_changed{w.last_visibility=Some(visible);info!("OCP_CLOUD_VISIBLE {}",visible);}
  let d=transition_durations();
  let mut transitioning=false;
  let p=if let Some(begin)=w.transition_start{
@@ -103,9 +104,9 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
  let opacity=[(0.35+0.55*p.cloud).clamp(0.,1.),((p.cloud-0.12)/0.88).clamp(0.,1.)*0.95];
  let mut count=0;
  for (layer,material,mut vis) in &mut layers{
-  count+=1;*vis=if visible{Visibility::Visible}else{Visibility::Hidden};
-  let m=mats.get_mut(&material.0).expect("cloud material");
-  let shade=1.-0.26*p.cloud;m.base_color=Color::srgba(shade,shade,shade+0.02,opacity[layer.0]);
+  count+=1;if visibility_changed{*vis=if visible{Visibility::Visible}else{Visibility::Hidden};}
+  if transitioning||w.applied!=Some(i){let mut m=mats.get_mut(&material.0).expect("cloud material");
+   let shade=1.-0.26*p.cloud;m.base_color=Color::srgba(shade,shade,shade+0.02,opacity[layer.0]);}
  }
  assert_eq!(count,2);
  if !transitioning&&w.applied==Some(i){return}
@@ -292,7 +293,7 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
   }else{state.capture_done=true;}
   if state.capture_done{info!("OCP_STREET_NATIVE_EXIT");exit.write(AppExit::Success);}
  }
- #[cfg(target_arch="wasm32")]let _=(&mut c,&auto,&mut exit,state.capture_requested,state.capture_done);
+ #[cfg(target_arch="wasm32")]let _=(&mut c,&auto,&mut exit,&weather,state.capture_requested,state.capture_done);
 }
 #[cfg(test)]mod tests{
  use super::*;
