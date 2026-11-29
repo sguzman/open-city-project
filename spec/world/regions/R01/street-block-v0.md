@@ -1,6 +1,6 @@
 # First assembled street-block proposal — V0
 
-Status: **proposal only**, derived from the existing R01 planning draft. This is the next integration step after the M01 owner accepted the native asset gallery as a technical prototype. It is not approval of the full district, a production map, new asset manufacturing, or player-control policy.
+Status: **owner-approved bounded test layout (2026-11-29)**, derived from the existing R01 planning draft. This is the next integration step after the M01 owner accepted the native asset gallery as a technical prototype. It is not approval of the full district, a production map, new asset manufacturing, or player-control policy.
 
 ![Dimensioned block plan](schematics/street-block-v0.svg)
 
@@ -38,4 +38,6 @@ node tests/r01-street-block-study.mjs
 
 Proposed street cross-section: 7 m travel band, 2.4 m parking each side, 1.5 m furnishing strips, 1.8 m sidewalks and buffers. Exact dimensions, park/bench facing, parking policy and commercial frontage arrangement are provisional technical choices. The owner may approve this bounded test layout without approving the full R01 extent, canals or production street design.
 
-After bounded layout approval: standalone validation in CI; implement one static assembly fixture reusing the archived assets and data, simple ground/road surfaces, explicit transforms, a neutral inspection camera and one scene view. Verify actual geometry bounds and clearance; measure native/browser separately. Do not adopt final game camera or controls, add a new renderer, or begin traffic/AI or permanent vehicle replacement. Batch the next owner QA around the assembled scene rather than requesting the old gallery again. Full M02 layout/scale gate remains open.
+Owner approved the bounded V0 layout on 2026-11-29. The full district remains unapproved.
+
+Next: standalone validation in CI; implement one static assembly fixture reusing the archived assets and data, simple ground/road surfaces, explicit transforms, a neutral inspection camera and one scene view. Verify actual geometry bounds and clearance; measure native/browser separately. Do not adopt final game camera or controls, add a new renderer, or begin traffic/AI or permanent vehicle replacement. Batch the next owner QA around the assembled scene rather than requesting the old gallery again. Full M02 layout/scale gate remains open.
