@@ -1,5 +1,14 @@
 name: R01 combined graphics and audio runtime
 on:
+  push:
+    branches:
+      - m02/c06-integrated-runtime
+    paths:
+      - 'experiments/combined-runtime/**'
+      - 'experiments/cloud-parity/generate-clouds.mjs'
+      - 'experiments/audio-fixture/generate.rs'
+      - 'tools/restore-lab-assets.mjs'
+      - '.github/workflows/combined-runtime.yml'
   pull_request:
     paths:
       - 'experiments/combined-runtime/**'
