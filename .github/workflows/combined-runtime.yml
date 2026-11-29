@@ -33,12 +33,7 @@ jobs:
           export OCP_ALSA_DEV="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.dev)"
           export OCP_ALSA_OUT="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.out)"
           export ALSA_CONFIG_PATH="$RUNNER_TEMP/ocp-alsa.conf"
-          cat > "$ALSA_CONFIG_PATH" <<'EOF'
-pcm.!default {
-  type null
-  hint { show on description "OCP diagnostic null output" }
-}
-EOF
+          printf 'pcm.!default {\n  type null\n  hint { show on description "OCP diagnostic null output" }\n}\n' > "$ALSA_CONFIG_PATH"
           export OCP_COMBINED_CAPTURE="$RUNNER_TEMP/combined-native/scene.png"
           nix develop .#runtime --no-write-lock-file -c bash experiments/combined-runtime/run.sh native --smoke-exit 2>&1 | tee "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_STREET_VERIFIED instances=90 primitives=1584 triangles=292992 footprint_pairs=4005 seams=42" "$RUNNER_TEMP/combined-native/runtime.log"
