@@ -29,5 +29,5 @@ writeFileSync(out+".clouds",cloud.layers.map(l=>[l.altitude_m,l.extent_m].join("
 
 const audio=JSON.parse(readFileSync("spec/world/regions/R01/audio-zone-study-v0.json","utf8"));
 const region=JSON.parse(readFileSync("spec/world/regions/R01/region.json","utf8"));
-const rows=["OCP-AUDIO-ZONES-V0",...audio.cues.map(c=>{const z=region.zones.find(z=>z.id===c.zone);if(!z)throw Error("missing audio zone");return ["zone",c.id,z.bounds[0],z.bounds[1],z.bounds[2],z.bounds[3],c.max_gain,c.fade_m,c.id==="SND-002"?1:0].join("\t")}),...audio.fixtures.map(f=>["listener",f.id,f.x,f.y].join("\t"))];
-writeFileSync(out+".audio",rows.join("\n")+"\n");
+const audioRows=["OCP-AUDIO-ZONES-V0",...audio.cues.map(c=>{const z=region.zones.find(z=>z.id===c.zone);if(!z)throw Error("missing audio zone");return ["zone",c.id,z.bounds[0],z.bounds[1],z.bounds[2],z.bounds[3],c.max_gain,c.fade_m,c.id==="SND-002"?1:0].join("\t")}),...audio.fixtures.map(f=>["listener",f.id,f.x,f.y].join("\t"))];
+writeFileSync(out+".audio",audioRows.join("\n")+"\n");
