@@ -60,3 +60,5 @@ Browser loads WASM before the click and only calls exported Bevy app entry insid
 ### First combined-runtime CI correction
 
 Exact run [46309101775](https://github.com/sguzman/open-city-project/actions/runs/46309101775), native job 141491169744 and browser job 141491169544, plus PR run [46309105825](https://github.com/sguzman/open-city-project/actions/runs/46309105825), failed before Rust compilation: duplicate declaration `const rows` in plan generator. Renamed audio array to `audioRows`, added Node syntax preflight and explicit Bevy audio imports. Specification run 46309105838 and dependency run 46309105840 passed. No scene or PCM behavior changed; rerun pending.
+
+Browser asset-root correction: the WAV loop must be packaged as `assets/bed.wav`, alongside GLB and cloud textures; the first candidate copied it beside `assets/`. Corrected on branch and will validate the generated package checksum before runtime activation.
