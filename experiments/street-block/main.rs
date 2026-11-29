@@ -50,7 +50,7 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  c.insert_resource(GlobalAmbientLight{color:Color::srgb(0.86,0.93,1.),brightness:450.,..default()});
  c.insert_resource(ClearColor(Color::srgb(0.56,0.73,0.84)));
  c.spawn((Camera3d::default(),Tonemapping::ReinhardLuminance,ViewCamera,Transform::from_xyz(-20.,29.,-20.).looking_at(Vec3::new(17.,4.,24.),Vec3::Y)));
- c.spawn((DirectionalLight{illuminance:18000.,shadows_enabled:true,..default()},Transform::from_xyz(-30.,45.,-25.).looking_at(Vec3::ZERO,Vec3::Y)));
+ c.spawn((DirectionalLight{illuminance:18000.,shadow_maps_enabled:true,..default()},Transform::from_xyz(-30.,45.,-25.).looking_at(Vec3::ZERO,Vec3::Y)));
  c.spawn((Caption,Text::new("R01 / Static street-block fixture — loading"),TextColor(Color::WHITE),Node{position_type:PositionType::Absolute,left:px(12),top:px(12),padding:UiRect::all(px(10)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.88))));
  let mut surface=|name:&str,a:f32,b:f32,top:f32,color:Color|{
   c.spawn((Name::new(name.to_string()),Mesh3d(meshes.add(Cuboid::new(b-a,0.04,48.))),MeshMaterial3d(mats.add(StandardMaterial{base_color:color,perceptual_roughness:0.9,..default()})),Transform::from_xyz((a+b)/2.,top-0.02,24.)));
