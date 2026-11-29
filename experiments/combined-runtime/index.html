@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Open City — combined graphics and audio diagnostic</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#18222a;color:white;font:14px system-ui}body{display:grid;grid-template-rows:auto minmax(0,1fr)}header{padding:8px 12px}button{margin-left:12px;padding:7px 14px}main{min-height:0;min-width:0;overflow:hidden}canvas{display:block;width:100%;height:100%;outline:none}</style>
+<header>Open City Project · R01 combined graphics/audio diagnostic · N listener / M mute <button id="activate" disabled>Start diagnostic audio</button> <span id="status">Loading WASM…</span></header>
+<main><canvas id="lab-canvas" tabindex="0"></canvas></main>
+<script type="module">
+const button=document.querySelector("#activate"),status=document.querySelector("#status");
+try{const wasm=await import("./combined.js");await wasm.default();window.ocpCombined=wasm;button.disabled=false;status.textContent="Ready — waiting for trusted click";console.info("OCP_COMBINED_WASM_READY");
+button.addEventListener("click",e=>{try{if(!e.isTrusted||!navigator.userActivation.isActive)throw Error("trusted user activation required");button.disabled=true;status.textContent="Starting audio and district…";wasm.begin();status.textContent="Running — use N and M";console.info("OCP_COMBINED_TRUSTED_START")}catch(err){status.textContent=String(err);console.error("OCP_COMBINED_START_FAILED",err)}},{once:true});
+}catch(err){status.textContent=String(err);console.error("OCP_COMBINED_INIT_FAILED",err)}
+</script></html>

@@ -1,0 +1,96 @@
+name: R01 combined graphics and audio runtime
+on:
+  pull_request:
+    paths:
+      - 'experiments/combined-runtime/**'
+      - 'experiments/cloud-parity/generate-clouds.mjs'
+      - 'experiments/audio-fixture/generate.rs'
+      - 'tools/restore-lab-assets.mjs'
+      - '.github/workflows/combined-runtime.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            experiments/runtime-smoke/target
+          key: combined-native-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/combined-runtime/Cargo.lock') }}
+          restore-keys: |
+            street-native-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+            combined-native-${{ runner.os }}-
+      - name: Build graphics and audio together, null output only
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/combined-native"
+          export OCP_ALSA_DEV="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.dev)"
+          export OCP_ALSA_OUT="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.out)"
+          export ALSA_CONFIG_PATH="$RUNNER_TEMP/ocp-alsa.conf"
+          cat > "$ALSA_CONFIG_PATH" <<'EOF'
+pcm.!default {
+  type null
+  hint { show on description "OCP diagnostic null output" }
+}
+EOF
+          export OCP_COMBINED_CAPTURE="$RUNNER_TEMP/combined-native/scene.png"
+          nix develop .#runtime --no-write-lock-file -c bash experiments/combined-runtime/run.sh native --smoke-exit 2>&1 | tee "$RUNNER_TEMP/combined-native/runtime.log"
+          grep -F "OCP_STREET_VERIFIED instances=90 primitives=1584 triangles=292992 footprint_pairs=4005 seams=42" "$RUNNER_TEMP/combined-native/runtime.log"
+          grep -F "OCP_COMBINED_SCENE_VERIFIED" "$RUNNER_TEMP/combined-native/runtime.log"
+          grep -F "OCP_COMBINED_AUDIO_READY" "$RUNNER_TEMP/combined-native/runtime.log"
+          grep -F "OCP_COMBINED_RUNTIME_VERIFIED" "$RUNNER_TEMP/combined-native/runtime.log"
+          test -s "$OCP_COMBINED_CAPTURE"
+          sha256sum "$OCP_COMBINED_CAPTURE" > "$RUNNER_TEMP/combined-native/SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-runtime-native-evidence
+          path: ${{ runner.temp }}/combined-native
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/open-city/wasm-bindgen-0.2.130
+            experiments/runtime-smoke/target
+          key: combined-browser-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/combined-runtime/Cargo.lock') }}
+          restore-keys: |
+            street-browser-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+            combined-browser-${{ runner.os }}-
+      - name: Build combined WASM runtime
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/combined-site/combined"
+          nix develop .#runtime --no-write-lock-file -c bash experiments/combined-runtime/run.sh browser "$RUNNER_TEMP/combined-site/combined" 2>&1 | tee "$RUNNER_TEMP/combined-build.log"
+          (cd "$RUNNER_TEMP/combined-site/combined";sha256sum -c SHA256SUMS)
+      - name: Activate Bevy and audio only through trusted click
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/combined-browser"
+          python3 -m http.server 8768 --bind 127.0.0.1 --directory "$RUNNER_TEMP/combined-site" > "$RUNNER_TEMP/combined-browser/http.log" 2>&1 & server=$!
+          chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$chrome" --version > "$RUNNER_TEMP/combined-browser/chrome-version.log"
+          "$chrome" --headless --no-sandbox --disable-dev-shm-usage --no-first-run --autoplay-policy=document-user-activation-required --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --remote-debugging-port=9226 --remote-debugging-address=127.0.0.1 --enable-logging=stderr --user-data-dir="$RUNNER_TEMP/combined-chrome" --window-size=1024,768 http://127.0.0.1:8768/combined/ > "$RUNNER_TEMP/combined-browser/browser.log" 2>&1 & pid=$!
+          trap 'kill "$pid" "$server" 2>/dev/null || true' EXIT
+          nix develop .#runtime --no-write-lock-file -c node experiments/combined-runtime/browser-test.mjs 9226 "$RUNNER_TEMP/combined-browser/result.json" 2>&1 | tee "$RUNNER_TEMP/combined-browser/test.log"
+          grep -F "OCP_COMBINED_BROWSER_VERIFIED" "$RUNNER_TEMP/combined-browser/test.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-runtime-browser-evidence
+          path: |
+            ${{ runner.temp }}/combined-browser
+            ${{ runner.temp }}/combined-build.log
+            ${{ runner.temp }}/combined-site
