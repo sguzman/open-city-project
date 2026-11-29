@@ -28,4 +28,6 @@ The draft JSON and SVG are authored together from the same node/parcel table; a 
 
 [District increment B massing study](district-b-massing.md) defines reversible placeholder envelopes; full district static ground and runtime assembly passed native/browser CI in PR #29.
 
-[Weather state contract V0](weather-study-v0.md) defines the next reversible C07 diagnostic with standalone Nix validation passed in PR #30. Environmental rendering and soundscape are still pending.
+[Weather state contract V0](weather-study-v0.md) defines the next reversible C07 diagnostic with standalone Nix validation passed in PR #30. The first lighting/fog renderer passed native/browser CI in PR #31; cloud shapes, transitions, precipitation and integrated soundscape remain pending.
+
+[Diagnostic zone audio policy](audio-zone-study-v0.md) passed standalone Nix validation in PR #32; physical audio and integrated playback are not verified.
