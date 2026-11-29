@@ -48,6 +48,37 @@ jobs:
       - name: Inspect bounded source and package evidence
         run: |
           node .github/workflows/scripts/inspect-notice-dispositions.mjs "$RUNNER_TEMP/dispositions"
+      - name: Assemble internal review-only staging package
+        run: |
+          root="$RUNNER_TEMP/dispositions"
+          stage="$root/staging"
+          mkdir -p "$stage/supplement" "$stage/evidence"
+          cp -a "$root/package" "$stage/demo"
+          cp -a "$root/review/lut-free-notice-candidate" "$stage/notice-review"
+          cp -a "$root/results/." "$stage/evidence/"
+          cp "$root/source-pins.tsv" "$stage/evidence/"
+          cp .github/workflows/lut-free-selection.json "$stage/evidence/"
+          cp experiments/browser-package/notices/final-dispositions.md "$stage/supplement/"
+          cp experiments/browser-package/notices/lut-free-material-texts/Mikkelsen-Zlib-1.txt "$stage/supplement/"
+          cmp "$root/results/Mikkelsen-Zlib-1.txt" "$stage/supplement/Mikkelsen-Zlib-1.txt"
+          printf '%s  %s\n' 9ae731b25215baa2b2d6047bf537fb2312f2003a6a05d3d4552010455b1e9fb0 "$stage/supplement/Mikkelsen-Zlib-1.txt" | sha256sum -c -
+          cp LICENSE "$stage/PROJECT-LICENSE"
+          cat > "$stage/REVIEW-ONLY.txt" <<'EOF'
+          Internal staging package for review, not a public release.
+          Exact verified browser package, original notice review, and supplemental notice evidence.
+          Remaining attribution and compatibility dispositions are unresolved.
+          Project license applies only to covered project-authored material.
+          Do not deploy. No public release approval.
+          EOF
+          (cd "$stage/demo"; sha256sum -c SHA256SUMS)
+          (cd "$stage/notice-review"; sha256sum -c SHA256SUMS >/dev/null)
+          (cd "$stage"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS >/dev/null)
+          echo "OCP_INTERNAL_STAGE_VERIFIED files=$(wc -l < "$stage/SHA256SUMS") status=review-only"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lut-free-internal-stage-review-only
+          path: ${{ runner.temp }}/dispositions/staging
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: bounded-notice-dispositions
