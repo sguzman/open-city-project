@@ -84,3 +84,7 @@ Owner-supplied native log (clipboard-20261129-090744.txt): EndeavourOS Linux 6.1
 T09 physical viewport 946x511, 60 intervals per case after 12 warmup: sidewalk median/p95 16.655762/17.348739 ms; palm 16.671937/17.190814; palm overlay 16.655196/17.319615. Approximately 60 Hz update cadence, possibly presentation-limited, not uncapped GPU throughput or city-scale budget. All three measurements completed. Exact checkout hash not emitted by owner log; git pull reported already up to date, no claim of exact owner commit. Source log not committed wholesale (local filesystem paths unnecessary).
 
 Native QA accepted within reported scope. Browser owner QA, audible hardware QA, D13 target/budget and publication gates remain open. Recommend moving toward first assembled street-block design while keeping these explicit outstanding checks, rather than repeating the native gallery. M02 production layout still needs approval; do not infer that exact layout is approved.
+
+### Follow-up owner feedback
+
+Owner confirms all non-car prototypes look pretty good and distinctive; the rough car is accepted as a technical placeholder, with improvements expected in later asset campaigns. Preserve the distinctive visual character while improving proportions, material detail and reference-based vehicle design. Do not interpret this as final art sign-off or a request to remodel the sedan now. Owner authorized continuation toward the first assembled environment.
