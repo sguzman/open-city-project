@@ -13,6 +13,7 @@ crate-type = ["rlib", "cdylib"]
 bevy = { version = "=0.19.1", default-features = false, features = ["std", "async_executor", "bevy_asset", "bevy_audio", "wav"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { version = "=0.19.1", default-features = false, features = ["web"] }
 wasm-bindgen = "=0.2.130"
 
 [profile.dev]
