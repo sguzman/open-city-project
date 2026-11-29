@@ -1,6 +1,6 @@
 # C07 — R01 diagnostic weather state contract V0
 
-Status: reversible technical study; no production weather preset, climate calibration, cloud renderer or new creative decision approved. Independent of the district B build; do not modify the exact B candidate while CI is running.
+Status: reversible technical study; no production weather preset, climate calibration, cloud renderer or new creative decision approved. Independent of the now verified district B build; preserve its baseline.
 
 [State data](weather-study-v0.json) · [Validator](../../../../tests/r01-weather-study-v0.mjs)
 
@@ -12,7 +12,7 @@ Three synthetic fixtures (clear, overcast, rain) and two transitions are for exe
 
 ## Analytical evidence
 
-Exact validator body executed in agent JavaScript using the authored data: 3 states, 8 fields, 2 transitions, 202 sampled snapshots, wrap/clamp checks and 8 invalid cases rejected. Standalone Node, Rust/WASM and visual checks pending. Run `node tests/r01-weather-study-v0.mjs`.
+Exact validator body executed in agent JavaScript using the authored data: 3 states, 8 fields, 2 transitions, 202 sampled snapshots, wrap/clamp checks and 8 invalid cases rejected. Standalone Node subsequently passed in Nix specification CI; Rust/WASM and visual checks pending. Run `node tests/r01-weather-study-v0.mjs`.
 
 ## C integration sequence
 
@@ -21,4 +21,8 @@ Exact validator body executed in agent JavaScript using the authored data: 3 sta
 3. C06 sound ontology already exists. Review exact rights before using any ComfyUI model/output; if no approved external workflow, use clearly labeled original deterministic wave/wind diagnostic synthesis for isolated feasibility only, not production promotion. Record provenance, loop checks, gain, browser user gesture and audible QA separately. Do not assume owner-local access.
 4. Batch human review of assembled district; rights, family readiness, final colors, hardware/D13 and actual audible testing remain open.
 
-Restart: PR #29 district B is the preceding integration gate; inspect run 46289253651 before promoting C. This document is the independent C preparation checkpoint, not evidence of C07 runtime completion.
+PR #29 district B gate passed (run 46289253651). This document is the independent C preparation checkpoint, not evidence of C07 runtime completion.
+
+## Standalone verification
+
+[PR #30](https://github.com/sguzman/open-city-project/pull/30) merged b4c9e740f7fe719b7708c99341785fa8609493e5. Exact head 4909c0fb76a3f5d262e1cb3d4b458dd66d131056, [specification CI 46289678365](https://github.com/sguzman/open-city-project/actions/runs/46289678365), job 141430190163 passed. Job log explicitly records OCP_WEATHER_STUDY: states=3, transitions=2, samples=202, fields=8, angle_wrap=true, negative=8. C07-01 bounded model complete; C07-02 cloud-method comparison and C07-03 actual rendered demo remain. No production weather or climate calibration.

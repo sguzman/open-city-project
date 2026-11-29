@@ -204,7 +204,8 @@
         {
           "id": "C07-01",
           "title": "Define weather state model",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "spec/world/regions/R01/weather-study-v0.md"
         },
         {
           "id": "C07-02",
