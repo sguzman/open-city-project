@@ -1,6 +1,6 @@
 # R01 — District footprint review V1
 
-**Status: proposed for owner approval.** Extends the owner-approved, executed [street block V0](street-block-v0.md) without changing any of its placements. The original [region draft](region.json) and [schematic](schematics/plan.svg) remain authoritative planning inputs. No production map approval is inferred from the positive first-scene feedback.
+**Status: owner-approved bounded district footprint (2026-11-29).** Extends the owner-approved, executed [street block V0](street-block-v0.md) without changing any of its placements. The original [region draft](region.json) and [schematic](schematics/plan.svg) remain authoritative planning inputs. No production map approval is inferred from the positive first-scene feedback.
 
 ## Recommended initial district
 
@@ -29,3 +29,7 @@ B. Assemble the remaining street reservations and six parcel envelopes, with exp
 C. Improve neighborhood identity, expressive materials, shoreline and atmosphere; integrate rights-cleared sound and approved weather. Batch owner QA around an assembled coastal district, not isolated model retests.
 
 No new final art palette, interior access, player camera/controls, traffic, population, city-wide scale or public release is authorized. Hardware budgets remain D13. Approve the 300 × 340 m footprint, six-parcel program, reserved corridors and deferred canal to proceed with the bounded district; later gameplay and production choices retain their gates.
+
+## Owner decision
+
+Owner approved the proposed footprint, six-parcel program, corridor reservations, expansion ports and deferred canal, and delegated reversible layout decisions within that scope. Implement increment A next. The machine-readable review input remains frozen as a proposal snapshot for reproducible checks; this approval record supersedes its proposal-only status for the stated scope.
