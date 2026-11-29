@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../../.."
 selection="$1"
 out="$2"
 mkdir -p "$out"
-repo="\${GITHUB_REPOSITORY:?}"
+repo="${GITHUB_REPOSITORY:?}"
 status=$(jq -er .status "$selection")
 [[ "$status" == review-only ]]
 source_rev=$(jq -er .source_revision "$selection")
@@ -94,6 +94,15 @@ done
 test "$(find "$out/browser-execution/captures" -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 17
 test "$(find "$out/browser-execution/dpr2/captures" -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 17
 mkdir -p "$out/evidence"
-cp "$out/package/build.json" "$out/package-file-hashes.tsv" "$out/native-evidence/native-smoke.log" "$out/lut-evidence/lut-features.json" "$out/lut-evidence/lut-binary-comparison.jsonl" "$out/browser-execution/browser.log" "$out/browser-execution/dpr2/browser.log" "$out/evidence/"
-cp "$out/browser-execution/captures/capture-inventory.json" "$out/browser-execution/dpr2/captures/capture-inventory.json" "$out/native-evidence/native-captures/capture-inventory.json" "$out/native-evidence/native-build-measurements.log" "$out/native-evidence/native-environment.log" "$out/native-evidence/lut-native-features.json" "$out/evidence/"
+cp "$out/package/build.json" "$out/build.json"
+cp "$out/package/build.json" "$out/package-file-hashes.tsv" "$out/native-evidence/native-smoke.log" "$out/lut-evidence/lut-features.json" "$out/lut-evidence/lut-binary-comparison.jsonl" "$out/native-evidence/native-build-measurements.log" "$out/native-evidence/native-environment.log" "$out/native-evidence/lut-native-features.json" "$out/evidence/"
+cp "$out/browser-execution/browser.log" "$out/evidence/browser-dpr1.log"
+cp "$out/browser-execution/dpr2/browser.log" "$out/evidence/browser-dpr2.log"
+cp "$out/browser-execution/captures/capture-inventory.json" "$out/evidence/captures-dpr1.json"
+cp "$out/browser-execution/dpr2/captures/capture-inventory.json" "$out/evidence/captures-dpr2.json"
+cp "$out/native-evidence/native-captures/capture-inventory.json" "$out/evidence/captures-native.json"
+for inventory in "$out/native-evidence/native-captures/capture-inventory.json" "$out/browser-execution/captures/capture-inventory.json" "$out/browser-execution/dpr2/captures/capture-inventory.json"; do
+  (cd "$(dirname "$inventory")"; jq -r '.files[] | "\(.sha256)  \(.file)"' capture-inventory.json | sha256sum -c - >/dev/null)
+done
+jq -e '.count==42 and (.files|length)==42' "$out/native-evidence/native-captures/capture-inventory.json" >/dev/null
 echo "OCP_LUT_FREE_REVIEW_PACKAGE_VERIFIED source=$source_rev package=$package_artifact native=$native_artifact lut_evidence=$lut_artifact browser_logs=$browser_artifact"
