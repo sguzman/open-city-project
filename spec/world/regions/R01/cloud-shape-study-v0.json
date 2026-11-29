@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "procedural-shape-candidate-not-runtime",
+  "method": "domain-warped-periodic-cellular-puffs",
+  "size": 256,
+  "seed": 20261129,
+  "edge_fade": 0.08,
+  "layers": [
+    {
+      "cells_x": 9,
+      "cells_y": 5,
+      "radius": 0.39,
+      "radius_jitter": 0.11,
+      "center_jitter": 0.18,
+      "warp_cells": 3,
+      "warp_amplitude": 0.24,
+      "edge_irregularity": 0.12,
+      "softness": 0.12,
+      "shift": 0
+    },
+    {
+      "cells_x": 6,
+      "cells_y": 4,
+      "radius": 0.46,
+      "radius_jitter": 0.13,
+      "center_jitter": 0.2,
+      "warp_cells": 2,
+      "warp_amplitude": 0.28,
+      "edge_irregularity": 0.14,
+      "softness": 0.15,
+      "shift": 401
+    }
+  ],
+  "acceptance": {
+    "minimum_components_at_alpha_0_35": 4,
+    "maximum_components_at_alpha_0_35": 100,
+    "minimum_coverage": 0.12,
+    "maximum_coverage": 0.62,
+    "zero_alpha_border": true,
+    "deterministic": true
+  }
+}
