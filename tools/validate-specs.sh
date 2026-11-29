@@ -350,3 +350,6 @@ grep -F 'refuse existing output' "$tmp/lab-stage-existing.log"
 jq -e '.total.assets==5 and .total.vertices==72540 and .total.primitive_vertices==72588 and .total.triangles==24416 and .total.glb_bytes==2587636 and .total.primitives==135' "$tmp/lab-stage-a/inventory.json" >/dev/null
 cat "$tmp/lab-stage-a/inventory.json" | jq '.total'
 echo 'OCP_LAB_ARCHIVE_STAGE_VERIFIED'
+
+# R01 bounded diagnostic weather snapshots and transition invariants.
+node tests/r01-weather-study-v0.mjs
