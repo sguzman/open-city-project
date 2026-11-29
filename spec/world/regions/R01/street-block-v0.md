@@ -57,3 +57,7 @@ Independently downloaded all three, verified archive SHA256 and CRC, four captur
 Native llvmpipe Vulkan (Mesa 26.1.8) 60 update intervals median/p95 46.9503495/475.507996 ms, browser SwiftShader 474.9/701.1 ms; independently recomputed from raw arrays. Native series is visibly nonstationary (early ~40 ms, later ~400–490 ms, one ~1321 ms spike); do not claim a steady benchmark or compare hardware performance from these data. Real owner hardware/scene measurements remain untested.
 
 Native manual inspection, if requested later: from the updated checkout, `nix develop .#runtime --no-write-lock-file -c bash experiments/street-block/run.sh native`. Keys 1 overview, 2 street level, 3 top. No player navigation, traffic, AI, weather, soundscape or accessible interiors. The owner can review the captured arrangement first, avoiding an immediate duplicate local test. Full R01 layout remains draft; next review determines continuation into the broader coastal district. No public deployment.
+
+### Owner review of rendered captures
+
+2026-11-29: owner praised the assembled scene and said it is shaping up to look good; authorized continuation. Preserve its distinctive character and provisional geometry. This is positive direction feedback, not final art approval, hardware QA or full district approval. Correct the known caption and framing issues without changing the approved block layout or archived assets.
