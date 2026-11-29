@@ -14,6 +14,7 @@ on:
         default: size
 permissions:
   contents: read
+  actions: read
 jobs:
   package:
     runs-on: ubuntu-latest
@@ -34,8 +35,28 @@ jobs:
           restore-keys: |
             runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
             runtime-wasm-${{ runner.os }}-
+      - name: Verify candidate locked feature graph
+        run: nix develop .#runtime --no-write-lock-file -c bash experiments/runtime-smoke/check-lut-features.sh wasm32-unknown-unknown "$RUNNER_TEMP/lut-features.json"
       - name: Build and package locked WebGL2 candidate
         run: nix develop .#runtime --no-write-lock-file -c bash experiments/browser-package/package.sh
+      - name: Compare against verified baseline binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/original-lut-package"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15275251848/zip" > "$RUNNER_TEMP/original-lut.zip"
+          printf '%s  %s\n' 6adcef699cff2a239e31e8f286a350139251c90d1484d3b83630be193eca5cbe "$RUNNER_TEMP/original-lut.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/original-lut.zip" -d "$RUNNER_TEMP/original-lut-package"
+          (cd "$RUNNER_TEMP/original-lut-package"; sha256sum -c SHA256SUMS)
+          node experiments/browser-package/compare-lut-binaries.mjs "$RUNNER_TEMP/original-lut-package/smoke_bg.wasm" experiments/browser-package/dist/smoke_bg.wasm | tee "$RUNNER_TEMP/lut-binary-comparison.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lut-free-evidence
+          path: |
+            ${{ runner.temp }}/lut-features.json
+            ${{ runner.temp }}/lut-binary-comparison.jsonl
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: runtime-browser-smoke
@@ -57,6 +78,7 @@ jobs:
           test -s "$RUNNER_TEMP/webroot/open-city-project/demo/assets/lab/expected.ocplab"
           bash experiments/browser-package/smoke-browser.sh "$RUNNER_TEMP"
           OCP_BROWSER_DPR=2 bash experiments/browser-package/smoke-browser.sh "$RUNNER_TEMP"
+          grep -R -F 'OCP_LUT_FREE_CAMERA tonemapping=ReinhardLuminance' "$RUNNER_TEMP/browser-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
