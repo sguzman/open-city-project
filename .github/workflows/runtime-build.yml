@@ -28,6 +28,7 @@ jobs:
         run: |
           nix develop .#runtime --no-write-lock-file -c bash -euc '
             rustc --version
+            bash experiments/runtime-smoke/check-lut-features.sh x86_64-unknown-linux-gnu "$RUNNER_TEMP/lut-native-features.json"
             bash experiments/runtime-smoke/prepare-fixture.sh
             cd experiments/runtime-smoke
             cargo test --locked
@@ -64,6 +65,7 @@ jobs:
             export OCP_CAPTURE_DIR="$RUNNER_TEMP/native-captures"
             mkdir "$OCP_CAPTURE_DIR"
             timeout 240s xvfb-run -a target/debug/open-city-runtime-smoke --smoke-exit 2>&1 | tee "$RUNNER_TEMP/native-smoke.log"
+            grep -F "OCP_LUT_FREE_CAMERA tonemapping=ReinhardLuminance" "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_SCENE_CREATED "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_SMOKE_FIXED_TICKS=120 "$RUNNER_TEMP/native-smoke.log"
             grep -F OCP_GLB_DIRECTION_VERIFIED "$RUNNER_TEMP/native-smoke.log"
@@ -105,4 +107,5 @@ jobs:
             ${{ runner.temp }}/native-captures
             ${{ runner.temp }}/native-build-measurements.log
             ${{ runner.temp }}/native-environment.log
+            ${{ runner.temp }}/lut-native-features.json
           if-no-files-found: ignore
