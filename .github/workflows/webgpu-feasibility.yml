@@ -1,0 +1,56 @@
+name: Isolated WebGPU feasibility
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/webgpu-feasibility.yml'
+      - '.github/workflows/scripts/build-webgpu-fixture.sh'
+permissions:
+  contents: read
+jobs:
+  webgpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/open-city/wasm-bindgen-0.2.130
+            experiments/runtime-smoke/target
+          key: runtime-webgpu-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}-size-v1
+          restore-keys: |
+            runtime-webgpu-${{ runner.os }}-
+            runtime-wasm-${{ runner.os }}-${{ hashFiles('flake.lock','experiments/runtime-smoke/Cargo.lock') }}
+      - name: Compile and package locked WebGPU candidate
+        run: |
+          mkdir -p "$RUNNER_TEMP/webgpu-evidence"
+          nix develop .#runtime --no-write-lock-file -c bash .github/workflows/scripts/build-webgpu-fixture.sh "$RUNNER_TEMP/webgpu-evidence"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webgpu-experimental-package
+          path: experiments/browser-package/dist
+          if-no-files-found: error
+      - name: Execute same inspection fixture using WebGPU
+        run: |
+          mkdir -p "$RUNNER_TEMP/webroot/open-city-project/demo"
+          cp -a experiments/browser-package/dist/. "$RUNNER_TEMP/webroot/open-city-project/demo/"
+          script=experiments/browser-package/smoke-browser.sh
+          test "$(grep -Fc -- '--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader' "$script")" -eq 1
+          sed -i 's/--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader/--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader/' "$script"
+          git diff -- "$script" > "$RUNNER_TEMP/webgpu-evidence/browser-script.diff"
+          bash "$script" "$RUNNER_TEMP" | tee "$RUNNER_TEMP/webgpu-evidence/browser-test.log"
+          grep -E 'AdapterInfo.*backend: BrowserWebGpu' "$RUNNER_TEMP/browser-evidence/browser.log"
+          grep -F 'OCP_LUT_FREE_CAMERA tonemapping=ReinhardLuminance' "$RUNNER_TEMP/browser-evidence/browser.log"
+          git restore -- "$script"
+          echo OCP_WEBGPU_EXECUTION_VERIFIED
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: webgpu-feasibility-evidence
+          path: |
+            ${{ runner.temp }}/webgpu-evidence
+            ${{ runner.temp }}/browser-evidence
+          if-no-files-found: warn
