@@ -23,7 +23,7 @@ cp -a "$upstream/." "$out/upstream/"
 cp -a "$audit/nested-texts/." "$out/nested/"
 cp -a "$materials/." "$out/materials/"
 cp "$selection" "$provenance" "$out/evidence/"
-cp "$inventory/inventory.tsv" "$inventory/integrated-exceptions.json" "$inventory/inventory-delta.json" "$inventory/lock-sha256.txt" "$out/evidence/"
+cp "$inventory/inventory.tsv" "$inventory/inventory-with-paths.tsv" "$inventory/resolved-ids.txt" "$inventory/metadata.json" "$inventory/source-revision.txt" "$inventory/integrated-exceptions.json" "$inventory/inventory-delta.json" "$inventory/lock-sha256.txt" "$out/evidence/"
 cp "$audit/nested-legal-files.json" "$audit/resource-candidates.json" "$audit/inclusion-sites.json" "$audit/attribution-candidates.json" "$audit/skipped.json" "$audit/summary.json" "$package/build.json" "$package/package-file-hashes.tsv" "$out/evidence/"
 cp "$baseline" "$out/evidence/baseline-inventory.tsv"
 cat > "$out/README.txt" <<'EOF'
