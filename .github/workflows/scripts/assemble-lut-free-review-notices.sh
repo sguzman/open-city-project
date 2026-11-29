@@ -25,6 +25,7 @@ cp -a "$materials/." "$out/materials/"
 cp "$selection" "$provenance" "$out/evidence/"
 cp "$inventory/inventory.tsv" "$inventory/inventory-with-paths.tsv" "$inventory/resolved-ids.txt" "$inventory/metadata.json" "$inventory/source-revision.txt" "$inventory/integrated-exceptions.json" "$inventory/inventory-delta.json" "$inventory/lock-sha256.txt" "$out/evidence/"
 cp "$audit/nested-legal-files.json" "$audit/resource-candidates.json" "$audit/inclusion-sites.json" "$audit/attribution-candidates.json" "$audit/skipped.json" "$audit/summary.json" "$package/build.json" "$package/package-file-hashes.tsv" "$out/evidence/"
+if [[ -d "$package/evidence" ]]; then cp -a "$package/evidence/." "$out/evidence/"; fi
 cp "$baseline" "$out/evidence/baseline-inventory.tsv"
 cat > "$out/README.txt" <<'EOF'
 OPEN CITY PROJECT — LUT-FREE THIRD-PARTY NOTICE REVIEW CANDIDATE
