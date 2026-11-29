@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "id": "R01-increment-B-ground",
+  "status": "diagnostic-partition",
+  "source_region_blob": "0d093a0aec44cdcfeafc889c434a37a34f960b1a",
+  "source_layout_blob": "d97c92437c1d19eb9f15ed1e3f322e47203a675a",
+  "source_frontage_blob": "950978a2648f63cf3f6af6f24fd74aa44a7cc390",
+  "source_massing_blob": "7c6f8029f49a2745ac0fabd7d8d5c2c206a61865",
+  "extent": [
+    300,
+    340
+  ],
+  "tiles": [
+    {
+      "kind": "beach",
+      "bounds": [
+        0,
+        0,
+        49,
+        66
+      ],
+      "id": "G001"
+    },
+    {
+      "kind": "promenade",
+      "bounds": [
+        49,
+        0,
+        29,
+        66
+      ],
+      "id": "G002"
+    },
+    {
+      "kind": "open-ground",
+      "bounds": [
+        78,
+        0,
+        90,
+        66
+      ],
+      "id": "G003"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        168,
+        0,
+        24,
+        66
+      ],
+      "id": "G004"
+    },
+    {
+      "kind": "open-ground",
+      "bounds": [
+        192,
+        0,
+        108,
+        66
+      ],
+      "id": "G005"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        104,
+        66,
+        178,
+        24
+      ],
+      "id": "G006"
+    },
+    {
+      "kind": "open-ground",
+      "bounds": [
+        282,
+        66,
+        18,
+        72
+      ],
+      "id": "G007"
+    },
+    {
+      "kind": "parcel-P01",
+      "bounds": [
+        112,
+        90,
+        56,
+        48
+      ],
+      "id": "G008"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        168,
+        90,
+        24,
+        48
+      ],
+      "id": "G009"
+    },
+    {
+      "kind": "parcel-P02",
+      "bounds": [
+        192,
+        90,
+        66,
+        48
+      ],
+      "id": "G010"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        258,
+        90,
+        24,
+        48
+      ],
+      "id": "G011"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        104,
+        138,
+        196,
+        24
+      ],
+      "id": "G012"
+    },
+    {
+      "kind": "parcel-P03",
+      "bounds": [
+        112,
+        162,
+        56,
+        54
+      ],
+      "id": "G013"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        168,
+        162,
+        24,
+        56
+      ],
+      "id": "G014"
+    },
+    {
+      "kind": "parcel-P04",
+      "bounds": [
+        192,
+        162,
+        66,
+        56
+      ],
+      "id": "G015"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        258,
+        162,
+        24,
+        56
+      ],
+      "id": "G016"
+    },
+    {
+      "kind": "open-ground",
+      "bounds": [
+        282,
+        162,
+        18,
+        150
+      ],
+      "id": "G017"
+    },
+    {
+      "kind": "parcel-P03",
+      "bounds": [
+        104,
+        216,
+        64,
+        2
+      ],
+      "id": "G018"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        104,
+        218,
+        178,
+        24
+      ],
+      "id": "G019"
+    },
+    {
+      "kind": "parcel-P05",
+      "bounds": [
+        112,
+        242,
+        56,
+        42
+      ],
+      "id": "G020"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        168,
+        242,
+        24,
+        46
+      ],
+      "id": "G021"
+    },
+    {
+      "kind": "parcel-P06",
+      "bounds": [
+        192,
+        242,
+        66,
+        46
+      ],
+      "id": "G022"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        258,
+        242,
+        24,
+        46
+      ],
+      "id": "G023"
+    },
+    {
+      "kind": "parcel-P05",
+      "bounds": [
+        104,
+        284,
+        64,
+        4
+      ],
+      "id": "G024"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        104,
+        288,
+        178,
+        24
+      ],
+      "id": "G025"
+    },
+    {
+      "kind": "beach",
+      "bounds": [
+        0,
+        312,
+        49,
+        28
+      ],
+      "id": "G026"
+    },
+    {
+      "kind": "promenade",
+      "bounds": [
+        49,
+        312,
+        29,
+        28
+      ],
+      "id": "G027"
+    },
+    {
+      "kind": "open-ground",
+      "bounds": [
+        78,
+        312,
+        90,
+        28
+      ],
+      "id": "G028"
+    },
+    {
+      "kind": "road",
+      "bounds": [
+        168,
+        312,
+        24,
+        28
+      ],
+      "id": "G029"
+    },
+    {
+      "kind": "open-ground",
+      "bounds": [
+        192,
+        312,
+        108,
+        28
+      ],
+      "id": "G030"
+    }
+  ],
+  "checks": {
+    "tiles": 30,
+    "pairs": 435,
+    "cells": 195,
+    "roadCells": 108,
+    "preservedArea": 26736,
+    "addedArea": 75264,
+    "totalArea": 102000,
+    "roads": 17,
+    "intersections": 12,
+    "ports": 3,
+    "masses": 12,
+    "negative": 6
+  }
+}
