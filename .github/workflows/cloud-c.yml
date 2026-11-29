@@ -42,7 +42,7 @@ jobs:
             icd=$(find "$OCP_MESA_PATH/share/vulkan/icd.d" -name "lvp_icd*.json" -print -quit)
             test -f "$icd"
             export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" WGPU_BACKEND=vulkan
-            export OCP_STREET_CAPTURE="$RUNNER_TEMP/street-native/overview.png"
+            export OCP_STREET_CAPTURE="$RUNNER_TEMP/street-native/street.png"
             xvfb-run -a -s "-screen 0 1280x720x24" bash experiments/cloud-c/run.sh native --smoke-exit
           ' 2>&1 | tee "$RUNNER_TEMP/street-native/runtime.log"
           grep -F "OCP_STREET_VERIFIED instances=90 primitives=1584 triangles=292992 footprint_pairs=4005 seams=42" "$RUNNER_TEMP/street-native/runtime.log"
@@ -51,10 +51,12 @@ jobs:
           grep -F "OCP_TRANSITION_MID" "$RUNNER_TEMP/street-native/runtime.log"
           grep -F "OCP_TRANSITION_STAGE2" "$RUNNER_TEMP/street-native/runtime.log"
           grep -F "OCP_TRANSITION_END" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_CLOUD_VISIBLE true" "$RUNNER_TEMP/street-native/runtime.log"
+          grep -F "OCP_STREET_VIEW street" "$RUNNER_TEMP/street-native/runtime.log"
           grep -F "OCP_STREET_NATIVE_EXIT" "$RUNNER_TEMP/street-native/runtime.log"
           grep -F "OCP_STREET_TIMING samples=60" "$RUNNER_TEMP/street-native/runtime.log"
-          test -s "$RUNNER_TEMP/street-native/overview.png"
-          (cd "$RUNNER_TEMP/street-native"; sha256sum overview.png > SHA256SUMS)
+          test -s "$RUNNER_TEMP/street-native/street.png"
+          (cd "$RUNNER_TEMP/street-native"; sha256sum street.png > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -87,7 +87,7 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
  let now=time.elapsed_secs_f64();
  if keys.just_pressed(KeyCode::KeyC){w.clouds=!w.clouds;}
  for (key,i) in [(KeyCode::Digit4,0),(KeyCode::Digit5,1),(KeyCode::Digit6,2)]{if keys.just_pressed(key){w.selected=i;w.transition_start=None;w.applied=None;}}
- if auto.0 {match state.frames {1=>w.selected=0,3=>w.selected=1,5=>w.selected=2,9=>w.selected=0,_=>{}}}
+ if auto.0 {match state.frames {1=>w.selected=0,3=>w.selected=1,5=>w.selected=2,9=>w.selected=0,_=>{}}if w.transition_done&&state.post_transition_frames>=1{w.selected=0;}}
  if keys.just_pressed(KeyCode::KeyT)||(auto.0&&state.frames==12){w.transition_start=Some(now);w.transition_done=false;w.midpoint=false;w.second_stage=false;w.applied=None;info!("OCP_TRANSITION_START");}
  let visible=w.clouds&&state.view==1;
  let visibility_changed=w.last_visibility!=Some(visible);
@@ -123,7 +123,7 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
  if !transitioning{info!("OCP_WEATHER_APPLIED id={} cloud={} fog={} lux={} ambient={} wind_x={} wind_z={} rain={} wetness={}",p.id,p.cloud,p.fog,lux,brightness,p.wind_x,p.wind_z,p.rain,p.wetness);w.applied=Some(i);}else{w.applied=None;}
 }
 
-#[derive(Resource,Default)]struct State{verified:bool,frames:u32,samples:Vec<f64>,view:u8,reported:bool,capture_requested:bool,capture_done:bool}
+#[derive(Resource,Default)]struct State{verified:bool,frames:u32,samples:Vec<f64>,view:u8,reported:bool,capture_requested:bool,capture_done:bool,post_transition_frames:u32}
 #[derive(Resource)]struct Auto(bool);
 fn main(){
  #[cfg(not(target_arch="wasm32"))]
@@ -276,11 +276,12 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
   if state.samples.len()==60{let mut s=state.samples.clone();s.sort_by(f64::total_cmp);info!("OCP_STREET_TIMING samples=60 median_ms={:.6} p95_ms={:.6} raw_ms={:?}",(s[29]+s[30])/2.,s[56],state.samples);}
  }
  if !state.reported {state.reported=true;info!("OCP_STREET_VIEW overview");}
- let next=if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else{None};
+ if auto.0&&weather.transition_done{state.post_transition_frames+=1;}
+ let next=if auto.0&&state.post_transition_frames==1{Some(1)}else if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else{None};
  if let Some(v)=next{state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:410.,min_height:354.},..OrthographicProjection::default_3d()})}else if v==0{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:550.,min_height:550.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{1=>Transform::from_xyz(65.,3.2,8.).looking_at(Vec3::new(96.,2.,75.),Vec3::Y),2=>Transform::from_xyz(102.,420.,104.).looking_at(Vec3::new(102.,0.,104.),Vec3::NEG_Z),_=>Transform::from_xyz(-260.,410.,-280.).looking_at(Vec3::new(102.,0.,104.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top"][v as usize]);}}
  if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 C | {} | 1 Overview / 2 Street / 3 Top / 4 Clear / 5 Overcast / 6 Rain / C Clouds / T Transition / H Help",["Overview","Street","Top"][state.view as usize]);if l.0!=label{**l=label;}}
  #[cfg(not(target_arch="wasm32"))]
- if auto.0&&state.samples.len()==60&&weather.transition_done{
+ if auto.0&&state.samples.len()==60&&weather.transition_done&&state.post_transition_frames>=5&&weather.applied==Some(0)&&state.view==1{
   if let Some(path)=std::env::var_os("OCP_STREET_CAPTURE"){
    if !state.capture_requested{
     state.capture_requested=true;let path=std::path::PathBuf::from(path);
