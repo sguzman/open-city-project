@@ -84,7 +84,7 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  drop(surface);
  let dash_mesh=meshes.add(Cuboid::new(0.10,0.005,2.0));let dash_mat=mats.add(Color::srgb(0.87,0.72,0.26));
  for section in &p.sections{
-  for offset in (2..(section.end-section.start) as i32-1).step_by(5){
+  for offset in (2..(section.end-section.start) as i32).step_by(5){
    c.spawn((Mesh3d(dash_mesh.clone()),MeshMaterial3d(dash_mat.clone()),Transform::from_xyz(92.,0.003,section.start+offset as f32)));
   }
  }
@@ -99,7 +99,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
  let root_ids:BTreeMap<_,_>=roots.iter().map(|(e,r,_)|(e,r.0)).collect();
  if root_ids.len()!=90{return}
  let mut counts=[0usize;90];let mut tris=[0usize;90];let mut min=[Vec3::splat(f32::INFINITY);90];let mut max=[Vec3::splat(f32::NEG_INFINITY);90];
- let mut full_max=[Vec3::splat(f32::NEG_INFINITY);90];
+ let mut full_max=[Vec3::splat(f32::NEG_INFINITY);90];let mut full_min=[Vec3::splat(f32::INFINITY);90];
  for (entity,mesh,t) in &instances{
   let mut e=entity;let index=loop{if let Some(i)=root_ids.get(&e){break Some(*i)}if let Ok(parent)=parents.get(e){e=parent.parent()}else{break None}};
   let Some(i)=index else{continue};let item=&p.items[i];let Some(m)=meshes.get(&mesh.0)else{return};
@@ -108,7 +108,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
   if t.transform_point(Vec3::ZERO).distance(expected(Vec3::ZERO,item))>0.0001{return;}
   for q in pos {let local=Vec3::from_array(*q);let v=t.transform_point(local);
    assert!(v.is_finite()&&v.distance(expected(local,item))<0.0002,"OCP_STREET_FAILED vertex transform {}",item.id);
-   full_max[i]=full_max[i].max(v);
+   full_max[i]=full_max[i].max(v);full_min[i]=full_min[i].min(v);
    if item.kind!="palm"||local.y<=1.2 {min[i]=min[i].min(v);max[i]=max[i].max(v);}
   }
   counts[i]+=1;tris[i]+=indices.len()/3;
@@ -140,7 +140,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
  assert_eq!((pairs,seams,counts.iter().sum::<usize>()),(4005,42,1584));
  assert_eq!(tris.iter().sum::<usize>(),292992);
  state.verified=true;
- for(i,item)in p.items.iter().enumerate(){info!("OCP_STREET_INSTANCE id={} primitives={} triangles={} min={:?} max={:?} full_max={:?}",item.id,counts[i],tris[i],min[i],max[i],full_max[i]);}
+ for(i,item)in p.items.iter().enumerate(){info!("OCP_STREET_INSTANCE id={} primitives={} triangles={} min={:?} max={:?} full_min={:?} full_max={:?}",item.id,counts[i],tris[i],min[i],max[i],full_min[i],full_max[i]);}
  info!("OCP_STREET_VERIFIED instances=90 primitives={} triangles=292992 footprint_pairs={} seams={}",counts.iter().sum::<usize>(),pairs,seams);
 }
 fn drive(mut c:Commands,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>,mut exit:MessageWriter<AppExit>){
