@@ -149,8 +149,10 @@ fn build_app(auto:bool)->App{
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{canvas:Some("#lab-canvas".into()),fit_canvas_to_parent:true,..default()}),..default()});
  #[cfg(not(target_arch="wasm32"))]
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"Open City — R01 combined graphics/audio diagnostic".into(),..default()}),..default()});
- App::new().add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).init_resource::<AudioState>().init_resource::<State>()
- .add_systems(Startup,setup).add_systems(Update,(verify,drive,apply_weather,audio_drive,finish_combined).chain())
+ let mut app=App::new();
+ app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).init_resource::<AudioState>().init_resource::<State>()
+ .add_systems(Startup,setup).add_systems(Update,(verify,drive,apply_weather,audio_drive,finish_combined).chain());
+ app
 }
 #[cfg(not(target_arch="wasm32"))]
 pub fn run_native(){let auto=std::env::args().any(|x|x=="--smoke-exit");build_app(auto).run();}
@@ -368,7 +370,7 @@ fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,audio:Res<Audi
  use super::*;
  #[test]fn zone_gain_stays_bounded(){let c=audio_config();let w=weather_presets();for state in &w{for l in &c.listeners{let g=audio_gain(&c,l,state);assert!(g.is_finite()&&g>=0.&&g<=c.gain_cap+1e-6);}}}
  #[test]fn coast_fades_inland(){let c=audio_config();let w=&weather_presets()[0];let g:Vec<_>=c.listeners.iter().map(|l|audio_gain(&c,l,w)).collect();assert!(g[0]>=g[1]&&g[1]>=g[2]&&g[2]>=g[3]&&g[3]>=g[4]);}
- #[test]fn wind_changes_only_wind_contribution(){let c=audio_config();let l=&c.listeners[1];let mut w=weather_presets()[0];let a=audio_gain(&c,l,&w);w.wind_x=10.;w.wind_z=0.;let b=audio_gain(&c,l,&w);assert!(b>=a);}
+ #[test]fn wind_changes_only_wind_contribution(){let c=audio_config();let l=&c.listeners[1];let mut w=weather_presets().remove(0);let a=audio_gain(&c,l,&w);w.wind_x=10.;w.wind_z=0.;let b=audio_gain(&c,l,&w);assert!(b>=a);}
 }
 
 
