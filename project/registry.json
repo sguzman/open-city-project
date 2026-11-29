@@ -46,7 +46,7 @@
         {
           "id": "C01-03",
           "title": "Design and integrate Region 01",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C01-04",
@@ -57,12 +57,13 @@
         {
           "id": "C01-05",
           "title": "Approve Region 01 layout and scale",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "spec/world/regions/R01/layout-review-v1.md"
         },
         {
           "id": "C01-06",
           "title": "Validate map graph, geometry and expansion contracts",
-          "status": "pending"
+          "status": "in-progress"
         }
       ]
     },
@@ -525,7 +526,8 @@
         {
           "id": "M02-01",
           "title": "Approve Region 01 planning schematic and exact test footprint",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "spec/world/regions/R01/layout-review-v1.md"
         },
         {
           "id": "M02-02",
@@ -540,7 +542,7 @@
         {
           "id": "M02-04",
           "title": "Integrated environment and weather",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "M02-05",
