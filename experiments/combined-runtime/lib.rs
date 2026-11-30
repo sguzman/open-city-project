@@ -310,7 +310,7 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
  if let Some(v)=next{state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:410.,min_height:354.},..OrthographicProjection::default_3d()})}else if v==0{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:550.,min_height:550.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{1=>Transform::from_xyz(65.,3.2,8.).looking_at(Vec3::new(96.,2.,75.),Vec3::Y),2=>Transform::from_xyz(102.,420.,104.).looking_at(Vec3::new(102.,0.,104.),Vec3::NEG_Z),_=>Transform::from_xyz(-260.,410.,-280.).looking_at(Vec3::new(102.,0.,104.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top"][v as usize]);}}
  if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 combined | {} | 1 Overview / 2 Street / 3 Top / 4 Clear / 5 Overcast / 6 Rain / C Clouds / T Transition / N Listener / M Mute / H Help",["Overview","Street","Top"][state.view as usize]);if l.0!=label{**l=label;}}
  #[cfg(not(target_arch="wasm32"))]
- if auto.0&&state.samples.len()==60&&weather.transition_done&&state.post_transition_frames>=5&&state.view==1{
+ if auto.0&&std::env::var_os("OCP_CLOUD_CAPTURE_DIR").is_some()&&state.samples.len()==60&&weather.transition_done&&state.post_transition_frames>=5&&state.view==1{
   if state.capture_index==4{info!("OCP_NATIVE_CLOUD_COMPARISON_VERIFIED captures=4");info!("OCP_STREET_NATIVE_EXIT");exit.write(AppExit::Success);return;}
   if state.capture_done{state.capture_index+=1;state.capture_done=false;state.capture_requested=false;state.capture_settle=0;return;}
   let expected=if state.capture_index<2{0}else{1};
@@ -354,12 +354,13 @@ fn audio_drive(keys:Res<ButtonInput<KeyCode>>,config:Res<AudioConfig>,weather:Re
  if state.ready&&state.elapsed>1.0{assert!(sink.position().as_millis()>500&&!sink.empty(),"audio playback did not advance");}
 }
 #[cfg(not(target_arch="wasm32"))]
-fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,audio:Res<AudioState>,mut exit:MessageWriter<AppExit>){
+fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,mut audio:ResMut<AudioState>,mut exit:MessageWriter<AppExit>){
  if !auto.0||!scene.verified||!audio.ready||audio.elapsed<1.5{return}
  if audio.capture_done{info!("OCP_COMBINED_RUNTIME_VERIFIED scene=true audio=true");exit.write(AppExit::Success);return}
  if audio.capture_requested{return}
  let path=std::env::var_os("OCP_COMBINED_CAPTURE").expect("combined capture path");
  let path=std::path::PathBuf::from(path); 
+ audio.capture_requested=true;
  c.spawn(Screenshot::primary_window()).observe(move |event:On<ScreenshotCaptured>,mut s:ResMut<AudioState>|{
   let img=event.image.clone().try_into_dynamic().expect("screenshot format").to_rgb8();
   let colors:BTreeSet<_>=img.pixels().step_by(8).map(|p|p.0).collect();assert!(colors.len()>32,"blank combined screenshot");
