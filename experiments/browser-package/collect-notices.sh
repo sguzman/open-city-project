@@ -7,8 +7,13 @@ expected_revision="${2:-694f6f57fa9f1367181ca9acb6c1efb861ac529a}"
 [[ "$expected_revision" =~ ^[0-9a-f]{40}$ ]]
 test "$(git rev-parse HEAD)" = "$expected_revision"
 printf '%s\n' "$expected_revision" > "$out/source-revision.txt"
-sha256sum experiments/runtime-smoke/Cargo.lock > "$out/lock-sha256.txt"
-cargo metadata --locked --format-version 1 --filter-platform wasm32-unknown-unknown --manifest-path experiments/runtime-smoke/Cargo.toml > "$out/metadata.json"
+manifest="${3:-experiments/runtime-smoke/Cargo.toml}"
+case "$manifest" in
+ experiments/runtime-smoke/Cargo.toml|experiments/combined-runtime/Cargo.toml) ;;
+ *) echo "unsupported notice manifest: $manifest" >&2; exit 2;;
+esac
+sha256sum "$(dirname "$manifest")/Cargo.lock" > "$out/lock-sha256.txt"
+cargo metadata --locked --format-version 1 --filter-platform wasm32-unknown-unknown --manifest-path "$manifest" > "$out/metadata.json"
 # Traverse the target-filtered resolved graph. Includes build dependencies; not proof of binary inclusion.
 jq -r '.resolve.nodes[].id' "$out/metadata.json" | sort -u > "$out/resolved-ids.txt"
 jq -r '(.resolve.nodes|map(.id)) as $ids | .packages[] | select(.id as $id | $ids|index($id)) | [.name,.version,(.license // "UNDECLARED"),(.license_file // ""),(.source // "local"),.manifest_path] | @tsv' "$out/metadata.json" | sort > "$out/inventory-with-paths.tsv"
