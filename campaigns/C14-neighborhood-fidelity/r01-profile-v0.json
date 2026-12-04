@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "id": "R01-C14-pilot",
+  "status": "research-draft",
+  "basis_revision": "7f17339be6d2b27149adf5f1c4e56af7286a0204",
+  "baseline": "r01-baseline.json",
+  "boundary": {
+    "kind": "fictional",
+    "extent_m": [
+      300,
+      340
+    ]
+  },
+  "era": "alternate 2026",
+  "sources": [
+    {
+      "id": "R01-R08",
+      "url": "https://planning.lacity.gov/odocument/b76ef566-6a24-4603-a5cc-e040af8646c4/Venice_Coastal_Zone_Specific_Plan.pdf",
+      "locator": "§12 A, printed p.23 (PDF page 23); §11 B indexed text",
+      "access": "text and p.23 screenshot inspected 2026-12-04",
+      "kind": "planning regulations; not measured conditions",
+      "observation": "Pedestrian-facing residential entries, window rhythm, varied facade articulation, porches and planted transitions. Commercial shopfront articulation addressed separately.",
+      "rights": "reference facts only; no external media or dataset ingestion"
+    },
+    {
+      "id": "R01-R09",
+      "url": "https://planning.lacity.gov/odocument/afac402d-88ce-4fad-b19a-7122a026fe0f/Draft_VENICE_Policy_Document_August_2023_For_Release.pdf",
+      "locator": "August 2023 draft, printed pp.49–50, LU32–33",
+      "access": "parsed text inspected; screenshot request failed",
+      "kind": "draft policy, not adopted regulation or survey",
+      "observation": "Supports residential courtyard/bungalow forms, architectural articulation and compatible landscape/site design.",
+      "rights": "reference facts only; no external media or dataset ingestion"
+    },
+    {
+      "id": "R01-R01",
+      "url": "https://beaches.lacounty.gov/venice-beach/",
+      "access": "direct text inspected 2026-12-04",
+      "kind": "county facility description",
+      "observation": "Beachfront promenade connects recreation, shops, dining, rental and restroom facilities.",
+      "rights": "reference facts only; no external media or dataset ingestion"
+    },
+    {
+      "id": "R01-R02",
+      "url": "https://beaches.lacounty.gov/la-county-beach-bike-path/",
+      "access": "direct text inspected 2026-12-04",
+      "kind": "county route description",
+      "observation": "Paved coastal bicycle route distinct from the beach.",
+      "rights": "reference facts only; no external media or dataset ingestion"
+    }
+  ],
+  "parcel_and_zone_profiles": {
+    "P01": {
+      "role": "small commercial frontage",
+      "candidate": [],
+      "reuse": [
+        "A08.commercial.01"
+      ],
+      "design": "vary entry and glazing rhythm within existing envelope"
+    },
+    "P02": {
+      "role": "courtyard apartments",
+      "candidate": [
+        "A08.residential.03",
+        "A09.furniture.05"
+      ],
+      "reuse": [],
+      "design": "outdoor shared court, visible residential entries"
+    },
+    "P03": {
+      "role": "restaurant and bicycle rental",
+      "candidate": [
+        "A09.furniture.04"
+      ],
+      "reuse": [
+        "A08.commercial.01"
+      ],
+      "design": "recognizable bicycle parking and frontage"
+    },
+    "P04": {
+      "role": "pocket park and public restroom",
+      "candidate": [
+        "A08.civic.01",
+        "A09.furniture.05"
+      ],
+      "reuse": [
+        "A09.furniture.02"
+      ],
+      "design": "small civic shelter and planted seating edge"
+    },
+    "P05": {
+      "role": "market and small shops",
+      "candidate": [],
+      "reuse": [
+        "A08.commercial.01"
+      ],
+      "design": "different storefront rhythm; no actual brands"
+    },
+    "P06": {
+      "role": "bungalows and apartments",
+      "candidate": [
+        "A08.residential.01",
+        "A08.residential.03",
+        "A09.furniture.05"
+      ],
+      "reuse": [],
+      "design": "low-rise residential frontage and garden transition"
+    },
+    "Z01": {
+      "role": "beach",
+      "candidate": [
+        "A10.water.02"
+      ],
+      "reuse": [],
+      "design": "recognizable shoreline transition without changing land boundary"
+    },
+    "Z02": {
+      "role": "promenade",
+      "candidate": [
+        "A09.furniture.04",
+        "A09.furniture.05"
+      ],
+      "reuse": [
+        "A09.road.04",
+        "A09.furniture.02",
+        "A06.palm.01"
+      ],
+      "design": "visual walking and bicycle distinction; lane topology deferred"
+    }
+  },
+  "representatives": [
+    {
+      "id": "A08.residential.01",
+      "label": "bungalow",
+      "stage": "unscoped"
+    },
+    {
+      "id": "A08.residential.03",
+      "label": "courtyard apartment",
+      "stage": "unscoped"
+    },
+    {
+      "id": "A08.civic.01",
+      "label": "public restroom",
+      "stage": "unscoped"
+    },
+    {
+      "id": "A09.furniture.04",
+      "label": "bike rack",
+      "stage": "unscoped"
+    },
+    {
+      "id": "A09.furniture.05",
+      "label": "planter",
+      "stage": "unscoped"
+    },
+    {
+      "id": "A10.water.02",
+      "label": "shoreline",
+      "stage": "unscoped"
+    }
+  ],
+  "unknowns": [
+    "observed local building height and material distributions",
+    "actual parcel and street dimensions",
+    "aggregate population distributions",
+    "final signage/language policy D09",
+    "final style D04",
+    "production budgets D13",
+    "interior policy D08"
+  ],
+  "exclusions": [
+    "real addresses or imagery",
+    "new district or canal",
+    "production mesh approval",
+    "player or traffic mechanics",
+    "population behavior inference"
+  ]
+}
