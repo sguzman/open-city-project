@@ -1,0 +1,32 @@
+name: R01 procedural cloud shape study
+on:
+  push:
+    branches:
+      - m02/c07-worley-cloud-shapes
+    paths:
+      - 'experiments/cloud-shape-lab/**'
+      - 'spec/world/regions/R01/cloud-shape-study-v0.json'
+      - '.github/workflows/cloud-shape-study.yml'
+  pull_request:
+    paths:
+      - 'experiments/cloud-shape-lab/**'
+      - 'spec/world/regions/R01/cloud-shape-study-v0.json'
+      - '.github/workflows/cloud-shape-study.yml'
+permissions:
+  contents: read
+jobs:
+  masks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate deterministic shape metrics and emit previews
+        run: |
+          set -euo pipefail
+          node --check experiments/cloud-shape-lab/generate.mjs
+          mkdir -p "$RUNNER_TEMP/cloud-shapes"
+          node experiments/cloud-shape-lab/generate.mjs "$RUNNER_TEMP/cloud-shapes"
+          (cd "$RUNNER_TEMP/cloud-shapes"; sha256sum worley-0.png worley-1.png metrics.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-shape-study
+          path: ${{ runner.temp }}/cloud-shapes
