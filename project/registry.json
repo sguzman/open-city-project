@@ -41,7 +41,8 @@
         {
           "id": "C01-02",
           "title": "Audit source rights",
-          "status": "pending"
+          "status": "in-progress",
+          "evidence": "campaigns/C14-neighborhood-fidelity/r01-source-audit.md"
         },
         {
           "id": "C01-03",
@@ -364,12 +365,14 @@
         {
           "id": "C14-01",
           "title": "Define neighborhood profile",
-          "status": "pending"
+          "status": "in-progress",
+          "evidence": "campaigns/C14-neighborhood-fidelity/r01-source-audit.md"
         },
         {
           "id": "C14-02",
           "title": "Audit public aggregate data",
-          "status": "pending"
+          "status": "in-progress",
+          "evidence": "campaigns/C14-neighborhood-fidelity/r01-source-audit.md"
         },
         {
           "id": "C14-03",
@@ -537,12 +540,14 @@
         {
           "id": "M02-02",
           "title": "Rights-cleared regional references and original map data",
-          "status": "pending"
+          "status": "in-progress",
+          "evidence": "campaigns/C14-neighborhood-fidelity/r01-source-audit.md"
         },
         {
           "id": "M02-03",
           "title": "Neighborhood profile",
-          "status": "pending"
+          "status": "in-progress",
+          "evidence": "campaigns/C14-neighborhood-fidelity/r01-source-audit.md"
         },
         {
           "id": "M02-04",

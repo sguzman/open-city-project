@@ -1,0 +1,113 @@
+{
+  "source_revision": "6eba64d4a6b3330559a83f69b4db1a3bce4edf29",
+  "source_blobs": {
+    "region.json": "0d093a0aec44cdcfeafc889c434a37a34f960b1a",
+    "layout-review-v1.json": "d97c92437c1d19eb9f15ed1e3f322e47203a675a",
+    "district-b-massing.json": "7c6f8029f49a2745ac0fabd7d8d5c2c206a61865",
+    "district-b-ground.json": "4fde7add31e5d273cfdfd8499e95f9c1080cc402"
+  },
+  "extent_m": [
+    300,
+    340
+  ],
+  "ground_area_m2": 102000,
+  "increment_b_area_m2": 75264,
+  "preserved_increment_a_area_m2": 26736,
+  "road_nodes": 12,
+  "roads": 17,
+  "ports": 3,
+  "places": 12,
+  "increment_b_ground_tiles": 30,
+  "placeholder_masses": 12,
+  "parcels": [
+    {
+      "id": "P01",
+      "use": "mixed_use",
+      "program": [
+        "cafe",
+        "convenience"
+      ],
+      "area_m2": 3072,
+      "masses": [
+        "B01",
+        "B02"
+      ]
+    },
+    {
+      "id": "P02",
+      "use": "residential",
+      "program": [
+        "housing"
+      ],
+      "area_m2": 3168,
+      "masses": [
+        "B03",
+        "B04"
+      ]
+    },
+    {
+      "id": "P03",
+      "use": "mixed_use",
+      "program": [
+        "restaurant",
+        "bike_rental"
+      ],
+      "area_m2": 3584,
+      "masses": [
+        "B05",
+        "B06"
+      ]
+    },
+    {
+      "id": "P04",
+      "use": "civic",
+      "program": [
+        "park",
+        "public_restroom"
+      ],
+      "area_m2": 3696,
+      "masses": [
+        "B07"
+      ]
+    },
+    {
+      "id": "P05",
+      "use": "commercial",
+      "program": [
+        "market",
+        "retail"
+      ],
+      "area_m2": 2944,
+      "masses": [
+        "B08",
+        "B09"
+      ]
+    },
+    {
+      "id": "P06",
+      "use": "residential",
+      "program": [
+        "housing"
+      ],
+      "area_m2": 3036,
+      "masses": [
+        "B10",
+        "B11",
+        "B12"
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "Z01",
+      "type": "beach",
+      "area_m2": 16660
+    },
+    {
+      "id": "Z02",
+      "type": "promenade",
+      "area_m2": 9860
+    }
+  ],
+  "external_geometry_ingested": false
+}
