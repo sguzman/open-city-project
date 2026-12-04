@@ -124,7 +124,7 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
  if !transitioning{info!("OCP_WEATHER_APPLIED id={} cloud={} fog={} lux={} ambient={} wind_x={} wind_z={} rain={} wetness={}",p.id,p.cloud,p.fog,lux,brightness,p.wind_x,p.wind_z,p.rain,p.wetness);w.applied=Some(i);}else{w.applied=None;}
 }
 
-#[derive(Resource,Default)]struct State{verified:bool,frames:u32,samples:Vec<f64>,view:u8,reported:bool,capture_requested:bool,capture_done:bool,post_transition_frames:u32,capture_index:usize,capture_settle:u32}
+#[derive(Resource,Default)]struct State{verified:bool,inspection:bool,frames:u32,samples:Vec<f64>,view:u8,reported:bool,capture_requested:bool,capture_done:bool,post_transition_frames:u32,capture_index:usize,capture_settle:u32}
 #[derive(Resource)]struct Auto(bool);
 #[derive(Component)]struct AmbienceBed;
 #[derive(Clone,Debug)]struct AudioCue{id:String,x:f32,y:f32,w:f32,h:f32,max_gain:f32,fade:f32,wind:bool}
@@ -151,7 +151,7 @@ fn build_app(auto:bool)->App{
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"Open City — R01 combined graphics/audio diagnostic".into(),..default()}),..default()});
  let mut app=App::new();
  app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).init_resource::<AudioState>().init_resource::<State>()
- .add_systems(Startup,setup).add_systems(Update,(verify,drive,apply_weather,audio_drive,finish_combined).chain());
+ .add_systems(Startup,setup).add_systems(Update,(verify,drive,inspect_camera,apply_weather,audio_drive,diagnostic_status,finish_combined).chain());
  app
 }
 #[cfg(not(target_arch="wasm32"))]
@@ -307,7 +307,7 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
  if !state.reported {state.reported=true;info!("OCP_STREET_VIEW overview");}
  if auto.0&&weather.transition_done{state.post_transition_frames+=1;}
  let next=if auto.0&&state.post_transition_frames==1{Some(1)}else if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else{None};
- if let Some(v)=next{state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:410.,min_height:354.},..OrthographicProjection::default_3d()})}else if v==0{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:550.,min_height:550.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{1=>Transform::from_xyz(65.,3.2,8.).looking_at(Vec3::new(96.,2.,75.),Vec3::Y),2=>Transform::from_xyz(102.,420.,104.).looking_at(Vec3::new(102.,0.,104.),Vec3::NEG_Z),_=>Transform::from_xyz(-260.,410.,-280.).looking_at(Vec3::new(102.,0.,104.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top"][v as usize]);}}
+ if let Some(v)=next{state.inspection=false;state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:410.,min_height:354.},..OrthographicProjection::default_3d()})}else if v==0{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:550.,min_height:550.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{1=>Transform::from_xyz(65.,3.2,8.).looking_at(Vec3::new(96.,2.,75.),Vec3::Y),2=>Transform::from_xyz(102.,420.,104.).looking_at(Vec3::new(102.,0.,104.),Vec3::NEG_Z),_=>Transform::from_xyz(-260.,410.,-280.).looking_at(Vec3::new(102.,0.,104.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top"][v as usize]);}}
  if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 combined | {} | 1 Overview / 2 Street / 3 Top / 4 Clear / 5 Overcast / 6 Rain / C Clouds / T Transition / N Listener / M Mute / H Help",["Overview","Street","Top"][state.view as usize]);if l.0!=label{**l=label;}}
  #[cfg(not(target_arch="wasm32"))]
  if auto.0&&std::env::var_os("OCP_CLOUD_CAPTURE_DIR").is_some()&&state.samples.len()==60&&weather.transition_done&&state.post_transition_frames>=5&&state.view==1{
@@ -333,6 +333,44 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
 }
 
 
+// Keyboard-driven free inspection camera; no gameplay or collision semantics.
+fn inspect_camera(keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut state:ResMut<State>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>){
+ if auto.0||!state.verified{return}
+ let Ok((mut t,mut projection))=cameras.single_mut()else{return};
+ if keys.just_pressed(KeyCode::KeyF){
+  state.inspection=!state.inspection;
+  if state.inspection{
+   *projection=Projection::Perspective(PerspectiveProjection::default());
+   *t=Transform::from_xyz(65.,12.,8.).looking_at(Vec3::new(96.,5.,75.),Vec3::Y);
+   state.view=1;
+  }
+  info!("OCP_INSPECTION_MODE active={}",state.inspection);
+ }
+ if !state.inspection{return}
+ let dt=time.delta_secs().min(0.05);
+ let axis=|positive,negative| (keys.pressed(positive) as i32-keys.pressed(negative) as i32) as f32;
+ let yaw=axis(KeyCode::ArrowLeft,KeyCode::ArrowRight)*dt*1.3;
+ let pitch=axis(KeyCode::ArrowUp,KeyCode::ArrowDown)*dt*1.3;
+ let forward=*t.forward();
+ let heading=forward.x.atan2(-forward.z)-yaw;
+ let elevation=(forward.y.clamp(-1.,1.).asin()+pitch).clamp(-1.45,1.45);
+ let direction=Vec3::new(heading.sin()*elevation.cos(),elevation.sin(),-heading.cos()*elevation.cos());
+ t.rotation=Transform::IDENTITY.looking_to(direction,Vec3::Y).rotation;
+ let movement=*t.forward()*axis(KeyCode::KeyW,KeyCode::KeyS)+*t.right()*axis(KeyCode::KeyD,KeyCode::KeyA)+Vec3::Y*axis(KeyCode::KeyE,KeyCode::KeyQ);
+ let speed=if keys.pressed(KeyCode::ShiftLeft)||keys.pressed(KeyCode::ShiftRight){60.}else{15.};
+ t.translation=(t.translation+movement.normalize_or_zero()*speed*dt).clamp(Vec3::new(-120.,1.,-40.),Vec3::new(340.,500.,380.));
+ if movement.length_squared()>0.||yaw!=0.||pitch!=0.{info!("OCP_INSPECTION_MOVED position={:?} direction={:?}",t.translation,direction);}
+}
+fn diagnostic_status(scene:Res<State>,weather:Res<WeatherControl>,audio:Res<AudioState>,config:Res<AudioConfig>,time:Res<Time<Real>>,auto:Res<Auto>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>){
+ if auto.0||!scene.verified{return}
+ let Ok((mut label,mut vis))=labels.single_mut()else{return};
+ if scene.frames==1{*vis=Visibility::Visible;}
+ let phase=if let Some(start)=weather.transition_start{format!("transition {:.0}/50s",(time.elapsed_secs_f64()-start).max(0.))}else{weather.presets[weather.selected].id.to_string()};
+ let view=if scene.inspection{"free camera"}else{["overview","street","top"][scene.view as usize]};
+ let gain=audio.last_gain.map(|v|format!("{:.3}",v)).unwrap_or_else(||"pending".into());
+ let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · N listener · M mute · H help",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
+ if label.0!=value{**label=value;}
+}
 fn audio_drive(keys:Res<ButtonInput<KeyCode>>,config:Res<AudioConfig>,weather:Res<WeatherControl>,time:Res<Time<Real>>,mut state:ResMut<AudioState>,mut sinks:Query<&mut AudioSink,With<AmbienceBed>>){
  if keys.just_pressed(KeyCode::KeyN){state.listener=(state.listener+1)%config.listeners.len();state.last_gain=None;}
  if keys.just_pressed(KeyCode::KeyM){state.muted=!state.muted;state.last_gain=None;info!("OCP_COMBINED_AUDIO_MUTE muted={}",state.muted);}
