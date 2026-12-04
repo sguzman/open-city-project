@@ -371,13 +371,15 @@ fn diagnostic_status(scene:Res<State>,weather:Res<WeatherControl>,audio:Res<Audi
  let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · N listener · M mute · H help",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
  if label.0!=value{**label=value;}
 }
+// Diagnostic monitoring gain, not a production loudness policy. Preserve spatial fade and silence.
+fn diagnostic_gain(policy:f32,muted:bool)->f32{if muted{0.0}else{(policy*4.0).clamp(0.0,1.0)}}
 fn audio_drive(keys:Res<ButtonInput<KeyCode>>,config:Res<AudioConfig>,weather:Res<WeatherControl>,time:Res<Time<Real>>,mut state:ResMut<AudioState>,mut sinks:Query<&mut AudioSink,With<AmbienceBed>>){
  if keys.just_pressed(KeyCode::KeyN){state.listener=(state.listener+1)%config.listeners.len();state.last_gain=None;}
  if keys.just_pressed(KeyCode::KeyM){state.muted=!state.muted;state.last_gain=None;info!("OCP_COMBINED_AUDIO_MUTE muted={}",state.muted);}
  let Ok(mut sink)=sinks.single_mut() else{return};
  if sink.empty(){return}
  let w=&weather.presets[weather.selected];let l=&config.listeners[state.listener];
- let policy=audio_gain(&config,l,w);let gain=if state.muted{0.0}else{policy};
+ let policy=audio_gain(&config,l,w);let gain=diagnostic_gain(policy,state.muted);
  if state.last_gain.map_or(true,|v|(v-gain).abs()>1e-6){
   sink.set_volume(Volume::Linear(gain));let actual=sink.volume().to_linear();assert!((actual-gain).abs()<1e-5);
   info!("OCP_COMBINED_AUDIO_GAIN listener={} policy={:.6} volume={:.6} weather={}",l.id,policy,actual,w.id);
@@ -407,6 +409,7 @@ fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,mut audio:ResM
 }
 #[cfg(test)]mod audio_tests{
  use super::*;
+ #[test]fn diagnostic_monitor_gain(){assert_eq!(diagnostic_gain(0.0,false),0.0);assert_eq!(diagnostic_gain(0.2,true),0.0);assert!((diagnostic_gain(0.18,false)-0.72).abs()<1e-6);assert_eq!(diagnostic_gain(0.26,false),1.0);}
  #[test]fn zone_gain_stays_bounded(){let c=audio_config();let w=weather_presets();for state in &w{for l in &c.listeners{let g=audio_gain(&c,l,state);assert!(g.is_finite()&&g>=0.&&g<=c.gain_cap+1e-6);}}}
  #[test]fn coast_fades_inland(){let c=audio_config();let w=&weather_presets()[0];let g:Vec<_>=c.listeners.iter().map(|l|audio_gain(&c,l,w)).collect();assert!(g[0]>=g[1]&&g[1]>=g[2]&&g[2]>=g[3]&&g[3]>=g[4]);}
  #[test]fn wind_changes_only_wind_contribution(){let c=audio_config();let l=&c.listeners[1];let mut w=weather_presets().remove(0);let a=audio_gain(&c,l,&w);w.wind_x=10.;w.wind_z=0.;let b=audio_gain(&c,l,&w);assert!(b>=a);}
