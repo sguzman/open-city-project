@@ -1,0 +1,49 @@
+name: Stage R01 diagnostic v2
+on:
+  pull_request:
+    paths: ['.github/workflows/stage-r01-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify exact runtime and retained notice bundle; stage v2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          root="$RUNNER_TEMP/r01-v2"
+          mkdir -p "$root"
+          cd "$root"
+          gh release download m01-r01-diagnostic-v1 --repo "$GITHUB_REPOSITORY" --pattern m01-r01-diagnostic-v1.zip
+          echo 'b70deb7e965afc09bfdaef9170000efe120805df0f1fe9c075e799ea97fa654e  m01-r01-diagnostic-v1.zip' | sha256sum -c -
+          unzip -q m01-r01-diagnostic-v1.zip -d v1
+          echo 'c16094379995b9993a7cdea8b0b08b602fb38426319d1f614746c6f10fb1a5f1  v1/SHA256SUMS' | sha256sum -c -
+          (cd v1; sha256sum -c SHA256SUMS >/dev/null)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15884919359/zip" > runtime.zip
+          echo '84a43683e9d2b73f4d5ff3f905687c94bd077e3aafd2173bf300ff8b0bdd41b1  runtime.zip' | sha256sum -c -
+          unzip -q runtime.zip -d runtime
+          new=runtime/combined-site/combined
+          (cd "$new"; sha256sum -c SHA256SUMS >/dev/null)
+          diff -r v1/r01/assets "$new/assets"
+          git -C "$GITHUB_WORKSPACE" diff --exit-code a92f880e78dfb4f635110856317c4cc1f19576e4 9ed7fc68f954ef99f15b0129b5e1f80d2db5190f -- experiments/combined-runtime/Cargo.lock experiments/combined-runtime/Cargo.toml flake.lock
+          cp -a v1 public
+          rm -rf public/r01
+          cp -a "$new" public/r01
+          cp "$GITHUB_WORKSPACE/experiments/browser-package/pages-demo-index.html" public/index.html
+          cp "$GITHUB_WORKSPACE/experiments/browser-package/pages-notices.txt" public/notices/README.txt
+          test -z "$(find public -type l -print -quit)"
+          (cd public; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS >/dev/null)
+          echo "OCP_V2_STAGE files=$(wc -l < public/SHA256SUMS) manifest=$(sha256sum public/SHA256SUMS | cut -d' ' -f1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r01-v2-public-stage
+          path: ${{ runner.temp }}/r01-v2/public
+          if-no-files-found: error

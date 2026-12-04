@@ -35,5 +35,7 @@ mascot image files are not included in the diagnostic package.
 
 The diagnostic is free to access. No production art or audio approval is
 implied. Source and technical review:
-https://github.com/sguzman/open-city-project/tree/a92f880e78dfb4f635110856317c4cc1f19576e4
+https://github.com/sguzman/open-city-project/tree/9ed7fc68f954ef99f15b0129b5e1f80d2db5190f
 https://github.com/sguzman/open-city-project/blob/main/experiments/browser-package/notices/combined-review.md
+
+V2: unchanged dependency lock and original assets; project-authored camera, diagnostic UI and monitor gain changes. Retained v1 third-party notice inventory and its upstream provenance.
