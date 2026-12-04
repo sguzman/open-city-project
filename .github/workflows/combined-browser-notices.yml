@@ -54,6 +54,14 @@ jobs:
           unzip -q "$RUNNER_TEMP/combined.zip" -d "$RUNNER_TEMP/combined-package"
           (cd "$RUNNER_TEMP/combined-package/combined-site/combined"; sha256sum -c SHA256SUMS) > "$out/package-verification.log"
           echo "OCP_COMBINED_NOTICE_INVENTORY_READY review-only"
+      - name: Assemble checksummed combined publication candidate
+        run: |
+          bash experiments/browser-package/assemble-combined-notices.sh "$RUNNER_TEMP/combined-notices" "$RUNNER_TEMP/combined-package/combined-site/combined" "$RUNNER_TEMP/combined-stage"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combined-publication-candidate-review-only
+          path: ${{ runner.temp }}/combined-stage
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
