@@ -1,0 +1,10 @@
+{
+  "scope": "free R01 technical diagnostic only",
+  "source_revision": "a92f880e78dfb4f635110856317c4cc1f19576e4",
+  "stage_artifact_id": 15864511558,
+  "stage_sha256": "b32f551116dbb37c83c8cce2c73c50b0022fe522707d9da1c7b7e5555a675b3a",
+  "manifest_sha256": "c16094379995b9993a7cdea8b0b08b602fb38426319d1f614746c6f10fb1a5f1",
+  "manifest_entries": 714,
+  "release_tag": "m01-r01-diagnostic-v1",
+  "release_asset": "m01-r01-diagnostic-v1.zip"
+}

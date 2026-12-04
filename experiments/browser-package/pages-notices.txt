@@ -1,0 +1,39 @@
+OPEN CITY PROJECT — R01 TECHNICAL DIAGNOSTIC
+
+Project-authored software and original assets: see ../PROJECT-LICENSE.
+Third-party materials retain their own licenses; the project PCL does not
+restrict or replace those independently granted permissions.
+
+Full declared dependency inventory: evidence/inventory.tsv.
+Original legal texts: packaged/, upstream/, nested/.
+Material-specific notices (including Fira Mono under OFL 1.1 or later,
+shader attributions and Mikkelsen Zlib terms): materials/.
+Canonical reference texts, distinguished from upstream notices: canonical/.
+Exact package and upstream revision provenance: evidence/combined-selection.json
+and evidence/integrated-exceptions.json. The inventory includes conservative
+source-graph and build-only entries, not a claim of binary inclusion.
+
+Supplemental retained source attributions:
+uuid 1.29.3 (src/external/serde_support.rs and src/external/slog_support.rs):
+Copyright 2013-2014 The Rust Project Developers.
+Copyright 2018 The Uuid Project Developers.
+cpal 0.17.3 (src/host/audioworklet/dependent_module.rs):
+Copyright (c) 2017-2024 The wasm-bindgen Developers
+hound 3.5.1 (src/lib.rs, src/read.rs, src/write.rs):
+Copyright (C) 2015 Ruud van Asseldonk
+The original package terms are included in packaged/ and upstream/.
+
+constgebra 0.1.4 declares MIT OR Apache-2.0. For this diagnostic use the
+Apache-2.0 alternative; a full canonical copy is included. No upstream
+NOTICE or original copyright statement was found in the reviewed source.
+hexf-parse 0.2.1 declares CC0-1.0; the canonical legal text is supplied.
+No separate original upstream license file was found for that version.
+Original declarations and pinned provenance are preserved without inventing
+attribution. Conjunctive license obligations are retained, including Unicode
+and Zlib terms. The retained petgraph mascot notice is conservative; the
+mascot image files are not included in the diagnostic package.
+
+The diagnostic is free to access. No production art or audio approval is
+implied. Source and technical review:
+https://github.com/sguzman/open-city-project/tree/a92f880e78dfb4f635110856317c4cc1f19576e4
+https://github.com/sguzman/open-city-project/blob/main/experiments/browser-package/notices/combined-review.md

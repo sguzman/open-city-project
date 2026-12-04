@@ -1,11 +1,12 @@
-name: Publish project dashboard
+name: Publish project dashboard and diagnostic
 on:
   push:
     branches: [main]
-    paths: ['docs/**','project/**','.github/workflows/pages.yml','LICENSE']
+    paths: ['docs/**','project/**','.github/workflows/pages.yml','experiments/browser-package/pages-*','experiments/browser-package/*pages-demo.sh','LICENSE']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -26,6 +27,12 @@ jobs:
           cp -a docs/. _site/
           cp project/registry.json _site/registry.json
           cp LICENSE _site/LICENSE
+      - name: Retrieve verified durable diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash experiments/browser-package/retrieve-pages-demo.sh "$GITHUB_WORKSPACE/_site/demo"
+          jq '.demo = {"status":"available","path":"demo/"}' project/registry.json > _site/registry.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
