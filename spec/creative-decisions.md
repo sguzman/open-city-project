@@ -7,7 +7,7 @@ Approved: Original fictional LA-inspired city, not a literal municipal reconstru
 | D01 | Playable footprint | partially decided | R01 300 × 340 m test footprint and six-parcel program approved; later regions and final city boundaries remain open. | Subsequent expansion review |
 | D02 | Map fidelity | decided | Original fictional LA-inspired city; neighborhood identity over coordinate fidelity. | Apply throughout |
 | D03 | Era | decided | Fictional alternate 2026 with contemporary technology and 1990s-inspired gangster/social dynamics. | Apply throughout |
-| D04 | Art direction | partially decided | Expressive realism approved: richer color while preserving physically believable geometry, materials and lighting. Exact palette, grading and production visual acceptance remain open. | Before M01 final visual QA |
+| D04 | Art direction | partially decided | Richer color is a provisional laboratory preference. Faithful versus stylized rendering explicitly undecided; final fidelity, palette, grading and production visual acceptance remain open. | Before M01 final visual QA |
 | D05 | Camera and controls | open | Third person, first person or switchable; keyboard/controller; movement feel. | Before M03 |
 | D06 | Player activities | open | Driving, walking, exploration, social interaction, jobs, combat or other sandbox verbs; none assumed. | Before M05 |
 | D07 | Simulation realism | open | Gradual destruction research C15 approved; fidelity/scope, driving realism, NPC reactions, consequences, time scale and persistence remain open. | Before M03/M05 |
@@ -71,3 +71,8 @@ Owner approved the [34 × 48 m RD01/P01 test layout](world/regions/R01/street-bl
 ## R01 district approval — 2026-11-29
 
 Owner explicitly approved [district footprint V1](world/regions/R01/layout-review-v1.md) and delegated the proposed reversible layout choices: 300 × 340 m, six parcels, corridor reservations, three expansion connections, deferred canal, staged coastal-first integration. Preserve V0. This delegation covers the approved district's technical layout choices, not final art, new production families without readiness gates, player controls, interior access, narrative, other districts, D13 or release. Proceed with A, then B and C subject to existing family and rights gates; batch visual QA at integrated scene milestones.
+
+
+## Owner direction — 2026-12-04
+
+Owner explicitly remains undecided about faithful rendering versus stylization. Preserve geometry, materials, lighting and procedural research as reusable across styles; previous expressive-realism direction is a reversible laboratory baseline, not final art approval. Owner requests substantial game AI/behavioral research integrated into existing milestones at an appropriate time. C02 Intelligence already exists and M03 Living city depends on it; plan behavior contracts, navigation/routines, decision-making, traffic/social interactions, population persistence and comparative architectures at its normal entry gate. This is direction, not immediate implementation or authorization for new scope before current M01 QA. Keep M03/M05 dependencies and owner approval gates. High for bootstrap/architecture or persistent difficult issues; Medium for routine iteration. Owner requests consolidated QA at first unfinished milestone before further work.

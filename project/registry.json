@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-28",
+  "asOf": "2026-12-04",
   "workingTitle": "Open City Project",
   "campaigns": [
     {
@@ -329,7 +329,7 @@
         {
           "id": "C12-03",
           "title": "Integrate M01",
-          "status": "pending"
+          "status": "in-progress"
         }
       ]
     },
@@ -480,12 +480,14 @@
         {
           "id": "M01-01",
           "title": "Native and browser smoke build",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "milestones/M01-asset-laboratory/owner-qa.md"
         },
         {
           "id": "M01-02",
           "title": "Inspectable reference asset families",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "milestones/M01-asset-laboratory/consolidated-readiness.md"
         },
         {
           "id": "M01-03",
@@ -496,12 +498,13 @@
         {
           "id": "M01-04",
           "title": "Automated asset validation",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "milestones/M01-asset-laboratory/owner-qa.md"
         },
         {
           "id": "M01-05",
           "title": "Consolidated visual QA",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "M01-06",
@@ -705,7 +708,7 @@
       "id": "D01",
       "title": "Playable footprint",
       "status": "partially-decided",
-      "question": "Approved: Region R01 is a fictional Venice-inspired coastal district, first playable region. Final city coverage, exact district footprint and later regions remain open. New regions require explicit scope approval.",
+      "question": "Approved fictional Venice-inspired R01 300 × 340 m test footprint and six-parcel program; final city coverage and subsequent regions remain open.",
       "gate": "R01 schematic approval before implementation; later expansions individually"
     },
     {
@@ -726,7 +729,7 @@
       "id": "D04",
       "title": "Art direction",
       "status": "partially-decided",
-      "question": "Expressive realism approved: richer color with physically believable geometry, material response and lighting. Exact palette, grading and production visual QA remain open.",
+      "question": "Richer color remains a provisional laboratory preference. Owner explicitly undecided about faithful versus stylized rendering; final fidelity, palette, grading and production visual acceptance remain open.",
       "gate": "Before M01 final visual QA"
     },
     {
