@@ -15,7 +15,16 @@ restore=$(mktemp -d "$stage/assets/.restore-XXXXXX")
 trap 'rm -rf "$restore"' EXIT
 node tools/restore-lab-assets.mjs "$restore/lab"
 if [[ -e "$stage/assets/lab" ]]; then diff -r "$stage/assets/lab" "$restore/lab"; else mv "$restore/lab" "$stage/assets/lab"; fi
-node experiments/cloud-parity/generate-clouds.mjs "$stage/assets/cloud"
+case "${OCP_CLOUD_TEXTURE_VARIANT:-v1}" in
+ v1) node experiments/cloud-parity/generate-clouds.mjs "$stage/assets/cloud" ;;
+ cellular)
+  node experiments/cloud-shape-lab/generate.mjs "$stage/assets/cloud"
+  for i in 0 1; do cp "$stage/assets/cloud/worley-$i.png" "$stage/assets/cloud/layer-$i.png"; done
+  ;;
+ *) echo "unknown cloud texture variant" >&2; exit 2 ;;
+esac
+echo "OCP_CLOUD_VARIANT ${OCP_CLOUD_TEXTURE_VARIANT:-v1}"
+sha256sum "$stage/assets/cloud/layer-"*.png
 export CARGO_TARGET_DIR="$root/experiments/runtime-smoke/target"
 case "$mode" in
  native)
