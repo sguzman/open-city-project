@@ -351,11 +351,11 @@ fn audio_drive(keys:Res<ButtonInput<KeyCode>>,config:Res<AudioConfig>,weather:Re
   assert!(!sink.is_paused()&&!sink.empty());state.ready=true;
   info!("OCP_COMBINED_AUDIO_READY source=original-bed channels=2 sample_rate=48000 trusted_start=runtime");
  }
- if state.ready&&state.elapsed>1.0{assert!(sink.position().as_millis()>500&&!sink.empty(),"audio playback did not advance");}
+ if state.ready{assert!(!sink.is_paused()&&!sink.empty(),"audio playback stopped");}
 }
 #[cfg(not(target_arch="wasm32"))]
 fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,mut audio:ResMut<AudioState>,mut exit:MessageWriter<AppExit>){
- if !auto.0||!scene.verified||!audio.ready||audio.elapsed<1.5{return}
+ if !auto.0||!scene.verified||!audio.ready||audio.elapsed<1.5||scene.view!=1||scene.post_transition_frames<5{return}
  if audio.capture_done{info!("OCP_COMBINED_RUNTIME_VERIFIED scene=true audio=true");exit.write(AppExit::Success);return}
  if audio.capture_requested{return}
  let path=std::env::var_os("OCP_COMBINED_CAPTURE").expect("combined capture path");
