@@ -804,8 +804,8 @@
     }
   ],
   "demo": {
-    "status": "not-built",
-    "path": null
+    "status": "available",
+    "path": "demo/"
   },
   "assetProgram": {
     "catalog": "spec/assets/catalog.json",

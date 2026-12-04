@@ -112,3 +112,15 @@ Owner explicitly prefers local native Rust/Cargo/Nix execution and browser testi
 ## Milestone delivery preparation — 2026-12-04
 
 Owner explicitly corrected the earlier premature QA request: finish technical milestone preparation first; do not ask for intermediate testing. Native owner route is Rust/Cargo/Nix, browser route is public GitHub Pages, no local WASM hosting. Bounded diagnostic publication workflow added; exact manifest-pinned release asset, dashboard link and direct diagnostic route are pending hosted verification. See [combined review](../../experiments/browser-package/notices/combined-review.md). Do not request owner QA or mark final milestone acceptance until deployment is independently verified and native launch instructions are ready. The original gallery native prototype review remains valid; outstanding browser district and physical-audio QA and D13 remain open. No production release or final art approval.
+
+
+## Current handoff — supersedes earlier instructions (2026-12-04)
+
+Technical preparation complete for bounded M01/R01 diagnostic. Public deployment 47391871240 and live byte verification 47393199401 succeeded. Exact combined browser software execution previously passed 47354984360; actual hosted rendering and physical sound remain owner QA, not claimed verified. [Browser diagnostic](https://sguzman.github.io/open-city-project/demo/) and [durable release](https://github.com/sguzman/open-city-project/releases/tag/m01-r01-diagnostic-v1). Use Pages directly; no local browser hosting. The published diagnostic is R01, not the standalone five-asset gallery; prior native gallery acceptance stands, separate browser gallery remains untested. Native combined launch below uses normal physical audio; not yet tested on owner hardware. From existing repository root:
+
+```sh
+git pull --ff-only
+nix develop .#runtime --no-write-lock-file -c bash -c 'set -euo pipefail; export OCP_ALSA_DEV="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.dev)"; export OCP_ALSA_OUT="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.out)"; bash experiments/combined-runtime/run.sh native' 2>&1 | tee ~/ocp-m01-combined.log
+```
+
+Controls 1/2/3 views, 4/5/6 weather, C clouds, T transition, N listener, M mute, H help. Browser: click launch then Start diagnostic audio and focus canvas. Record startup, controls, visuals, audible change/mute, responsiveness and defects in both routes. Send native log and browser observations; no driver changes, no cache clearing, no need to repeat gallery. If native fails stop and send log. D13 target/budget and separate gallery browser acceptance remain explicit outstanding decisions; no final art or game acceptance. M01-05 in progress awaiting owner feedback.
