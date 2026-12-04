@@ -38,3 +38,20 @@ jobs:
           path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify publicly hosted diagnostic bytes
+        run: |
+          set -euo pipefail
+          base="${{ steps.deployment.outputs.page_url }}"
+          base="${base%/}"
+          tmp=$(mktemp -d)
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$base/demo/SHA256SUMS" -o "$tmp/manifest"
+          cmp "$tmp/manifest" _site/demo/SHA256SUMS
+          for f in index.html notices/README.txt r01/index.html; do
+            curl --fail --silent --show-error --retry 5 --retry-all-errors "$base/demo/$f" -o "$tmp/download"
+            cmp "$tmp/download" "_site/demo/$f"
+          done
+          wasm=$(find _site/demo/r01 -name '*.wasm' -type f -print -quit)
+          test -n "$wasm"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$base/${wasm#_site/}" -o "$tmp/wasm"
+          cmp "$tmp/wasm" "$wasm"
+          echo "OCP_LIVE_DIAGNOSTIC_BYTES_VERIFIED"
