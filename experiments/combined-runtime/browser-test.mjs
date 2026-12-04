@@ -1,0 +1,22 @@
+import {writeFileSync,readFileSync} from "node:fs";import {setTimeout as wait} from "node:timers/promises";
+const [port,out,logPath]=process.argv.slice(2),need=(x,m)=>{if(!x)throw Error(m)};let page;
+for(let i=0;i<40&&!page;i++){try{const tabs=await(await fetch("http://127.0.0.1:"+port+"/json/list")).json();page=tabs.find(t=>t.type==="page"&&t.url.includes("/combined/"))}catch{}if(!page)await wait(250)}need(page,"combined page missing");
+const ws=new WebSocket(page.webSocketDebuggerUrl),pending=new Map();let seq=0;ws.addEventListener("message",ev=>{const m=JSON.parse(ev.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result)}});await new Promise((ok,bad)=>{ws.addEventListener("open",ok,{once:true});ws.addEventListener("error",bad,{once:true})});
+const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq,t=setTimeout(()=>{pending.delete(id);reject(Error("CDP timeout "+method))},10000);pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v)},reject:e=>{clearTimeout(t);reject(e)}});ws.send(JSON.stringify({id,method,params}))});
+const evalv=async e=>(await call("Runtime.evaluate",{expression:e,returnByValue:true})).result.value;
+
+try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("document.querySelector('#activate').disabled");if(s===false)break;await wait(250)}need(await evalv("!document.querySelector('#activate').disabled"),"activation button disabled");
+ const r=await evalv("document.querySelector('#activate').getBoundingClientRect().toJSON()"),x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2);await call("Input.dispatchMouseEvent",{type:"mousePressed",x,y,button:"left",clickCount:1});await call("Input.dispatchMouseEvent",{type:"mouseReleased",x,y,button:"left",clickCount:1});
+ let log="";const readLog=()=>readFileSync(logPath,"utf8");const untilLog=async p=>{const t=Date.now();while(Date.now()-t<30000){log=readLog();if(p.test(log))return;await wait(250)}throw Error("runtime marker timeout "+p)};
+ await untilLog(/OCP_COMBINED_SCENE_VERIFIED/);await untilLog(/OCP_COMBINED_AUDIO_READY/);
+ const canvas=await evalv("document.querySelector('#lab-canvas').getBoundingClientRect().toJSON()");
+ const cx=Math.round(canvas.x+canvas.width/2),cy=Math.round(canvas.y+canvas.height/2);
+ await call("Input.dispatchMouseEvent",{type:"mousePressed",x:cx,y:cy,button:"left",clickCount:1});
+ await call("Input.dispatchMouseEvent",{type:"mouseReleased",x:cx,y:cy,button:"left",clickCount:1});
+ need(await evalv("document.activeElement===document.querySelector('#lab-canvas')"),"canvas focus missing");
+ await evalv("window.ocpKeyTrace=[];document.addEventListener('keydown',e=>window.ocpKeyTrace.push({code:e.code,trusted:e.isTrusted,target:e.target.id}),true);true");
+
+ const key=async k=>{const n=k.toUpperCase().charCodeAt(0);await call("Input.dispatchKeyEvent",{type:"rawKeyDown",code:"Key"+k.toUpperCase(),key:k,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});await wait(1800);await call("Input.dispatchKeyEvent",{type:"keyUp",code:"Key"+k.toUpperCase(),key:k,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});await wait(500);};
+ await key("n");console.log("OCP_INPUT_TRACE",JSON.stringify(await evalv("window.ocpKeyTrace")));await untilLog(/OCP_COMBINED_AUDIO_GAIN listener=promenade/);await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=true/);await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=false/);
+ const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,listener_cycle:true,mute_restore:true,screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
+}finally{ws.close()}
