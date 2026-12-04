@@ -1,0 +1,48 @@
+name: Combined browser notice reconciliation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/combined-browser-notices.yml'
+      - 'experiments/browser-package/collect-notices.sh'
+      - 'experiments/browser-package/notices/combined-selection.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Verify locked source and collect target notices
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/combined-notices"
+          mkdir -p "$out"
+          test "$(sha256sum experiments/combined-runtime/Cargo.lock | cut -d' ' -f1)" = 2398f37b14d7a58c2c5fffb880f76c537ff0229ab3af058f933b1bee9146466b
+          nix develop .#runtime --no-write-lock-file -c bash experiments/browser-package/collect-notices.sh "$out" "$(git rev-parse HEAD)" experiments/combined-runtime/Cargo.toml
+          cut -f1-3 experiments/browser-package/notices/integrated-inventory.tsv | sort -u > "$out/previous.tsv"
+          cut -f1-3 "$out/inventory.tsv" | sort -u > "$out/current.tsv"
+          comm -13 "$out/previous.tsv" "$out/current.tsv" > "$out/added-or-changed.tsv"
+          comm -23 "$out/previous.tsv" "$out/current.tsv" > "$out/removed-or-changed.tsv"
+          cat "$out/added-or-changed.tsv"
+          (cd "$out"; sha256sum -c text-sha256.tsv)
+      - name: Verify exact combined browser artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/combined-notices"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15850259330/zip" > "$RUNNER_TEMP/combined.zip"
+          echo "8b6fa0d95d9c8bb8db50d4a9d2ecee6e028052a35b9574b222e08cf025ea72b9  $RUNNER_TEMP/combined.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/combined.zip" -d "$RUNNER_TEMP/combined-package"
+          (cd "$RUNNER_TEMP/combined-package/combined-site/combined"; sha256sum -c SHA256SUMS) > "$out/package-verification.log"
+          echo "OCP_COMBINED_NOTICE_INVENTORY_READY review-only"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-browser-notice-review
+          path: ${{ runner.temp }}/combined-notices
+          if-no-files-found: error
