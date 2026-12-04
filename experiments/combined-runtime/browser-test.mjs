@@ -2,7 +2,7 @@ import {writeFileSync,readFileSync} from "node:fs";import {setTimeout as wait} f
 const [port,out,logPath]=process.argv.slice(2),need=(x,m)=>{if(!x)throw Error(m)};let page;
 for(let i=0;i<40&&!page;i++){try{const tabs=await(await fetch("http://127.0.0.1:"+port+"/json/list")).json();page=tabs.find(t=>t.type==="page"&&t.url.includes("/combined/"))}catch{}if(!page)await wait(250)}need(page,"combined page missing");
 const ws=new WebSocket(page.webSocketDebuggerUrl),pending=new Map();let seq=0;ws.addEventListener("message",ev=>{const m=JSON.parse(ev.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result)}});await new Promise((ok,bad)=>{ws.addEventListener("open",ok,{once:true});ws.addEventListener("error",bad,{once:true})});
-const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq,t=setTimeout(()=>{pending.delete(id);reject(Error("CDP timeout "+method))},10000);pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v)},reject:e=>{clearTimeout(t);reject(e)}});ws.send(JSON.stringify({id,method,params}))});
+const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq,t=setTimeout(()=>{pending.delete(id);reject(Error("CDP timeout "+method))},method==="Page.captureScreenshot"?60000:10000);pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v)},reject:e=>{clearTimeout(t);reject(e)}});ws.send(JSON.stringify({id,method,params}))});
 const evalv=async e=>(await call("Runtime.evaluate",{expression:e,returnByValue:true})).result.value;
 
 try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("document.querySelector('#activate').disabled");if(s===false)break;await wait(250)}need(await evalv("!document.querySelector('#activate').disabled"),"activation button disabled");
@@ -16,7 +16,17 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
  need(await evalv("document.activeElement===document.querySelector('#lab-canvas')"),"canvas focus missing");
  await evalv("window.ocpKeyTrace=[];document.addEventListener('keydown',e=>window.ocpKeyTrace.push({code:e.code,trusted:e.isTrusted,target:e.target.id}),true);true");
 
- const key=async k=>{const n=k.toUpperCase().charCodeAt(0);await call("Input.dispatchKeyEvent",{type:"rawKeyDown",code:"Key"+k.toUpperCase(),key:k,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});await wait(1800);await call("Input.dispatchKeyEvent",{type:"keyUp",code:"Key"+k.toUpperCase(),key:k,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});await wait(500);};
- await key("n");console.log("OCP_INPUT_TRACE",JSON.stringify(await evalv("window.ocpKeyTrace")));await untilLog(/OCP_COMBINED_AUDIO_GAIN listener=promenade/);await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=true/);await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=false/);
- const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,listener_cycle:true,mute_restore:true,screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
+ const key=async k=>{const n=k.toUpperCase().charCodeAt(0);await call("Input.dispatchKeyEvent",{type:"rawKeyDown",code:"Key"+k.toUpperCase(),key:k,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});if(k==="w"){await untilLog(/OCP_INSPECTION_MOVED/);}else{await wait(1800);}await call("Input.dispatchKeyEvent",{type:"keyUp",code:"Key"+k.toUpperCase(),key:k,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});await wait(500);};
+ // Capture actual browser mixer output from the dedicated virtual PulseAudio sink.
+ const sample=async name=>{
+  const {spawnSync}=await import("node:child_process");
+  const r=spawnSync("timeout",["5s","parec","--device=ocp_qa.monitor","--format=s16le","--rate=48000","--channels=2"],{maxBuffer:2*1024*1024});
+  need(r.status===124&&r.stdout.length>=192000,"virtual sink capture failed "+String(r.stderr));
+  const pcm=r.stdout.subarray(0,r.stdout.length-r.stdout.length%2);
+  let sum=0,peak=0;for(let i=0;i<pcm.length;i+=2){const v=pcm.readInt16LE(i);sum+=v*v;peak=Math.max(peak,Math.abs(v));}
+  const result={name,bytes:pcm.length,rms:Math.sqrt(sum/(pcm.length/2))/32768,peak:peak/32768};
+  console.log("OCP_BROWSER_OUTPUT_SIGNAL",JSON.stringify(result));return result;
+ };
+ await key("f");await untilLog(/OCP_INSPECTION_MODE active=true/);await evalv("document.querySelector('#lab-canvas').focus();true");await key("w");await untilLog(/OCP_INSPECTION_MOVED/);await key("n");console.log("OCP_INPUT_TRACE",JSON.stringify(await evalv("window.ocpKeyTrace")));await untilLog(/OCP_COMBINED_AUDIO_GAIN listener=promenade/);const audible=await sample("active");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=true/);await wait(1000);const muted=await sample("muted");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=false/);const restored=await sample("restored");need(audible.rms>0.002&&restored.rms>0.002&&muted.rms<Math.min(audible.rms,restored.rms)*0.1&&audible.peak<0.99&&restored.peak<0.99,"browser mixer output signal/mute regression");
+ const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,inspection_camera:true,output_signal:{audible,muted,restored},listener_cycle:true,mute_restore:true,screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
 }finally{ws.close()}
