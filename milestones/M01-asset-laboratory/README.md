@@ -1,6 +1,6 @@
 # M01 — Asset laboratory
 
-Status: bounded technical feasibility passed; owner QA and release gates remain open. First consolidated inspection laboratory; native and WASM.
+Status: bounded laboratory complete, with recorded deferrals. First consolidated inspection laboratory; native and WASM.
 
 The laboratory is an inspection scene, not the R01 production map. It must exercise representative assets selected from the R01 place requirements and keep placeholder humans explicitly labeled. No obligation to build all taxonomy leaves. T01 begins with the [runtime smoke fixture](../../experiments/runtime-smoke/README.md). See the [proposed bounded representative set](representatives.md); applicable creative decisions and readiness are still required; the asset family manifest must be spec-ready before any production generator. Isolated primitive smoke tests are exempt, labeled as feasibility only.
 
@@ -22,7 +22,7 @@ The milestone registry is authoritative for progress. See [technical plan](../..
 
 ## Representative readiness
 
-[Consolidated readiness review](consolidated-readiness.md) records the historical G1 review and completed G1/G2 checkpoints. [Initial technical gap review](readiness-review.md) preserves earlier evidence. All five selected nominal types are now prototype stage; G3 and M01 remain open.
+[Consolidated readiness review](consolidated-readiness.md) records the historical G1 review and completed G1/G2 checkpoints. [Initial technical gap review](readiness-review.md) preserves earlier evidence. All five selected nominal types remain prototype stage; bounded M01 closed.
 
 [Shared static manufacturing and inspection contract](../../spec/assets/static-lab-contract.md) specifies proposed inputs, assembly, failure semantics, inspection ceilings and evidence requirements for the five selected representatives.
 
@@ -30,4 +30,4 @@ The milestone registry is authoritative for progress. See [technical plan](../..
 
 ## Current acceptance checkpoint
 
-[Consolidated owner QA](owner-qa.md) is the next gate. Native and WebGL2/WebGPU software execution, inspection, Lua, measurement and separate original/Bevy audio diagnostics passed. No production soundscape or final art/hardware acceptance. Public release remains gated by [redistribution dispositions](../../experiments/browser-package/notices/final-dispositions.md).
+[Closure record](closure.md) supersedes earlier gate snapshots. [Owner QA](owner-qa.md) records V2 browser acceptance and limitations. Public V2 released and live bytes verified; no production soundscape, art or hardware target approval. Next [M02](../M02-coastal-district/README.md).

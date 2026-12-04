@@ -504,7 +504,8 @@
         {
           "id": "M01-05",
           "title": "Consolidated visual QA",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "milestones/M01-asset-laboratory/closure.md"
         },
         {
           "id": "M01-06",
@@ -730,7 +731,7 @@
       "title": "Art direction",
       "status": "partially-decided",
       "question": "Richer color remains a provisional laboratory preference. Owner explicitly undecided about faithful versus stylized rendering; final fidelity, palette, grading and production visual acceptance remain open.",
-      "gate": "Before M01 final visual QA"
+      "gate": "Before production visual approval and M02 acceptance"
     },
     {
       "id": "D05",
@@ -793,7 +794,7 @@
       "title": "Performance targets",
       "status": "open",
       "question": "Browser and desktop hardware targets, visual tiers, download and frame budget; technical recommendation for approval.",
-      "gate": "Before M01"
+      "gate": "Before production scaling and M02 acceptance"
     },
     {
       "id": "D14",

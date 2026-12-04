@@ -8,7 +8,7 @@
 
 ## Intent
 
-A pedestrian-friendly beach and promenade beside an active commercial strip and quieter residential blocks. The district should support visual, audio, weather, walking, vehicle and NPC experiments without story dependencies. No real addresses or real businesses. Draft extent 300 × 340 m (excluding visual ocean horizon), six conceptual parcels, twelve road nodes and three reserved expansion connections. These are approved initial test dimensions, not final city-wide scale. Canal inclusion, exact street profiles, production palette and interior accessibility remain open; the alternate 2026 era and expressive-realism direction are approved.
+A pedestrian-friendly beach and promenade beside an active commercial strip and quieter residential blocks. The district should support visual, audio, weather, walking, vehicle and NPC experiments without story dependencies. No real addresses or real businesses. Draft extent 300 × 340 m (excluding visual ocean horizon), six conceptual parcels, twelve road nodes and three reserved expansion connections. These are approved initial test dimensions, not final city-wide scale. Canal inclusion, exact street profiles, production palette and interior accessibility remain open; the alternate 2026 era is approved; final rendering fidelity remains undecided.
 
 ## Acceptance gates
 
@@ -31,3 +31,8 @@ The draft JSON and SVG are authored together from the same node/parcel table; a 
 [Weather state contract V0](weather-study-v0.md) defines the next reversible C07 diagnostic with standalone Nix validation passed in PR #30. The first lighting/fog renderer passed native/browser CI in PR #31; layered cloud comparison and actual elapsed-time transitions passed functional CI in PR #33. Native visual cloud parity, improved cloud silhouettes, precipitation and integrated soundscape remain pending.
 
 [Diagnostic zone audio policy](audio-zone-study-v0.md) passed standalone Nix validation in PR #32; physical audio and integrated playback are not verified.
+
+
+## Increment C
+
+[Active M02 charter](../../../../milestones/M02-coastal-district/README.md). A/B and V2 diagnostic retained; owner accepted interactive browser and layout, physical audible output confirmed but sound aesthetic poor. Native combined owner QA, D13 and final style remain open. C1 regional profile and source audit precede production family selection. No layout expansion.
