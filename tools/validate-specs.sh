@@ -356,3 +356,6 @@ node tests/r01-weather-study-v0.mjs
 
 # R01 diagnostic zone audio gain invariants; no production artifacts.
 node tests/r01-audio-zone-study-v0.mjs
+
+# R01 pilot identity profile and immutable authored baseline.
+node tests/r01-profile-study.mjs
