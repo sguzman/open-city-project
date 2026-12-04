@@ -1,10 +1,10 @@
 {
   "scope": "free R01 technical diagnostic only",
-  "source_revision": "a92f880e78dfb4f635110856317c4cc1f19576e4",
-  "stage_artifact_id": 15864511558,
-  "stage_sha256": "b32f551116dbb37c83c8cce2c73c50b0022fe522707d9da1c7b7e5555a675b3a",
-  "manifest_sha256": "c16094379995b9993a7cdea8b0b08b602fb38426319d1f614746c6f10fb1a5f1",
+  "source_revision": "9ed7fc68f954ef99f15b0129b5e1f80d2db5190f",
+  "stage_artifact_id": 15887759962,
+  "stage_sha256": "2eefb1d7e2974a46e0495897a3b08886a74bb08f579b2a0a11b0c37b95b0a989",
+  "manifest_sha256": "61cf499c268aa455ff7baa73a1bc5d0dab0184c870870c000f637efd4177c38c",
   "manifest_entries": 714,
-  "release_tag": "m01-r01-diagnostic-v1",
-  "release_asset": "m01-r01-diagnostic-v1.zip"
+  "release_tag": "m01-r01-diagnostic-v2",
+  "release_asset": "m01-r01-diagnostic-v2.zip"
 }

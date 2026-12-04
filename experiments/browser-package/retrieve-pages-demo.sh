@@ -29,14 +29,18 @@ else
   gh api "repos/$repo/actions/artifacts/$id/zip" > "$tmp/stage.zip"
   printf '%s  %s\n' "$sha" "$tmp/stage.zip" | sha256sum -c -
   unzip -q "$tmp/stage.zip" -d "$tmp/stage"
-  bash "$root/prepare-pages-demo.sh" "$tmp/stage" "$tmp/public"
+  if [[ "$tag" == "m01-r01-diagnostic-v2" ]]; then
+    mv "$tmp/stage" "$tmp/public"
+  else
+    bash "$root/prepare-pages-demo.sh" "$tmp/stage" "$tmp/public"
+  fi
   verify "$tmp/public"
   (cd "$tmp/public"; zip -q -r "$archive" .)
   # Durable release asset: no replacement or clobber of an existing asset.
   if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
     gh release upload "$tag" "$archive" --repo "$repo"
   else
-    gh release create "$tag" "$archive" --repo "$repo" --target "${GITHUB_SHA:?}" --prerelease --title "R01 technical diagnostic v1" --notes "Free experimental browser diagnostic, not a playable game or production release. Exact runtime and third-party notices are included. The release manifest is pinned in experiments/browser-package/pages-release.json."
+    gh release create "$tag" "$archive" --repo "$repo" --target "${GITHUB_SHA:?}" --prerelease --title "R01 technical diagnostic ${tag##*-}" --notes "Free experimental browser diagnostic, not a playable game or production release. Exact runtime and third-party notices are included. The release manifest is pinned in experiments/browser-package/pages-release.json."
   fi
   rm "$archive"
   gh release download "$tag" --repo "$repo" --pattern "$asset" --dir "$tmp"
