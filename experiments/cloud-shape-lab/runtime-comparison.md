@@ -1,0 +1,3 @@
+# R01 controlled cloud texture comparison
+
+Compare the existing V1 masks and the independently verified cellular research masks, with the same renderer, district geometry, weather presets, camera and capture harness. Default remains V1. The cellular variant is opt-in via OCP_CLOUD_TEXTURE_VARIANT=cellular. The two variants use the existing locked native and browser builds and identical capture acceptance checks. Compare cloud-on/off and clear/overcast captures within each backend; record mask hashes and visual differences. No production promotion or rendering-style decision is implied. Preserve V1 as fallback. CI results and visual inspection pending.
