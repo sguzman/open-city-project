@@ -69,3 +69,5 @@ Bundled-source CI passed on 5d24176, including source fingerprints and ZIP tests
 Official implementation comparison completed locally: [returned evidence](jobs/r01-wind-v1/official-v1-results.md). Switching implementation alone does not remove measured artifact; identical encoders and nearly identical decoded waveforms. Decoder-only mechanism study next; no custom training or production asset promotion.
 
 [Decoder mechanism probe](jobs/r01-wind-v1/decoder-v1.md) implements seven short fixed/zero/constant latent and bottleneck noise controls using the already successful official loader, no new weights, no training, automatic Downloads ZIP. CI and actual GPU verification pending. ComfyUI remains the manufacturing platform; model-level correction is experimental.
+
+Decoder mechanism probe CI passed on 3c2c2a2. [Exact owner invocation](jobs/r01-wind-v1/decoder-v1.md#verified-ci-and-owner-handoff). Upload the automatic Downloads ZIP; actual GPU results remain pending.

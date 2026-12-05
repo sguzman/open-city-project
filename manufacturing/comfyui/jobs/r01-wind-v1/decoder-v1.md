@@ -17,3 +17,13 @@ Regenerate exact previous 258-frame latent from identical aligned reference, rep
 Expected evidence: compare same-seed repeats first (determinism), cross-seed on/off differences second (noise effect), zero/constant off phase mean and phase-dependent energy third (bias independent of time variation versus input dependent). Assess absolute periodic power as well as relative and spectral grid; a near-silent output can make relative metrics misleading. Nonzero periodic output at zero latent indicates decoder generates phase-dependent waveform at that artificial input, not proof of universal additive bias. No exact training/repair claim; if result suggests noise-independent decoder bias, inspect decoder's learned token/mapping parameters and intermediate activations before modifying weights. If neither yields actionable repair after bounded study, evaluate alternative audio models in ComfyUI separately; no new weight download or model training authorized. 
 
 Automatically export one verified ZIP to ~/Downloads, exactly 11 members (manifest, 3 latent arrays, 7 raw decoded arrays); reference retained privately and reproducible, no redundant WAV copies required. Approximately 14.9 MB uncompressed. Packaging-only recovery `--package BATCH_DIRECTORY`. New tests validate manifest, actual ZIP, idempotency and corruption rejection, Python syntax. Real GPU execution pending. No manual packaging or human listening yet. No production clearance.
+
+## Verified CI and owner handoff
+
+Exact implementation 3c2c2a2c40419df069cf2e44b7c51f22c52772a7 passed [specification CI 47569400361](https://github.com/sguzman/open-city-project/actions/runs/47569400361), job 145828502754, including decoder archive validation/idempotency/corruption rejection, bundled source fingerprints, strict mapping, and Python syntax. Native/browser regressions passed. Actual new decoder GPU cases have not yet run. With existing ComfyUI running, execute from any directory:
+
+```sh
+nix run github:sguzman/open-city-project/3c2c2a2c40419df069cf2e44b7c51f22c52772a7#comfyui-vae-decoder
+```
+
+Upload the automatically generated ZIP in ~/Downloads (11 members) or return exact terminal error. No listening, model downloads, separate source clone or manual file preparation. Owner delegates technical direction within bounded decoder study; no training or production promotion approved.
