@@ -42,3 +42,7 @@ Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/ac
 ## Attachment transforms
 
 [Attachment study](attachment-study.md) defines nominal local and world frames and the directional adapter composition. Actual import remains unverified.
+
+## Generator and acceptance contract
+
+[Generator contract](generator-contract.md) defines nominal UV mapping, provisional output limits and prototype acceptance; no production export or G1 promotion.

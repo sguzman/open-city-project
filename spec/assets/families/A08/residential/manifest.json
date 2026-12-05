@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 5,
+  "revision": 6,
   "stage": "spec-draft",
   "selected_types": [
     "A08.residential.01",
@@ -56,9 +56,11 @@
         "spec/assets/families/A08/residential/README.md",
         "spec/assets/families/A08/residential/component-study.md",
         "spec/assets/families/A08/residential/material-study.md",
-        "tests/residential-material-study.mjs"
+        "tests/residential-material-study.mjs",
+        "spec/assets/families/A08/residential/generator-contract.md",
+        "tests/residential-budget-study.mjs"
       ],
-      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
+      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
     },
     "runtime": {
       "status": "draft",
@@ -72,9 +74,11 @@
         "spec/assets/families/A08/residential/material-study.md",
         "tests/residential-material-study.mjs",
         "spec/assets/families/A08/residential/attachment-study.md",
-        "tests/residential-attachment-study.mjs"
+        "tests/residential-attachment-study.mjs",
+        "spec/assets/families/A08/residential/generator-contract.md",
+        "tests/residential-budget-study.mjs"
       ],
-      "note": "Nominal material and attachment studies passed agent JS; CI and generator acceptance review pending."
+      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
     },
     "generator": {
       "status": "draft",
@@ -88,9 +92,11 @@
         "spec/assets/families/A08/residential/material-study.md",
         "tests/residential-material-study.mjs",
         "spec/assets/families/A08/residential/attachment-study.md",
-        "tests/residential-attachment-study.mjs"
+        "tests/residential-attachment-study.mjs",
+        "spec/assets/families/A08/residential/generator-contract.md",
+        "tests/residential-budget-study.mjs"
       ],
-      "note": "Nominal material and attachment studies passed agent JS; CI and generator acceptance review pending."
+      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
     },
     "acceptance": {
       "status": "draft",
@@ -105,20 +111,22 @@
         "spec/assets/families/A08/residential/material-study.md",
         "tests/residential-material-study.mjs",
         "spec/assets/families/A08/residential/attachment-study.md",
-        "tests/residential-attachment-study.mjs"
+        "tests/residential-attachment-study.mjs",
+        "spec/assets/families/A08/residential/generator-contract.md",
+        "tests/residential-budget-study.mjs"
       ],
-      "note": "Nominal material and attachment studies passed agent JS; CI and generator acceptance review pending."
+      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
-      "description": "Nominal conforming material and attachment studies checked; generator budgets and acceptance review remain.",
+      "description": "Nominal generator, UV and budget contract drafted and analytically checked; formal acceptance review remains.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Component CI passed 47454373185; boundary/material CI last observed queued; attachment CI and reference sufficiency review pending.",
+      "description": "Component CI passed 47454373185; boundary/material/attachment CI last observed queued; budget CI and reference sufficiency review pending.",
       "status": "open"
     }
   ],

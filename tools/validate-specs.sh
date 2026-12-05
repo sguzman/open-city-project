@@ -378,3 +378,6 @@ node tests/residential-material-study.mjs
 
 # Residential nominal analytical attachment transforms.
 node tests/residential-attachment-study.mjs
+
+# Residential nominal analytical UV/render budget.
+node tests/residential-budget-study.mjs
