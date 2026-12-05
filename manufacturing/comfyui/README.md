@@ -31,3 +31,7 @@ The command automatically preflights the existing installation before submitting
 ### Local success and progress logging
 
 Owner run of 721fea92 completed on ComfyUI 0.43.0: both published model checksums matched and all three FLAC collection markers were reported. Raw audio and manifest still await return and review. No rerun needed. Subsequent runner reports connection and graph checks, model hashing, batch/seed submission, elapsed time, periodic queue/running status, collection and completion. Optional local WebSocket events report exact attributable node and sampling progress if the installed server emits prompt-specific events; otherwise history polling remains authoritative. No prompts or jobs from other sessions logged. Mock logging CI pending; live event stream not yet verified on owner installation.
+
+### Returned wind batch / offline refinement
+
+See [returned audio review](jobs/r01-wind-v1/returned-review.md) and [exact filter recipe](jobs/r01-wind-v1/demetal-v1.json). Three source hashes verified. Two private EQ candidates supplied for listening; original files retained. The repo Nix app `comfyui-wind-demetal` accepts the absolute private batch directory containing original manifest and FLACs, checks exact source hashes, refuses existing destination and produces the two filtered FLACs plus derivative manifest. No GPU/model download or public upload. Inspection filters tested directly with FFmpeg; Nix wrapper and repeat output across FFmpeg versions unverified. No rerun needed for supplied samples.

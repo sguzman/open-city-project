@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "r01-wind-demetal-v1",
+  "source_job": "r01-wind-v1",
+  "highpass_hz": 70,
+  "lowpass_hz": 6500,
+  "notch_centers_hz": [
+    2239,
+    2929,
+    3618,
+    3790,
+    3962,
+    4479,
+    4996,
+    5168,
+    5340,
+    5512,
+    5685,
+    6029,
+    6718
+  ],
+  "equalizer_width_hz": 36,
+  "equalizer_gain_db": -6,
+  "variants": [
+    {
+      "seed": 418201,
+      "input_sha256": "b1b6f8f6d9637ae66e80104290baefe23cf37250eeb95de1334004eb94c6a353",
+      "gain_db": 0.329,
+      "inspection_output_sha256": "cab2763d41430a4756e79c6d96a6cb17efad7a88d718c10581edd6fbe321b557"
+    },
+    {
+      "seed": 418202,
+      "input_sha256": "bad283566c1d22f1a0c1351ccf4e86e64ac41dad1a15f418681a0a753bba654c",
+      "gain_db": 0.665,
+      "inspection_output_sha256": "e31d7a53afa95076afa31fd2202ac133f0e3d9711b91e13452902ccacf14674c"
+    }
+  ]
+}

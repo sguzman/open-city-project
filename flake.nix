@@ -17,6 +17,14 @@
       };
     });
     apps = eachSystem (pkgs: {
+      comfyui-wind-demetal = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-comfyui-wind-demetal";
+          runtimeInputs = [ pkgs.nodejs pkgs.ffmpeg ];
+          text = ''exec node ${self}/manufacturing/comfyui/demetal.mjs "$@"'';
+        }}/bin/ocp-comfyui-wind-demetal";
+      };
       comfyui-wind = {
         type = "app";
         program = "${pkgs.writeShellApplication {
