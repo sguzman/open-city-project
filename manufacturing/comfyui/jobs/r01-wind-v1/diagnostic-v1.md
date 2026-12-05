@@ -14,3 +14,13 @@ Baseline: exact first v1 prompt/seed/settings. 16 steps: only step count changes
 Interpretation: compare I/O control to WAV to isolate save/load, compare roundtrip to I/O control using aligned decoded spectra, time-resolved comb prominence, envelope, reconstruction error and listening. If roundtrip reproduces shared metallic peaks while I/O is clean, local VAE path implicated (not automatically entire model). If clean, focus on sampling/conditioning or latent distribution; clean roundtrip does not exclude decoder behavior on generated latents. Baseline repeat checks persistence; compare steps and duration/prompt individually, not claim seed invariance across lengths. If unresolved, later test isolated earlier ComfyUI version and official inference, with same weights where compatible; do not change installed package or request extra model before evidence.
 
 Run pinned repo app after specification CI verifies, from any directory, ComfyUI already running: `nix run github:sguzman/open-city-project#comfyui-wind -- --diagnostic --run`. Return reference.wav, six FLACs, manifest.json. No additional installation or model download. Existing runner progress logs apply. 
+
+## CI and owner handoff
+
+Exact diagnostic implementation c464f83bede1b502167d95b8e51b119c0a504101 passed [specification CI 47542496363](https://github.com/sguzman/open-city-project/actions/runs/47542496363) (job 145743684378): deterministic fixture and diagnostic graph assertions, ordinary three-job mock with progress checks. The six-case upload and local diagnostic execution are not end-to-end tested. Native/browser regression passed. Start existing ComfyUI, then from any directory:
+
+```sh
+nix run github:sguzman/open-city-project/c464f83bede1b502167d95b8e51b119c0a504101#comfyui-wind -- --diagnostic --run
+```
+
+Return the eight files from the printed private batch directory, or exact terminal error. No model downloads or package changes. Nix may fetch pinned source/runtime. Preserve original v1 batch.
