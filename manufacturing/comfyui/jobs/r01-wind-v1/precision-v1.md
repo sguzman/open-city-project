@@ -23,3 +23,5 @@ No new model weights or package installation. Nix may fetch the pinned repositor
 ## Actual execution and packaging correction
 
 Owner terminal evidence confirms both direct CUDA subprocesses completed on RTX 3090, PyTorch 2.15.0+cu132; default BF16, explicit FP32, 1056768 frames each, same four source fingerprints, no clipped samples. Float output hashes differ; the actual artifact strength remains unknown pending returned audio. Owner requires automatically generated upload ZIP in ~/Downloads. New app automatically packages completed runs; `--package BATCH_DIRECTORY` packages an already completed batch without starting ComfyUI, verifying model/reference/result metadata and both raw/WAV hashes. No raw bytes published. Packaging unit test exercises actual ZIP contents and idempotent reuse; CI pending. Prior instructions to manually assemble archives are superseded.
+
+[Returned precision results](precision-v1-results.md): real ZIP verified, FP32 insufficient to eliminate measured artifact. Official implementation comparison is next.
