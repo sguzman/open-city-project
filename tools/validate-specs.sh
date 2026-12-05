@@ -386,3 +386,6 @@ node tests/residential-budget-study.mjs
 node tests/residential-component-drawing.mjs
 node tests/residential-component-drawing.mjs --svg > "$tmp/residential-component-elevations.svg"
 cmp "$tmp/residential-component-elevations.svg" spec/assets/families/A08/residential/schematics/components.svg
+
+# Residential G2 render mesh extraction (no GLB acceptance yet).
+node tests/residential-render-mesh.mjs
