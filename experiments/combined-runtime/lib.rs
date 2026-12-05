@@ -133,7 +133,7 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
 #[derive(Clone,Debug)]struct AudioCue{id:String,x:f32,y:f32,w:f32,h:f32,max_gain:f32,fade:f32,wind:bool}
 #[derive(Clone,Debug)]struct AudioListener{id:String,x:f32,y:f32}
 #[derive(Resource)]struct AudioConfig{cues:Vec<AudioCue>,listeners:Vec<AudioListener>,gain_cap:f32,wind_reference:f32,wind_floor:f32}
-#[derive(Resource,Default)]struct AudioState{ready:bool,elapsed:f32,listener:usize,muted:bool,last_gain:Option<f32>,capture_requested:bool,capture_done:bool}
+#[derive(Resource,Default)]struct AudioState{capture_attempts:u8,capture_retry_after:u32,ready:bool,elapsed:f32,listener:usize,muted:bool,last_gain:Option<f32>,capture_requested:bool,capture_done:bool}
 fn audio_config()->AudioConfig{
  let mut cues=Vec::new();let mut listeners=Vec::new();let mut rows=include_str!("plan.tsv.audio").lines();assert_eq!(rows.next(),Some("OCP-AUDIO-ZONES-V0"));
  for row in rows{let f:Vec<_>=row.split('\t').collect();match f.as_slice(){
@@ -419,15 +419,15 @@ fn audio_drive(keys:Res<ButtonInput<KeyCode>>,config:Res<AudioConfig>,weather:Re
 }
 #[cfg(not(target_arch="wasm32"))]
 fn finish_combined(mut c:Commands,auto:Res<Auto>,scene:Res<State>,mut audio:ResMut<AudioState>,mut exit:MessageWriter<AppExit>){
- if !auto.0||!scene.verified||!audio.ready||audio.elapsed<1.5||scene.view!=1||scene.post_transition_frames<5{return}
+ if !auto.0||!scene.verified||!audio.ready||audio.elapsed<1.5||scene.view!=1||scene.post_transition_frames<12||scene.post_transition_frames<audio.capture_retry_after{return}
  if audio.capture_done{info!("OCP_COMBINED_RUNTIME_VERIFIED scene=true audio=true");exit.write(AppExit::Success);return}
  if audio.capture_requested{return}
  let path=std::env::var_os("OCP_COMBINED_CAPTURE").expect("combined capture path");
  let path=std::path::PathBuf::from(path); 
- audio.capture_requested=true;
- c.spawn(Screenshot::primary_window()).observe(move |event:On<ScreenshotCaptured>,mut s:ResMut<AudioState>|{
+ audio.capture_requested=true;audio.capture_attempts+=1;
+ c.spawn(Screenshot::primary_window()).observe(move |event:On<ScreenshotCaptured>,mut s:ResMut<AudioState>,scene:Res<State>|{
   let img=event.image.clone().try_into_dynamic().expect("screenshot format").to_rgb8();
-  let colors:BTreeSet<_>=img.pixels().step_by(8).map(|p|p.0).collect();assert!(colors.len()>32,"blank combined screenshot");
+  let colors:BTreeSet<_>=img.pixels().step_by(8).map(|p|p.0).collect();if colors.len()<=32{warn!("OCP_COMBINED_CAPTURE_BLANK attempt={} colors={}",s.capture_attempts,colors.len());assert!(s.capture_attempts<3,"blank combined screenshot after three attempts");s.capture_requested=false;s.capture_retry_after=scene.post_transition_frames+8;return;}
   img.save(&path).expect("capture write");s.capture_done=true;info!("OCP_COMBINED_SCENE_CAPTURED");
  });
 }
