@@ -56,3 +56,7 @@ Full specification CI passed [47461730962](https://github.com/sguzman/open-city-
 ## G2 static prototypes
 
 Both nominal GLBs manufactured, decoded, archived and restored byte-identically in Nix CI. See [G2 review](g2-review.md) for evidence and qualifications. Earlier draft wording above is historical. G3 integration pending.
+
+## G3 bounded runtime acceptance
+
+See [G3 review](g3-review.md): four imported instances, actual interface transforms, native/browser CI and dedicated browser captures passed. Static exterior prototypes only; owner visual QA and production gates remain open.
