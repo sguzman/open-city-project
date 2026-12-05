@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import {cfg,execute} from "./open-preflight.mjs";
+import {mkdtemp,mkdir,writeFile,readFile,readdir,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {createServer} from "node:http";
+import {createHash} from "node:crypto";
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const bytes=Buffer.from("mock encoder");
+const models=structuredClone(cfg.models);models[1].bytes=bytes.length;models[1].sha256=sha(bytes);
+const root=await mkdtemp(join(tmpdir(),"ocp-open-preflight-"));
+const downloads=join(root,"Downloads"),out=join(root,"out");
+const info=Object.fromEntries(cfg.required_nodes.map(n=>[n,{input:{required:{}}}]));
+info.CheckpointLoaderSimple.input.required.ckpt_name=[["unrelated.safetensors"]];
+info.CLIPLoader.input.required.clip_name=[["t5_base.safetensors","private/unrelated.safetensors"]];
+const requests=[];
+const server=createServer((req,res)=>{requests.push([req.method,req.url]);if(req.url==="/object_info")res.end(JSON.stringify(info));else if(req.url==="/system_stats")res.end(JSON.stringify({system:{comfyui_version:"mock"},devices:[{vram_total:123}]}));else{res.statusCode=404;res.end();}});
+await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
+try{
+ await mkdir(join(root,"models","clip"),{recursive:true});await writeFile(join(root,"models","clip","t5_base.safetensors"),bytes);
+ const run=()=>execute({port:server.address().port,root,out,downloads,models,log:()=>{}});
+ const a=await run();assert.equal(a.models[0].status,"not_discovered");assert.equal(a.models[1].status,"verified_local");assert.equal(a.not_discovered_bytes,cfg.models[0].bytes);
+ assert.equal(a.download_performed,false);assert.equal(a.inference_performed,false);assert(!JSON.stringify(a).includes("unrelated"));assert(!JSON.stringify(a).includes(root));
+ info.CheckpointLoaderSimple.input.required.ckpt_name=[["elsewhere/stable_audio_open_1.0.safetensors"]];
+ const b=await run();assert.equal(b.models[0].status,"candidate_needs_resolution");assert.equal(b.not_discovered_bytes,0);
+ await writeFile(join(root,"models","clip","t5_base.safetensors"),Buffer.alloc(bytes.length));
+ const c=await run();assert.equal(c.models[1].status,"candidate_needs_resolution");assert.equal(c.models[1].local[0].status,"hash_mismatch");
+ assert.equal((await readdir(downloads)).length,3);assert(requests.every(([m,u])=>m==="GET"&&["/object_info","/system_stats"].includes(u)));
+ console.log("OCP_OPEN_PREFLIGHT_PASSED");
+}finally{server.close();await rm(root,{recursive:true,force:true})}
