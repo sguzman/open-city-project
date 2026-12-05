@@ -17,6 +17,14 @@
       };
     });
     apps = eachSystem (pkgs: {
+      comfyui-wind = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-comfyui-wind";
+          runtimeInputs = [ pkgs.nodejs ];
+          text = ''exec node ${self}/manufacturing/comfyui/wind.mjs "$@"'';
+        }}/bin/ocp-comfyui-wind";
+      };
       comfyui-inventory = {
         type = "app";
         program = "${pkgs.writeShellApplication {
@@ -35,6 +43,7 @@
         cd source
         bash tools/validate-specs.sh
         node manufacturing/comfyui/inventory.test.mjs
+        node manufacturing/comfyui/wind.test.mjs
         touch "$out"
       '';
     });

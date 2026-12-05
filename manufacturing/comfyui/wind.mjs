@@ -1,0 +1,86 @@
+import {readFile,readdir,readlink,mkdir,writeFile,stat} from "node:fs/promises";
+import {createReadStream} from "node:fs";
+import {createHash,randomUUID} from "node:crypto";
+import {homedir} from "node:os";
+import {join,resolve} from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import {setTimeout as sleep} from "node:timers/promises";
+const here=fileURLToPath(new URL(".",import.meta.url));
+const job=JSON.parse(await readFile(join(here,"jobs/r01-wind-v1/job.json"),"utf8"));
+const base=JSON.parse(await readFile(join(here,"jobs/r01-wind-v1/workflow.api.json"),"utf8"));
+const assert=(v,m)=>{if(!v)throw Error(m)};
+export const buildGraph=(seed,prefix)=>{const g=structuredClone(base);g["6"].inputs.seed=seed;g["8"].inputs.filename_prefix=prefix;return g};
+export function checkGraph(g,info){
+ for(const [id,n] of Object.entries(g)){
+  const node=info[n.class_type];assert(node&&!node.api_node,"missing or remote node "+n.class_type);
+  const req=node.input?.required??{},opt=node.input?.optional??{};
+  for(const k of Object.keys(req))assert(k in n.inputs,"missing input "+n.class_type+"."+k);
+  for(const [k,v] of Object.entries(n.inputs)){
+   const spec=req[k]??opt[k];assert(spec,"unknown input "+n.class_type+"."+k);
+   if(Array.isArray(v)){const upstream=g[v[0]];assert(upstream&&info[upstream.class_type]?.output?.[v[1]]===spec[0],"invalid link "+id+"."+k);}
+   else if(Array.isArray(spec[0]))assert(spec[0].includes(v),"unavailable option "+n.class_type+"."+k+": "+v);
+   else if(typeof v==="number"){assert(Number.isFinite(v)&&v>=(spec[1]?.min??-Infinity)&&v<=(spec[1]?.max??Infinity),"out of range "+k);}
+  }
+ }
+}
+async function hashFile(path){const h=createHash("sha256");for await(const b of createReadStream(path))h.update(b);return h.digest("hex")}
+async function roots(explicit){
+ if(explicit)return [resolve(explicit)];
+ const candidates=new Set();
+ // Discover the package directory of running local ComfyUI processes, not arbitrary home files.
+ for(const pid of await readdir("/proc"))if(/^\d+$/.test(pid)){
+  try{const argv=(await readFile("/proc/"+pid+"/cmdline","utf8")).split("\0");const cwd=await readlink("/proc/"+pid+"/cwd");for(const v of argv)if(/(^|\/)main\.py$/.test(v)){const root=resolve(cwd,v,"..");if((await stat(join(root,"comfy","model_management.py"))).isFile())candidates.add(root);}}catch{}
+ }
+ return [...candidates];
+}
+async function verifyModels(explicit){
+ const candidates=await roots(explicit),valid=[];
+ for(const root of candidates){let files=[];for(const m of job.models){const alternatives=[join(root,"models",m.folder,m.filename),...(m.folder==="text_encoders"?[join(root,"models","clip",m.filename)]:[])];let found;for(const p of alternatives){try{if((await stat(p)).isFile()){found=p;break}}catch{}}if(found)files.push(found);}
+ if(files.length===job.models.length)valid.push(files);}
+ assert(valid.length===1,"could not uniquely locate both model files in running ComfyUI package; use --comfy-root with package directory (no download performed)");
+ const result=[];for(let i=0;i<job.models.length;i++){const m=job.models[i],actual=await hashFile(valid[0][i]);assert(actual===m.sha256,"checksum mismatch: "+m.filename);result.push({filename:m.filename,sha256:actual});}return result;
+}
+export function flacInfo(b){
+ assert(b.length>42&&b.toString("ascii",0,4)==="fLaC"&&(b[4]&127)===0&&b.readUIntBE(5,3)===34,"invalid FLAC streaminfo");
+ const rate=b.readUIntBE(18,3)>>>4,channels=((b[20]>>>1)&7)+1,bits=(((b[20]&1)<<4)|(b[21]>>>4))+1,frames=(b[21]&15)*4294967296+b.readUInt32BE(22);
+ assert(channels===2&&rate>=32000&&rate<=96000&&bits>=16&&frames/rate>=20&&frames/rate<=30,"unexpected FLAC format or duration");return {rate,channels,bits,frames,seconds:frames/rate};
+}
+export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyModels,delay=sleep}){
+ assert(Number.isInteger(port)&&port>0&&port<=65535,"invalid port");
+ const url="http://127.0.0.1:"+port;
+ async function request(path,options={}){const r=await fetch(url+path,{redirect:"error",signal:AbortSignal.timeout(30000),...options});assert(r.ok,"HTTP "+r.status+" "+path);return r;}
+ async function json(path,options){return (await request(path,options)).json();}
+ const [stats,info]=await Promise.all([json("/system_stats"),json("/object_info")]);
+ checkGraph(base,info);
+ const models=await verify(comfyRoot);
+ const meta={job:job.id,version:stats.system?.comfyui_version??"unknown",models,source:job.source,mode:run?"private-candidate":"preflight",runs:[]};
+ console.log("OCP_WIND_PREFLIGHT_OK",JSON.stringify({version:meta.version,models}));
+ if(!run)return meta;
+ const batch=randomUUID();await mkdir(out,{recursive:true});const dir=join(out,batch);await mkdir(dir,{mode:0o700});
+ const persist=()=>writeFile(join(dir,"manifest.json"),JSON.stringify(meta,null,2)+"\n",{mode:0o600});
+ await persist();
+ for(const seed of job.seeds){
+  const g=buildGraph(seed,"audio/ocp/"+job.id+"/"+batch+"/wind-"+seed);
+  const entry={seed,graph:g,status:"submitting"};meta.runs.push(entry);await persist();
+  const queued=await json("/prompt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:g,client_id:batch})});
+  assert(typeof queued.prompt_id==="string"&&/^[a-zA-Z0-9_-]+$/.test(queued.prompt_id)&&!Object.keys(queued.node_errors??{}).length,"queue rejected");
+  entry.prompt_id=queued.prompt_id;entry.status="queued";await persist();
+  const end=Date.now()+30*60*1000;let history;
+  while(Date.now()<end){const h=(await json("/history/"+queued.prompt_id))[queued.prompt_id];if(h?.status?.status_str==="error")throw Error("ComfyUI generation failed; inspect local UI history");if(h?.status?.completed){history=h;break}await delay(1500);}
+  assert(history&&history.status.status_str==="success","generation incomplete or timed out; do not blindly resubmit");
+  const audio=history.outputs?.["8"]?.audio;assert(Array.isArray(audio)&&audio.length===1,"missing expected audio output");const f=audio[0];
+  assert(f.type==="output"&&typeof f.filename==="string"&&/^wind-\d+_\d+_?\.flac$/.test(f.filename)&&f.subfolder==="audio/ocp/"+job.id+"/"+batch,"unexpected output descriptor");
+  const query=new URLSearchParams({filename:f.filename,subfolder:f.subfolder,type:"output"});
+  const raw=Buffer.from(await (await request("/view?"+query)).arrayBuffer());assert(raw.length<32*1024*1024,"oversized audio");const measured=flacInfo(raw);
+  const name="wind-"+seed+".flac";await writeFile(join(dir,name),raw,{flag:"wx",mode:0o600});
+  Object.assign(entry,{status:"collected",file:name,sha256:createHash("sha256").update(raw).digest("hex"),...measured});await persist();console.log("OCP_WIND_COLLECTED",name);
+ }
+ console.log("Private batch folder:",dir);return meta;
+}
+async function main(){
+ const args=process.argv.slice(2);let port=8188,comfyRoot,run=false;
+ while(args.length){const k=args.shift();if(k==="--run")run=true;else if(k==="--port")port=Number(args.shift());else if(k==="--comfy-root")comfyRoot=args.shift();else throw Error("unknown argument "+k);}
+ // The default destination is independent of invoking working directory.
+ await execute({port,comfyRoot,run,out:join(homedir(),".local/state/open-city-project/comfyui",job.id)});
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error("Wind batch:",e.message);process.exitCode=1});

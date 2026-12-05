@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "r01-wind-v1",
+  "cue": "SND-002",
+  "status": "local-candidate-only",
+  "seconds": 24,
+  "seeds": [
+    418201,
+    418202,
+    418203
+  ],
+  "prompt": "Natural wind blowing through dry palm fronds and across an open paved promenade. Soft airy turbulence with irregular breezes and short fluttering leaf rustles, realistic outdoor stereo field recording. Continuous moderate wind, quiet background, no rhythmic pulses. Length: 24 seconds",
+  "negative": "ocean waves, water, breaking surf, rain, thunder, voices, music, engines, microphone clipping, synthetic drone",
+  "sampling": {
+    "steps": 8,
+    "cfg": 1,
+    "sampler_name": "lcm",
+    "scheduler": "simple",
+    "denoise": 1
+  },
+  "models": [
+    {
+      "folder": "checkpoints",
+      "filename": "stable_audio_3_small_sfx.safetensors",
+      "sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515"
+    },
+    {
+      "folder": "text_encoders",
+      "filename": "t5gemma_b_b_ul2.safetensors",
+      "sha256": "1e1eba25be8872edb0d3c6335c6658fd6388e7b14b60da6e454e404cfcd8150e"
+    }
+  ],
+  "source": {
+    "model_repository": "https://huggingface.co/Comfy-Org/stable-audio-3",
+    "revision": "3932b75",
+    "reference_template_blob": "9643cec6d805577fa59f0cd0b102c62917045831",
+    "reference_template": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/audio_stable_audio_3_medium.json",
+    "license": "https://stability.ai/license",
+    "encoder_license": "https://huggingface.co/google/t5gemma-b-b-ul2"
+  }
+}
