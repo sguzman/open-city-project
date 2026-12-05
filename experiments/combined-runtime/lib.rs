@@ -14,22 +14,25 @@ use bevy::render::view::screenshot::{Screenshot,ScreenshotCaptured};
 #[derive(Clone,Debug)]struct Surface {id:String,x:f32,z:f32,w:f32,d:f32}
 #[derive(Clone,Debug)]struct BoxSpec {id:String,kind:String,x:f32,z:f32,w:f32,d:f32,h:f32}
 #[derive(Component)]struct DistrictBox(usize);
-#[derive(Resource)]struct Plan {items:Vec<Item>,strips:Vec<Strip>,sections:Vec<Section>,surfaces:Vec<Surface>,boxes:Vec<BoxSpec>}
+#[derive(Clone,Debug)]struct Residential {item:Item,reservation:BoxSpec}
+#[derive(Component)]struct ResidentialRoot(usize);
+#[derive(Resource)]struct Plan {items:Vec<Item>,strips:Vec<Strip>,sections:Vec<Section>,surfaces:Vec<Surface>,boxes:Vec<BoxSpec>,residential:Vec<Residential>}
 fn plan()->Plan{
  let mut rows=include_str!("plan.tsv").lines();
  assert_eq!(rows.next(),Some("OCP-DISTRICT-B"));
- let mut items=Vec::new();let mut strips=Vec::new();let mut ids=BTreeSet::new();let mut sections=Vec::new();let mut surfaces=Vec::new();let mut boxes=Vec::new();
+ let mut items=Vec::new();let mut strips=Vec::new();let mut ids=BTreeSet::new();let mut sections=Vec::new();let mut surfaces=Vec::new();let mut boxes=Vec::new();let mut residential=Vec::new();
  for row in rows {let p:Vec<_>=row.split('\t').collect();match p.as_slice(){
   ["strip",id,a,b]=>strips.push(Strip{id:id.to_string(),a:a.parse().unwrap(),b:b.parse().unwrap()}),
   ["section",id,start,end]=>sections.push(Section{id:id.to_string(),start:start.parse().unwrap(),end:end.parse().unwrap()}),
   ["surface",id,x,z,w,d]=>surfaces.push(Surface{id:id.to_string(),x:x.parse().unwrap(),z:z.parse().unwrap(),w:w.parse().unwrap(),d:d.parse().unwrap()}),
   ["box",id,kind,x,z,w,d,h]=>boxes.push(BoxSpec{id:id.to_string(),kind:kind.to_string(),x:x.parse().unwrap(),z:z.parse().unwrap(),w:w.parse().unwrap(),d:d.parse().unwrap(),h:h.parse().unwrap()}),
+  ["residential",id,kind,x,z,h,bx,bz,bw,bd,bh]=>{assert!(ids.insert(*id));residential.push(Residential{item:Item{id:id.to_string(),kind:kind.to_string(),x:x.parse().unwrap(),z:z.parse().unwrap(),h:h.parse().unwrap(),section:String::new()},reservation:BoxSpec{id:id.to_string(),kind:kind.to_string(),x:bx.parse().unwrap(),z:bz.parse().unwrap(),w:bw.parse().unwrap(),d:bd.parse().unwrap(),h:bh.parse().unwrap()}})},
   ["asset",id,kind,x,z,h,section]=>{assert!(ids.insert(*id));items.push(Item{id:id.to_string(),kind:kind.to_string(),x:x.parse().unwrap(),z:z.parse().unwrap(),h:h.parse().unwrap(),section:section.to_string()})},
   _=>panic!("invalid plan row"),
  }}
  assert_eq!((items.len(),strips.len(),sections.len(),surfaces.len()),(90,9,3,9));
- assert_eq!(boxes.len(),44);
- Plan{items,strips,sections,surfaces,boxes}
+ assert_eq!(boxes.len(),40);assert_eq!(residential.len(),4);
+ Plan{items,strips,sections,surfaces,boxes,residential}
 }
 // Asset local +Z forward. The existing G3 half-turn, followed by
 // placement rotation relative to that converted forward (-Z).
@@ -228,9 +231,10 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
   let path=format!("lab/{0}/{0}.glb",i.kind);
   c.spawn((Name::new(i.id.clone()),Root(index),Visibility::Inherited,WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),Transform::from_xyz(i.x,0.,i.z).with_rotation(rotation(i.h))));
  }
- info!("OCP_STREET_REQUESTED instances=90");
+ for (index,r) in p.residential.iter().enumerate(){let i=&r.item;let path=format!("residential/{}.glb",i.kind);c.spawn((Name::new(i.id.clone()),ResidentialRoot(index),Visibility::Inherited,WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),Transform::from_xyz(i.x,0.,i.z).with_rotation(rotation(i.h))));}
+ info!("OCP_STREET_REQUESTED instances=90 residential=4");
 }
-fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalTransform)>,parents:Query<&ChildOf>,instances:Query<(Entity,&Mesh3d,&GlobalTransform)>,meshes:Res<Assets<Mesh>>,district:Query<(&DistrictBox,&Mesh3d,&GlobalTransform)>,clouds:Query<&MeshMaterial3d<StandardMaterial>,With<CloudLayer>>,materials:Res<Assets<StandardMaterial>>,images:Res<Assets<Image>>){
+fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalTransform)>,residential_roots:Query<(Entity,&ResidentialRoot)>,parents:Query<&ChildOf>,instances:Query<(Entity,&Mesh3d,&GlobalTransform)>,meshes:Res<Assets<Mesh>>,district:Query<(&DistrictBox,&Mesh3d,&GlobalTransform)>,clouds:Query<&MeshMaterial3d<StandardMaterial>,With<CloudLayer>>,materials:Res<Assets<StandardMaterial>>,images:Res<Assets<Image>>){
  if state.verified{return;}
  if clouds.iter().count()!=2{return;}
  for handle in &clouds{let Some(m)=materials.get(&handle.0)else{return};let Some(texture)=&m.base_color_texture else{panic!("missing cloud texture")};let Some(image)=images.get(texture)else{return};assert_eq!((image.width(),image.height()),(256,256));}
@@ -289,13 +293,33 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
   assert!(lo.distance(Vec3::new(b.x,top-b.h,b.z))<0.001&&hi.distance(Vec3::new(b.x+b.w,top,b.z+b.d))<0.001,"OCP_STREET_FAILED district box {}",b.id);
   if b.kind.ends_with("-placeholder"){for i in 0..90{let x=hi.x.min(full_max[i].x)-lo.x.max(full_min[i].x);let z=hi.z.min(full_max[i].z)-lo.z.max(full_min[i].z);let y=hi.y.min(full_max[i].y)-lo.y.max(full_min[i].y);assert!(x<=0.001||z<=0.001||y<=0.001,"OCP_STREET_FAILED mass vs A {}",b.id);}}
  }
- assert_eq!(checked.len(),44);
- info!("OCP_DISTRICT_VERIFIED ground=30 ocean_extensions=2 masses=12 boxes=44");
+ assert_eq!(checked.len(),40);
+ let rr:BTreeMap<_,_>=residential_roots.iter().map(|(e,r)|(e,r.0)).collect();if rr.len()!=4{return}
+ let mut rc=[0usize;4];let mut rt=[0usize;4];let mut rlo=[Vec3::splat(f32::INFINITY);4];let mut rhi=[Vec3::splat(f32::NEG_INFINITY);4];
+ for (entity,mesh,t) in &instances{
+  let mut e=entity;let index=loop{if let Some(i)=rr.get(&e){break Some(*i)}if let Ok(parent)=parents.get(e){e=parent.parent()}else{break None}};
+  let Some(i)=index else{continue};let item=&p.residential[i].item;let Some(m)=meshes.get(&mesh.0)else{return};
+  let Some(VertexAttributeValues::Float32x3(pos))=m.attribute(Mesh::ATTRIBUTE_POSITION)else{panic!("missing residential positions")};
+  let Some(indices)=m.indices()else{panic!("missing residential indices")};
+  if t.transform_point(Vec3::ZERO).distance(expected(Vec3::ZERO,item))>0.0001{return}
+  for q in pos{let local=Vec3::from_array(*q);let v=t.transform_point(local);assert!(v.is_finite()&&v.distance(expected(local,item))<0.0002,"residential transform {}",item.id);rlo[i]=rlo[i].min(v);rhi[i]=rhi[i].max(v);}
+  rc[i]+=1;rt[i]+=indices.len()/3;
+ }
+ for (i,r) in p.residential.iter().enumerate(){
+  let (n,t)=match r.item.kind.as_str(){"bungalow"=>(8,3296),"apartment"=>(6,5012),_=>panic!("unexpected residential type")};if rc[i]<n{return}assert_eq!((rc[i],rt[i]),(n,t));
+  let b=&r.reservation;let lo=rlo[i];let hi=rhi[i];assert!(lo.x>=b.x-0.001&&hi.x<=b.x+b.w+0.001&&lo.z>=b.z-0.001&&hi.z<=b.z+b.d+0.001&&lo.y>=-0.001&&hi.y<=b.h+0.001,"residential reservation {}",r.item.id);
+  for j in 0..90{assert!(hi.x.min(full_max[j].x)-lo.x.max(full_min[j].x)<=0.001||hi.z.min(full_max[j].z)-lo.z.max(full_min[j].z)<=0.001,"residential vs A {}",r.item.id);}
+  for j in 0..i{assert!(hi.x.min(rhi[j].x)-lo.x.max(rlo[j].x)<=0.001||hi.z.min(rhi[j].z)-lo.z.max(rlo[j].z)<=0.001,"residential pair");}
+  info!("OCP_RESIDENTIAL_INSTANCE id={} primitives={} triangles={} min={:?} max={:?}",r.item.id,rc[i],rt[i],lo,hi);
+ }
+ assert_eq!(rc.iter().sum::<usize>(),28);assert_eq!(rt.iter().sum::<usize>(),16616);
+ info!("OCP_RESIDENTIAL_IMPORTED instances=4 primitives=28 triangles=16616");
+ info!("OCP_DISTRICT_VERIFIED ground=30 ocean_extensions=2 masses=8 boxes=40 residential=4");
  info!("OCP_CLOUD_TEXTURES_READY count=2 size=256x256");
  state.verified=true;
  for(i,item)in p.items.iter().enumerate(){info!("OCP_STREET_INSTANCE id={} primitives={} triangles={} min={:?} max={:?} full_min={:?} full_max={:?}",item.id,counts[i],tris[i],min[i],max[i],full_min[i],full_max[i]);}
  info!("OCP_STREET_VERIFIED instances=90 primitives={} triangles=292992 footprint_pairs={} seams={}",counts.iter().sum::<usize>(),pairs,seams);
- info!("OCP_COMBINED_SCENE_VERIFIED instances=90 district_boxes=44");
+ info!("OCP_COMBINED_SCENE_VERIFIED instances=90 district_boxes=40 residential=4");
 }
 fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>,mut exit:MessageWriter<AppExit>){
  if !state.verified{return}
