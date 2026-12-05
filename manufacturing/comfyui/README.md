@@ -17,3 +17,13 @@ Owner execution instructions must identify the required checkout or use an expli
 ## R01 wind batch (private candidates)
 
 [Job and graph](jobs/r01-wind-v1/) are fully stored here. Start existing ComfyUI in Stability Matrix. From any directory, `nix run github:sguzman/open-city-project#comfyui-wind` runs a read-only preflight; add ` -- --run` to generate three private 24-second FLAC candidates, only after reviewing applicable model terms. The runner discovers the running package via Linux /proc, checks exact file hashes and API input/node availability, then submits sequential local jobs and collects original FLACs and manifest into `$HOME/.local/state/open-city-project/comfyui/r01-wind-v1/<batch-id>/`. Optional `--port` and `--comfy-root` override defaults. No manual downloads, no remote inference, no automatic Git publication. Existing encoder may be elsewhere; if missing or hash mismatch, stop rather than download or overwrite. Nix may fetch repository/runtime dependencies. Use the exact verified revision in owner handoff. Mock CI pending; real server has not been tested.
+
+### Verified owner invocation
+
+Exact specification CI [47536691668](https://github.com/sguzman/open-city-project/actions/runs/47536691668), job 145725596593, passed the inventory and wind mock batch tests (three simulated collections, preflight-only submits no jobs). Native/browser regression also passed. Actual local inference and model checks remain untested. Start ComfyUI normally; after reviewing applicable model terms, run from any directory:
+
+```sh
+nix run github:sguzman/open-city-project/721fea92f4d0468fd92039f5dc1811159c7fa8f7#comfyui-wind -- --run
+```
+
+The command automatically preflights the existing installation before submitting work. It prints the private output directory containing the three FLACs and manifest. Return those four files as attachments, or the exact error if preflight fails; do not commit unreviewed audio. No manual downloads or changing directories required; Nix can fetch the pinned repository and runtime dependencies. Omit `-- --run` for preflight only.
