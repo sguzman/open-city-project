@@ -11,8 +11,12 @@ Status: baseline process approved in principle by owner instruction; machine-rea
 5. Parametric contract: parameter types, units, defaults, ranges, correlated variables, hard constraints, seed streams, allowable combinations and invalid configurations.
 6. Appearance contract: shape language, silhouette, palette, materials, wear, regional fit and approved fidelity tier.
 7. Runtime interface: scale, origin, coordinate convention, GLB export, naming, collision, rig, animation, LODs, surface response and interaction affordances when relevant.
-8. Generator design: algorithm candidates, input/output contract, assembly order, dependency DAG, failure behavior, reproducibility and test fixtures. Compare options before production implementation.
+8. Manufacturing design: compare original procedural/manual, rights-cleared adaptation and hybrid routes as applicable; specify inputs, outputs, assembly order, dependency DAG, failure behavior, reproducibility and test fixtures. The manifest's generator section remains the manufacturing section, even for nonprocedural routes.
 9. Acceptance: automated structural checks, geometric tolerances, performance budget, reference comparisons, inspection views and batched visual QA. Mark irrelevant items with rationale rather than silently omit.
+
+## Manufacturing route selection
+
+The owner permits licensed model reuse and adaptation alongside original construction. Use a proportionate pre-model package: retain semantic components, dimensions, relevant variant controls and compatibility, but do not require a from-scratch procedural reconstruction or an exhaustive study of an entire taxonomy. For adaptation, describe the source, license clearance, original modifications or variant method, normalization, topology assumptions and validation under the [source and asset policy](../provenance.md). Existing accepted specifications remain valid; material changes to their geometry or interfaces require a versioned family review. Reference-only research does not confer asset reuse rights.
 
 ## Gate
 

@@ -6,7 +6,7 @@ An open-world game in development, set in an original fictional city inspired by
 
 ## The project
 
-Open City Project explores how a living urban world can be built through procedural geometry, expressive environments, and systemic simulation. Development is public, with free access to playable releases and voluntary financial support.
+Open City Project explores how a living urban world can be built through original and adapted geometry, procedural methods, expressive environments, and systemic simulation. Development is public, with free access to playable releases and voluntary financial support.
 
 The first region is a Venice-inspired coastal district. Its layout is original; its architecture, atmosphere, and street life draw from coastal Los Angeles. Further districts will be developed incrementally.
 

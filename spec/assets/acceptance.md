@@ -6,7 +6,7 @@ Status: baseline specification. Actual mesh tests, target performance budgets an
 
 | Gate | Required result | Evidence |
 | --- | --- | --- |
-| G1 — Specification | Selected types, references, dimensional and structural diagrams, constraints, interfaces, generator design and review complete | Family readiness manifest at spec-ready |
+| G1 — Specification | Selected types, references, dimensional and structural diagrams, constraints, interfaces, manufacturing route and review complete | Family readiness manifest at spec-ready |
 | G2 — Artifact | Every mandatory automated check passes on exported geometry and metadata | Versioned validation report linked to exact input, output hashes and generator revision |
 | G3 — Presentation | Artifact imports on both target profiles and passes consolidated visual review | Runtime logs, inspection captures, owner QA and measured budgets |
 
@@ -25,8 +25,8 @@ A G1 pass does not imply a G2 or G3 pass. Failure returns work to the owning spe
 | AV07 | Collision geometry and semantic interaction anchors | Interactive/solid assets |
 | AV08 | Rig hierarchy, valid skin weights and animation/pose bounds | Rigged assets |
 | AV09 | LOD compatibility, bounds continuity, triangle and resource counts | Where LODs are required |
-| AV10 | Same inputs, seed and toolchain produce repeatable output or documented equivalent invariants | Generated assets |
-| AV11 | Provenance, licenses, source/parameter revisions and output hashes | All |
+| AV10 | Same inputs, seed and toolchain produce repeatable output or documented equivalent invariants; versioned manual edits retain reproducible lineage and validation | All manufacturing routes |
+| AV11 | Provenance, source rights and license notices, source/parameter revisions, adaptation history and output hashes ([policy](../provenance.md)) | All |
 | AV12 | Native and browser import; missing assets or validation errors absent | Runtime assets |
 
 Specify numerical tolerances and budgets at family scope. Do not invent global triangle counts or claim visual quality from a structural validator. A check can be not-applicable only with a documented reason; a skipped or unexecuted check is pending, not passed.

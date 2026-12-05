@@ -807,6 +807,13 @@
       "status": "open",
       "question": "Voluntary support mechanism and placement; no paid access requirement.",
       "gate": "Before support launch"
+    },
+    {
+      "id": "D15",
+      "title": "Asset manufacturing and sourcing",
+      "status": "decided",
+      "question": "Original procedural/manual, permissively licensed adaptation and hybrid methods allowed. Preserve asset mini-science, original variations and documented inspiration/source provenance; per-asset rights and normal family gates remain mandatory.",
+      "gate": "Apply throughout; verify source rights and family acceptance before distribution"
     }
   ],
   "demo": {

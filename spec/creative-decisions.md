@@ -18,6 +18,7 @@ Approved: Original fictional LA-inspired city, not a literal municipal reconstru
 | D12 | Narrative and title | deferred | Characters, missions, story and final title; explicitly not current scope. | After gameplay laboratory |
 | D13 | Performance targets | open | Browser and desktop hardware targets, visual tiers, download and frame budget; technical recommendation for approval. | Before production scaling and M02 acceptance |
 | D14 | Support model | open | Voluntary support mechanism and placement; no paid access requirement. | Before support launch |
+| D15 | Asset manufacturing and sourcing | decided | Original procedural/manual, permissively licensed adaptation and hybrid methods allowed; retain structural research, original variants and provenance. | Apply throughout; per-asset rights and family acceptance gates |
 
 Open choices must not be silently converted to commitments. Compare options with evidence and ask for owner approval at the gate. The owner may answer incrementally; no need to block unrelated campaigns.
 
@@ -81,3 +82,8 @@ Owner explicitly remains undecided about faithful rendering versus stylization. 
 ## M01 closure / gate deferrals — 2026-12-04 UTC
 
 Owner continuation after requested deferral approval is interpreted as accepting bounded M01 closure; see [closure](../milestones/M01-asset-laboratory/closure.md). D04 production style and D13 final hardware/transfer budgets remain open; defer their production gates to M02 as stated above. No new approved performance numbers or visual style. Reversible recommendations in [M02 charter](../milestones/M02-coastal-district/README.md).
+
+
+## Owner asset-production direction — 2026-12-05 UTC
+
+Owner explicitly supersedes the procedural-only construction restriction. Continue the asset mini-science: categories, ontology, structural and parametric research, interfaces, variant methods and tests. Agents may search for freely available permissively licensed models, adapt their geometry and components, combine compatible inputs and make project-specific variants, alongside original procedural or manually modeled assets. Starting from scratch is not mandatory. Choose the route that improves quality and throughput; record provenance and inspirations. Apply [source and asset policy](provenance.md) and normal family gates; no blanket approval of any particular external asset, new gameplay, brands, humans, geography, art style or performance target. Existing nominal residential work and archived diagnostic assets remain valid; do not discard completed work merely because an alternate route is now allowed.

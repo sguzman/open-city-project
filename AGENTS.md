@@ -10,7 +10,7 @@ Follow CONTRIBUTING.md. README is a concise, professional public introduction; n
 
 ## Asset mini-campaigns
 
-Read spec/assets/README.md and family-contract.md before model work. Continue Axx or Axx.branch targets a shared asset family/branch. Record rich domain ontology, source-backed structural schematics, variant and compatibility rules, parametric contracts and acceptance tests before procedural production. Do not invent model design in generator code; return new design issues to specs. Only explicitly labeled placeholder/feasibility spikes may bypass spec-ready. Taxonomy membership is not production scope; select milestone representatives. Preserve human placeholder policy and deferred gameplay decisions.
+Read spec/assets/README.md and family-contract.md before model work. Continue Axx or Axx.branch targets a shared asset family/branch. Record rich domain ontology, source-backed structural schematics, variant and compatibility rules, parametric contracts and acceptance tests before production, whether original, adapted or hybrid. Follow spec/provenance.md for external model rights, reproducible source lineage, attribution and modifications; do not assume free download means permission. Do not invent model design in generator code; return new design issues to specs. Only explicitly labeled placeholder/feasibility spikes may bypass spec-ready. Taxonomy membership is not production scope; select milestone representatives. Preserve human placeholder policy and deferred gameplay decisions.
 
 ## Restart-safe execution
 

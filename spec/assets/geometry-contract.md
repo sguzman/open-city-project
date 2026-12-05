@@ -1,6 +1,6 @@
 # Shared geometry contract
 
-Status: baseline engineering specification, not yet implemented or tested. Applies to selected asset family generators; family-specific constraints remain normative at their respective scope.
+Status: baseline engineering specification, not yet implemented or tested. Applies to selected asset family manufacturing routes (original, adapted or hybrid); family-specific constraints remain normative at their respective scope.
 
 ## Coordinate spaces
 
@@ -13,7 +13,7 @@ Grounded discrete objects use a ground-contact pivot at the declared reference p
 ```mermaid
 flowchart LR
   S[Ready family specification] --> P[Validated parameter instance]
-  P --> G[Deterministic geometry construction]
+  P --> G[Original construction or rights-cleared adaptation]
   G --> A[Assembly and attachment]
   A --> M[Materials and UVs]
   M --> L[LOD and collision representations]
@@ -26,7 +26,9 @@ Construction algorithms are chosen per family: swept profiles for suitable trunk
 
 ## Output and validation contract
 
-Each generated artifact must carry stable type/variant IDs, generator version and source revision, input specification revision, parameter set, seed and seed-stream version, coordinate convention, unit, declared bounds, pivot, attachment frames, material slots, LOD/collision references where relevant, provenance, and validation evidence. Keep an external manifest when metadata is not portable in GLB; no machine-specific paths. Store intermediate and final assets separately. Generate to a staging location; reject failures before promotion. Never overwrite accepted artifacts without versioning.
+For licensed adaptation, preserve input provenance, separate source snapshots from derivatives, document normalization and transformation history, retain required license notices, and record tool/revision and source/output hashes. See [source and asset policy](../provenance.md). Repeatability may be a deterministic script or a versioned manual edit record plus independent invariant checks; do not claim byte-repeatable generation for manual work. Apply the same family topology and interface requirements.
+
+Each artifact, including adapted inputs and hybrid assemblies, must carry stable type/variant IDs, generator version and source revision, input specification revision, parameter set and seed/seed-stream version where applicable, coordinate convention, unit, declared bounds, pivot, attachment frames, material slots, LOD/collision references where relevant, provenance, and validation evidence. Keep an external manifest when metadata is not portable in GLB; no machine-specific paths. Store intermediate and final assets separately. Generate to a staging location; reject failures before promotion. Never overwrite accepted artifacts without versioning.
 
 Structural checks to implement: finite vertices and transforms, index range, valid triangle topology and nondegenerate faces within specified tolerance, appropriate normals and winding, UV/material references, valid bounds, correct attachment transforms, compatible component interfaces, collision envelope, rig weights and joints when applicable, budget measurements, successful GLB validation and import on both runtime targets. Watertightness applies only to closed solid classes; leaves and other intentional open surfaces are exempt with explanation. Exact numerical tolerances and polygon budgets must be family-specific and tested. Use stable ordering and domain-separated seed derivation; test repeated runs under a pinned environment, do not assume binary equality across machines.
 
