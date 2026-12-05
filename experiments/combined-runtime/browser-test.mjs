@@ -8,7 +8,7 @@ const evalv=async e=>(await call("Runtime.evaluate",{expression:e,returnByValue:
 try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("document.querySelector('#activate').disabled");if(s===false)break;await wait(250)}need(await evalv("!document.querySelector('#activate').disabled"),"activation button disabled");
  const r=await evalv("document.querySelector('#activate').getBoundingClientRect().toJSON()"),x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2);await call("Input.dispatchMouseEvent",{type:"mousePressed",x,y,button:"left",clickCount:1});await call("Input.dispatchMouseEvent",{type:"mouseReleased",x,y,button:"left",clickCount:1});
  let log="";const readLog=()=>readFileSync(logPath,"utf8");const untilLog=async p=>{const t=Date.now();while(Date.now()-t<30000){log=readLog();if(p.test(log))return;await wait(250)}throw Error("runtime marker timeout "+p)};
- await untilLog(/OCP_COMBINED_SCENE_VERIFIED/);await untilLog(/OCP_COMBINED_AUDIO_READY/);
+ await untilLog(/OCP_RESIDENTIAL_IMPORTED instances=4 primitives=28 triangles=16616/);await untilLog(/OCP_COMBINED_SCENE_VERIFIED/);await untilLog(/OCP_COMBINED_AUDIO_READY/);
  const canvas=await evalv("document.querySelector('#lab-canvas').getBoundingClientRect().toJSON()");
  const cx=Math.round(canvas.x+canvas.width/2),cy=Math.round(canvas.y+canvas.height/2);
  await call("Input.dispatchMouseEvent",{type:"mousePressed",x:cx,y:cy,button:"left",clickCount:1});
