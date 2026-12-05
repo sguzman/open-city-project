@@ -59,3 +59,5 @@ All current audio manufacturing CLI entrypoints now generate a validated ZIP in 
 Returned precision archive passed all eight member/CRC and hash checks. Default BF16 and explicit FP32 both retain patch-rate artifact in native floats. [Precision results and official comparison plan](jobs/r01-wind-v1/precision-v1-results.md). No further owner task until official comparison is ready. ZIP recovery verified on actual owner run; CI pending.
 
 Official AE comparison prepared: [protocol](jobs/r01-wind-v1/official-v1.md). Pinned source-only fetch, strict tensor coverage, same CUDA FP32/TF32-off aligned fixture, automatic Downloads ZIP. No extra model weights or installed-package modifications. Wait for CI before local run.
+
+Official comparison specification and automatic ZIP tests passed on f5ad791. [Exact owner invocation](jobs/r01-wind-v1/official-v1.md#ci-and-owner-handoff). Actual official dependency import, weight coverage and CUDA inference still need local verification.
