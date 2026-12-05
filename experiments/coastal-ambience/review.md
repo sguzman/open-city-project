@@ -19,3 +19,7 @@ Candidate DC absolute <0.001 PCM, stereo correlation 0.914/0.772, aligned interc
 | 8000–24001 | 21.39 | 5.86 |
 
 Centroid 4747/1559 Hz. Different textures, substantial surf high-frequency energy may be hissy. No acoustic naturalness or listening claim; aligned correlation alone does not establish statistical independence. Owner audible QA deferred to consolidated M02, optional samples supplied. Preserve old bed and use two independent sinks with existing zone gains, aggregate monitoring cap and explicit mute/restore checks. Candidate WAV hashes must be checked in runtime staging; no production catalog promotion. Spectral analysis performed separately in inspection environment, not a repository CI gate.
+
+## Owner listening feedback — 2026-12-05
+
+Owner reports surf sounds like waves; wind sounds almost the same as surf. Spectral separation was insufficient perceptually. Preserve exact original candidates and metrics, retain surf provisionally and do not promote wind. Replacement via owner-local ComfyUI is the next candidate route; see [handoff](../../spec/audio/local-comfyui-handoff.md). No new audio has been generated.
