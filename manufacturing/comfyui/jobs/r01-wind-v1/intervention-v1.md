@@ -23,3 +23,5 @@ nix run github:sguzman/open-city-project/695f8049a9bea4db132209bdb8a6ffffe918f79
 ```
 
 Upload the automatically generated ZIP in ~/Downloads (17 members) or return the exact terminal error. No manual file collection, listening, new weights, training or installed-package changes. Evaluate all predeclared fidelity gates before selecting any correction.
+
+[Returned intervention results](intervention-v1-results.md): all twelve controls passed execution and archive validation, no correction passed artifact gates. Repair branch parked; [alternative model plan](alternate-model-v1.md). No rerun requested.
