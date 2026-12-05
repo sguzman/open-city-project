@@ -7,3 +7,13 @@ Both file upload revisions rechecked against upstream commit pages:
 - https://huggingface.co/ComfyUI-Wiki/t5-base/commit/6cd5e6887a033dee7a1bad4e5ea9ed43d83681f4
 
 Current file pages corroborate SHA256s; actual pinned weight transfers not attempted. Need explicit owner approval for ~5.75 GB and applicable model terms. License: https://huggingface.co/Comfy-Org/stable-audio-open-1.0/blob/main/LICENSE.md . No acceptance asserted. Prepared acquisition app requires both explicit flags, rechecks inventory, refuses unresolved candidates, preserves partials, uses HTTPS-only curl with resume and bounded stall timeout, verifies exact sizes/hashes before atomic no-overwrite publication. Nix wrapper uses flock to prevent concurrent invocations. No inference; automatic verified small receipt ZIP only. Complete but hash-invalid partial is retained and requires diagnosis rather than silently fetching again. CI mocked transfer and recovery pending; real curl resume and HF response behavior unverified. Generation workflow still pending; no owner command until approval and CI.
+
+## Approved acquisition and verified handoff
+
+Owner approved the proposed 5,745,535,406-byte acquisition under the linked Stability Community License on 2026-12-05. The owner must review applicable terms before invoking the explicit acknowledgment flag; no commercial registration or production clearance asserted. Exact implementation 5bb75535517dce5a86cb695d99365c3d8add7180 passed [specification CI 47575770057](https://github.com/sguzman/open-city-project/actions/runs/47575770057), job 145848618462, including mock interrupted-transfer resume, existing-file reuse, checksum mismatch rejection and ZIP helper tests. Native/browser passed. With existing ComfyUI running, execute from any directory:
+
+```sh
+nix run github:sguzman/open-city-project/5bb75535517dce5a86cb695d99365c3d8add7180#comfyui-open-acquire -- --download --accept-model-terms
+```
+
+On interruption rerun the identical command; partials retained. Hash-invalid completed partials require diagnosis, not automatic replacement. Upload the automatic acquisition receipt ZIP in ~/Downloads or return exact error. No manual packaging or inference. Actual pinned HF transfers, real resume behavior, and graph execution remain unverified. Generation workflow still pending.

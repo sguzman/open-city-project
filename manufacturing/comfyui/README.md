@@ -85,3 +85,5 @@ Stable Audio Open 1.0 [targeted discovery](jobs/r01-wind-v1/alternate-model-v1.m
 Stable Audio Open targeted discovery CI passed on a60d07f. [Exact read-only invocation](jobs/r01-wind-v1/alternate-model-v1.md#verified-preflight-handoff). Upload the automatic Downloads ZIP; no model download or inference authorized yet.
 
 [Returned Stable Audio Open preflight](jobs/r01-wind-v1/alternate-model-v1-preflight-results.md): nine native nodes present, both files not discovered, 5,745,535,406 bytes. Resumable acquisition app prepared, awaiting CI and owner explicit transfer/terms approval. No inference or weights downloaded.
+
+Stable Audio Open acquisition approved; CI passed on 5bb7553. [Exact resumable acquisition command](jobs/r01-wind-v1/alternate-model-v1-preflight-results.md#approved-acquisition-and-verified-handoff). Upload automatic Downloads receipt ZIP. Real transfer and inference pending; no production clearance.
