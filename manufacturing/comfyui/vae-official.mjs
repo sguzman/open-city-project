@@ -1,5 +1,4 @@
 import {readFile,mkdir,writeFile,stat} from "node:fs/promises";
-import {spawnSync} from "node:child_process";
 import {createHash,randomUUID} from "node:crypto";
 import {homedir} from "node:os";
 import {join,resolve} from "node:path";
@@ -26,14 +25,10 @@ const blobs={
  "stable_audio_3/data/utils.py":"9b5f68abb47da930b6c38dac9b9d683fb92a815e",
  "stable_audio_3/inference/audio_utils.py":"a375b2185b9ecc013cf1c49d5b111de00d15e38a"
 };
-const git=(cwd,args)=>{const p=spawnSync("git",["-c","core.hooksPath=/dev/null","-c","protocol.file.allow=never",...args],{cwd,encoding:"utf8",timeout:120000,env:{...process.env,GIT_TERMINAL_PROMPT:"0",GIT_CONFIG_GLOBAL:"/dev/null",GIT_CONFIG_SYSTEM:"/dev/null"}});check(p.status===0,"official source acquisition failed: "+(p.stderr||p.error||""));return p.stdout.trim();};
-async function source(dir){
- const upstream=join(dir,"upstream");await mkdir(upstream);
- console.log("Fetching pinned official source only (no model weights)");
- git(upstream,["init","-q"]);git(upstream,["remote","add","origin","https://github.com/Stability-AI/stable-audio-3.git"]);
- git(upstream,["fetch","--depth=1","--no-tags","origin",pin]);git(upstream,["checkout","--detach","--quiet","FETCH_HEAD"]);
- check(git(upstream,["rev-parse","HEAD"])===pin,"wrong upstream revision");
- for(const [p,h] of Object.entries(blobs)){const b=await readFile(join(upstream,p));const actual=createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");check(actual===h,"upstream blob mismatch "+p);}
+export async function source(){
+ const upstream=join(here,"vendor/stable-audio-3");
+ console.log("Verifying bundled pinned official source (no Git fetch)");
+ for(const [p,h] of Object.entries({...blobs,LICENSE:"b72d712daa003aa3947ace398ae7866250634428"})){const b=await readFile(join(upstream,p));const actual=createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");check(actual===h,"upstream blob mismatch "+p);}
  return upstream;
 }
 export function validate(r,mode,raw,lat,wav){
@@ -65,7 +60,7 @@ async function main(){
  check((await stat(python)).isFile(),"existing interpreter missing");
  console.log("Verifying checkpoint");check(await hashFile(checkpoint)===checkpointHash,"checkpoint mismatch");
  const base=join(homedir(),".local/state/open-city-project/comfyui",job);await mkdir(base,{recursive:true});const dir=join(base,randomUUID());await mkdir(dir,{mode:0o700});
- const upstream=await source(dir),fixture=alignedFixture(),ref=join(dir,"reference.wav");
+ const upstream=await source(),fixture=alignedFixture(),ref=join(dir,"reference.wav");
  await writeFile(ref,fixture,{mode:0o600,flag:"wx"});
  const m={job,pin,checkpoint_sha256:checkpointHash,reference_sha256:sha(fixture),results:[]};
  const persist=()=>writeFile(join(dir,"manifest.json"),JSON.stringify(m,null,2)+"\n",{mode:0o600});

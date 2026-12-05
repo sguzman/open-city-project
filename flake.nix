@@ -21,7 +21,7 @@
         type = "app";
         program = "${pkgs.writeShellApplication {
           name = "ocp-comfyui-vae-official";
-          runtimeInputs = [ pkgs.nodejs pkgs.git pkgs.zip pkgs.unzip ];
+          runtimeInputs = [ pkgs.nodejs pkgs.zip pkgs.unzip ];
           text = ''exec node ${self}/manufacturing/comfyui/vae-official.mjs "$@"'';
         }}/bin/ocp-comfyui-vae-official";
       };

@@ -61,3 +61,5 @@ Returned precision archive passed all eight member/CRC and hash checks. Default 
 Official AE comparison prepared: [protocol](jobs/r01-wind-v1/official-v1.md). Pinned source-only fetch, strict tensor coverage, same CUDA FP32/TF32-off aligned fixture, automatic Downloads ZIP. No extra model weights or installed-package modifications. Wait for CI before local run.
 
 Official comparison specification and automatic ZIP tests passed on f5ad791. [Exact owner invocation](jobs/r01-wind-v1/official-v1.md#ci-and-owner-handoff). Actual official dependency import, weight coverage and CUDA inference still need local verification.
+
+Owner Git fetch timed out. Official probe now bundles exact MIT upstream autoencoder sources plus original LICENSE; runtime validates all nine Git blob fingerprints, no separate Git fetch. CI verification pending. Previous fetch-based invocation superseded.

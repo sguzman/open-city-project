@@ -13,3 +13,7 @@ nix run github:sguzman/open-city-project/f5ad79134e4c263e67caef566caaabe01d8d0f1
 ```
 
 The app acquires pinned official source (not model weights), runs both cases and automatically verifies and writes a single ZIP in ~/Downloads; upload that file, or return exact error. No manual packaging, model download or package changes. Existing checkpoint reused. This compares implementations; not training a new autoencoder. If the reconstructed architecture fails strict tensor audit, stop and inspect error before proceeding.
+
+## Acquisition timeout correction
+
+Owner attempt verified checkpoint but separate shallow Git fetch hit 120 s timeout; neither GPU case ran. Replace separate network fetch with exact selected upstream MIT source files bundled under manufacturing/comfyui/vendor/stable-audio-3, including original copyright/license. All eight Python blobs plus license checked locally at runtime and in CI. No changes to either inference case. No runtime Git dependency or separate source download; Nix still needs the updated project revision. CI pending; first official GPU run still unverified. The previous fetch-based command is superseded.
