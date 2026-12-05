@@ -364,3 +364,8 @@ node tests/r01-profile-study.mjs
 node tests/residential-envelope-study.mjs
 node tests/residential-envelope-study.mjs --svg > "$tmp/residential.svg"
 cmp "$tmp/residential.svg" spec/assets/families/A08/residential/schematics/nominal.svg
+
+# Residential component partitions and deterministic analytical report.
+node tests/residential-component-study.mjs
+node tests/residential-component-study.mjs --report > "$tmp/residential-components.json"
+cmp "$tmp/residential-components.json" spec/assets/families/A08/residential/component-report.json

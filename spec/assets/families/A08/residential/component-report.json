@@ -1,0 +1,603 @@
+[
+  {
+    "id": "A08.residential.01",
+    "facades": 4,
+    "apertures": 10,
+    "doors": 1,
+    "windows": 9,
+    "partition_cells": 259,
+    "area_checks": 16,
+    "facade_area_m2": 107.12,
+    "component_envelopes": 7,
+    "component_pairs": 21,
+    "attachments": 4,
+    "proxy_boxes": 7,
+    "partitions": [
+      {
+        "face": "front",
+        "apertures": 3,
+        "area_m2": 28.079999999999988,
+        "role_areas_m2": {
+          "wall": 22.379999999999985,
+          "frame": 0.9767999999999999,
+          "closed-door": 1.7424000000000002,
+          "opaque-glazing": 2.9808000000000003
+        }
+      },
+      {
+        "face": "rear",
+        "apertures": 3,
+        "area_m2": 28.080000000000002,
+        "role_areas_m2": {
+          "wall": 22.679999999999996,
+          "frame": 0.9287999999999994,
+          "closed-door": 0,
+          "opaque-glazing": 4.4712000000000005
+        }
+      },
+      {
+        "face": "negative_x",
+        "apertures": 2,
+        "area_m2": 25.479999999999997,
+        "role_areas_m2": {
+          "wall": 21.88,
+          "frame": 0.6191999999999993,
+          "closed-door": 0,
+          "opaque-glazing": 2.980800000000001
+        }
+      },
+      {
+        "face": "positive_x",
+        "apertures": 2,
+        "area_m2": 25.479999999999997,
+        "role_areas_m2": {
+          "wall": 21.88,
+          "frame": 0.6191999999999993,
+          "closed-door": 0,
+          "opaque-glazing": 2.980800000000001
+        }
+      }
+    ],
+    "parts": [
+      {
+        "id": "base",
+        "min": [
+          -5.4,
+          0,
+          -5.8
+        ],
+        "max": [
+          5.4,
+          0.2,
+          4.000000000000001
+        ],
+        "role": "base"
+      },
+      {
+        "id": "body",
+        "min": [
+          -5.4,
+          0.2,
+          -5.8
+        ],
+        "max": [
+          5.4,
+          2.8,
+          4.000000000000001
+        ],
+        "role": "wall"
+      },
+      {
+        "id": "roof-envelope",
+        "min": [
+          -5.85,
+          2.8,
+          -6.25
+        ],
+        "max": [
+          5.85,
+          3.7,
+          4.449999999999999
+        ],
+        "role": "roof"
+      },
+      {
+        "id": "porch/platform",
+        "min": [
+          -2.8,
+          0,
+          4
+        ],
+        "max": [
+          2.8,
+          0.2,
+          6.2
+        ],
+        "role": "porch-platform"
+      },
+      {
+        "id": "porch/canopy",
+        "min": [
+          -2.8,
+          2.45,
+          4
+        ],
+        "max": [
+          2.8,
+          2.65,
+          6.2
+        ],
+        "role": "roof"
+      },
+      {
+        "id": "porch/post/0",
+        "min": [
+          -2.6399999999999997,
+          0.2,
+          5.8100000000000005
+        ],
+        "max": [
+          -2.4599999999999995,
+          2.45,
+          5.99
+        ],
+        "role": "porch-support"
+      },
+      {
+        "id": "porch/post/1",
+        "min": [
+          2.46,
+          0.2,
+          5.8100000000000005
+        ],
+        "max": [
+          2.64,
+          2.45,
+          5.99
+        ],
+        "role": "porch-support"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "entry/front/0/1",
+        "position": [
+          8.881784197001252e-16,
+          0.2,
+          4.000000000000001
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "roof/ridge",
+        "position": [
+          0,
+          3.7,
+          -0.9000000000000004
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "porch/post/0",
+        "position": [
+          -2.55,
+          0.2,
+          5.9
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "porch/post/1",
+        "position": [
+          2.55,
+          0.2,
+          5.9
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "proxies": [
+      {
+        "id": "base",
+        "min": [
+          -5.4,
+          0,
+          -5.8
+        ],
+        "max": [
+          5.4,
+          0.2,
+          4.000000000000001
+        ]
+      },
+      {
+        "id": "body",
+        "min": [
+          -5.4,
+          0.2,
+          -5.8
+        ],
+        "max": [
+          5.4,
+          2.8,
+          4.000000000000001
+        ]
+      },
+      {
+        "id": "roof-envelope",
+        "min": [
+          -5.85,
+          2.8,
+          -6.25
+        ],
+        "max": [
+          5.85,
+          3.7,
+          4.449999999999999
+        ]
+      },
+      {
+        "id": "porch/platform",
+        "min": [
+          -2.8,
+          0,
+          4
+        ],
+        "max": [
+          2.8,
+          0.2,
+          6.2
+        ]
+      },
+      {
+        "id": "porch/canopy",
+        "min": [
+          -2.8,
+          2.45,
+          4
+        ],
+        "max": [
+          2.8,
+          2.65,
+          6.2
+        ]
+      },
+      {
+        "id": "porch/post/0",
+        "min": [
+          -2.6399999999999997,
+          0.2,
+          5.8100000000000005
+        ],
+        "max": [
+          -2.4599999999999995,
+          2.45,
+          5.99
+        ]
+      },
+      {
+        "id": "porch/post/1",
+        "min": [
+          2.46,
+          0.2,
+          5.8100000000000005
+        ],
+        "max": [
+          2.64,
+          2.45,
+          5.99
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A08.residential.03",
+    "facades": 4,
+    "apertures": 32,
+    "doors": 2,
+    "windows": 30,
+    "partition_cells": 771,
+    "area_checks": 16,
+    "facade_area_m2": 555.52,
+    "component_envelopes": 7,
+    "component_pairs": 21,
+    "attachments": 3,
+    "proxy_boxes": 7,
+    "partitions": [
+      {
+        "face": "front",
+        "apertures": 10,
+        "area_m2": 186.88000000000002,
+        "role_areas_m2": {
+          "wall": 168.28000000000011,
+          "frame": 3.192000000000001,
+          "closed-door": 3.4848,
+          "opaque-glazing": 11.923200000000001
+        }
+      },
+      {
+        "face": "rear",
+        "apertures": 10,
+        "area_m2": 186.88000000000005,
+        "role_areas_m2": {
+          "wall": 168.88000000000005,
+          "frame": 3.096,
+          "closed-door": 0,
+          "opaque-glazing": 14.904000000000002
+        }
+      },
+      {
+        "face": "negative_x",
+        "apertures": 6,
+        "area_m2": 90.88000000000005,
+        "role_areas_m2": {
+          "wall": 80.07999999999998,
+          "frame": 1.8576000000000004,
+          "closed-door": 0,
+          "opaque-glazing": 8.942400000000001
+        }
+      },
+      {
+        "face": "positive_x",
+        "apertures": 6,
+        "area_m2": 90.88000000000005,
+        "role_areas_m2": {
+          "wall": 80.07999999999998,
+          "frame": 1.8576000000000004,
+          "closed-door": 0,
+          "opaque-glazing": 8.942400000000001
+        }
+      }
+    ],
+    "parts": [
+      {
+        "id": "base",
+        "min": [
+          -14.6,
+          0,
+          -7.1
+        ],
+        "max": [
+          14.6,
+          0.2,
+          7.1
+        ],
+        "role": "base"
+      },
+      {
+        "id": "body",
+        "min": [
+          -14.6,
+          0.2,
+          -7.1
+        ],
+        "max": [
+          14.6,
+          6.6,
+          7.1
+        ],
+        "role": "wall"
+      },
+      {
+        "id": "roof/slab",
+        "min": [
+          -15,
+          6.6,
+          -7.5
+        ],
+        "max": [
+          15,
+          6.779999999999999,
+          7.5
+        ],
+        "role": "roof"
+      },
+      {
+        "id": "roof/parapet/front",
+        "min": [
+          -15,
+          6.779999999999999,
+          7.32
+        ],
+        "max": [
+          15,
+          7.2,
+          7.5
+        ],
+        "role": "roof"
+      },
+      {
+        "id": "roof/parapet/rear",
+        "min": [
+          -15,
+          6.779999999999999,
+          -7.5
+        ],
+        "max": [
+          15,
+          7.2,
+          -7.32
+        ],
+        "role": "roof"
+      },
+      {
+        "id": "roof/parapet/negative-x",
+        "min": [
+          -15,
+          6.779999999999999,
+          -7.32
+        ],
+        "max": [
+          -14.82,
+          7.2,
+          7.32
+        ],
+        "role": "roof"
+      },
+      {
+        "id": "roof/parapet/positive-x",
+        "min": [
+          14.82,
+          6.779999999999999,
+          -7.32
+        ],
+        "max": [
+          15,
+          7.2,
+          7.32
+        ],
+        "role": "roof"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "entry/front/0/1",
+        "position": [
+          -5.84,
+          0.2,
+          7.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "entry/front/0/3",
+        "position": [
+          5.840000000000002,
+          0.2,
+          7.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "roof/datum",
+        "position": [
+          0,
+          6.779999999999999,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "proxies": [
+      {
+        "id": "base",
+        "min": [
+          -14.6,
+          0,
+          -7.1
+        ],
+        "max": [
+          14.6,
+          0.2,
+          7.1
+        ]
+      },
+      {
+        "id": "body",
+        "min": [
+          -14.6,
+          0.2,
+          -7.1
+        ],
+        "max": [
+          14.6,
+          6.6,
+          7.1
+        ]
+      },
+      {
+        "id": "roof/slab",
+        "min": [
+          -15,
+          6.6,
+          -7.5
+        ],
+        "max": [
+          15,
+          6.779999999999999,
+          7.5
+        ]
+      },
+      {
+        "id": "roof/parapet/front",
+        "min": [
+          -15,
+          6.779999999999999,
+          7.32
+        ],
+        "max": [
+          15,
+          7.2,
+          7.5
+        ]
+      },
+      {
+        "id": "roof/parapet/rear",
+        "min": [
+          -15,
+          6.779999999999999,
+          -7.5
+        ],
+        "max": [
+          15,
+          7.2,
+          -7.32
+        ]
+      },
+      {
+        "id": "roof/parapet/negative-x",
+        "min": [
+          -15,
+          6.779999999999999,
+          -7.32
+        ],
+        "max": [
+          -14.82,
+          7.2,
+          7.32
+        ]
+      },
+      {
+        "id": "roof/parapet/positive-x",
+        "min": [
+          14.82,
+          6.779999999999999,
+          -7.32
+        ],
+        "max": [
+          15,
+          7.2,
+          7.32
+        ]
+      }
+    ]
+  }
+]

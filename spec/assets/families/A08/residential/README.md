@@ -26,3 +26,7 @@ Propose simple exterior shell using modular facade partitions and roof profiles;
 ## Acceptance
 
 Analytical validator checks two nominal envelopes, four placements, six placement pairs, court orientation/clearance and seven negative fixtures; same data generates the plan/silhouette SVG. This is not construction, navigation or actual geometry verification. Nix CI pending. Next settle detailed component partitions, roof/porch interface, exact facade openings, parameter correlations, attachment and proxy contracts, then nine-section review; do not promote G1 or generate production GLB before blockers resolve.
+
+## Component study
+
+Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/actions/runs/47451935800). [Detailed component and surface study](component-study.md) supersedes the earlier unresolved component-dimension proposals. Actual boundary mesh and import remain unverified. G1 draft.

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "study-only",
+  "parameter_blob": "947e31cded1ff10deaa0fd501dea16bed88c90d4",
+  "units": "m",
+  "surface_policy": "closed-solid-flush-material-partition",
+  "frame_width": 0.06,
+  "facades": {
+    "A08.residential.01": {
+      "front": {
+        "bays": 3,
+        "ground_doors": [
+          1
+        ]
+      },
+      "rear": {
+        "bays": 3,
+        "ground_doors": []
+      },
+      "negative_x": {
+        "bays": 2,
+        "ground_doors": []
+      },
+      "positive_x": {
+        "bays": 2,
+        "ground_doors": []
+      }
+    },
+    "A08.residential.03": {
+      "front": {
+        "bays": 5,
+        "ground_doors": [
+          1,
+          3
+        ]
+      },
+      "rear": {
+        "bays": 5,
+        "ground_doors": []
+      },
+      "negative_x": {
+        "bays": 3,
+        "ground_doors": []
+      },
+      "positive_x": {
+        "bays": 3,
+        "ground_doors": []
+      }
+    }
+  },
+  "roofs": {
+    "A08.residential.01": {
+      "kind": "gable",
+      "ridge_axis": "z",
+      "base_y": 2.8,
+      "ridge_y": 3.7
+    },
+    "A08.residential.03": {
+      "kind": "flat-parapet",
+      "slab_thickness": 0.18,
+      "parapet_thickness": 0.18
+    }
+  },
+  "porch": {
+    "variant": "A08.residential.01",
+    "platform_height": 0.2,
+    "canopy_bottom": 2.45,
+    "canopy_top": 2.65,
+    "post_size": 0.18,
+    "post_centers": [
+      [
+        -2.55,
+        5.9
+      ],
+      [
+        2.55,
+        5.9
+      ]
+    ]
+  },
+  "materials": [
+    "wall",
+    "base",
+    "frame",
+    "closed-door",
+    "opaque-glazing",
+    "roof",
+    "porch-platform",
+    "porch-support"
+  ],
+  "proxy_policy": "closed body and base, conservative elevated roof, separate porch platform/posts/canopy; no interior or traversal claim",
+  "seed_policy": "nominal fixtures only; stable component ids; no arbitrary range sampling"
+}

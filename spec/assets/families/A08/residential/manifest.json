@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 1,
+  "revision": 2,
   "stage": "spec-draft",
   "selected_types": [
     "A08.residential.01",
@@ -26,9 +26,10 @@
     "ontology": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/residential/README.md"
+        "spec/assets/families/A08/residential/README.md",
+        "spec/assets/families/A08/residential/component-study.md"
       ],
-      "note": "Initial bounded study; technical review pending."
+      "note": "Expanded nominal analytical draft; final technical review pending."
     },
     "schematics": {
       "status": "draft",
@@ -42,49 +43,62 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/residential/parameters.json",
-        "tests/residential-envelope-study.mjs"
+        "tests/residential-envelope-study.mjs",
+        "spec/assets/families/A08/residential/component-study.md",
+        "spec/assets/families/A08/residential/components.json",
+        "tests/residential-component-study.mjs"
       ],
-      "note": "Initial bounded study; technical review pending."
+      "note": "Expanded nominal analytical draft; final technical review pending."
     },
     "appearance": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/residential/README.md"
+        "spec/assets/families/A08/residential/README.md",
+        "spec/assets/families/A08/residential/component-study.md"
       ],
-      "note": "Initial bounded study; technical review pending."
+      "note": "Expanded nominal analytical draft; final technical review pending."
     },
     "runtime": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/residential/README.md"
+        "spec/assets/families/A08/residential/README.md",
+        "spec/assets/families/A08/residential/component-study.md",
+        "spec/assets/families/A08/residential/components.json",
+        "tests/residential-component-study.mjs"
       ],
-      "note": "Initial bounded study; technical review pending."
+      "note": "Expanded nominal analytical draft; final technical review pending."
     },
     "generator": {
       "status": "draft",
       "evidence": [
-        "spec/assets/families/A08/residential/README.md"
+        "spec/assets/families/A08/residential/README.md",
+        "spec/assets/families/A08/residential/component-study.md",
+        "spec/assets/families/A08/residential/components.json",
+        "tests/residential-component-study.mjs"
       ],
-      "note": "Initial bounded study; technical review pending."
+      "note": "Expanded nominal analytical draft; final technical review pending."
     },
     "acceptance": {
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/residential/parameters.json",
-        "tests/residential-envelope-study.mjs"
+        "tests/residential-envelope-study.mjs",
+        "spec/assets/families/A08/residential/component-study.md",
+        "spec/assets/families/A08/residential/components.json",
+        "tests/residential-component-study.mjs"
       ],
-      "note": "Initial bounded study; technical review pending."
+      "note": "Expanded nominal analytical draft; final technical review pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
-      "description": "Detailed shell/roof/porch and facade partition, correlated parameters, runtime attachments/proxies and generator contract pending.",
+      "description": "Component envelopes and face partitions proposed; exposed boundary topology, full attachment frames, generator budgets and acceptance review pending.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Reference sufficiency for nominal design and standalone Nix validation require review; no measured distributions.",
+      "description": "Envelope CI passed 47451935800; reference sufficiency and component CI/review remain pending.",
       "status": "open"
     }
   ],
