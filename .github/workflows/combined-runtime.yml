@@ -12,6 +12,7 @@ on:
       - 'assets/generated/A08.residential.01/**'
       - 'assets/generated/A08.residential.03/**'
       - 'spec/assets/families/A08/residential/parameters.json'
+      - 'spec/assets/families/A08/residential/component-report.json'
       - '.github/workflows/combined-runtime.yml'
   pull_request:
     paths:
@@ -22,6 +23,7 @@ on:
       - 'assets/generated/A08.residential.01/**'
       - 'assets/generated/A08.residential.03/**'
       - 'spec/assets/families/A08/residential/parameters.json'
+      - 'spec/assets/families/A08/residential/component-report.json'
       - '.github/workflows/combined-runtime.yml'
 permissions:
   contents: read
@@ -58,6 +60,7 @@ jobs:
             xvfb-run -a -s "-screen 0 1280x720x24" bash experiments/combined-runtime/run.sh native --smoke-exit
           ' 2>&1 | tee "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_STREET_VERIFIED instances=90 primitives=1584 triangles=292992 footprint_pairs=4005 seams=42" "$RUNNER_TEMP/combined-native/runtime.log"
+          grep -F "OCP_RESIDENTIAL_INTERFACES anchors=14 proxy_boxes=28 proxy_corners=224" "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_RESIDENTIAL_IMPORTED instances=4 primitives=28 triangles=16616" "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_COMBINED_SCENE_VERIFIED" "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_COMBINED_AUDIO_READY" "$RUNNER_TEMP/combined-native/runtime.log"
