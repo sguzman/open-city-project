@@ -1,0 +1,100 @@
+{
+  "job": "r01-vae-intervention-v1",
+  "pin": "4007b6f2987bcb760626c2b4ae3e3541753984e9",
+  "checkpoint_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+  "reference_sha256": "83c89474b155ff0e3efc4521bbe32ef5a20d024d243fb3ab392b4044f3fd2382",
+  "prior_latent_sha256": "58a6213843fb2e4078299a2743239f3b88b615bb9b275525884e5f330ec339e1",
+  "offset": 96,
+  "latent_frames": 64,
+  "channels": 256,
+  "rate": 44100,
+  "cases": [
+    {
+      "id": "fixed-base",
+      "latent": "fixed",
+      "mode": "base",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "fixed-bias-zero",
+      "latent": "fixed",
+      "mode": "bias-zero",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "fixed-even-guard",
+      "latent": "fixed",
+      "mode": "even-guard",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "fixed-odd-guard",
+      "latent": "fixed",
+      "mode": "odd-guard",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "zero-base",
+      "latent": "zero",
+      "mode": "base",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "zero-bias-zero",
+      "latent": "zero",
+      "mode": "bias-zero",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "zero-even-guard",
+      "latent": "zero",
+      "mode": "even-guard",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "zero-odd-guard",
+      "latent": "zero",
+      "mode": "odd-guard",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "constant-base",
+      "latent": "constant",
+      "mode": "base",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "constant-bias-zero",
+      "latent": "constant",
+      "mode": "bias-zero",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "constant-even-guard",
+      "latent": "constant",
+      "mode": "even-guard",
+      "noise": false,
+      "seed": 418201
+    },
+    {
+      "id": "constant-odd-guard",
+      "latent": "constant",
+      "mode": "odd-guard",
+      "noise": false,
+      "seed": 418201
+    }
+  ],
+  "prior_fixed_sha256": "b9ecf9fd8fa4244b13073a4cee2cb3a933b26a07aa65b14ff09592a51444fa46",
+  "prior_fixed_output_sha256": "28305229b33a96a65d70a6579ef3da4b185d061aad6617c94cd753af35ed9d7c",
+  "guard_total": 4
+}
