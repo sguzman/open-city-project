@@ -17,3 +17,13 @@ The app acquires pinned official source (not model weights), runs both cases and
 ## Acquisition timeout correction
 
 Owner attempt verified checkpoint but separate shallow Git fetch hit 120 s timeout; neither GPU case ran. Replace separate network fetch with exact selected upstream MIT source files bundled under manufacturing/comfyui/vendor/stable-audio-3, including original copyright/license. All eight Python blobs plus license checked locally at runtime and in CI. No changes to either inference case. No runtime Git dependency or separate source download; Nix still needs the updated project revision. CI pending; first official GPU run still unverified. The previous fetch-based command is superseded.
+
+## Bundled-source verification and replacement invocation
+
+Exact correction 5d2417602ba3812990bfd76c0d57815cb7e4a082 passed [specification CI 47565284687](https://github.com/sguzman/open-city-project/actions/runs/47565284687), job 145815527459, including all nine upstream blob checks, mapping, result validation and ZIP tests. Native/browser regressions passed. With existing ComfyUI running, execute from any directory:
+
+```sh
+nix run github:sguzman/open-city-project/5d2417602ba3812990bfd76c0d57815cb7e4a082#comfyui-vae-official
+```
+
+Upload the automatically generated ZIP in ~/Downloads or return exact terminal error. This replaces the prior Git-fetch command. Nix still fetches the updated project revision, but there is no separate source clone or model download. Actual official imports, strict checkpoint coverage and GPU execution remain pending. No manual packaging or installation changes.

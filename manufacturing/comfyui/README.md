@@ -63,3 +63,5 @@ Official AE comparison prepared: [protocol](jobs/r01-wind-v1/official-v1.md). Pi
 Official comparison specification and automatic ZIP tests passed on f5ad791. [Exact owner invocation](jobs/r01-wind-v1/official-v1.md#ci-and-owner-handoff). Actual official dependency import, weight coverage and CUDA inference still need local verification.
 
 Owner Git fetch timed out. Official probe now bundles exact MIT upstream autoencoder sources plus original LICENSE; runtime validates all nine Git blob fingerprints, no separate Git fetch. CI verification pending. Previous fetch-based invocation superseded.
+
+Bundled-source CI passed on 5d24176, including source fingerprints and ZIP tests. [Replacement invocation](jobs/r01-wind-v1/official-v1.md#bundled-source-verification-and-replacement-invocation). Upload only the automatically created ZIP in ~/Downloads; actual CUDA comparison remains pending.
