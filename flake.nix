@@ -16,6 +16,16 @@
         LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (with pkgs; [ udev wayland libxkbcommon vulkan-loader mesa libGL xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr xorg.libxcb ]);
       };
     });
+    apps = eachSystem (pkgs: {
+      comfyui-inventory = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-comfyui-inventory";
+          runtimeInputs = [ pkgs.nodejs ];
+          text = ''exec node ${self}/manufacturing/comfyui/inventory.mjs "$@"'';
+        }}/bin/ocp-comfyui-inventory";
+      };
+    });
     checks = eachSystem (pkgs: {
       specifications = pkgs.runCommand "open-city-specifications" {
         nativeBuildInputs = with pkgs; [ bash jq yq-go check-jsonschema nodejs ];
@@ -24,6 +34,7 @@
         cp -r "$src" source
         cd source
         bash tools/validate-specs.sh
+        node manufacturing/comfyui/inventory.test.mjs
         touch "$out"
       '';
     });
