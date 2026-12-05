@@ -16,3 +16,7 @@
 CI fetches the exact Commons source only, rejects wrong bytes, verifies publisher SHA1, calculates SHA256 and runs ffprobe plus full decode to null. Source stays outside Git; no distribution or integration. Logs only are uploaded while creator permission evidence is being checked. Verify exact source and provenance before preparing audition excerpts. No author credit may imply endorsement. If selected, preserve CC BY 4.0 attribution, license link and change notice, separate from project PCL. Candidate source remains quarantined pending creator permission corroboration and technical/listening review. Existing policy applies.
 
 No source bytes have been acquired in the inspection environment. A failed direct download is not evidence that source is unavailable to CI. Do not report screening passed until exact workflow logs verify it.
+
+## Owner review (2026-12-05)
+
+Gravity Sound file is a song, not environmental wind; reject regardless of license and stop acquisition work. Owner finds the long Anya_Media recording includes other unwanted sounds; do not pursue as the primary candidate. Owner explicitly requests continuing ComfyUI and diagnosing metallic artifacts. See [diagnostic study](../../../manufacturing/comfyui/jobs/r01-wind-v1/diagnostic-v1.md).

@@ -52,6 +52,7 @@
         bash tools/validate-specs.sh
         node manufacturing/comfyui/inventory.test.mjs
         node manufacturing/comfyui/wind.test.mjs
+        # Diagnostic fixture and graph cases are covered by the wind tests.
         touch "$out"
       '';
     });

@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
-import {buildGraph,checkGraph,flacInfo,execute,progressLine} from "./wind.mjs";
+import {buildGraph,checkGraph,flacInfo,execute,progressLine,diagnosticFixture,diagnosticGraph} from "./wind.mjs";
 import {createServer} from "node:http";
 import {mkdtemp,rm,readdir,readFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 const g=buildGraph(418201,"test");
+const fixture=diagnosticFixture();assert.equal(fixture.length,44+44100*24*4);assert.equal(fixture.toString("ascii",0,4),"RIFF");assert.deepEqual(fixture,diagnosticFixture());
+const v=diagnosticGraph({id:"vae-roundtrip",kind:"vae"},"test","ref.wav");assert.equal(v["10"].class_type,"VAEEncodeAudio");assert(!Object.values(v).some(n=>n.class_type==="KSampler"));
+const s=diagnosticGraph({seconds:12,steps:8},"test");assert.equal(s["5"].inputs.seconds,12);assert(s["3"].inputs.text.endsWith("12 seconds"));
+const t=diagnosticGraph({seconds:24,steps:16},"test");assert.equal(t["6"].inputs.steps,16);assert.equal(t["6"].inputs.seed,418201);
 const types={CheckpointLoaderSimple:["MODEL","CLIP","VAE"],CLIPLoader:["CLIP"],CLIPTextEncode:["CONDITIONING"],EmptyLatentAudio:["LATENT"],KSampler:["LATENT"],VAEDecodeAudio:["AUDIO"],SaveAudio:[]};
 const info={};for(const n of Object.values(g)){const req={};for(const [k,v] of Object.entries(n.inputs))req[k]=[Array.isArray(v)?types[g[v[0]].class_type][v[1]]:typeof v==="number"?"FLOAT":k==="ckpt_name"||k==="clip_name"?[v]:"STRING"];info[n.class_type]={input:{required:req},output:types[n.class_type]};}
 assert.equal(progressLine({type:"executing",data:{prompt_id:"p",node:"6"}},"p",g),"Executing KSampler");
