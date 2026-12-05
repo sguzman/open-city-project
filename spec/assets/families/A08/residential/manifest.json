@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 2,
+  "revision": 3,
   "stage": "spec-draft",
   "selected_types": [
     "A08.residential.01",
@@ -64,9 +64,11 @@
         "spec/assets/families/A08/residential/README.md",
         "spec/assets/families/A08/residential/component-study.md",
         "spec/assets/families/A08/residential/components.json",
-        "tests/residential-component-study.mjs"
+        "tests/residential-component-study.mjs",
+        "spec/assets/families/A08/residential/boundary-study.md",
+        "tests/residential-boundary-study.mjs"
       ],
-      "note": "Expanded nominal analytical draft; final technical review pending."
+      "note": "Nominal exposed-boundary topology checked in agent JS; Nix CI and full material/frame review pending."
     },
     "generator": {
       "status": "draft",
@@ -74,9 +76,11 @@
         "spec/assets/families/A08/residential/README.md",
         "spec/assets/families/A08/residential/component-study.md",
         "spec/assets/families/A08/residential/components.json",
-        "tests/residential-component-study.mjs"
+        "tests/residential-component-study.mjs",
+        "spec/assets/families/A08/residential/boundary-study.md",
+        "tests/residential-boundary-study.mjs"
       ],
-      "note": "Expanded nominal analytical draft; final technical review pending."
+      "note": "Nominal exposed-boundary topology checked in agent JS; Nix CI and full material/frame review pending."
     },
     "acceptance": {
       "status": "draft",
@@ -85,20 +89,22 @@
         "tests/residential-envelope-study.mjs",
         "spec/assets/families/A08/residential/component-study.md",
         "spec/assets/families/A08/residential/components.json",
-        "tests/residential-component-study.mjs"
+        "tests/residential-component-study.mjs",
+        "spec/assets/families/A08/residential/boundary-study.md",
+        "tests/residential-boundary-study.mjs"
       ],
-      "note": "Expanded nominal analytical draft; final technical review pending."
+      "note": "Nominal exposed-boundary topology checked in agent JS; Nix CI and full material/frame review pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
-      "description": "Component envelopes and face partitions proposed; exposed boundary topology, full attachment frames, generator budgets and acceptance review pending.",
+      "description": "Nominal boundary topology checked; conforming material subdivision, full attachment transforms and generator budgets remain.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Envelope CI passed 47451935800; reference sufficiency and component CI/review remain pending.",
+      "description": "Component CI passed 47454373185; boundary CI and reference sufficiency review pending.",
       "status": "open"
     }
   ],

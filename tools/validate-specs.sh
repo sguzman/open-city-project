@@ -369,3 +369,6 @@ cmp "$tmp/residential.svg" spec/assets/families/A08/residential/schematics/nomin
 node tests/residential-component-study.mjs
 node tests/residential-component-study.mjs --report > "$tmp/residential-components.json"
 cmp "$tmp/residential-components.json" spec/assets/families/A08/residential/component-report.json
+
+# Residential nominal exposed-boundary topology, before material subdivision.
+node tests/residential-boundary-study.mjs

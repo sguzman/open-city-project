@@ -30,3 +30,7 @@ Analytical validator checks two nominal envelopes, four placements, six placemen
 ## Component study
 
 Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/actions/runs/47451935800). [Detailed component and surface study](component-study.md) supersedes the earlier unresolved component-dimension proposals. Actual boundary mesh and import remain unverified. G1 draft.
+
+## Exposed-boundary study
+
+[Boundary study](boundary-study.md) checks the nominal solid union analytically, including the two intentional porch handles. No material-subdivided mesh, GLB or runtime import yet.
