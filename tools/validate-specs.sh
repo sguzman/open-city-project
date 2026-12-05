@@ -359,3 +359,8 @@ node tests/r01-audio-zone-study-v0.mjs
 
 # R01 pilot identity profile and immutable authored baseline.
 node tests/r01-profile-study.mjs
+
+# Residential nominal envelope and deterministic study diagram (not meshes).
+node tests/residential-envelope-study.mjs
+node tests/residential-envelope-study.mjs --svg > "$tmp/residential.svg"
+cmp "$tmp/residential.svg" spec/assets/families/A08/residential/schematics/nominal.svg

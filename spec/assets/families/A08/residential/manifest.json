@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "branch_id": "A08.residential",
+  "revision": 1,
+  "stage": "spec-draft",
+  "selected_types": [
+    "A08.residential.01",
+    "A08.residential.03"
+  ],
+  "target_milestone": "M02",
+  "sections": {
+    "scope": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/README.md"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "references": {
+      "status": "draft",
+      "evidence": [
+        "campaigns/C04-assets/research/A08/residential/references.md"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "ontology": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/README.md"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "schematics": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/schematics/nominal.svg",
+        "spec/assets/families/A08/residential/parameters.json"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "parameters": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/parameters.json",
+        "tests/residential-envelope-study.mjs"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "appearance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/README.md"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "runtime": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/README.md"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "generator": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/README.md"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    },
+    "acceptance": {
+      "status": "draft",
+      "evidence": [
+        "spec/assets/families/A08/residential/parameters.json",
+        "tests/residential-envelope-study.mjs"
+      ],
+      "note": "Initial bounded study; technical review pending."
+    }
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "description": "Detailed shell/roof/porch and facade partition, correlated parameters, runtime attachments/proxies and generator contract pending.",
+      "status": "open"
+    },
+    {
+      "id": "B02",
+      "description": "Reference sufficiency for nominal design and standalone Nix validation require review; no measured distributions.",
+      "status": "open"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "evidence": [],
+    "note": "No G1 acceptance."
+  }
+}

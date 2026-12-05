@@ -973,12 +973,12 @@
         {
           "id": "A08.residential",
           "title": "Residential",
-          "status": "unscoped",
+          "status": "spec-draft",
           "types": [
             {
               "id": "A08.residential.01",
               "label": "bungalow",
-              "status": "unscoped"
+              "status": "spec-draft"
             },
             {
               "id": "A08.residential.02",
@@ -988,7 +988,7 @@
             {
               "id": "A08.residential.03",
               "label": "courtyard apartment",
-              "status": "unscoped"
+              "status": "spec-draft"
             },
             {
               "id": "A08.residential.04",

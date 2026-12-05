@@ -1075,7 +1075,7 @@
           {
             "id": "A08.residential",
             "title": "Residential",
-            "status": "unscoped",
+            "status": "spec-draft",
             "typeCount": 5
           },
           {
