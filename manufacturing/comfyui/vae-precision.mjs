@@ -22,7 +22,7 @@ export function validateResult(r,mode,wav,raw){
  require(Object.keys(r.source_sha256??{}).length===4&&Object.values(r.source_sha256).every(x=>/^[0-9a-f]{64}$/.test(x)),"missing source fingerprints");
  return r;
 }
-async function runChild(python,args,dir){
+export async function runChild(python,args,dir){
  await new Promise((ok,bad)=>{
   const child=spawn(python,args,{cwd:dir,stdio:"inherit",env:{...process.env,PYTHONDONTWRITEBYTECODE:"1",PYTHONUNBUFFERED:"1",HF_HUB_OFFLINE:"1",TRANSFORMERS_OFFLINE:"1",HF_HUB_DISABLE_TELEMETRY:"1",DO_NOT_TRACK:"1"}});
   let timedOut=false;const timeout=setTimeout(()=>{timedOut=true;child.kill("SIGTERM");},10*60*1000);
