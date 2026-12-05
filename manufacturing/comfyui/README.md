@@ -35,3 +35,5 @@ Owner run of 721fea92 completed on ComfyUI 0.43.0: both published model checksum
 ### Returned wind batch / offline refinement
 
 See [returned audio review](jobs/r01-wind-v1/returned-review.md) and [exact filter recipe](jobs/r01-wind-v1/demetal-v1.json). Three source hashes verified. Two private EQ candidates supplied for listening; original files retained. The repo Nix app `comfyui-wind-demetal` accepts the absolute private batch directory containing original manifest and FLACs, checks exact source hashes, refuses existing destination and produces the two filtered FLACs plus derivative manifest. No GPU/model download or public upload. Inspection filters tested directly with FFmpeg; Nix wrapper and repeat output across FFmpeg versions unverified. No rerun needed for supplied samples.
+
+Second listening review rejected both demetal-v1 derivatives. Do not integrate or rerun the same wind graph by default. See [recorded-wind source study](../../experiments/coastal-ambience/recorded-wind/README.md). The successful owner-local manufacturing infrastructure is retained independently of candidate quality.

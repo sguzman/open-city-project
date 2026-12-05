@@ -1,0 +1,26 @@
+name: Recorded wind source screening
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/coastal-ambience/recorded-wind/**'
+      - '.github/workflows/recorded-wind.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Verify source bytes and decode
+        run: |
+          set -o pipefail
+          nix shell nixpkgs#curl nixpkgs#ffmpeg -c bash experiments/coastal-ambience/recorded-wind/acquire.sh "$RUNNER_TEMP/recorded-wind" | tee "$RUNNER_TEMP/recorded-wind-review.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recorded-wind-screening-log
+          path: ${{ runner.temp }}/recorded-wind-review.log
