@@ -27,3 +27,7 @@ nix run github:sguzman/open-city-project/721fea92f4d0468fd92039f5dc1811159c7fa8f
 ```
 
 The command automatically preflights the existing installation before submitting work. It prints the private output directory containing the three FLACs and manifest. Return those four files as attachments, or the exact error if preflight fails; do not commit unreviewed audio. No manual downloads or changing directories required; Nix can fetch the pinned repository and runtime dependencies. Omit `-- --run` for preflight only.
+
+### Local success and progress logging
+
+Owner run of 721fea92 completed on ComfyUI 0.43.0: both published model checksums matched and all three FLAC collection markers were reported. Raw audio and manifest still await return and review. No rerun needed. Subsequent runner reports connection and graph checks, model hashing, batch/seed submission, elapsed time, periodic queue/running status, collection and completion. Optional local WebSocket events report exact attributable node and sampling progress if the installed server emits prompt-specific events; otherwise history polling remains authoritative. No prompts or jobs from other sessions logged. Mock logging CI pending; live event stream not yet verified on owner installation.
