@@ -27,3 +27,5 @@ nix run github:sguzman/open-city-project/5d2417602ba3812990bfd76c0d57815cb7e4a08
 ```
 
 Upload the automatically generated ZIP in ~/Downloads or return exact terminal error. This replaces the prior Git-fetch command. Nix still fetches the updated project revision, but there is no separate source clone or model download. Actual official imports, strict checkpoint coverage and GPU execution remain pending. No manual packaging or installation changes.
+
+[Returned official comparison results](official-v1-results.md): actual dependency imports, strict 244/244 mapping, both CUDA cases and automatic ZIP succeeded. Identical latents and almost identical waveforms retain shared patch-rate artifact; next isolate decoder mechanism. No further owner run until prepared.
