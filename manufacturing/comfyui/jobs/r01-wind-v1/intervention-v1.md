@@ -13,3 +13,13 @@ Phase-average candidate computed offline as (even+odd)/2; no redundant upload. T
 ## Predeclared analysis and decision
 
 Use central [16384,245760) frames of each crop, also report sensitivity to wider edge exclusion. Same mean spectral grid and absolute/relative phase power as previous study; report exact periodic lag residuals at 256/4096/8192. For fixed input compare central audio to exact matching input crop from original aligned reference. Report log-spectral distance, off-grid 997/2371 Hz tone amplitude error (measure on same central interval), and relative RMS change. Compare even/odd and average to even control, and bias removal to unguarded control. For screening, useful reduction means >=2 dB mean grid reduction and >=50% reduction in absolute patch-mean power, with no increase >0.5 dB log-spectral distance, no off-grid tone error deterioration >1 dB and no >10% RMS change versus the corresponding control. These are provisional engineering screens, not perceptual acceptance. Artificial zero/constant controls cannot establish audio fidelity. No output selected merely for OOD improvements. If no candidate passes fixed-reference screen, park this repair branch and move to alternate ComfyUI audio models (inventory and license review, no downloads without authorization). A passing candidate only permits further bounded generated-audio validation, not integration. 
+
+## Verified CI and owner handoff
+
+Exact implementation 695f8049a9bea4db132209bdb8a6ffffe918f799 passed [specification CI 47571832954](https://github.com/sguzman/open-city-project/actions/runs/47571832954), job 145836198113, including intervention manifest/ZIP tests, state-restoration metadata rejection, existing decoder archive checks and pinned vendor integrity. Native and browser regression checks passed. Actual model-state restoration and GPU interventions have not been executed in CI. With existing ComfyUI running, execute from any directory:
+
+```sh
+nix run github:sguzman/open-city-project/695f8049a9bea4db132209bdb8a6ffffe918f799#comfyui-vae-intervention
+```
+
+Upload the automatically generated ZIP in ~/Downloads (17 members) or return the exact terminal error. No manual file collection, listening, new weights, training or installed-package changes. Evaluate all predeclared fidelity gates before selecting any correction.

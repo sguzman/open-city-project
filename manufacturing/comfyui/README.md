@@ -75,3 +75,5 @@ Decoder mechanism probe CI passed on 3c2c2a2. [Exact owner invocation](jobs/r01-
 [Decoder mechanism results](jobs/r01-wind-v1/decoder-v1-results.md): noise-independent phase bias, exactly repeated 8192-sample stationary latent output; one bounded reversible decoder intervention study next, then alternate models if no useful improvement. No production clearance.
 
 [Bounded decoder intervention](jobs/r01-wind-v1/intervention-v1.md): final mapping bias and parity-controlled chunk shift, unchanged baselines, offline phase average, exact state restoration and fixed-reference fidelity gates. Automatic verified ZIP; CI and GPU pending. No production repair claim.
+
+Bounded decoder intervention CI passed on 695f804. [Exact owner invocation](jobs/r01-wind-v1/intervention-v1.md#verified-ci-and-owner-handoff). Upload the automatic Downloads ZIP; actual GPU intervention results remain pending.
