@@ -398,3 +398,6 @@ if node tools/export-residential.mjs "$tmp/residential-glb-a" > "$tmp/residentia
   echo 'Existing residential output unexpectedly accepted' >&2; exit 1
 fi
 grep -F 'refuse existing output' "$tmp/residential-glb-existing.log"
+
+# Audit welded topology of actual serialized residential artifacts.
+node tests/residential-decoded-audit.mjs "$tmp/residential-glb-a"
