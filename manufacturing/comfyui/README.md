@@ -43,3 +43,5 @@ Second listening review rejected both demetal-v1 derivatives. Do not integrate o
 Owner rejected both source leads and requested controlled ComfyUI iteration. [Diagnostic study](jobs/r01-wind-v1/diagnostic-v1.md) and [six-case matrix](jobs/r01-wind-v1/diagnostic-v1.json). Run the existing app with `--diagnostic --run` after CI; same weights, no package modifications, local unique fixture upload and six collected outputs. No generation on ordinary preflight. Exact local upload/diagnostic graph remains untested.
 
 Diagnostic implementation CI passed; exact pinned invocation and remaining test limitations are in [diagnostic study](jobs/r01-wind-v1/diagnostic-v1.md#ci-and-owner-handoff). Return eight files from the printed private directory. No separate installation or checkout required.
+
+The six-case diagnostic run succeeded locally, including actual prompt-scoped live progress. [Returned results](jobs/r01-wind-v1/diagnostic-v1-results.md) document exact hashes, lossless I/O, baseline repeatability and VAE patch-grid evidence. No extra owner run until isolated follow-up is ready.

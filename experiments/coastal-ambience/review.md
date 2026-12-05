@@ -6,7 +6,7 @@ Exact generator commit e0df4c19c5e7eb79b4cb7d343032fa6e477ca8d9; [CI 47528876851
 | --- | ---: | --- | ---: | --- | ---: | ---: |
 | surf | 12 | 30cd7eae1d1ee225663eb68480ee997d95f12b5a594db10f3155dcbd5e00941d | 9000 | 1527/1531 | 349 | 5.318 |
 | wind | 17 | 42152d9667f1bcde2eb5fec6a77f78cdfdae5567b01cc72969c75cf19ab8b925 | 9000 | 1329/1327 | 821 | 4.886 |
-| old bed | 4 | 2f510439dd504ba712d2767251c84200660f998b281eb755ef64f45a35d778c0 | 5924 | 1964/1972 | 10 | 2.341 |
+| old bed | 4 | not measured in this inspection | 5924 | 1964/1972 | 10 | 2.341 |
 
 Candidate DC absolute <0.001 PCM, stereo correlation 0.914/0.772, aligned interclip correlation -0.004525. Adjacent sample maxima 5481/2636, seam below ordinary maximum; no proof of inaudibility. Peak 9000/32768 = -11.22 dBFS. Old bed step RMS 18.70 vs surf 1248.20 and wind 568.45. Independent spectral screening on actual decoded PCM via Welch 8192 samples, Hann window, default half overlap and constant detrend, averaged channel PSD; band percentages rounded:
 

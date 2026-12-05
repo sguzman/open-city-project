@@ -24,3 +24,7 @@ nix run github:sguzman/open-city-project/c464f83bede1b502167d95b8e51b119c0a50410
 ```
 
 Return the eight files from the printed private batch directory, or exact terminal error. No model downloads or package changes. Nix may fetch pinned source/runtime. Preserve original v1 batch.
+
+## Returned diagnostic evidence
+
+All six local cases completed with live progress and exact file hash verification. [Measured results and source-level investigation](diagnostic-v1-results.md) identify patch-synchronous artifacts introduced by the VAE-only path, while I/O is sample-exact. Next isolate execution precision/runtime implementation; no production acceptance.
