@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "type_id": "A08.residential.03",
+  "variant": "nominal-v1",
+  "generator": "residential-v1",
+  "generator_source_sha256": {
+    "tools/residential-mesh.mjs": "27706a5982b1d52e828503b76de95bc43f1f6bdd825f3ed6f013a3b1983bcba4",
+    "tools/residential-glb.mjs": "bf459d60fb8ce300948de20aa59d549d8f38b8acd5a1deb628f36bf91d38e902",
+    "tools/export-residential.mjs": "61d9f79269fc6a97223655615369d20008d612e92e294a3c327f5f1518571d2d"
+  },
+  "input_blobs": {
+    "parameters.json": "947e31cded1ff10deaa0fd501dea16bed88c90d4",
+    "components.json": "bd536e5e2835518fd7ce47909dd23d688efe11e0",
+    "component-report.json": "a1bd1f4df576d696c24c2dfef937b8f3015bc660"
+  },
+  "source_revision": "91fff7e3a80c1ac79d6b70aa4e8f0cef40cda9b1",
+  "provenance": {
+    "kind": "original-project-geometry",
+    "license": "PCL-1.0-Draft-2",
+    "reference_only": "campaigns/C04-assets/research/A08/residential/references.md",
+    "external_geometry": false
+  },
+  "units": "m",
+  "forward": "+Z",
+  "up": "+Y",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "seed": null,
+  "attachments": [
+    {
+      "name": "entry/front/0/1",
+      "translation": [
+        -5.84,
+        0.2,
+        7.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "entry/front/0/3",
+      "translation": [
+        5.840000000000002,
+        0.2,
+        7.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "roof/datum",
+      "translation": [
+        0,
+        6.779999999999999,
+        0
+      ],
+      "rotation": [
+        -0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ]
+    }
+  ],
+  "proxies": [
+    {
+      "id": "base",
+      "min": [
+        -14.6,
+        0,
+        -7.1
+      ],
+      "max": [
+        14.6,
+        0.2,
+        7.1
+      ]
+    },
+    {
+      "id": "body",
+      "min": [
+        -14.6,
+        0.2,
+        -7.1
+      ],
+      "max": [
+        14.6,
+        6.6,
+        7.1
+      ]
+    },
+    {
+      "id": "roof/slab",
+      "min": [
+        -15,
+        6.6,
+        -7.5
+      ],
+      "max": [
+        15,
+        6.779999999999999,
+        7.5
+      ]
+    },
+    {
+      "id": "roof/parapet/front",
+      "min": [
+        -15,
+        6.779999999999999,
+        7.32
+      ],
+      "max": [
+        15,
+        7.2,
+        7.5
+      ]
+    },
+    {
+      "id": "roof/parapet/rear",
+      "min": [
+        -15,
+        6.779999999999999,
+        -7.5
+      ],
+      "max": [
+        15,
+        7.2,
+        -7.32
+      ]
+    },
+    {
+      "id": "roof/parapet/negative-x",
+      "min": [
+        -15,
+        6.779999999999999,
+        -7.32
+      ],
+      "max": [
+        -14.82,
+        7.2,
+        7.32
+      ]
+    },
+    {
+      "id": "roof/parapet/positive-x",
+      "min": [
+        14.82,
+        6.779999999999999,
+        -7.32
+      ],
+      "max": [
+        15,
+        7.2,
+        7.32
+      ]
+    }
+  ],
+  "artifact": "apartment.glb",
+  "sha256": "361ccb4a4519fa88c29798ea57fe37f84cf88c9a49b7d1978317d9fe5f2f1f83",
+  "bytes": 160340,
+  "vertices": 3884,
+  "triangles": 5012,
+  "primitives": 6,
+  "validation": "initial decode checks only; G2 pending"
+}

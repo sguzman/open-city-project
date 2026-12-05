@@ -401,3 +401,16 @@ grep -F 'refuse existing output' "$tmp/residential-glb-existing.log"
 
 # Audit welded topology of actual serialized residential artifacts.
 node tests/residential-decoded-audit.mjs "$tmp/residential-glb-a"
+
+# Residential permanent archive restore and exact comparison.
+for name in bungalow apartment; do
+  if [ "$name" = bungalow ]; then id=A08.residential.01; else id=A08.residential.03; fi
+  archive="assets/generated/$id/$name-v1"
+  dest="$tmp/residential-archive-$name"
+  mkdir "$dest"
+  base64 -d "$archive/$name.glb.b64" > "$dest/$name.glb"
+  cp "$archive/manifest.json" "$archive/validation.json" "$archive/SHA256SUMS" "$dest/"
+  (cd "$dest" && sha256sum -c SHA256SUMS)
+  cmp "$dest/$name.glb" "$tmp/residential-glb-a/$name.glb"
+  cmp "$dest/manifest.json" "$tmp/residential-glb-a/$name.glb.json"
+done

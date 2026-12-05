@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "type_id": "A08.residential.01",
+  "variant": "nominal-v1",
+  "generator": "residential-v1",
+  "generator_source_sha256": {
+    "tools/residential-mesh.mjs": "27706a5982b1d52e828503b76de95bc43f1f6bdd825f3ed6f013a3b1983bcba4",
+    "tools/residential-glb.mjs": "bf459d60fb8ce300948de20aa59d549d8f38b8acd5a1deb628f36bf91d38e902",
+    "tools/export-residential.mjs": "61d9f79269fc6a97223655615369d20008d612e92e294a3c327f5f1518571d2d"
+  },
+  "input_blobs": {
+    "parameters.json": "947e31cded1ff10deaa0fd501dea16bed88c90d4",
+    "components.json": "bd536e5e2835518fd7ce47909dd23d688efe11e0",
+    "component-report.json": "a1bd1f4df576d696c24c2dfef937b8f3015bc660"
+  },
+  "source_revision": "91fff7e3a80c1ac79d6b70aa4e8f0cef40cda9b1",
+  "provenance": {
+    "kind": "original-project-geometry",
+    "license": "PCL-1.0-Draft-2",
+    "reference_only": "campaigns/C04-assets/research/A08/residential/references.md",
+    "external_geometry": false
+  },
+  "units": "m",
+  "forward": "+Z",
+  "up": "+Y",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "seed": null,
+  "attachments": [
+    {
+      "name": "entry/front/0/1",
+      "translation": [
+        0,
+        0.2,
+        4.000000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "roof/ridge",
+      "translation": [
+        0,
+        3.7,
+        -0.9000000000000004
+      ],
+      "rotation": [
+        -0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ]
+    },
+    {
+      "name": "porch/post/0",
+      "translation": [
+        -2.55,
+        0.2,
+        5.9
+      ],
+      "rotation": [
+        -0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ]
+    },
+    {
+      "name": "porch/post/1",
+      "translation": [
+        2.55,
+        0.2,
+        5.9
+      ],
+      "rotation": [
+        -0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ]
+    }
+  ],
+  "proxies": [
+    {
+      "id": "base",
+      "min": [
+        -5.4,
+        0,
+        -5.8
+      ],
+      "max": [
+        5.4,
+        0.2,
+        4.000000000000001
+      ]
+    },
+    {
+      "id": "body",
+      "min": [
+        -5.4,
+        0.2,
+        -5.8
+      ],
+      "max": [
+        5.4,
+        2.8,
+        4.000000000000001
+      ]
+    },
+    {
+      "id": "roof-envelope",
+      "min": [
+        -5.85,
+        2.8,
+        -6.25
+      ],
+      "max": [
+        5.85,
+        3.7,
+        4.449999999999999
+      ]
+    },
+    {
+      "id": "porch/platform",
+      "min": [
+        -2.8,
+        0,
+        4
+      ],
+      "max": [
+        2.8,
+        0.2,
+        6.2
+      ]
+    },
+    {
+      "id": "porch/canopy",
+      "min": [
+        -2.8,
+        2.45,
+        4
+      ],
+      "max": [
+        2.8,
+        2.65,
+        6.2
+      ]
+    },
+    {
+      "id": "porch/post/0",
+      "min": [
+        -2.6399999999999997,
+        0.2,
+        5.8100000000000005
+      ],
+      "max": [
+        -2.4599999999999995,
+        2.45,
+        5.99
+      ]
+    },
+    {
+      "id": "porch/post/1",
+      "min": [
+        2.46,
+        0.2,
+        5.8100000000000005
+      ],
+      "max": [
+        2.64,
+        2.45,
+        5.99
+      ]
+    }
+  ],
+  "artifact": "bungalow.glb",
+  "sha256": "e56b216108c02a391f0cd0c2b2161ce18b9ffcd4f7bb155b534509016949b504",
+  "bytes": 115916,
+  "vertices": 2759,
+  "triangles": 3296,
+  "primitives": 8,
+  "validation": "initial decode checks only; G2 pending"
+}

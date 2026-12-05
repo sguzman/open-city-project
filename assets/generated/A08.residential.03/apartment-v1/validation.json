@@ -1,0 +1,68 @@
+{
+  "run_id": 47469272395,
+  "job_id": 145513631642,
+  "commit": "21e00cea676a0e3a7f9546ceaa6df71c038005af",
+  "id": "A08.residential.03",
+  "logical_vertices": 2508,
+  "edges": 7518,
+  "triangles": 5012,
+  "genus": 0,
+  "volume_m3": 2824.3736935722845,
+  "surface_m2": 1564.0751549957345,
+  "material_roles": 6,
+  "anchors": 3,
+  "negative_fixtures": [
+    {
+      "name": "magic",
+      "rejected": "GLB header"
+    },
+    {
+      "name": "truncated",
+      "rejected": "GLB header"
+    },
+    {
+      "name": "external buffer",
+      "rejected": "buffer declaration"
+    },
+    {
+      "name": "accessor overflow",
+      "rejected": "accessor range"
+    },
+    {
+      "name": "index overflow",
+      "rejected": "primitive counts"
+    },
+    {
+      "name": "degenerate triangle",
+      "rejected": "triangle winding"
+    },
+    {
+      "name": "nonfinite normal",
+      "rejected": "finite attribute"
+    },
+    {
+      "name": "collapsed UV",
+      "rejected": "UV orientation/area"
+    },
+    {
+      "name": "transparent material",
+      "rejected": "material contract"
+    },
+    {
+      "name": "wrong anchor",
+      "rejected": "attachment entry/front/0/1"
+    },
+    {
+      "name": "duplicate anchor",
+      "rejected": "anchor hierarchy"
+    },
+    {
+      "name": "root offset",
+      "rejected": "root transform"
+    },
+    {
+      "name": "duplicate face",
+      "rejected": "duplicate welded face"
+    }
+  ]
+}
