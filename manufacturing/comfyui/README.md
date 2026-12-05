@@ -71,3 +71,5 @@ Official implementation comparison completed locally: [returned evidence](jobs/r
 [Decoder mechanism probe](jobs/r01-wind-v1/decoder-v1.md) implements seven short fixed/zero/constant latent and bottleneck noise controls using the already successful official loader, no new weights, no training, automatic Downloads ZIP. CI and actual GPU verification pending. ComfyUI remains the manufacturing platform; model-level correction is experimental.
 
 Decoder mechanism probe CI passed on 3c2c2a2. [Exact owner invocation](jobs/r01-wind-v1/decoder-v1.md#verified-ci-and-owner-handoff). Upload the automatic Downloads ZIP; actual GPU results remain pending.
+
+[Decoder mechanism results](jobs/r01-wind-v1/decoder-v1-results.md): noise-independent phase bias, exactly repeated 8192-sample stationary latent output; one bounded reversible decoder intervention study next, then alternate models if no useful improvement. No production clearance.

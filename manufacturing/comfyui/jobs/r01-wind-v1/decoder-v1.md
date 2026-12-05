@@ -27,3 +27,5 @@ nix run github:sguzman/open-city-project/3c2c2a2c40419df069cf2e44b7c51f22c52772a
 ```
 
 Upload the automatically generated ZIP in ~/Downloads (11 members) or return exact terminal error. No listening, model downloads, separate source clone or manual file preparation. Owner delegates technical direction within bounded decoder study; no training or production promotion approved.
+
+[Returned decoder results](decoder-v1-results.md): all seven GPU controls and automatic ZIP verified; stochastic noise ruled out as sufficient explanation, exact 8192-sample stationary-input repetition detected. Next bounded mapping/chunk-phase intervention study before alternate-model decision.
