@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 3,
+  "revision": 4,
   "stage": "spec-draft",
   "selected_types": [
     "A08.residential.01",
@@ -54,9 +54,11 @@
       "status": "draft",
       "evidence": [
         "spec/assets/families/A08/residential/README.md",
-        "spec/assets/families/A08/residential/component-study.md"
+        "spec/assets/families/A08/residential/component-study.md",
+        "spec/assets/families/A08/residential/material-study.md",
+        "tests/residential-material-study.mjs"
       ],
-      "note": "Expanded nominal analytical draft; final technical review pending."
+      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
     },
     "runtime": {
       "status": "draft",
@@ -66,9 +68,11 @@
         "spec/assets/families/A08/residential/components.json",
         "tests/residential-component-study.mjs",
         "spec/assets/families/A08/residential/boundary-study.md",
-        "tests/residential-boundary-study.mjs"
+        "tests/residential-boundary-study.mjs",
+        "spec/assets/families/A08/residential/material-study.md",
+        "tests/residential-material-study.mjs"
       ],
-      "note": "Nominal exposed-boundary topology checked in agent JS; Nix CI and full material/frame review pending."
+      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
     },
     "generator": {
       "status": "draft",
@@ -78,9 +82,11 @@
         "spec/assets/families/A08/residential/components.json",
         "tests/residential-component-study.mjs",
         "spec/assets/families/A08/residential/boundary-study.md",
-        "tests/residential-boundary-study.mjs"
+        "tests/residential-boundary-study.mjs",
+        "spec/assets/families/A08/residential/material-study.md",
+        "tests/residential-material-study.mjs"
       ],
-      "note": "Nominal exposed-boundary topology checked in agent JS; Nix CI and full material/frame review pending."
+      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
     },
     "acceptance": {
       "status": "draft",
@@ -91,20 +97,22 @@
         "spec/assets/families/A08/residential/components.json",
         "tests/residential-component-study.mjs",
         "spec/assets/families/A08/residential/boundary-study.md",
-        "tests/residential-boundary-study.mjs"
+        "tests/residential-boundary-study.mjs",
+        "spec/assets/families/A08/residential/material-study.md",
+        "tests/residential-material-study.mjs"
       ],
-      "note": "Nominal exposed-boundary topology checked in agent JS; Nix CI and full material/frame review pending."
+      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
-      "description": "Nominal boundary topology checked; conforming material subdivision, full attachment transforms and generator budgets remain.",
+      "description": "Nominal conforming material boundary checked; full attachment transforms and generator budgets remain.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Component CI passed 47454373185; boundary CI and reference sufficiency review pending.",
+      "description": "Component CI passed 47454373185; boundary CI 47457128186 queued at last check; material CI and reference sufficiency review pending.",
       "status": "open"
     }
   ],

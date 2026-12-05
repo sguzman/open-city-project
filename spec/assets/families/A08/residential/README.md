@@ -34,3 +34,7 @@ Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/ac
 ## Exposed-boundary study
 
 [Boundary study](boundary-study.md) checks the nominal solid union analytically, including the two intentional porch handles. No material-subdivided mesh, GLB or runtime import yet.
+
+## Conforming material boundary
+
+[Material study](material-study.md) validates nominal material ownership on a conforming analytical boundary; no production export or G1 acceptance.

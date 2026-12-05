@@ -372,3 +372,6 @@ cmp "$tmp/residential-components.json" spec/assets/families/A08/residential/comp
 
 # Residential nominal exposed-boundary topology, before material subdivision.
 node tests/residential-boundary-study.mjs
+
+# Residential conforming analytical material boundary.
+node tests/residential-material-study.mjs
