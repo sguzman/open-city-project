@@ -1,0 +1,35 @@
+name: Coastal ambience candidate audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/coastal-ambience/**'
+      - 'experiments/audio-fixture/generate.rs'
+      - '.github/workflows/coastal-ambience.yml'
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Generate and compare original stereo candidates
+        run: |
+          nix develop .#runtime --no-write-lock-file -c bash -euo pipefail -c '
+            d="$RUNNER_TEMP/ambience"; mkdir "$d"
+            rustc --edition=2024 --test experiments/coastal-ambience/generate.rs -o "$d/tests"
+            "$d/tests"
+            rustc --edition=2024 -O experiments/coastal-ambience/generate.rs -o "$d/generate"
+            rustc --edition=2024 -O experiments/audio-fixture/generate.rs -o "$d/old"
+            "$d/old" "$d/baseline"
+            "$d/generate" "$d/a"
+            "$d/generate" "$d/b"
+            diff -r "$d/a" "$d/b"
+            node experiments/coastal-ambience/audit.mjs "$d/a" "$d/baseline/bed.wav" | tee "$d/a/report.log"
+            (cd "$d/a"; sha256sum surf.wav wind.wav report.log > SHA256SUMS)
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coastal-ambience-candidates
+          path: ${{ runner.temp }}/ambience/a
