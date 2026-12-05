@@ -45,3 +45,7 @@ Owner rejected both source leads and requested controlled ComfyUI iteration. [Di
 Diagnostic implementation CI passed; exact pinned invocation and remaining test limitations are in [diagnostic study](jobs/r01-wind-v1/diagnostic-v1.md#ci-and-owner-handoff). Return eight files from the printed private directory. No separate installation or checkout required.
 
 The six-case diagnostic run succeeded locally, including actual prompt-scoped live progress. [Returned results](jobs/r01-wind-v1/diagnostic-v1-results.md) document exact hashes, lossless I/O, baseline repeatability and VAE patch-grid evidence. No extra owner run until isolated follow-up is ready.
+
+### Isolated VAE precision test
+
+[Experiment design](jobs/r01-wind-v1/precision-v1.md). New `comfyui-vae-precision` Nix app reuses running package and existing Python environment, no server restart or extra models. Two private CUDA VAE-only processes compare default and explicit fp32 dtype with same original reference and common disabled dynamic VRAM. CI pending; actual imports/GPU unverified. Wait for exact pinned owner invocation.

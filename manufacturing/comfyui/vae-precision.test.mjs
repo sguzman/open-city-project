@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {diagnosticFixture} from "./wind.mjs";
+import {validateResult} from "./vae-precision.mjs";
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const wav=diagnosticFixture();assert.equal(sha(wav),"099f58898fb96396b4e54570b1940984ad0a65b150aa8bd313eb1ccfbcf14be9");
+const frames=44100*24,raw=Buffer.alloc(frames*8);
+const r={mode:"fp32",device:"cuda:0",dtype:"torch.float32",dynamic_vram:false,seed:418201,rate:44100,channels:2,frames,peak:.1,rms:.05,source_sha256:Object.fromEntries(["a","b","c","d"].map(x=>[x,"0".repeat(64)])),float_sha256:sha(raw),wav_sha256:sha(wav)};
+assert.equal(validateResult(r,"fp32",wav,raw),r);
+assert.throws(()=>validateResult({...r,dtype:"torch.float16"},"fp32",wav,raw),/fp32 not selected/);
+assert.throws(()=>validateResult({...r,device:"cpu"},"fp32",wav,raw),/mode\/device/);
+assert.throws(()=>validateResult({...r,frames:0},"fp32",wav,raw));
+assert.throws(()=>validateResult({...r,float_sha256:"bad"},"fp32",wav,raw),/checksum/);
+console.log("OCP_VAE_PRECISION_VALIDATION_PASSED");

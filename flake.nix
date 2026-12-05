@@ -17,6 +17,14 @@
       };
     });
     apps = eachSystem (pkgs: {
+      comfyui-vae-precision = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-comfyui-vae-precision";
+          runtimeInputs = [ pkgs.nodejs ];
+          text = ''exec node ${self}/manufacturing/comfyui/vae-precision.mjs "$@"'';
+        }}/bin/ocp-comfyui-vae-precision";
+      };
       comfyui-wind-demetal = {
         type = "app";
         program = "${pkgs.writeShellApplication {
@@ -44,7 +52,7 @@
     });
     checks = eachSystem (pkgs: {
       specifications = pkgs.runCommand "open-city-specifications" {
-        nativeBuildInputs = with pkgs; [ bash jq yq-go check-jsonschema nodejs ];
+        nativeBuildInputs = with pkgs; [ bash jq yq-go check-jsonschema nodejs python3 ];
         src = self;
       } ''
         cp -r "$src" source
@@ -52,7 +60,8 @@
         bash tools/validate-specs.sh
         node manufacturing/comfyui/inventory.test.mjs
         node manufacturing/comfyui/wind.test.mjs
-        # Diagnostic fixture and graph cases are covered by the wind tests.
+        node manufacturing/comfyui/vae-precision.test.mjs
+        python3 -c 'import ast; ast.parse(open("manufacturing/comfyui/vae-precision.py").read())'
         touch "$out"
       '';
     });

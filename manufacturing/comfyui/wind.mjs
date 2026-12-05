@@ -46,12 +46,12 @@ export function checkGraph(g,info){
   }
  }
 }
-async function hashFile(path){
+export async function hashFile(path){
  const h=createHash("sha256"),total=(await stat(path)).size;let read=0,last=Date.now();
  for await(const b of createReadStream(path)){h.update(b);read+=b.length;if(Date.now()-last>=2000){console.log("  Checksum:",Math.floor(read/total*100)+"%");last=Date.now();}}
  return h.digest("hex");
 }
-async function roots(explicit){
+export async function roots(explicit){
  if(explicit)return [resolve(explicit)];
  const candidates=new Set();
  // Discover the package directory of running local ComfyUI processes, not arbitrary home files.
