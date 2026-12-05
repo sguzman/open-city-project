@@ -28,5 +28,17 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
   console.log("OCP_BROWSER_OUTPUT_SIGNAL",JSON.stringify(result));return result;
  };
  await key("f");await untilLog(/OCP_INSPECTION_MODE active=true/);await evalv("document.querySelector('#lab-canvas').focus();true");await key("w");await untilLog(/OCP_INSPECTION_MOVED/);await key("n");console.log("OCP_INPUT_TRACE",JSON.stringify(await evalv("window.ocpKeyTrace")));await untilLog(/OCP_COMBINED_AUDIO_GAIN listener=promenade/);const audible=await sample("active");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=true/);await wait(1000);const muted=await sample("muted");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=false/);const restored=await sample("restored");need(audible.rms>0.002&&restored.rms>0.002&&muted.rms<Math.min(audible.rms,restored.rms)*0.1&&audible.peak<0.99&&restored.peak<0.99,"browser mixer output signal/mute regression");
- const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,inspection_camera:true,output_signal:{audible,muted,restored},listener_cycle:true,mute_restore:true,screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
+ const residentialViews=[];
+ for(const [digit,view] of [["7","courtyard"],["8","bungalows"]]){
+  const n=digit.charCodeAt(0),code="Digit"+digit;
+  await call("Input.dispatchKeyEvent",{type:"rawKeyDown",code,key:digit,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});
+  await untilLog(new RegExp("OCP_STREET_VIEW "+view));
+  await call("Input.dispatchKeyEvent",{type:"keyUp",code,key:digit,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});
+  await wait(4500);
+  const capture=await call("Page.captureScreenshot",{format:"png",fromSurface:true});
+  const bytes=Buffer.from(capture.data,"base64");need(bytes.length>1000&&bytes.readUInt32BE(16)>=320,"invalid residential screenshot "+view);
+  const path=out.replace(/\.json$/,"-"+view+".png");writeFileSync(path,bytes);residentialViews.push({view,path});
+  console.log("OCP_RESIDENTIAL_VIEW_CAPTURED",view);
+ }
+ const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,inspection_camera:true,output_signal:{audible,muted,restored},listener_cycle:true,mute_restore:true,residential_views:residentialViews,screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
 }finally{ws.close()}
