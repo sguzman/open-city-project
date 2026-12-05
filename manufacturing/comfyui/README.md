@@ -51,3 +51,7 @@ The six-case diagnostic run succeeded locally, including actual prompt-scoped li
 [Experiment design](jobs/r01-wind-v1/precision-v1.md). New `comfyui-vae-precision` Nix app reuses running package and existing Python environment, no server restart or extra models. Two private CUDA VAE-only processes compare default and explicit fp32 dtype with same original reference and common disabled dynamic VRAM. CI pending; actual imports/GPU unverified. Wait for exact pinned owner invocation.
 
 Precision probe CI verified at 1da51c34. Exact owner command and return requirements: [precision handoff](jobs/r01-wind-v1/precision-v1.md#verified-ci-and-owner-handoff). Actual local VAE import and CUDA execution remain pending.
+
+## Automatic upload bundles (owner directive)
+
+All current audio manufacturing CLI entrypoints now generate a validated ZIP in ~/Downloads, preserving private originals and printing the upload path. Only expected files included; no network upload. Wind and precision runners accept `--package BATCH_DIRECTORY` to recover already completed output without GPU or server. Inventory writes to private state and exports one ZIP instead of relying on cwd. Existing handoffs asking for manual file collection or zipping are superseded. Actual packaging tests pending CI.

@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {flacInfo} from "./wind.mjs";
+import {exportZip,batchLabel} from "./upload-zip.mjs";
 const recipe=JSON.parse(await readFile(new URL("jobs/r01-wind-v1/demetal-v1.json",import.meta.url),"utf8"));
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const check=(v,m)=>{if(!v)throw Error(m)};
@@ -32,3 +33,5 @@ for(const v of recipe.variants){
 const version=spawnSync("ffmpeg",["-version"],{encoding:"utf8"}).stdout?.split("\n")[0];
 await writeFile(join(dest,"manifest.json"),JSON.stringify({recipe:recipe.id,ffmpeg:version,results},null,2)+"\n",{flag:"wx",mode:0o600});
 console.log("Private filtered candidates:",dest);
+
+await exportZip({dir:dest,label:batchLabel(recipe.id,dir),files:["manifest.json",...results.map(r=>r.output)]});

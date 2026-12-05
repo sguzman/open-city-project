@@ -21,7 +21,7 @@
         type = "app";
         program = "${pkgs.writeShellApplication {
           name = "ocp-comfyui-vae-precision";
-          runtimeInputs = [ pkgs.nodejs ];
+          runtimeInputs = [ pkgs.nodejs pkgs.zip pkgs.unzip ];
           text = ''exec node ${self}/manufacturing/comfyui/vae-precision.mjs "$@"'';
         }}/bin/ocp-comfyui-vae-precision";
       };
@@ -29,7 +29,7 @@
         type = "app";
         program = "${pkgs.writeShellApplication {
           name = "ocp-comfyui-wind-demetal";
-          runtimeInputs = [ pkgs.nodejs pkgs.ffmpeg ];
+          runtimeInputs = [ pkgs.nodejs pkgs.ffmpeg pkgs.zip pkgs.unzip ];
           text = ''exec node ${self}/manufacturing/comfyui/demetal.mjs "$@"'';
         }}/bin/ocp-comfyui-wind-demetal";
       };
@@ -37,7 +37,7 @@
         type = "app";
         program = "${pkgs.writeShellApplication {
           name = "ocp-comfyui-wind";
-          runtimeInputs = [ pkgs.nodejs ];
+          runtimeInputs = [ pkgs.nodejs pkgs.zip pkgs.unzip ];
           text = ''exec node ${self}/manufacturing/comfyui/wind.mjs "$@"'';
         }}/bin/ocp-comfyui-wind";
       };
@@ -45,14 +45,14 @@
         type = "app";
         program = "${pkgs.writeShellApplication {
           name = "ocp-comfyui-inventory";
-          runtimeInputs = [ pkgs.nodejs ];
+          runtimeInputs = [ pkgs.nodejs pkgs.zip pkgs.unzip ];
           text = ''exec node ${self}/manufacturing/comfyui/inventory.mjs "$@"'';
         }}/bin/ocp-comfyui-inventory";
       };
     });
     checks = eachSystem (pkgs: {
       specifications = pkgs.runCommand "open-city-specifications" {
-        nativeBuildInputs = with pkgs; [ bash jq yq-go check-jsonschema nodejs python3 ];
+        nativeBuildInputs = with pkgs; [ bash jq yq-go check-jsonschema nodejs python3 zip unzip ];
         src = self;
       } ''
         cp -r "$src" source
@@ -61,6 +61,7 @@
         node manufacturing/comfyui/inventory.test.mjs
         node manufacturing/comfyui/wind.test.mjs
         node manufacturing/comfyui/vae-precision.test.mjs
+        node manufacturing/comfyui/upload-zip.test.mjs
         python3 -c 'import ast; ast.parse(open("manufacturing/comfyui/vae-precision.py").read())'
         touch "$out"
       '';

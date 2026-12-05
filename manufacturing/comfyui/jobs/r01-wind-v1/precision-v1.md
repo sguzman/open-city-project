@@ -19,3 +19,7 @@ nix run github:sguzman/open-city-project/1da51c34b9bee6dfcaf0944810c3f1f5fac0b1c
 ```
 
 No new model weights or package installation. Nix may fetch the pinned repository/runtime dependencies. Two sequential VAE-only subprocesses; the existing server may retain VRAM. On failure return the terminal output without changing the server or deleting files. On success return manifest.json and the two cases' roundtrip.wav and result.json (identify default versus fp32); retain raw decoded.f32le and reference.wav for exact analysis, or attach all eight files in a single archive. No raw output publication. If both cases use FP32 the precision comparison is a null control, not a decisive negative result.
+
+## Actual execution and packaging correction
+
+Owner terminal evidence confirms both direct CUDA subprocesses completed on RTX 3090, PyTorch 2.15.0+cu132; default BF16, explicit FP32, 1056768 frames each, same four source fingerprints, no clipped samples. Float output hashes differ; the actual artifact strength remains unknown pending returned audio. Owner requires automatically generated upload ZIP in ~/Downloads. New app automatically packages completed runs; `--package BATCH_DIRECTORY` packages an already completed batch without starting ComfyUI, verifying model/reference/result metadata and both raw/WAV hashes. No raw bytes published. Packaging unit test exercises actual ZIP contents and idempotent reuse; CI pending. Prior instructions to manually assemble archives are superseded.

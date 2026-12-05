@@ -1,4 +1,7 @@
-import {mkdir,writeFile,rename} from "node:fs/promises";
+import {mkdir,writeFile,rename,mkdtemp} from "node:fs/promises";
+import {homedir} from "node:os";
+import {join,basename} from "node:path";
+import {exportZip} from "./upload-zip.mjs";
 import {resolve,dirname} from "node:path";
 import {pathToFileURL} from "node:url";
 const audio=/audio|sound|stableaudio|sfx|mmaudio|foley|music|ace.step|audioldm|tango/i;
@@ -45,11 +48,11 @@ async function main(){
  const args=process.argv.slice(2);
  if(args.length>1||args.some(x=>!/^\d+$/.test(x)))throw Error("usage: comfyui-inventory [local port]");
  const report=await inventory(args.length?Number(args[0]):8188);
- const target=resolve("manufacturing/comfyui/inventory.local.json");
+ const base=join(homedir(),".local/state/open-city-project/comfyui/inventory");await mkdir(base,{recursive:true});const dir=await mkdtemp(join(base,"report-"));const target=join(dir,"inventory.local.json");
  await mkdir(dirname(target),{recursive:true});
  await writeFile(target+".tmp",JSON.stringify(report,null,2)+"\n",{mode:0o600});
  await rename(target+".tmp",target);
- console.log("Inventory written: manufacturing/comfyui/inventory.local.json");
+ console.log("Inventory written:",target);await exportZip({dir,label:"ocp-comfyui-inventory-"+basename(dir),files:["inventory.local.json"]});
  console.log("Audio-related nodes:",Object.keys(report.audio_nodes).length,"model filename candidates:",report.audio_node_model_filenames.length+report.audio_named_models.length);
  console.log("Review report, then return it to the agent. No jobs submitted, downloads or uploads performed.");
 }

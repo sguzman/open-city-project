@@ -5,6 +5,7 @@ import {homedir} from "node:os";
 import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {setTimeout as sleep} from "node:timers/promises";
+import {exportZip,batchLabel} from "./upload-zip.mjs";
 const here=fileURLToPath(new URL(".",import.meta.url));
 const job=JSON.parse(await readFile(join(here,"jobs/r01-wind-v1/job.json"),"utf8"));
 const base=JSON.parse(await readFile(join(here,"jobs/r01-wind-v1/workflow.api.json"),"utf8"));
@@ -94,7 +95,7 @@ export function watchProgress(port,clientId,active,log=console.log){
  }catch{log("Live event stream unavailable; continuing with history polling");}
  return ()=>{try{socket?.close()}catch{}};
 }
-export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyModels,delay=sleep,watch=watchProgress,log=console.log,heartbeatMs=5000,diagnostic=false}){
+export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyModels,delay=sleep,watch=watchProgress,log=console.log,heartbeatMs=5000,diagnostic=false,packageResult}){
  const start=Date.now(),elapsed=since=>((Date.now()-since)/1000).toFixed(1)+"s";
  log("Connecting to local ComfyUI on port "+port+"; "+(run?"generation batch":"read-only preflight"));
  assert(Number.isInteger(port)&&port>0&&port<=65535,"invalid port");
@@ -159,12 +160,21 @@ export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyMo
   const name=label+".flac";await writeFile(join(dir,name),raw,{flag:"wx",mode:0o600});
   Object.assign(entry,{status:"collected",file:name,sha256:createHash("sha256").update(raw).digest("hex"),...measured,elapsed_ms:Date.now()-started});await persist();console.log("OCP_WIND_COLLECTED",name);log("["+ (index+1)+"/"+cases.length+"] Done: "+name+" ("+measured.seconds.toFixed(2)+"s audio, "+elapsed(started)+" elapsed)");active=null;
  }}finally{stop()}
- log("Batch complete in "+elapsed(start));console.log("Private batch folder:",dir);return meta;
+ log("Batch complete in "+elapsed(start));console.log("Private batch folder:",dir);if(packageResult)await packageResult(dir);return meta;
+}
+export async function packageWind(dir,downloads){
+ dir=resolve(dir);const m=JSON.parse(await readFile(join(dir,"manifest.json"),"utf8"));
+ const diag=m.job===diagnosticJob.id;assert(diag||m.job===job.id,"wrong wind job");
+ const names=diag?diagnosticJob.cases.map(c=>c.id+".flac"):job.seeds.map(s=>"wind-"+s+".flac");
+ assert(m.runs?.length===names.length,"incomplete batch");const files=["manifest.json"];
+ for(const [i,name] of names.entries()){const r=m.runs[i];assert(r.file===name&&r.status==="collected","incomplete case "+name);const b=await readFile(join(dir,name));assert(createHash("sha256").update(b).digest("hex")===r.sha256,"checksum mismatch "+name);flacInfo(b,diag?diagnosticJob.cases[i].seconds-1:20,diag?diagnosticJob.cases[i].seconds+1:30);files.push(name);}
+ if(diag){const b=await readFile(join(dir,"reference.wav"));assert(m.reference?.file==="reference.wav"&&createHash("sha256").update(b).digest("hex")===m.reference.sha256,"reference mismatch");files.push("reference.wav");}
+ return exportZip({dir,label:batchLabel(m.job,dir),files,downloads});
 }
 async function main(){
- const args=process.argv.slice(2);let port=8188,comfyRoot,run=false,diagnostic=false;
+ const args=process.argv.slice(2);if(args[0]==="--package"){assert(args.length===2,"usage: --package BATCH_DIRECTORY");await packageWind(args[1]);return;}let port=8188,comfyRoot,run=false,diagnostic=false;
  while(args.length){const k=args.shift();if(k==="--run")run=true;else if(k==="--diagnostic")diagnostic=true;else if(k==="--port")port=Number(args.shift());else if(k==="--comfy-root")comfyRoot=args.shift();else throw Error("unknown argument "+k);}
  // The default destination is independent of invoking working directory.
- await execute({port,comfyRoot,run,diagnostic,out:join(homedir(),".local/state/open-city-project/comfyui",diagnostic?diagnosticJob.id:job.id)});
+ await execute({port,comfyRoot,run,diagnostic,packageResult:packageWind,out:join(homedir(),".local/state/open-city-project/comfyui",diagnostic?diagnosticJob.id:job.id)});
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error("Wind batch:",e.message);process.exitCode=1});

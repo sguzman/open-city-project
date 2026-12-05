@@ -5,6 +5,7 @@ import {homedir} from "node:os";
 import {join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {roots,hashFile,diagnosticFixture} from "./wind.mjs";
+import {exportZip,batchLabel} from "./upload-zip.mjs";
 const here=fileURLToPath(new URL(".",import.meta.url));
 const expected="ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515";
 const referenceHash="099f58898fb96396b4e54570b1940984ad0a65b150aa8bd313eb1ccfbcf14be9";
@@ -31,7 +32,7 @@ async function runChild(python,args,dir){
   child.once("close",(code,signal)=>{clearTimeout(timeout);clearTimeout(force);process.removeListener("SIGINT",interrupt);process.removeListener("SIGTERM",interrupt);if(code===0&&!timedOut)ok();else bad(Error("VAE probe failed: "+(timedOut?"timeout":code??signal)))});
  });
 }
-export async function runPrecision({root,out,launch=runChild}){
+export async function runPrecision({root,out,launch=runChild,packageResult}){
  const candidates=await roots(root);require(candidates.length===1,"Start existing ComfyUI to discover its package, or pass --comfy-root");
  root=candidates[0];const python=join(root,"venv/bin/python"),checkpoint=join(root,"models/checkpoints/stable_audio_3_small_sfx.safetensors");
  require((await stat(python)).isFile(),"existing ComfyUI venv interpreter not found");
@@ -52,7 +53,28 @@ export async function runPrecision({root,out,launch=runChild}){
  require(JSON.stringify(meta.results[0].source_sha256)===JSON.stringify(meta.results[1].source_sha256),"ComfyUI sources changed between cases");
  console.log("OCP_VAE_PRECISION_BATCH_COMPLETE",meta.results.map(r=>r.dtype).join(" vs "));
  console.log("Private comparison folder:",dir);
+ if(packageResult)await packageResult(dir);
  return meta;
 }
-async function main(){const a=process.argv.slice(2);let root;if(a.length){require(a.length===2&&a[0]==="--comfy-root","usage: comfyui-vae-precision [--comfy-root PACKAGE_DIR]");root=resolve(a[1]);}await runPrecision({root,out:join(homedir(),".local/state/open-city-project/comfyui/r01-vae-precision-v1")});}
+export async function packagePrecision(dir,downloads){
+ dir=resolve(dir);
+ const m=JSON.parse(await readFile(join(dir,"manifest.json"),"utf8"));
+ require(m.job==="r01-vae-precision-v1"&&m.checkpoint_sha256===expected&&m.reference_sha256===referenceHash&&m.results?.length===2,"not a completed precision batch");
+ require(sha(await readFile(join(dir,"reference.wav")))===referenceHash,"reference mismatch");
+ const files=["manifest.json","reference.wav"];
+ for(const [i,mode] of ["default","fp32"].entries()){
+  const base=join(dir,mode);
+  const r=JSON.parse(await readFile(join(base,"result.json"),"utf8"));
+  require(JSON.stringify(r)===JSON.stringify(m.results[i]),"case manifest mismatch "+mode);
+  validateResult(r,mode,await readFile(join(base,"roundtrip.wav")),await readFile(join(base,"decoded.f32le")));
+  files.push(mode+"/result.json",mode+"/roundtrip.wav",mode+"/decoded.f32le");
+ }
+ return exportZip({dir,label:batchLabel(m.job,dir),files,downloads});
+}
+async function main(){
+ const a=process.argv.slice(2);let root;
+ if(a[0]==="--package"){require(a.length===2,"usage: --package BATCH_DIRECTORY");await packagePrecision(a[1]);return;}
+ if(a.length){require(a.length===2&&a[0]==="--comfy-root","usage: comfyui-vae-precision [--comfy-root PACKAGE_DIR | --package BATCH_DIRECTORY]");root=resolve(a[1]);}
+ await runPrecision({root,out:join(homedir(),".local/state/open-city-project/comfyui/r01-vae-precision-v1"),packageResult:packagePrecision});
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error("VAE precision:",e.message);process.exitCode=1});
