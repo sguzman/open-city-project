@@ -81,3 +81,5 @@ Bounded decoder intervention CI passed on 695f804. [Exact owner invocation](jobs
 [Bounded intervention results](jobs/r01-wind-v1/intervention-v1-results.md): none of the corrections passed predeclared artifact gates. Reject tested Stable Audio 3 Small SFX wind, retain ComfyUI infrastructure. [Alternate model lead](jobs/r01-wind-v1/alternate-model-v1.md): native Stable Audio Open 1.0, inventory and exact rights/requirements preflight before any download. No new weights authorized.
 
 Stable Audio Open 1.0 [targeted discovery](jobs/r01-wind-v1/alternate-model-v1.md): exact model identity and bytes pinned, targeted alias/hash preflight and automatic ZIP. Old generic inventory may miss T5-base. No downloads/inference, CI pending.
+
+Stable Audio Open targeted discovery CI passed on a60d07f. [Exact read-only invocation](jobs/r01-wind-v1/alternate-model-v1.md#verified-preflight-handoff). Upload the automatic Downloads ZIP; no model download or inference authorized yet.
