@@ -9,3 +9,13 @@ ComfyUI v0.43.0 source reviewed: cli_args.py blob bd605a703802084e2cac38eecf0019
 Both cases disable dynamic VRAM to avoid server-specific allocator initialization; this is a deliberate common deviation from the earlier server run, so compare default against both prior server baseline and isolated FP32. TF32 flags recorded, not overridden. No dtype difference if default already FP32; in that case this is a null control, not evidence against all precision effects. Memory fallback or other runtime differences may confound interpretation. Do not call a reduction in the metric a perceptual fix without listening.
 
 Outputs: manifest.json, reference.wav, default/ and fp32/ each containing roundtrip.wav, decoded.f32le, result.json. Private folder printed. Return manifest, both roundtrip.wav files (rename only on upload if needed), and both result.json; native float arrays retained for follow-up. Better bundle all files as one archive if requested, not required. No production output or rights clearance. Unit validation + syntax check pending CI; real ComfyUI import/loader/GPU execution unverified. No owner run until CI evidence reviewed.
+
+## Verified CI and owner handoff
+
+Exact implementation 1da51c34b9bee6dfcaf0944810c3f1f5fac0b1c0 passed [specification CI 47547603023](https://github.com/sguzman/open-city-project/actions/runs/47547603023), job 145759666899 (OCP_VAE_PRECISION_VALIDATION_PASSED, fixture/checksum/dtype/device validation, Python syntax and existing wind mock). Native/browser regression passed. This is not an end-to-end GPU test. Start the existing ComfyUI package normally so the runner can discover it. From any directory run:
+
+```sh
+nix run github:sguzman/open-city-project/1da51c34b9bee6dfcaf0944810c3f1f5fac0b1c0#comfyui-vae-precision
+```
+
+No new model weights or package installation. Nix may fetch the pinned repository/runtime dependencies. Two sequential VAE-only subprocesses; the existing server may retain VRAM. On failure return the terminal output without changing the server or deleting files. On success return manifest.json and the two cases' roundtrip.wav and result.json (identify default versus fp32); retain raw decoded.f32le and reference.wav for exact analysis, or attach all eight files in a single archive. No raw output publication. If both cases use FP32 the precision comparison is a null control, not a decisive negative result.

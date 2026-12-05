@@ -49,3 +49,5 @@ The six-case diagnostic run succeeded locally, including actual prompt-scoped li
 ### Isolated VAE precision test
 
 [Experiment design](jobs/r01-wind-v1/precision-v1.md). New `comfyui-vae-precision` Nix app reuses running package and existing Python environment, no server restart or extra models. Two private CUDA VAE-only processes compare default and explicit fp32 dtype with same original reference and common disabled dynamic VRAM. CI pending; actual imports/GPU unverified. Wait for exact pinned owner invocation.
+
+Precision probe CI verified at 1da51c34. Exact owner command and return requirements: [precision handoff](jobs/r01-wind-v1/precision-v1.md#verified-ci-and-owner-handoff). Actual local VAE import and CUDA execution remain pending.
