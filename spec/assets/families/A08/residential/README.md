@@ -1,6 +1,6 @@
 # A08.residential — bungalow and courtyard apartment
 
-Status: spec-draft; original nominal analytical fixtures only. [References](../../../../../campaigns/C04-assets/research/A08/residential/references.md) · [Parameters](parameters.json) · [Dimensioned schematic](schematics/nominal.svg).
+Status: spec-ready (bounded nominal G1; promotion CI pending); original nominal analytical fixtures only. [References](../../../../../campaigns/C04-assets/research/A08/residential/references.md) · [Parameters](parameters.json) · [Dimensioned schematic](schematics/nominal.svg).
 
 ## Scope and ontology
 
@@ -50,3 +50,5 @@ Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/ac
 ## G1 technical review
 
 [Exact component elevations](schematics/components.svg) supplement the historical envelope drawing. [Bounded technical review](g1-review.md) records eight reviewed sections; acceptance remains pending CI.
+
+Full specification CI passed [47461730962](https://github.com/sguzman/open-city-project/actions/runs/47461730962); see the updated G1 review. G2 manufacturing and decoded validation remain pending.

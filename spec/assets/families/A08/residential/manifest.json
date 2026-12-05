@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 7,
-  "stage": "spec-draft",
+  "revision": 8,
+  "stage": "spec-ready",
   "selected_types": [
     "A08.residential.01",
     "A08.residential.03"
@@ -109,7 +109,7 @@
       "note": "Reviewed for bounded nominal specification only; no production or visual approval."
     },
     "acceptance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/residential/parameters.json",
         "tests/residential-envelope-study.mjs",
@@ -126,7 +126,7 @@
         "tests/residential-budget-study.mjs",
         "spec/assets/families/A08/residential/g1-review.md"
       ],
-      "note": "Technical review completed; exact standalone Nix validation pending."
+      "note": "Exact full Nix CI 47461730962 passed; G1 nominal specification only."
     }
   },
   "blockers": [
@@ -139,14 +139,15 @@
     {
       "id": "B02",
       "description": "Exact standalone Nix validation of the full updated specification remains pending; reference sufficiency reviewed for nominal morphology only.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Full Nix CI 47461730962 passed and residential markers inspected; nominal reference review complete."
     }
   ],
   "review": {
-    "status": "pending",
+    "status": "passed",
     "evidence": [
       "spec/assets/families/A08/residential/g1-review.md"
     ],
-    "note": "Eight technical sections reviewed; acceptance and stage promotion pending exact Nix CI."
+    "note": "Bounded technical G1 accepted on exact successful CI 47461730962; promotion metadata CI pending."
   }
 }

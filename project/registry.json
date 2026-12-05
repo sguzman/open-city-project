@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-05",
   "workingTitle": "Open City Project",
   "campaigns": [
     {
@@ -1075,7 +1075,7 @@
           {
             "id": "A08.residential",
             "title": "Residential",
-            "status": "spec-draft",
+            "status": "spec-ready",
             "typeCount": 5
           },
           {
