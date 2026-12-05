@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 6,
+  "revision": 7,
   "stage": "spec-draft",
   "selected_types": [
     "A08.residential.01",
@@ -10,60 +10,68 @@
   "target_milestone": "M02",
   "sections": {
     "scope": {
-      "status": "draft",
-      "evidence": [
-        "spec/assets/families/A08/residential/README.md"
-      ],
-      "note": "Initial bounded study; technical review pending."
-    },
-    "references": {
-      "status": "draft",
-      "evidence": [
-        "campaigns/C04-assets/research/A08/residential/references.md"
-      ],
-      "note": "Initial bounded study; technical review pending."
-    },
-    "ontology": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/residential/README.md",
-        "spec/assets/families/A08/residential/component-study.md"
+        "spec/assets/families/A08/residential/g1-review.md"
       ],
-      "note": "Expanded nominal analytical draft; final technical review pending."
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
+    },
+    "references": {
+      "status": "verified",
+      "evidence": [
+        "campaigns/C04-assets/research/A08/residential/references.md",
+        "spec/assets/families/A08/residential/g1-review.md"
+      ],
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
+    },
+    "ontology": {
+      "status": "verified",
+      "evidence": [
+        "spec/assets/families/A08/residential/README.md",
+        "spec/assets/families/A08/residential/component-study.md",
+        "spec/assets/families/A08/residential/g1-review.md"
+      ],
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
     },
     "schematics": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/residential/schematics/nominal.svg",
-        "spec/assets/families/A08/residential/parameters.json"
+        "spec/assets/families/A08/residential/parameters.json",
+        "spec/assets/families/A08/residential/g1-review.md",
+        "spec/assets/families/A08/residential/schematics/components.svg",
+        "tests/residential-component-drawing.mjs"
       ],
-      "note": "Initial bounded study; technical review pending."
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
     },
     "parameters": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/residential/parameters.json",
         "tests/residential-envelope-study.mjs",
         "spec/assets/families/A08/residential/component-study.md",
         "spec/assets/families/A08/residential/components.json",
-        "tests/residential-component-study.mjs"
+        "tests/residential-component-study.mjs",
+        "spec/assets/families/A08/residential/g1-review.md"
       ],
-      "note": "Expanded nominal analytical draft; final technical review pending."
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
     },
     "appearance": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/residential/README.md",
         "spec/assets/families/A08/residential/component-study.md",
         "spec/assets/families/A08/residential/material-study.md",
         "tests/residential-material-study.mjs",
         "spec/assets/families/A08/residential/generator-contract.md",
-        "tests/residential-budget-study.mjs"
+        "tests/residential-budget-study.mjs",
+        "spec/assets/families/A08/residential/g1-review.md"
       ],
-      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
     },
     "runtime": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/residential/README.md",
         "spec/assets/families/A08/residential/component-study.md",
@@ -76,12 +84,13 @@
         "spec/assets/families/A08/residential/attachment-study.md",
         "tests/residential-attachment-study.mjs",
         "spec/assets/families/A08/residential/generator-contract.md",
-        "tests/residential-budget-study.mjs"
+        "tests/residential-budget-study.mjs",
+        "spec/assets/families/A08/residential/g1-review.md"
       ],
-      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
     },
     "generator": {
-      "status": "draft",
+      "status": "verified",
       "evidence": [
         "spec/assets/families/A08/residential/README.md",
         "spec/assets/families/A08/residential/component-study.md",
@@ -94,9 +103,10 @@
         "spec/assets/families/A08/residential/attachment-study.md",
         "tests/residential-attachment-study.mjs",
         "spec/assets/families/A08/residential/generator-contract.md",
-        "tests/residential-budget-study.mjs"
+        "tests/residential-budget-study.mjs",
+        "spec/assets/families/A08/residential/g1-review.md"
       ],
-      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
+      "note": "Reviewed for bounded nominal specification only; no production or visual approval."
     },
     "acceptance": {
       "status": "draft",
@@ -113,26 +123,30 @@
         "spec/assets/families/A08/residential/attachment-study.md",
         "tests/residential-attachment-study.mjs",
         "spec/assets/families/A08/residential/generator-contract.md",
-        "tests/residential-budget-study.mjs"
+        "tests/residential-budget-study.mjs",
+        "spec/assets/families/A08/residential/g1-review.md"
       ],
-      "note": "Nominal geometry, frames and UV/budget analytical studies passed agent JS; full CI and G1 review pending."
+      "note": "Technical review completed; exact standalone Nix validation pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
       "description": "Nominal generator, UV and budget contract drafted and analytically checked; formal acceptance review remains.",
-      "status": "open"
+      "status": "resolved",
+      "resolution": "Bounded generator contract and technical review recorded; detailed parameter-derived component drawing added."
     },
     {
       "id": "B02",
-      "description": "Component CI passed 47454373185; boundary/material/attachment CI last observed queued; budget CI and reference sufficiency review pending.",
+      "description": "Exact standalone Nix validation of the full updated specification remains pending; reference sufficiency reviewed for nominal morphology only.",
       "status": "open"
     }
   ],
   "review": {
     "status": "pending",
-    "evidence": [],
-    "note": "No G1 acceptance."
+    "evidence": [
+      "spec/assets/families/A08/residential/g1-review.md"
+    ],
+    "note": "Eight technical sections reviewed; acceptance and stage promotion pending exact Nix CI."
   }
 }

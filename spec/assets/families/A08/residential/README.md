@@ -46,3 +46,7 @@ Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/ac
 ## Generator and acceptance contract
 
 [Generator contract](generator-contract.md) defines nominal UV mapping, provisional output limits and prototype acceptance; no production export or G1 promotion.
+
+## G1 technical review
+
+[Exact component elevations](schematics/components.svg) supplement the historical envelope drawing. [Bounded technical review](g1-review.md) records eight reviewed sections; acceptance remains pending CI.

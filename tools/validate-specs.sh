@@ -381,3 +381,8 @@ node tests/residential-attachment-study.mjs
 
 # Residential nominal analytical UV/render budget.
 node tests/residential-budget-study.mjs
+
+# Residential component elevations, deterministic nominal projections.
+node tests/residential-component-drawing.mjs
+node tests/residential-component-drawing.mjs --svg > "$tmp/residential-component-elevations.svg"
+cmp "$tmp/residential-component-elevations.svg" spec/assets/families/A08/residential/schematics/components.svg
