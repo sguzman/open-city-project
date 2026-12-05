@@ -1,6 +1,6 @@
 # A08.residential — bungalow and courtyard apartment
 
-Status: spec-ready (bounded nominal G1; promotion CI pending); original nominal analytical fixtures only. [References](../../../../../campaigns/C04-assets/research/A08/residential/references.md) · [Parameters](parameters.json) · [Dimensioned schematic](schematics/nominal.svg).
+Status: prototype (bounded nominal G2; promotion metadata CI pending). [G2 review](g2-review.md). Original static exteriors; runtime import pending.
 
 ## Scope and ontology
 
@@ -52,3 +52,7 @@ Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/ac
 [Exact component elevations](schematics/components.svg) supplement the historical envelope drawing. [Bounded technical review](g1-review.md) records eight reviewed sections; acceptance remains pending CI.
 
 Full specification CI passed [47461730962](https://github.com/sguzman/open-city-project/actions/runs/47461730962); see the updated G1 review. G2 manufacturing and decoded validation remain pending.
+
+## G2 static prototypes
+
+Both nominal GLBs manufactured, decoded, archived and restored byte-identically in Nix CI. See [G2 review](g2-review.md) for evidence and qualifications. Earlier draft wording above is historical. G3 integration pending.

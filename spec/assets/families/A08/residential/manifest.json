@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 8,
-  "stage": "spec-ready",
+  "revision": 9,
+  "stage": "prototype",
   "selected_types": [
     "A08.residential.01",
     "A08.residential.03"
@@ -146,8 +146,9 @@
   "review": {
     "status": "passed",
     "evidence": [
-      "spec/assets/families/A08/residential/g1-review.md"
+      "spec/assets/families/A08/residential/g1-review.md",
+      "spec/assets/families/A08/residential/g2-review.md"
     ],
-    "note": "Bounded technical G1 accepted on exact successful CI 47461730962; promotion metadata CI pending."
+    "note": "Bounded static nominal G2 passed, exact archive restoration CI 47470641785; G3 integration pending."
   }
 }
