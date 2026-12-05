@@ -17,6 +17,14 @@
       };
     });
     apps = eachSystem (pkgs: {
+      comfyui-vae-decoder = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-comfyui-vae-decoder";
+          runtimeInputs = [ pkgs.nodejs pkgs.zip pkgs.unzip ];
+          text = ''exec node ${self}/manufacturing/comfyui/vae-decoder.mjs "$@"'';
+        }}/bin/ocp-comfyui-vae-decoder";
+      };
       comfyui-vae-official = {
         type = "app";
         program = "${pkgs.writeShellApplication {
@@ -71,6 +79,8 @@
         node manufacturing/comfyui/vae-precision.test.mjs
         node manufacturing/comfyui/upload-zip.test.mjs
         node manufacturing/comfyui/vae-official.test.mjs
+        node manufacturing/comfyui/vae-decoder.test.mjs
+        python3 -c 'import ast; ast.parse(open("manufacturing/comfyui/vae-decoder.py").read())'
         python3 manufacturing/comfyui/vae-official.test.py
         python3 -c 'import ast; ast.parse(open("manufacturing/comfyui/vae-precision.py").read())'
         touch "$out"

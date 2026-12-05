@@ -34,6 +34,49 @@ def strict_mapping(source, target):
         raise ValueError("missing AE tensors: "+str(sorted(missing)))
     return mapped
 
+def load_official(upstream, checkpoint, device):
+    import torch
+    from safetensors import safe_open
+    # Import official AE modules without package __init__ (which eagerly imports
+    # the entire text/diffusion stack). No upstream module contents modified.
+    pkg=types.ModuleType("stable_audio_3")
+    pkg.__path__=[str(upstream/"stable_audio_3")]
+    pkg.__package__="stable_audio_3"
+    sys.modules["stable_audio_3"]=pkg
+    from stable_audio_3.models.autoencoders import AudioAutoencoder,SAMEEncoder,SAMEDecoder
+    from stable_audio_3.models.pretransforms import PatchedPretransform
+    from stable_audio_3.models.bottleneck import SoftNormBottleneck
+    # Explicit Small SFX architecture hypothesis from ComfyUI v0.43.0 detection.
+    # Exact tensor coverage is mandatory, not permissive official copying.
+    common=dict(channels=128,c_mults=[6],strides=[16],latent_dim=256,
+                transformer_depths=[6],sliding_window=None,chunk_size=32,
+                chunk_midpoint_shift=True,variable_stride=True,differential=True,
+                dyt=True,dim_heads=64,ff_mult=3,mapping_bias=True)
+    ae=AudioAutoencoder(SAMEEncoder(in_channels=512,conv_mapping=False,**common),
+        SAMEDecoder(out_channels=512,conv_mapping=True,sinusoidal_blocks=[0],**common),
+        latent_dim=256,downsampling_ratio=4096,sample_rate=44100,io_channels=2,
+        pretransform=PatchedPretransform(channels=2,patch_size=256),
+        bottleneck=SoftNormBottleneck(dim=256,noise_augment_dim=0,noise_regularize=True,auto_scale=True,freeze=True),
+        soft_clip=False)
+    target=ae.state_dict()
+    prefix="pretransform.model."
+    with safe_open(str(checkpoint),framework="pt",device="cpu") as f:
+        keys=[k for k in f.keys() if k.startswith(prefix)]
+        if not keys:
+            raise ValueError("missing expected AE prefix; refuse approximate weights")
+        source={k[len(prefix):]:tuple(f.get_slice(k).get_shape()) for k in keys}
+        mapping=strict_mapping(source,{k:tuple(v.shape) for k,v in target.items()})
+        weights={k:f.get_tensor(prefix+v) for k,v in mapping.items()}
+        if any(not torch.isfinite(v).all() for v in weights.values()):
+            raise ValueError("nonfinite checkpoint tensor")
+        ae.load_state_dict(weights,strict=True)
+        audit={"loader":"official AE modules","matched_tensors":len(mapping),
+               "source_tensors":len(source),"target_tensors":len(target),
+               "remapped":{k:v for k,v in mapping.items() if k!=v}}
+        del weights,target
+    ae.to(device=device,dtype=torch.float32).eval().requires_grad_(False)
+    return ae, audit
+
 def main():
     root, upstream, checkpoint, reference, dest, mode = sys.argv[1:]
     root, upstream, checkpoint, reference, dest=map(Path,(root,upstream,checkpoint,reference,dest))
@@ -72,44 +115,7 @@ def main():
             audio=ae.decode(latent).movedim(-1,1)
             audit={"loader":"installed ComfyUI","source_sha256":{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in ("comfy/sd.py","comfy/ldm/audio/vae_sa3.py","comfy/model_management.py")}}
         else:
-            # Import official AE modules without package __init__ (which eagerly imports
-            # the entire text/diffusion stack). No upstream module contents modified.
-            pkg=types.ModuleType("stable_audio_3")
-            pkg.__path__=[str(upstream/"stable_audio_3")]
-            pkg.__package__="stable_audio_3"
-            sys.modules["stable_audio_3"]=pkg
-            from stable_audio_3.models.autoencoders import AudioAutoencoder,SAMEEncoder,SAMEDecoder
-            from stable_audio_3.models.pretransforms import PatchedPretransform
-            from stable_audio_3.models.bottleneck import SoftNormBottleneck
-            # Explicit Small SFX architecture hypothesis from ComfyUI v0.43.0 detection.
-            # Exact tensor coverage is mandatory, not permissive official copying.
-            common=dict(channels=128,c_mults=[6],strides=[16],latent_dim=256,
-                        transformer_depths=[6],sliding_window=None,chunk_size=32,
-                        chunk_midpoint_shift=True,variable_stride=True,differential=True,
-                        dyt=True,dim_heads=64,ff_mult=3,mapping_bias=True)
-            ae=AudioAutoencoder(SAMEEncoder(in_channels=512,conv_mapping=False,**common),
-                SAMEDecoder(out_channels=512,conv_mapping=True,sinusoidal_blocks=[0],**common),
-                latent_dim=256,downsampling_ratio=4096,sample_rate=44100,io_channels=2,
-                pretransform=PatchedPretransform(channels=2,patch_size=256),
-                bottleneck=SoftNormBottleneck(dim=256,noise_augment_dim=0,noise_regularize=True,auto_scale=True,freeze=True),
-                soft_clip=False)
-            target=ae.state_dict()
-            prefix="pretransform.model."
-            with safe_open(str(checkpoint),framework="pt",device="cpu") as f:
-                keys=[k for k in f.keys() if k.startswith(prefix)]
-                if not keys:
-                    raise ValueError("missing expected AE prefix; refuse approximate weights")
-                source={k[len(prefix):]:tuple(f.get_slice(k).get_shape()) for k in keys}
-                mapping=strict_mapping(source,{k:tuple(v.shape) for k,v in target.items()})
-                weights={k:f.get_tensor(prefix+v) for k,v in mapping.items()}
-                if any(not torch.isfinite(v).all() for v in weights.values()):
-                    raise ValueError("nonfinite checkpoint tensor")
-                ae.load_state_dict(weights,strict=True)
-                audit={"loader":"official AE modules","matched_tensors":len(mapping),
-                       "source_tensors":len(source),"target_tensors":len(target),
-                       "remapped":{k:v for k,v in mapping.items() if k!=v}}
-                del weights,target
-            ae.to(device=device,dtype=torch.float32).eval().requires_grad_(False)
+            ae, audit = load_official(upstream, checkpoint, device)
             torch.manual_seed(418201)
             print("Official encode",flush=True)
             latent=ae.encode_audio(x.movedim(-1,1).to(device),chunked=False)

@@ -67,3 +67,5 @@ Owner Git fetch timed out. Official probe now bundles exact MIT upstream autoenc
 Bundled-source CI passed on 5d24176, including source fingerprints and ZIP tests. [Replacement invocation](jobs/r01-wind-v1/official-v1.md#bundled-source-verification-and-replacement-invocation). Upload only the automatically created ZIP in ~/Downloads; actual CUDA comparison remains pending.
 
 Official implementation comparison completed locally: [returned evidence](jobs/r01-wind-v1/official-v1-results.md). Switching implementation alone does not remove measured artifact; identical encoders and nearly identical decoded waveforms. Decoder-only mechanism study next; no custom training or production asset promotion.
+
+[Decoder mechanism probe](jobs/r01-wind-v1/decoder-v1.md) implements seven short fixed/zero/constant latent and bottleneck noise controls using the already successful official loader, no new weights, no training, automatic Downloads ZIP. CI and actual GPU verification pending. ComfyUI remains the manufacturing platform; model-level correction is experimental.
