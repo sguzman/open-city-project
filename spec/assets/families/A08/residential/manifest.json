@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch_id": "A08.residential",
-  "revision": 4,
+  "revision": 5,
   "stage": "spec-draft",
   "selected_types": [
     "A08.residential.01",
@@ -70,9 +70,11 @@
         "spec/assets/families/A08/residential/boundary-study.md",
         "tests/residential-boundary-study.mjs",
         "spec/assets/families/A08/residential/material-study.md",
-        "tests/residential-material-study.mjs"
+        "tests/residential-material-study.mjs",
+        "spec/assets/families/A08/residential/attachment-study.md",
+        "tests/residential-attachment-study.mjs"
       ],
-      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
+      "note": "Nominal material and attachment studies passed agent JS; CI and generator acceptance review pending."
     },
     "generator": {
       "status": "draft",
@@ -84,9 +86,11 @@
         "spec/assets/families/A08/residential/boundary-study.md",
         "tests/residential-boundary-study.mjs",
         "spec/assets/families/A08/residential/material-study.md",
-        "tests/residential-material-study.mjs"
+        "tests/residential-material-study.mjs",
+        "spec/assets/families/A08/residential/attachment-study.md",
+        "tests/residential-attachment-study.mjs"
       ],
-      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
+      "note": "Nominal material and attachment studies passed agent JS; CI and generator acceptance review pending."
     },
     "acceptance": {
       "status": "draft",
@@ -99,20 +103,22 @@
         "spec/assets/families/A08/residential/boundary-study.md",
         "tests/residential-boundary-study.mjs",
         "spec/assets/families/A08/residential/material-study.md",
-        "tests/residential-material-study.mjs"
+        "tests/residential-material-study.mjs",
+        "spec/assets/families/A08/residential/attachment-study.md",
+        "tests/residential-attachment-study.mjs"
       ],
-      "note": "Nominal conforming material subdivision checked in agent JS; CI and full frame/budget review pending."
+      "note": "Nominal material and attachment studies passed agent JS; CI and generator acceptance review pending."
     }
   },
   "blockers": [
     {
       "id": "B01",
-      "description": "Nominal conforming material boundary checked; full attachment transforms and generator budgets remain.",
+      "description": "Nominal conforming material and attachment studies checked; generator budgets and acceptance review remain.",
       "status": "open"
     },
     {
       "id": "B02",
-      "description": "Component CI passed 47454373185; boundary CI 47457128186 queued at last check; material CI and reference sufficiency review pending.",
+      "description": "Component CI passed 47454373185; boundary/material CI last observed queued; attachment CI and reference sufficiency review pending.",
       "status": "open"
     }
   ],

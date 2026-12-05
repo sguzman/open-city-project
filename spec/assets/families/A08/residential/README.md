@@ -38,3 +38,7 @@ Envelope CI passed [47451935800](https://github.com/sguzman/open-city-project/ac
 ## Conforming material boundary
 
 [Material study](material-study.md) validates nominal material ownership on a conforming analytical boundary; no production export or G1 acceptance.
+
+## Attachment transforms
+
+[Attachment study](attachment-study.md) defines nominal local and world frames and the directional adapter composition. Actual import remains unverified.

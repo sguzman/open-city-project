@@ -375,3 +375,6 @@ node tests/residential-boundary-study.mjs
 
 # Residential conforming analytical material boundary.
 node tests/residential-material-study.mjs
+
+# Residential nominal analytical attachment transforms.
+node tests/residential-attachment-study.mjs
