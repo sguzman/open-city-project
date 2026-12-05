@@ -1,0 +1,9 @@
+# Returned Stable Audio Open preflight — 2026-12-05
+
+Owner ran a60d07ff1d6e6ae853ec72b2de41e81da230c6e0. ZIP inspected directly: exact single preflight.json member, CRC passed. ComfyUI 0.43.0, 25,348,210,688 VRAM bytes reported; all nine required native nodes present. Both checkpoint and encoder loader dropdowns available, zero matching aliases in either; no matching package-local files. Both not_discovered, unresolved empty, verified_local_bytes 0. Total not_discovered_bytes 5,745,535,406. No inference or download performed. Scope is checked locations, not entire filesystem. Actual graph execution and rights remain unverified.
+
+Both file upload revisions rechecked against upstream commit pages:
+- https://huggingface.co/Comfy-Org/stable-audio-open-1.0/commit/2a77f7198b3357e7db230a4848852bca890b265b
+- https://huggingface.co/ComfyUI-Wiki/t5-base/commit/6cd5e6887a033dee7a1bad4e5ea9ed43d83681f4
+
+Current file pages corroborate SHA256s; actual pinned weight transfers not attempted. Need explicit owner approval for ~5.75 GB and applicable model terms. License: https://huggingface.co/Comfy-Org/stable-audio-open-1.0/blob/main/LICENSE.md . No acceptance asserted. Prepared acquisition app requires both explicit flags, rechecks inventory, refuses unresolved candidates, preserves partials, uses HTTPS-only curl with resume and bounded stall timeout, verifies exact sizes/hashes before atomic no-overwrite publication. Nix wrapper uses flock to prevent concurrent invocations. No inference; automatic verified small receipt ZIP only. Complete but hash-invalid partial is retained and requires diagnosis rather than silently fetching again. CI mocked transfer and recovery pending; real curl resume and HF response behavior unverified. Generation workflow still pending; no owner command until approval and CI.

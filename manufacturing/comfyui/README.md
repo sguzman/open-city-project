@@ -83,3 +83,5 @@ Bounded decoder intervention CI passed on 695f804. [Exact owner invocation](jobs
 Stable Audio Open 1.0 [targeted discovery](jobs/r01-wind-v1/alternate-model-v1.md): exact model identity and bytes pinned, targeted alias/hash preflight and automatic ZIP. Old generic inventory may miss T5-base. No downloads/inference, CI pending.
 
 Stable Audio Open targeted discovery CI passed on a60d07f. [Exact read-only invocation](jobs/r01-wind-v1/alternate-model-v1.md#verified-preflight-handoff). Upload the automatic Downloads ZIP; no model download or inference authorized yet.
+
+[Returned Stable Audio Open preflight](jobs/r01-wind-v1/alternate-model-v1-preflight-results.md): nine native nodes present, both files not discovered, 5,745,535,406 bytes. Resumable acquisition app prepared, awaiting CI and owner explicit transfer/terms approval. No inference or weights downloaded.

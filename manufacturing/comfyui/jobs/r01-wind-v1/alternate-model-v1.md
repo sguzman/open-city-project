@@ -23,3 +23,5 @@ nix run github:sguzman/open-city-project/a60d07ff1d6e6ae853ec72b2de41e81da230c6e
 ```
 
 Upload the automatic ZIP in ~/Downloads containing only preflight.json, or return the exact terminal error. No download, inference, installation changes, or manual file preparation. Actual installed files remain unknown. Registered external candidates need resolution before any transfer; exact pinned download and production rights remain unverified. No acceptance of model terms implied by preflight.
+
+[Returned preflight](alternate-model-v1-preflight-results.md) confirms both files not discovered and all nine nodes present. Resumable acquisition helper prepared; CI and owner consent pending. No transfer initiated.

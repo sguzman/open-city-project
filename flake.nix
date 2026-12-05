@@ -17,6 +17,17 @@
       };
     });
     apps = eachSystem (pkgs: {
+      comfyui-open-acquire = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-comfyui-open-acquire";
+          runtimeInputs = [ pkgs.nodejs pkgs.curl pkgs.util-linux pkgs.zip pkgs.unzip ];
+          text = ''
+            mkdir -p "$HOME/.local/state/open-city-project/comfyui"
+            exec flock -n "$HOME/.local/state/open-city-project/comfyui/open-acquire.lock" node ${self}/manufacturing/comfyui/open-acquire.mjs "$@"
+          '';
+        }}/bin/ocp-comfyui-open-acquire";
+      };
       comfyui-open-preflight = {
         type = "app";
         program = "${pkgs.writeShellApplication {
@@ -92,6 +103,7 @@
         bash tools/validate-specs.sh
         node manufacturing/comfyui/inventory.test.mjs
         node manufacturing/comfyui/open-preflight.test.mjs
+        node manufacturing/comfyui/open-acquire.test.mjs
         node manufacturing/comfyui/wind.test.mjs
         node manufacturing/comfyui/vae-precision.test.mjs
         node manufacturing/comfyui/upload-zip.test.mjs
