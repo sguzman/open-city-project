@@ -389,3 +389,12 @@ cmp "$tmp/residential-component-elevations.svg" spec/assets/families/A08/residen
 
 # Residential G2 render mesh extraction (no GLB acceptance yet).
 node tests/residential-render-mesh.mjs
+
+# Residential G2 isolated GLB export and initial decoding; no G2 acceptance.
+node tools/export-residential.mjs "$tmp/residential-glb-a"
+node tools/export-residential.mjs "$tmp/residential-glb-b"
+diff -r "$tmp/residential-glb-a" "$tmp/residential-glb-b"
+if node tools/export-residential.mjs "$tmp/residential-glb-a" > "$tmp/residential-glb-existing.log" 2>&1; then
+  echo 'Existing residential output unexpectedly accepted' >&2; exit 1
+fi
+grep -F 'refuse existing output' "$tmp/residential-glb-existing.log"
