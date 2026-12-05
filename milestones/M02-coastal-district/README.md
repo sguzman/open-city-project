@@ -23,3 +23,7 @@ Order C1 first; C2/C3 bounded technical studies may proceed when their prerequis
 Use existing desktop native and hardware-accelerated desktop browser profiles first. Measure exact adapter, build profile, resolution, load/transfer bytes, update interval median/p95, scene scale and memory where available; compare against V2 under same environment. Target proposals for later owner approval: 60 FPS native aspiration (16.67 ms), 30 FPS browser floor aspiration (33.33 ms) at fixed 1080p workload, not hard guarantees; record p95 and loading behavior separately. Do not extrapolate software CI or old gallery timings to the full district. Transfer budgets need measured WAN and compressed payload evidence. Define quality tiers and concrete device targets after pilot measurements. No new mandatory hardware purchase or GPU use commitment.
 
 First execution: C1 inventory exact existing source records and R01 authored map data, define provenance/identity profile fields, audit only needed sources and write reproducible pilot profile. Do not start new geometry until this review selects a bounded family scope.
+
+## Increment C current execution
+
+[Remaining-work reconciliation](increment-c-reconciliation.md) records residential G3 completion and selects independent coastal ambience clips as the next bounded task. The original layout, previous fixtures and acceptance gates remain unchanged.
