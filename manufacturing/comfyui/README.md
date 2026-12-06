@@ -93,3 +93,5 @@ Acquisition receipt verified: both exact Stable Audio Open files successfully do
 First Stable Audio Open comparison CI passed on a3eb4c6. [Exact owner invocation](jobs/r01-wind-v1/open-wind-v1.md#verified-ci-and-owner-handoff). Actual GPU and audio quality pending; no new downloads.
 
 [Open 1.0 wind results](jobs/r01-wind-v1/open-wind-v1-results.md): actual GPU batch passed, original 256-grid defect substantially weaker, 2048-period pattern and reconstruction limitation remain. Two private gain-matched candidates await listening; no public asset approved.
+
+Owner listening rejected both Open 1.0 candidates despite improved 256-grid scores. The persistent digital metallic texture, not sustained drone, is the defect. [Perceptual gate](jobs/r01-wind-v1/open-wind-v1-results.md#owner-perceptual-rejection--2026-12-06). Bounded wind generation parked; no further audio sweeps or asset promotion. Other approved environment work may proceed.
