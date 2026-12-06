@@ -10,7 +10,11 @@ const surfaces=[...p.zones,{id:"ocean",bounds:p.ocean_preview.bounds},...p.inter
 const ground=JSON.parse(readFileSync("spec/world/regions/R01/district-b-ground.json","utf8"));
 const massing=JSON.parse(readFileSync("spec/world/regions/R01/district-b-massing.json","utf8"));
 const residential=JSON.parse(readFileSync("spec/assets/families/A08/residential/parameters.json","utf8")).placements;
-const replaced=new Set(residential.map(x=>x.mass));if(replaced.size!==4||!["B03","B04","B10","B11"].every(id=>replaced.has(id)))throw Error("unexpected residential scope");
+// Preserve the historical four-instance family fixture; extend only this combined scene.
+const b12=massing.placeholder_masses.find(b=>b.id==="B12");
+if(!b12||b12.parcel!=="P06"||b12.kind!=="apartment-placeholder"||b12.bounds.join(",")!=="235,248,17,32"||b12.height!==8)throw Error("B12 reservation changed");
+residential.push({mass:"B12",variant:"A08.residential.03",center:[243.5,264],front:"west"});
+const replaced=new Set(residential.map(x=>x.mass));if(replaced.size!==5||!["B03","B04","B10","B11","B12"].every(id=>replaced.has(id)))throw Error("unexpected residential scope");
 const boxes=[...ground.tiles.map(t=>({...t,height:0.04})),{id:"ocean-north",kind:"ocean",bounds:[-96,0,96,66],height:0.04},{id:"ocean-south",kind:"ocean",bounds:[-96,312,96,28],height:0.04},...massing.placeholder_masses.filter(b=>!replaced.has(b.id))];
 const reports=JSON.parse(readFileSync("spec/assets/families/A08/residential/component-report.json","utf8"));
 const rows=["OCP-DISTRICT-B",

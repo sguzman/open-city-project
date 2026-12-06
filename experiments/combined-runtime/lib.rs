@@ -33,8 +33,8 @@ fn plan()->Plan{
   _=>panic!("invalid plan row"),
  }}
  assert_eq!((items.len(),strips.len(),sections.len(),surfaces.len()),(90,9,3,9));
- assert_eq!(boxes.len(),40);assert_eq!(residential.len(),4);
- assert_eq!((anchors.len(),proxies.len()),(14,28));
+ assert_eq!(boxes.len(),39);assert_eq!(residential.len(),5);
+ assert_eq!((anchors.len(),proxies.len()),(17,35));
  Plan{items,strips,sections,surfaces,boxes,residential,anchors,proxies}
 }
 // Asset local +Z forward. The existing G3 half-turn, followed by
@@ -332,7 +332,7 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
   c.spawn((Name::new(i.id.clone()),Root(index),Visibility::Inherited,WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),Transform::from_xyz(i.x,0.,i.z).with_rotation(rotation(i.h))));
  }
  for (index,r) in p.residential.iter().enumerate(){let i=&r.item;let path=format!("residential/{}.glb",i.kind);c.spawn((Name::new(i.id.clone()),ResidentialRoot(index),Visibility::Inherited,WorldAssetRoot(server.load(GltfAssetLabel::Scene(0).from_asset(path))),Transform::from_xyz(i.x,0.,i.z).with_rotation(rotation(i.h))));}
- info!("OCP_STREET_REQUESTED instances=90 residential=4");
+ info!("OCP_STREET_REQUESTED instances=90 residential=5");
 }
 fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalTransform)>,residential_roots:Query<(Entity,&ResidentialRoot,&GlobalTransform)>,names:Query<(Entity,&Name,&GlobalTransform)>,parents:Query<&ChildOf>,instances:Query<(Entity,&Mesh3d,&GlobalTransform)>,meshes:Res<Assets<Mesh>>,district:Query<(&DistrictBox,&Mesh3d,&GlobalTransform)>,clouds:Query<&MeshMaterial3d<StandardMaterial>,With<CloudLayer>>,materials:Res<Assets<StandardMaterial>>,images:Res<Assets<Image>>){
  if state.verified{return;}
@@ -393,9 +393,9 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
   assert!(lo.distance(Vec3::new(b.x,top-b.h,b.z))<0.001&&hi.distance(Vec3::new(b.x+b.w,top,b.z+b.d))<0.001,"OCP_STREET_FAILED district box {}",b.id);
   if b.kind.ends_with("-placeholder"){for i in 0..90{let x=hi.x.min(full_max[i].x)-lo.x.max(full_min[i].x);let z=hi.z.min(full_max[i].z)-lo.z.max(full_min[i].z);let y=hi.y.min(full_max[i].y)-lo.y.max(full_min[i].y);assert!(x<=0.001||z<=0.001||y<=0.001,"OCP_STREET_FAILED mass vs A {}",b.id);}}
  }
- assert_eq!(checked.len(),40);
- let rr:BTreeMap<_,_>=residential_roots.iter().map(|(e,r,_)|(e,r.0)).collect();if rr.len()!=4{return}
- let mut rc=[0usize;4];let mut rt=[0usize;4];let mut rlo=[Vec3::splat(f32::INFINITY);4];let mut rhi=[Vec3::splat(f32::NEG_INFINITY);4];
+ assert_eq!(checked.len(),39);
+ let rr:BTreeMap<_,_>=residential_roots.iter().map(|(e,r,_)|(e,r.0)).collect();if rr.len()!=5{return}
+ let mut rc=[0usize;5];let mut rt=[0usize;5];let mut rlo=[Vec3::splat(f32::INFINITY);5];let mut rhi=[Vec3::splat(f32::NEG_INFINITY);5];
  for (entity,mesh,t) in &instances{
   let mut e=entity;let index=loop{if let Some(i)=rr.get(&e){break Some(*i)}if let Ok(parent)=parents.get(e){e=parent.parent()}else{break None}};
   let Some(i)=index else{continue};let item=&p.residential[i].item;let Some(m)=meshes.get(&mesh.0)else{return};
@@ -412,7 +412,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
   for j in 0..i{assert!(hi.x.min(rhi[j].x)-lo.x.max(rlo[j].x)<=0.001||hi.z.min(rhi[j].z)-lo.z.max(rlo[j].z)<=0.001,"residential pair");}
   info!("OCP_RESIDENTIAL_INSTANCE id={} primitives={} triangles={} min={:?} max={:?}",r.item.id,rc[i],rt[i],lo,hi);
  }
- assert_eq!(rc.iter().sum::<usize>(),28);assert_eq!(rt.iter().sum::<usize>(),16616);
+ assert_eq!(rc.iter().sum::<usize>(),34);assert_eq!(rt.iter().sum::<usize>(),21628);
  let mut seen=BTreeSet::new();
  for (entity,name,t) in &names{
   let mut e=entity;let index=loop{if let Some(i)=rr.get(&e){break Some(*i)}if let Ok(parent)=parents.get(e){e=parent.parent()}else{break None}};
@@ -426,7 +426,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
   }
   assert!(seen.insert((i,a.id.as_str())),"duplicate residential anchor");
  }
- if seen.len()!=14{return}
+ if seen.len()!=17{return}
  let mut corners=0;
  for (_,tag,t) in &residential_roots{
   let r=&p.residential[tag.0];let b=&r.reservation;
@@ -438,15 +438,15 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
    }}}
   }
  }
- assert_eq!(corners,224);
- info!("OCP_RESIDENTIAL_INTERFACES anchors=14 proxy_boxes=28 proxy_corners=224");
- info!("OCP_RESIDENTIAL_IMPORTED instances=4 primitives=28 triangles=16616");
- info!("OCP_DISTRICT_VERIFIED ground=30 ocean_extensions=2 masses=8 boxes=40 residential=4");
+ assert_eq!(corners,280);
+ info!("OCP_RESIDENTIAL_INTERFACES anchors=17 proxy_boxes=35 proxy_corners=280");
+ info!("OCP_RESIDENTIAL_IMPORTED instances=5 primitives=34 triangles=21628");
+ info!("OCP_DISTRICT_VERIFIED ground=30 ocean_extensions=2 masses=7 boxes=39 residential=5");
  info!("OCP_CLOUD_TEXTURES_READY count=2 size=256x256");
  state.verified=true;
  for(i,item)in p.items.iter().enumerate(){info!("OCP_STREET_INSTANCE id={} primitives={} triangles={} min={:?} max={:?} full_min={:?} full_max={:?}",item.id,counts[i],tris[i],min[i],max[i],full_min[i],full_max[i]);}
  info!("OCP_STREET_VERIFIED instances=90 primitives={} triangles=292992 footprint_pairs={} seams={}",counts.iter().sum::<usize>(),pairs,seams);
- info!("OCP_COMBINED_SCENE_VERIFIED instances=90 district_boxes=40 residential=4");
+ info!("OCP_COMBINED_SCENE_VERIFIED instances=90 district_boxes=39 residential=5");
 }
 fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>,mut exit:MessageWriter<AppExit>){
  if !state.verified{return}
