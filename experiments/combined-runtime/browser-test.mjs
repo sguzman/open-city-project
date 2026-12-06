@@ -28,17 +28,20 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
   console.log("OCP_BROWSER_OUTPUT_SIGNAL",JSON.stringify(result));return result;
  };
  await key("f");await untilLog(/OCP_INSPECTION_MODE active=true/);await evalv("document.querySelector('#lab-canvas').focus();true");await key("w");await untilLog(/OCP_INSPECTION_MOVED/);await key("n");console.log("OCP_INPUT_TRACE",JSON.stringify(await evalv("window.ocpKeyTrace")));await untilLog(/OCP_COMBINED_AUDIO_GAIN listener=promenade/);const audible=await sample("active");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=true/);await wait(1000);const muted=await sample("muted");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=false/);const restored=await sample("restored");need(audible.rms>0.002&&restored.rms>0.002&&muted.rms<Math.min(audible.rms,restored.rms)*0.1&&audible.peak<0.99&&restored.peak<0.99,"browser mixer output signal/mute regression");
- const residentialViews=[];
- for(const [digit,view] of [["7","courtyard"],["8","bungalows"],["9","apartment"]]){
+ const residentialViews=[],districtViews=[];
+ for(const [digit,view] of [["1","overview"],["3","top"],["7","courtyard"],["8","bungalows"],["9","apartment"]]){
+  const start=readLog().length;
   const n=digit.charCodeAt(0),code="Digit"+digit;
   await call("Input.dispatchKeyEvent",{type:"rawKeyDown",code,key:digit,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});
   await untilLog(new RegExp("OCP_STREET_VIEW "+view));
+  need(readLog().slice(start).includes("OCP_STREET_VIEW "+view),"fresh view marker missing "+view);
   await call("Input.dispatchKeyEvent",{type:"keyUp",code,key:digit,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});
   await wait(4500);
   const capture=await call("Page.captureScreenshot",{format:"png",fromSurface:true});
   const bytes=Buffer.from(capture.data,"base64");need(bytes.length>1000&&bytes.readUInt32BE(16)>=320,"invalid residential screenshot "+view);
-  const path=out.replace(/\.json$/,"-"+view+".png");writeFileSync(path,bytes);residentialViews.push({view,path});
-  console.log("OCP_RESIDENTIAL_VIEW_CAPTURED",view);
+  const path=out.replace(/\.json$/,"-"+view+".png");writeFileSync(path,bytes);
+  if(digit==="1"||digit==="3"){districtViews.push({view,path});console.log("OCP_DISTRICT_VIEW_CAPTURED",view);}
+  else{residentialViews.push({view,path});console.log("OCP_RESIDENTIAL_VIEW_CAPTURED",view);}
  }
  // Same street camera and weather, rain visibility toggle only. No audio changes.
  const pressDigit=async digit=>{const n=digit.charCodeAt(0),code="Digit"+digit;await call("Input.dispatchKeyEvent",{type:"rawKeyDown",code,key:digit,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});await wait(1800);await call("Input.dispatchKeyEvent",{type:"keyUp",code,key:digit,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});await wait(500);};
@@ -49,5 +52,5 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
  const wetStart=readLog().length;await key("u");await untilLog(/OCP_WET_SURFACE amount=0\.000 surfaces=\d+ roughness=0\.900/);const wetOff=await captureRain("wet-off");need(/OCP_WET_SURFACE amount=0\.000 surfaces=\d+ roughness=0\.900/.test(readLog().slice(wetStart)),"fresh wet-off marker missing");
  const wetRestore=readLog().length;await key("u");await untilLog(/OCP_WET_SURFACE amount=0\.650 surfaces=\d+ roughness=0\.54[23]/);const wetOn=await captureRain("wet-on");need(/OCP_WET_SURFACE amount=0\.650 surfaces=\d+ roughness=0\.54[23]/.test(readLog().slice(wetRestore)),"fresh wet-on marker missing");
  await key("r");await pressDigit("4");await untilLog(/OCP_RAIN_STATE active=0 cap=384 rate=0\.000 enabled=true perspective=true/);const dry=await captureRain("dry");
- const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,inspection_camera:true,output_signal:{audible,muted,restored},listener_cycle:true,mute_restore:true,residential_views:residentialViews,rain_views:[rainOn,rainOff,dry],wet_views:[wetOff,wetOn],screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
+ const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,inspection_camera:true,output_signal:{audible,muted,restored},listener_cycle:true,mute_restore:true,district_views:districtViews,residential_views:residentialViews,rain_views:[rainOn,rainOff,dry],wet_views:[wetOff,wetOn],screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
 }finally{ws.close()}
