@@ -1,0 +1,58 @@
+{
+  "id": "r01-stable-open-wind-v1",
+  "source": [
+    {
+      "id": "checkpoint",
+      "repo": "Comfy-Org/stable-audio-open-1.0",
+      "revision": "2a77f7198b3357e7db230a4848852bca890b265b",
+      "sha256": "7b20458a071231aaf32613b6fbc7945f28f34dbba4f295bb49bad56f5f66b57e",
+      "license": "Stability AI Community License (2024-07-05)"
+    },
+    {
+      "id": "encoder",
+      "repo": "ComfyUI-Wiki/t5-base",
+      "revision": "6cd5e6887a033dee7a1bad4e5ea9ed43d83681f4",
+      "sha256": "a90903540cc02cbeb7ff9f823f1a80eb778c7e22426a0e620b01c77a5ec8f5b4",
+      "license": "Apache-2.0"
+    }
+  ],
+  "cases": [
+    {
+      "id": "io-control",
+      "seconds": 24,
+      "kind": "io"
+    },
+    {
+      "id": "vae-roundtrip",
+      "seconds": 24,
+      "kind": "vae"
+    },
+    {
+      "id": "wind-418201",
+      "seconds": 24,
+      "seed": 418201
+    },
+    {
+      "id": "wind-418202",
+      "seconds": 24,
+      "seed": 418202
+    }
+  ],
+  "expected_vae": {
+    "class": "AudioOobleckVAE",
+    "sample_rate": 44100,
+    "latent_channels": 64,
+    "stride": 2048
+  },
+  "template": {
+    "repository": "Comfy-Org/workflow_templates",
+    "path": "templates/audio_stable_audio_example.json",
+    "git_blob": "2452ecde47d32d0efd8109b393e7aa336ff0357e",
+    "steps": 50,
+    "cfg": 4.98,
+    "sampler": "dpmpp_3m_sde_gpu",
+    "scheduler": "exponential",
+    "clip_type": "stable_audio",
+    "device": "default"
+  }
+}

@@ -17,6 +17,14 @@
       };
     });
     apps = eachSystem (pkgs: {
+      comfyui-open-wind = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-comfyui-open-wind";
+          runtimeInputs = [ pkgs.nodejs pkgs.zip pkgs.unzip ];
+          text = ''exec node ${self}/manufacturing/comfyui/open-wind.mjs "$@"'';
+        }}/bin/ocp-comfyui-open-wind";
+      };
       comfyui-open-acquire = {
         type = "app";
         program = "${pkgs.writeShellApplication {
@@ -104,6 +112,7 @@
         node manufacturing/comfyui/inventory.test.mjs
         node manufacturing/comfyui/open-preflight.test.mjs
         node manufacturing/comfyui/open-acquire.test.mjs
+        node manufacturing/comfyui/open-wind.test.mjs
         node manufacturing/comfyui/wind.test.mjs
         node manufacturing/comfyui/vae-precision.test.mjs
         node manufacturing/comfyui/upload-zip.test.mjs

@@ -95,7 +95,7 @@ export function watchProgress(port,clientId,active,log=console.log){
  }catch{log("Live event stream unavailable; continuing with history polling");}
  return ()=>{try{socket?.close()}catch{}};
 }
-export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyModels,delay=sleep,watch=watchProgress,log=console.log,heartbeatMs=5000,diagnostic=false,packageResult}){
+export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyModels,delay=sleep,watch=watchProgress,log=console.log,heartbeatMs=5000,diagnostic=false,packageResult,alternative}){
  const start=Date.now(),elapsed=since=>((Date.now()-since)/1000).toFixed(1)+"s";
  log("Connecting to local ComfyUI on port "+port+"; "+(run?"generation batch":"read-only preflight"));
  assert(Number.isInteger(port)&&port>0&&port<=65535,"invalid port");
@@ -103,21 +103,24 @@ export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyMo
  async function request(path,options={}){const r=await fetch(url+path,{redirect:"error",signal:AbortSignal.timeout(30000),...options});assert(r.ok,"HTTP "+r.status+" "+path);return r;}
  async function json(path,options){return (await request(path,options)).json();}
  const [stats,info]=await Promise.all([json("/system_stats"),json("/object_info")]);
- checkGraph(base,info);
+ const selectedBase=alternative?.base??base;
+ const makeGraph=alternative?.graph??diagnosticGraph;
+ assert(!alternative||diagnostic,"alternative requires diagnostic batch");
+ checkGraph(selectedBase,info);
  log("Workflow nodes and input options verified; locating and hashing existing model files");
  const models=await verify(comfyRoot);
- const jobId=diagnostic?diagnosticJob.id:job.id;
- const meta={job:jobId,version:stats.system?.comfyui_version??"unknown",models,source:job.source,mode:run?"private-candidate":"preflight",runs:[]};
+ const jobId=alternative?.job.id??(diagnostic?diagnosticJob.id:job.id);
+ const meta={job:jobId,version:stats.system?.comfyui_version??"unknown",models,source:alternative?.job.source??job.source,mode:run?"private-candidate":"preflight",runs:[]};
  console.log("OCP_WIND_PREFLIGHT_OK",JSON.stringify({version:meta.version,models}));
  if(!run)return meta;
  const batch=randomUUID();await mkdir(out,{recursive:true});const dir=join(out,batch);await mkdir(dir,{mode:0o700});
  const persist=()=>writeFile(join(dir,"manifest.json"),JSON.stringify(meta,null,2)+"\n",{mode:0o600});
  await persist();
  let fixtureName;
- const cases=diagnostic?diagnosticJob.cases:job.seeds.map(seed=>({id:"wind-"+seed,seed,seconds:job.seconds}));
+ const cases=alternative?.job.cases??(diagnostic?diagnosticJob.cases:job.seeds.map(seed=>({id:"wind-"+seed,seed,seconds:job.seconds})));
  if(diagnostic){
   // Precheck all generation graphs before uploading the deterministic original fixture.
-  for(const c of cases.filter(c=>!c.kind))checkGraph(diagnosticGraph(c,"test"),info);
+  for(const c of cases.filter(c=>!c.kind))checkGraph(makeGraph(c,"test"),info);
   for(const k of ["LoadAudio","VAEEncodeAudio","VAEDecodeAudio","SaveAudio"])assert(info[k]&&!info[k].api_node,"missing diagnostic node "+k);
   const fixture=diagnosticFixture();fixtureName="ocp-diagnostic-"+batch+".wav";
   await writeFile(join(dir,"reference.wav"),fixture,{flag:"wx",mode:0o600});
@@ -126,15 +129,15 @@ export async function execute({port=8188,out,run=false,comfyRoot,verify=verifyMo
   const uploaded=await json("/upload/image",{method:"POST",body:form});
   assert(uploaded.name===fixtureName&&uploaded.type==="input"&&(!uploaded.subfolder),"unexpected local fixture upload descriptor");
   const fresh=await json("/object_info");
-  for(const c of cases.filter(c=>c.kind))checkGraph(diagnosticGraph(c,"test",fixtureName),fresh);
+  for(const c of cases.filter(c=>c.kind))checkGraph(makeGraph(c,"test",fixtureName),fresh);
  }
  log("Starting "+cases.length+" sequential "+(diagnostic?"diagnostic cases":job.seconds+"-second candidates"));
  let active=null;const stop=watch(port,batch,()=>active,log);
  try{for(const [index,c] of cases.entries()){
-  const seed=diagnostic?diagnosticJob.reference_seed:c.seed,label=c.id;
+  const seed=diagnostic?(c.seed??diagnosticJob.reference_seed):c.seed,label=c.id;
   const started=Date.now();log("["+ (index+1)+"/"+cases.length+"] Submitting "+(diagnostic?label:"seed "+seed));
   const prefix="audio/ocp/"+jobId+"/"+batch+"/"+label;
-  const g=diagnostic?diagnosticGraph(c,prefix,fixtureName):buildGraph(seed,prefix);
+  const g=diagnostic?makeGraph(c,prefix,fixtureName):buildGraph(seed,prefix);
   const entry={...(diagnostic?{case:label}:{}),seed: c.kind?null:seed,graph:g,status:"submitting"};meta.runs.push(entry);await persist();
   const queued=await json("/prompt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:g,client_id:batch})});
   assert(typeof queued.prompt_id==="string"&&/^[a-zA-Z0-9_-]+$/.test(queued.prompt_id)&&!Object.keys(queued.node_errors??{}).length,"queue rejected");

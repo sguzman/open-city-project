@@ -17,3 +17,7 @@ nix run github:sguzman/open-city-project/5bb75535517dce5a86cb695d99365c3d8add718
 ```
 
 On interruption rerun the identical command; partials retained. Hash-invalid completed partials require diagnosis, not automatic replacement. Upload the automatic acquisition receipt ZIP in ~/Downloads or return exact error. No manual packaging or inference. Actual pinned HF transfers, real resume behavior, and graph execution remain unverified. Generation workflow still pending.
+
+## Returned acquisition receipt
+
+Owner ran 5bb75535517dce5a86cb695d99365c3d8add7180 successfully; initial Nix archive fetch timeout recovered. Direct ZIP inspection: exactly acquisition.json, CRC pass. ComfyUI 0.43.0, checkpoint and T5 acquired with exact manifest lengths and expected SHA256s; total 5,745,535,406 bytes, both resumed_from=0, acknowledgment true, inference false. Actual weights remain local; hashes verified by owner-run downloader and checked against receipt, not independently computed on agent host. Real resume not exercised. No additional downloads needed. [First alternate generation study](open-wind-v1.md) prepared, CI pending.
