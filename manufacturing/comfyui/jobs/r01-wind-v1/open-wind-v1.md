@@ -17,3 +17,5 @@ nix run github:sguzman/open-city-project/a3eb4c628d21a38c1fad8958ec0d36342e61530
 ```
 
 Upload the automatically generated six-member ZIP in ~/Downloads or return the exact terminal error. No additional model downloads, installation changes, or manual packaging. Four sequential cases; no listening required until returned audio has been analyzed. Packaging-only recovery supported by the same pinned app with `-- --package BATCH_DIRECTORY`. No production rights or quality clearance yet.
+
+[Returned results](open-wind-v1-results.md): actual four-case batch and PCM I/O validated; original grid substantially reduced, different 2048-period structure and test-tone fidelity limitation remain. Two gain-only, matched-RMS private previews supplied for owner listening. No additional inference required; no promotion before approval.

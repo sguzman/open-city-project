@@ -91,3 +91,5 @@ Stable Audio Open acquisition approved; CI passed on 5bb7553. [Exact resumable a
 Acquisition receipt verified: both exact Stable Audio Open files successfully downloaded. [First alternate wind comparison](jobs/r01-wind-v1/open-wind-v1.md) prepared: two controls and two 24s candidates, existing weights only, automatic validated ZIP. CI and GPU pending; no production clearance.
 
 First Stable Audio Open comparison CI passed on a3eb4c6. [Exact owner invocation](jobs/r01-wind-v1/open-wind-v1.md#verified-ci-and-owner-handoff). Actual GPU and audio quality pending; no new downloads.
+
+[Open 1.0 wind results](jobs/r01-wind-v1/open-wind-v1-results.md): actual GPU batch passed, original 256-grid defect substantially weaker, 2048-period pattern and reconstruction limitation remain. Two private gain-matched candidates await listening; no public asset approved.
