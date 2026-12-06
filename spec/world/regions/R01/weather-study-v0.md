@@ -82,3 +82,7 @@ PR #34 native/browser run 46297932590 and specification run 46297932605 passed; 
 ## Bounded falling precipitation candidate
 
 [Precipitation study V0](precipitation-study-v0.md) adds actual falling streaks to the combined district renderer using the same interpolated weather snapshot. Visual-only R toggle, deterministic bounded pool, native/browser evidence gates. No wetness physics, new audio, or production visual approval. CI pending.
+
+## Bounded surface wetness candidate
+
+The existing immutable weather contract explicitly provides independent wetness. Apply a reversible diagnostic material response only to explicitly tagged procedural travel/parking/road and promenade surfaces, not ocean, sand, vegetation, structures, markings or imported GLBs. Each tagged surface retains exact original dry color and roughness 0.9. At wetness w in [0,1], linear RGB is multiplied by 1−0.32w, roughness = 0.9−0.55w; alpha unchanged. Zero returns original color representation exactly. Consume the same interpolated snapshot as precipitation; U toggles response independently of weather/rain visibility. No accumulation, puddles, reflection capture, friction, shader additions or audio work. Provisional coefficients are visual test choices. Unit test bounds and monotonicity; native dry/wet markers and browser same-camera wet-off/on captures with rain streaks disabled and same rainy lighting. Inspect screenshots after CI; no visual approval or performance claim yet.

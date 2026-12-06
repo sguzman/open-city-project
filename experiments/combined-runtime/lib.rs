@@ -62,6 +62,34 @@ struct WeatherControl {presets:Vec<Weather>,applied:Option<usize>,selected:usize
 #[derive(Component)]struct CloudLayer(usize);
 #[derive(Resource)]struct RainWeather(Weather);
 #[derive(Component)]struct RainDrop(usize);
+#[derive(Component)]struct WetSurface{dry:Color}
+#[derive(Resource)]struct WetDisplay{enabled:bool,last:Option<f32>}
+impl Default for WetDisplay{fn default()->Self{Self{enabled:true,last:None}}}
+fn wet_parameters(w:f32)->(f32,f32){
+ let w=w.clamp(0.,1.);(1.-0.32*w,0.9-0.55*w)
+}
+fn render_wetness(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainWeather>,mut wet_display:ResMut<WetDisplay>,surfaces:Query<(&WetSurface,&MeshMaterial3d<StandardMaterial>)>,mut mats:ResMut<Assets<StandardMaterial>>){
+ if !scene.verified{return}
+ if keys.just_pressed(KeyCode::KeyU){wet_display.enabled=!wet_display.enabled;}
+ let amount=if wet_display.enabled{weather.0.wetness}else{0.};
+ if wet_display.last==Some(amount){return}
+ let (factor,roughness)=wet_parameters(amount);
+ let mut count=0;
+ for (surface,handle) in &surfaces{
+  let mut m=mats.get_mut(&handle.0).expect("wet surface material");
+  let dry=surface.dry.to_linear();
+  m.base_color=if amount==0.{surface.dry}else{Color::linear_rgba(dry.red*factor,dry.green*factor,dry.blue*factor,dry.alpha)};
+  m.perceptual_roughness=roughness;
+  count+=1;
+ }
+ assert!(count>0);
+ wet_display.last=Some(amount);
+ info!("OCP_WET_SURFACE amount={:.3} surfaces={} roughness={:.3}",amount,count,roughness);
+}
+#[cfg(test)]mod wet_tests{
+ use super::*;
+ #[test]fn dry_exact_and_wet_bounded(){assert_eq!(wet_parameters(0.),(1.,0.9));assert_eq!(wet_parameters(-1.),wet_parameters(0.));assert_eq!(wet_parameters(2.),wet_parameters(1.));let mut prev=wet_parameters(0.);for i in 1..=100{let next=wet_parameters(i as f32/100.);assert!(next.0<=prev.0&&next.1<=prev.1&&next.0>=0.67&&next.1>=0.34);prev=next;}}
+}
 #[derive(Resource)]struct RainDisplay{enabled:bool,last_count:Option<usize>,last_mode:Option<(bool,bool,bool)>,last_motion:Option<Vec3>,motion_reported:bool}
 impl Default for RainDisplay{fn default()->Self{Self{enabled:true,last_count:None,last_mode:None,last_motion:None,motion_reported:false}}}
 const RAIN_CAP:usize=384;
@@ -219,8 +247,8 @@ fn build_app(auto:bool)->App{
  #[cfg(not(target_arch="wasm32"))]
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"Open City — R01 combined graphics/audio diagnostic".into(),..default()}),..default()});
  let mut app=App::new();
- app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<AudioState>().init_resource::<State>()
- .add_systems(Startup,setup).add_systems(Update,(verify,drive,inspect_camera,apply_weather,render_rain,audio_drive,diagnostic_status,finish_combined).chain());
+ app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<WetDisplay>().init_resource::<AudioState>().init_resource::<State>()
+ .add_systems(Startup,setup).add_systems(Update,(verify,drive,inspect_camera,apply_weather,render_rain,render_wetness,audio_drive,diagnostic_status,finish_combined).chain());
  app
 }
 #[cfg(not(target_arch="wasm32"))]
@@ -237,7 +265,8 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  c.spawn((Caption,Text::new("R01 combined / loading"),TextColor(Color::WHITE),Visibility::Hidden,Node{position_type:PositionType::Absolute,left:px(8),bottom:px(8),padding:UiRect::all(px(6)),..default()},BackgroundColor(Color::srgba(0.04,0.06,0.08,0.88))));
  c.spawn((Name::new("R01 original synthetic ambience bed"),AmbienceBed,AudioPlayer::new(server.load("bed.wav")),PlaybackSettings::LOOP.with_volume(Volume::Linear(0.0))));
  let mut surface=|name:&str,a:f32,b:f32,z:f32,d:f32,top:f32,color:Color|{
-  c.spawn((Name::new(name.to_string()),Mesh3d(meshes.add(Cuboid::new(b-a,0.04,d))),MeshMaterial3d(mats.add(StandardMaterial{base_color:color,perceptual_roughness:0.9,..default()})),Transform::from_xyz((a+b)/2.,top-0.02,z+d/2.)));
+  let mut entity=c.spawn((Name::new(name.to_string()),Mesh3d(meshes.add(Cuboid::new(b-a,0.04,d))),MeshMaterial3d(mats.add(StandardMaterial{base_color:color,perceptual_roughness:0.9,..default()})),Transform::from_xyz((a+b)/2.,top-0.02,z+d/2.)));
+  if name=="promenade"||name=="travel"||name.ends_with("-parking"){entity.insert(WetSurface{dry:color});}
  };
  for r in &p.surfaces {
   let (top,color)=match r.id.as_str(){
@@ -289,7 +318,8 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
    "market-placeholder"|"commercial-placeholder"=>(b.h-0.005,Color::srgb(0.76,0.63,0.49)),
    _=>panic!("unknown district box {}",b.kind),
   };
-  c.spawn((Name::new(format!("{} / {}",b.id,b.kind)),DistrictBox(i),Mesh3d(meshes.add(Cuboid::new(b.w,b.h,b.d))),MeshMaterial3d(mats.add(StandardMaterial{base_color:color,perceptual_roughness:0.9,..default()})),Transform::from_xyz(b.x+b.w/2.,top-b.h/2.,b.z+b.d/2.)));
+  let mut entity=c.spawn((Name::new(format!("{} / {}",b.id,b.kind)),DistrictBox(i),Mesh3d(meshes.add(Cuboid::new(b.w,b.h,b.d))),MeshMaterial3d(mats.add(StandardMaterial{base_color:color,perceptual_roughness:0.9,..default()})),Transform::from_xyz(b.x+b.w/2.,top-b.h/2.,b.z+b.d/2.)));
+  if matches!(b.kind.as_str(),"road"|"promenade"){entity.insert(WetSurface{dry:color});}
  }
  let dash_mesh=meshes.add(Cuboid::new(0.10,0.005,2.0));let dash_mat=mats.add(Color::srgb(0.87,0.72,0.26));
  for section in &p.sections{
@@ -429,7 +459,7 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
  if auto.0&&weather.transition_done{state.post_transition_frames+=1;}
  let next=if auto.0&&state.post_transition_frames==1{Some(1)}else if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else if keys.just_pressed(KeyCode::Digit7){Some(3)}else if keys.just_pressed(KeyCode::Digit8){Some(4)}else{None};
  if let Some(v)=next{state.inspection=false;state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:410.,min_height:354.},..OrthographicProjection::default_3d()})}else if v==0{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:550.,min_height:550.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{3=>Transform::from_xyz(225.,12.,12.).looking_at(Vec3::new(225.,2.8,47.),Vec3::Y),4=>Transform::from_xyz(229.,7.,179.).looking_at(Vec3::new(207.,1.8,198.),Vec3::Y),1=>Transform::from_xyz(65.,3.2,8.).looking_at(Vec3::new(96.,2.,75.),Vec3::Y),2=>Transform::from_xyz(102.,420.,104.).looking_at(Vec3::new(102.,0.,104.),Vec3::NEG_Z),_=>Transform::from_xyz(-260.,410.,-280.).looking_at(Vec3::new(102.,0.,104.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top","courtyard","bungalows"][v as usize]);}}
- if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 combined | {} | 1 Overview / 2 Street / 3 Top / 7 Court / 8 Bungalows / 4 Clear / 5 Overcast / 6 Rain / C Clouds / R Rain layer / T Transition / N Listener / M Mute / H Help",["Overview","Street","Top","Courtyard","Bungalows"][state.view as usize]);if l.0!=label{**l=label;}}
+ if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 combined | {} | 1 Overview / 2 Street / 3 Top / 7 Court / 8 Bungalows / 4 Clear / 5 Overcast / 6 Rain / C Clouds / R Rain layer / U Wet surfaces / T Transition / N Listener / M Mute / H Help",["Overview","Street","Top","Courtyard","Bungalows"][state.view as usize]);if l.0!=label{**l=label;}}
  #[cfg(not(target_arch="wasm32"))]
  if auto.0&&std::env::var_os("OCP_CLOUD_CAPTURE_DIR").is_some()&&state.samples.len()==60&&weather.transition_done&&state.post_transition_frames>=5&&state.view==1{
   if state.capture_index==4{info!("OCP_NATIVE_CLOUD_COMPARISON_VERIFIED captures=4");info!("OCP_STREET_NATIVE_EXIT");exit.write(AppExit::Success);return;}
@@ -489,7 +519,7 @@ fn diagnostic_status(scene:Res<State>,weather:Res<WeatherControl>,audio:Res<Audi
  let phase=if let Some(start)=weather.transition_start{format!("transition {:.0}/50s",(time.elapsed_secs_f64()-start).max(0.))}else{weather.presets[weather.selected].id.to_string()};
  let view=if scene.inspection{"free camera"}else{["overview","street","top","courtyard","bungalows"][scene.view as usize]};
  let gain=audio.last_gain.map(|v|format!("{:.3}",v)).unwrap_or_else(||"pending".into());
- let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3/7/8 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · R rain layer · N listener · M mute · H help",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
+ let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3/7/8 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · R rain layer · U wet surfaces · N listener · M mute · H help",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
  if label.0!=value{**label=value;}
 }
 // Diagnostic monitoring gain, not a production loudness policy. Preserve spatial fade and silence.

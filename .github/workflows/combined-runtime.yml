@@ -67,6 +67,8 @@ jobs:
           grep -F "OCP_RAIN_STATE active=0 cap=384" "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_RAIN_STATE active=384 cap=384 rate=8.000 enabled=true perspective=true" "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_RAIN_MOTION active=384" "$RUNNER_TEMP/combined-native/runtime.log"
+          grep -F "OCP_WET_SURFACE amount=0.000" "$RUNNER_TEMP/combined-native/runtime.log"
+          grep -F "OCP_WET_SURFACE amount=0.650" "$RUNNER_TEMP/combined-native/runtime.log"
           grep -F "OCP_COMBINED_RUNTIME_VERIFIED" "$RUNNER_TEMP/combined-native/runtime.log"
           test -s "$OCP_COMBINED_CAPTURE"
           sha256sum "$OCP_COMBINED_CAPTURE" > "$RUNNER_TEMP/combined-native/SHA256SUMS"
