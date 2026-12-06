@@ -80,6 +80,11 @@ fn rain_position(index:usize,seconds:f64,w:&Weather,center:Vec3)->Vec3{
  let v=rain_velocity(w);let wrap=|salt,velocity:f32,extent:f32|((rain_unit(index,salt) as f64*extent as f64+seconds*velocity as f64).rem_euclid(extent as f64)) as f32;
  Vec3::new(center.x-12.+wrap(0x1234,v.x,24.),(center.y-3.).max(0.25)+wrap(0xabcd,v.y,14.),center.z-12.+wrap(0x6789,v.z,24.))
 }
+// Smooth camera-near geometric taper; shared translucent material remains constant.
+fn rain_near_scale(distance:f32)->f32{
+ let t=((distance-0.75)/2.25).clamp(0.,1.);
+ (t*t*(3.-2.*t)).max(0.001)
+}
 fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainWeather>,time:Res<Time<Real>>,camera:Query<&Transform,With<ViewCamera>>,mut rain_display:ResMut<RainDisplay>,mut drops:Query<(&RainDrop,&mut Transform,&mut Visibility),Without<ViewCamera>>){
  if !scene.verified{return}
  if keys.just_pressed(KeyCode::KeyR){rain_display.enabled=!rain_display.enabled;info!("OCP_RAIN_TOGGLE enabled={}",rain_display.enabled);}
@@ -97,7 +102,7 @@ fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainW
   if active{
    let pos=rain_position(drop.0,time.elapsed_secs_f64(),&weather.0,center);
    assert!(pos.is_finite());
-   transform.translation=pos;transform.rotation=rotation;visible+=1;
+   transform.translation=pos;transform.rotation=rotation;transform.scale=Vec3::splat(rain_near_scale(pos.distance(cam.translation)));visible+=1;
    if drop.0==0{first=Some(pos);}
   }
  }
@@ -110,6 +115,7 @@ fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainW
 }
 #[cfg(test)]mod rain_tests{
  use super::*;
+ #[test]fn near_taper_is_bounded_monotonic(){assert_eq!(rain_near_scale(0.),0.001);assert_eq!(rain_near_scale(0.75),0.001);assert_eq!(rain_near_scale(3.),1.);assert_eq!(rain_near_scale(100.),1.);let mut prev=0.;for i in 0..=400{let s=rain_near_scale(i as f32/100.);assert!(s.is_finite()&&s>=prev&&s<=1.);prev=s;}}
  #[test]fn bounded_counts(){assert_eq!(rain_count(0.,true,true),0);assert_eq!(rain_count(4.,true,true),192);assert_eq!(rain_count(8.,true,true),RAIN_CAP);assert_eq!(rain_count(100.,true,true),RAIN_CAP);assert_eq!(rain_count(8.,false,true),0);assert_eq!(rain_count(8.,true,false),0);assert_eq!(rain_count(f32::NAN,true,true),0);}
  #[test]fn deterministic_bounded_motion(){let w=weather_presets().remove(2);let center=Vec3::new(65.,3.2,8.);let a=rain_position(0,0.,&w,center);assert_eq!(a,rain_position(0,0.,&w,center));assert_ne!(a,rain_position(0,0.01,&w,center));for i in 0..RAIN_CAP{for t in [0.,0.01,1000000.]{let p=rain_position(i,t,&w,center);assert!((53. ..77.).contains(&p.x)&&(0.25..14.25).contains(&p.y)&&(-4. ..20.).contains(&p.z));}}}
 }
@@ -253,8 +259,8 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
  }
  drop(surface);
  // Shared, unlit diagnostic rain streak mesh, fixed pool (no per-frame spawn).
- let rain_mesh=meshes.add(Cuboid::new(0.018,0.38,0.018));
- let rain_mat=mats.add(StandardMaterial{base_color:Color::srgb(0.70,0.79,0.86),unlit:true,..default()});
+ let rain_mesh=meshes.add(Cuboid::new(0.009,0.30,0.009));
+ let rain_mat=mats.add(StandardMaterial{base_color:Color::srgba(0.70,0.79,0.86,0.55),alpha_mode:AlphaMode::Blend,unlit:true,..default()});
  for i in 0..RAIN_CAP{c.spawn((RainDrop(i),NotShadowCaster,Mesh3d(rain_mesh.clone()),MeshMaterial3d(rain_mat.clone()),Transform::default(),Visibility::Hidden));}
  // Horizontal two-layer alpha textures; visible only from street inspection camera.
  let cloud_geometry:Vec<f32>=include_str!("plan.tsv.clouds").split_whitespace().map(|x|x.parse().unwrap()).collect();
