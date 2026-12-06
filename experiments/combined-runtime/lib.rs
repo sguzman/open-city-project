@@ -62,8 +62,8 @@ struct WeatherControl {presets:Vec<Weather>,applied:Option<usize>,selected:usize
 #[derive(Component)]struct CloudLayer(usize);
 #[derive(Resource)]struct RainWeather(Weather);
 #[derive(Component)]struct RainDrop(usize);
-#[derive(Resource)]struct RainDisplay{enabled:bool,last_count:Option<usize>,last_motion:Option<Vec3>,motion_reported:bool}
-impl Default for RainDisplay{fn default()->Self{Self{enabled:true,last_count:None,last_motion:None,motion_reported:false}}}
+#[derive(Resource)]struct RainDisplay{enabled:bool,last_count:Option<usize>,last_mode:Option<(bool,bool,bool)>,last_motion:Option<Vec3>,motion_reported:bool}
+impl Default for RainDisplay{fn default()->Self{Self{enabled:true,last_count:None,last_mode:None,last_motion:None,motion_reported:false}}}
 const RAIN_CAP:usize=384;
 fn rain_count(rate:f32,enabled:bool,perspective:bool)->usize{
  if !enabled||!perspective||!rate.is_finite()||rate<=0.{0}else{(rate.clamp(0.,8.)/8.*RAIN_CAP as f32).round() as usize}
@@ -91,6 +91,8 @@ fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainW
  let perspective=scene.inspection||matches!(scene.view,1|3|4);
  let count=rain_count(weather.0.rain,rain_display.enabled,perspective);
  let changed=rain_display.last_count!=Some(count);
+ let mode=(rain_display.enabled,perspective,weather.0.rain>0.);
+ let mode_changed=rain_display.last_mode!=Some(mode);
  let cam=camera.single().expect("one rain inspection camera");
  let f=*cam.forward();let horizontal=Vec3::new(f.x,0.,f.z).normalize_or_zero();
  let center=cam.translation+horizontal*5.;
@@ -107,7 +109,8 @@ fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainW
   }
  }
  assert_eq!(visible,count);
- if changed{rain_display.last_count=Some(count);rain_display.last_motion=None;rain_display.motion_reported=false;info!("OCP_RAIN_STATE active={} cap={} rate={:.3} enabled={} perspective={}",count,RAIN_CAP,weather.0.rain,rain_display.enabled,perspective);}
+ if changed{rain_display.last_count=Some(count);rain_display.last_motion=None;rain_display.motion_reported=false;}
+ if changed||mode_changed{rain_display.last_mode=Some(mode);info!("OCP_RAIN_STATE active={} cap={} rate={:.3} enabled={} perspective={}",count,RAIN_CAP,weather.0.rain,rain_display.enabled,perspective);}
  if let Some(pos)=first{
   if !rain_display.motion_reported&&rain_display.last_motion.is_some_and(|p|p.distance(pos)>0.001){info!("OCP_RAIN_MOTION active={}",count);rain_display.motion_reported=true;}
   rain_display.last_motion=Some(pos);
