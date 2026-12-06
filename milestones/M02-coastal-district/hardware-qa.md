@@ -11,3 +11,15 @@ Initial candidate b80d76a8e5c7c0695d3b11721b92c18216eb1a39: specification 477006
 ### Hosted test duration correction
 
 Run 47701937575 browser job 146247718060 failed at the five-minute workload deadline. Downloaded artifact 16009249232, ZIP CRC passed, directly inspected combined-browser/qa/browser.log: benchmark started, overview completed at 1024×576, median 1463.4 ms / p95 1509.5 ms (software adapter), next case selected. This is a duration mismatch, not a renderer crash. Hosted smoke now explicitly selects 3 warmup / 8 samples per case via native --hardware-qa-ci and browser KeyJ, parser and packaging require --ci for short evidence. Target protocol unchanged: B / --hardware-qa, 30/120. Reject mixed sample counts. CI short timings are not comparable target measurements. Native full benchmark was still running at initial check. No rendering or audio changes.
+
+## Hosted execution verified; owner handoff (2026-12-06 UTC)
+
+Pinned implementation ed9dba97548694bddb29e71f71458d420307f6ee; [run 47703425428](https://github.com/sguzman/open-city-project/actions/runs/47703425428) succeeded. Verified job and step conclusions: native 146252400898, browser 146252401382, Nix packaging/ZIP integrity 146254452827. Artifacts listed and unexpired at check: native 16010566552, browser 16010761063, final software-evidence ZIP 16010627181. Artifact contents not independently downloaded in this handoff. Hosted tests exercise 64 intervals across eight cases, not target performance. Unrelated sedan workflow 47703423822 failed. No registry status changes or D13 approval.
+
+Owner command (cwd-independent):
+
+```sh
+nix run github:sguzman/open-city-project/ed9dba97548694bddb29e71f71458d420307f6ee#r01-hardware-qa
+```
+
+Keep each diagnostic window visible without input during sampling. Builds reuse private persistent cache; native then browser runs; no driver/power changes. Review printed validated ZIP under ~/Downloads before uploading to conversation. Full 960-interval local protocol and invocation remain unverified. If packaging alone fails after both measurements, rerun pinned command with `-- --package <printed-result-directory>`. Do not use `--ci` locally. No audible QA required. After return, validate evidence and propose D13, then reconcile remaining M02 gates; no scope expansion.
