@@ -23,3 +23,16 @@ nix run github:sguzman/open-city-project/ed9dba97548694bddb29e71f71458d420307f6e
 ```
 
 Keep each diagnostic window visible without input during sampling. Builds reuse private persistent cache; native then browser runs; no driver/power changes. Review printed validated ZIP under ~/Downloads before uploading to conversation. Full 960-interval local protocol and invocation remain unverified. If packaging alone fails after both measurements, rerun pinned command with `-- --package <printed-result-directory>`. Do not use `--ci` locally. No audible QA required. After return, validate evidence and propose D13, then reconcile remaining M02 gates; no scope expansion.
+
+## Owner-local hardware QA — returned and validated 2026-12-06 UTC
+
+Full pinned invocation at ed9dba97548694bddb29e71f71458d420307f6ee succeeded, including automated Downloads ZIP. Private archive SHA-256: 9df541660e33d64e40d24cc5434a9f5e1fd62ce2df0ce05b03fac75c608153fe. Raw archive, logs, screenshots and local identifiers are not committed. Independently verified all 12 expected archive members, ZIP CRC, exact revision, four cases per runtime in order, 120 finite positive raw intervals each, equality of log and JSON raw arrays and viewport, recomputed median and nearest-rank p95, completion markers, scene-ready markers, and decoded/inspected both PNGs. Native capture marker present; browser screenshot via DevTools. All 960 intervals reconciled. No repeat requested.
+
+| Workload | Native median ms | Native p95 ms | Browser median ms | Browser p95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| overview | 16.644466 | 17.991843 | 16.6 | 17.4 |
+| street-clear | 17.295284 | 19.345076 | 16.9 | 18.6 |
+| street-rain | 17.344563 | 19.465591 | 16.7 | 18.8 |
+| apartment-clear | 16.618052 | 17.469696 | 16.6 | 17.4 |
+
+Native Vulkan RADV integrated AMD graphics, debug profile, 946 x 1036 physical viewport. Browser Chromium 158, ANGLE OpenGL AMD integrated renderer, size-optimized WASM, 946 x 900 measured viewport, DPR1. NVIDIA Vulkan ICD library failed to load; discrete GPU not measured. Browser advanced features (SSAO, OIT, atmosphere compute and background motion vectors) unavailable on this path. Native ALSA plugin warnings do not establish audible success or failure. Browser package 57,432,190 bytes uncompressed; WASM resource 53,184,869 encoded body bytes on local HTTP. Not compressed WAN transfer evidence. Both screenshots show final apartment diagnostic with differing aspect/framing, prototype materials, no whole-district art acceptance. Update cadence near 60 Hz, not GPU execution time, uncapped throughput, or fixed 1080p equivalence. No performance headroom, production scaling, memory budget, visual parity, or final D13 approval inferred. Audio stays parked. M02-04 remains in progress and M02-05 pending. Next prepare provisional D13 recommendation and consolidated visual review; no new scope.
