@@ -17,6 +17,20 @@
       };
     });
     apps = eachSystem (pkgs: {
+      r01-hardware-qa = {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          name = "ocp-r01-hardware-qa";
+          runtimeInputs = with pkgs; [ bash rustc cargo rustfmt clippy pkg-config clang lld nodejs python3 chromium zip unzip coreutils util-linux procps ];
+          text = ''
+            export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath (with pkgs; [ udev wayland libxkbcommon vulkan-loader mesa libGL xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr xorg.libxcb alsa-lib ])}:${"$"}{LD_LIBRARY_PATH:-}"
+            export PKG_CONFIG_PATH="${pkgs.lib.makeSearchPath "lib/pkgconfig" (with pkgs; [ udev.dev wayland.dev libxkbcommon.dev alsa-lib.dev xorg.libX11.dev xorg.libXcursor.dev xorg.libXi.dev xorg.libXrandr.dev xorg.libxcb.dev ])}:${"$"}{PKG_CONFIG_PATH:-}"
+            export OCP_ALSA_DEV="${pkgs.alsa-lib.dev}"
+            export OCP_ALSA_OUT="${pkgs.alsa-lib.out}"
+            exec bash ${self}/experiments/combined-runtime/hardware-qa.sh ${self} ${self.rev or "unversioned"} "$@"
+          '';
+        }}/bin/ocp-r01-hardware-qa";
+      };
       comfyui-open-wind = {
         type = "app";
         program = "${pkgs.writeShellApplication {
@@ -109,6 +123,9 @@
         cp -r "$src" source
         cd source
         bash tools/validate-specs.sh
+        node experiments/combined-runtime/hardware-qa-parse.test.mjs
+        bash -n experiments/combined-runtime/hardware-qa.sh
+        for f in experiments/combined-runtime/hardware-qa-{browser,native,package}.mjs; do node --check "$f"; done
         node manufacturing/comfyui/inventory.test.mjs
         node manufacturing/comfyui/open-preflight.test.mjs
         node manufacturing/comfyui/open-acquire.test.mjs

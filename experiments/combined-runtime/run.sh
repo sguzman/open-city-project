@@ -14,7 +14,7 @@ for name in bungalow apartment; do
 done
 if [[ -e "$stage/assets/residential" ]]; then diff -r "$stage/assets/residential" "$restore/residential"; else mv "$restore/residential" "$stage/assets/residential"; fi
 node experiments/cloud-parity/generate-clouds.mjs "$stage/assets/cloud";rustc --edition=2024 --test experiments/audio-fixture/generate.rs -o "$stage/ocp-audio-tests";"$stage/ocp-audio-tests";rustc --edition=2024 -O experiments/audio-fixture/generate.rs -o "$stage/ocp-audio-generate";"$stage/ocp-audio-generate" "$stage/assets/audio";cp "$stage/assets/audio/bed.wav" "$stage/assets/bed.wav";printf '%s  %s\n' 2f510439dd504ba712d2767251c84200660f998b281eb755ef64f45a35d778c0 "$stage/assets/bed.wav" | sha256sum -c -;
-export CARGO_TARGET_DIR="$root/experiments/runtime-smoke/target";
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$root/experiments/runtime-smoke/target}";
 if [[ -n "${OCP_ALSA_DEV:-}" ]]; then export PKG_CONFIG_PATH="$OCP_ALSA_DEV/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"; fi
 if [[ -n "${OCP_ALSA_OUT:-}" ]]; then export LD_LIBRARY_PATH="$OCP_ALSA_OUT/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"; fi
 case "$mode" in

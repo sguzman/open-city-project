@@ -177,13 +177,14 @@ fn weather_params(w:&Weather)->(f32,f32,Color){
  let sky=Color::srgb(0.56+0.09*c,0.73-0.06*c,0.84-0.14*c);
  (illumination,ambient,sky)
 }
-fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,time:Res<Time<Real>>,mut w:ResMut<WeatherControl>,mut mats:ResMut<Assets<StandardMaterial>>,mut layers:Query<(&CloudLayer,&MeshMaterial3d<StandardMaterial>,&mut Visibility),Without<ViewCamera>>,
+fn apply_weather(keys:Res<ButtonInput<KeyCode>>,qa:Res<HardwareQa>,state:Res<State>,auto:Res<Auto>,time:Res<Time<Real>>,mut w:ResMut<WeatherControl>,mut mats:ResMut<Assets<StandardMaterial>>,mut layers:Query<(&CloudLayer,&MeshMaterial3d<StandardMaterial>,&mut Visibility),Without<ViewCamera>>,
  mut rain_weather:ResMut<RainWeather>,mut ambient:ResMut<GlobalAmbientLight>,mut clear:ResMut<ClearColor>,
  mut sun:Query<(&mut DirectionalLight,&mut Transform),Without<ViewCamera>>,mut fog:Query<&mut DistanceFog,With<ViewCamera>>){
  if !state.verified{return}
  let now=time.elapsed_secs_f64();
  if keys.just_pressed(KeyCode::KeyC){w.clouds=!w.clouds;}
  for (key,i) in [(KeyCode::Digit4,0),(KeyCode::Digit5,1),(KeyCode::Digit6,2)]{if keys.just_pressed(key){w.selected=i;w.transition_start=None;w.applied=None;}}
+ if qa.selecting{w.selected=QA_CASES[qa.case].2;w.transition_start=None;w.applied=None;w.clouds=true;}
  if auto.0 {match state.frames {1=>w.selected=0,3=>w.selected=1,5=>w.selected=2,9=>w.selected=0,_=>{}}if w.transition_done&&state.post_transition_frames>=1{if std::env::var_os("OCP_CLOUD_CAPTURE_DIR").is_some(){w.selected=if state.capture_index<2{0}else{1};w.clouds=state.capture_index%2==1;}else{w.selected=2;}}}
  if keys.just_pressed(KeyCode::KeyT)||(auto.0&&state.frames==12){w.transition_start=Some(now);w.transition_done=false;w.midpoint=false;w.second_stage=false;w.applied=None;info!("OCP_TRANSITION_START");}
  let visible=w.clouds&&state.view==1;
@@ -223,6 +224,46 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
 
 #[derive(Resource,Default)]struct State{verified:bool,inspection:bool,frames:u32,samples:Vec<f64>,view:u8,reported:bool,capture_requested:bool,capture_done:bool,post_transition_frames:u32,capture_index:usize,capture_settle:u32}
 #[derive(Resource)]struct Auto(bool);
+const QA_CASES:[(&str,u8,usize);4]=[("overview",0,0),("street-clear",1,0),("street-rain",1,2),("apartment-clear",5,0)];
+#[derive(Resource,Default)]struct HardwareQa{active:bool,automatic:bool,started:bool,done:bool,selecting:bool,case:usize,warm:u32,samples:Vec<f64>,viewport:Option<(u32,u32)>}
+fn hardware_qa(mut qa:ResMut<HardwareQa>,scene:Res<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,windows:Query<&Window,With<bevy::window::PrimaryWindow>>){
+ if !scene.verified||qa.done{return}
+ if !qa.started&&(qa.automatic||keys.just_pressed(KeyCode::KeyB)){
+  qa.started=true;qa.active=true;qa.selecting=true;
+  info!("OCP_QA_START ready_elapsed_s={:.6}",time.elapsed_secs_f64());return
+ }
+ if !qa.active{return}
+ qa.selecting=false;
+ let Ok(window)=windows.single()else{return};
+ let viewport=(window.physical_width(),window.physical_height());
+ if viewport.0==0||viewport.1==0{return}
+ if qa.viewport!=Some(viewport){qa.viewport=Some(viewport);qa.warm=0;qa.samples.clear();}
+ if qa.warm<30{qa.warm+=1;return}
+ let ms=time.delta_secs_f64()*1000.;
+ if !ms.is_finite()||ms<=0.{return}
+ qa.samples.push(ms);
+ if qa.samples.len()==120{
+  let mut sorted=qa.samples.clone();sorted.sort_by(f64::total_cmp);
+  info!("OCP_QA_CASE case={} viewport={}x{} samples=120 median_ms={:.6} p95_ms={:.6} raw_ms={:?}",QA_CASES[qa.case].0,viewport.0,viewport.1,(sorted[59]+sorted[60])/2.,sorted[113],qa.samples);
+  qa.case+=1;qa.samples.clear();qa.warm=0;qa.viewport=None;
+  if qa.case==QA_CASES.len(){qa.active=false;qa.done=true;info!("OCP_QA_DONE cases=4");}
+  else{qa.selecting=true;}
+ }
+}
+#[cfg(not(target_arch="wasm32"))]
+fn finish_hardware_qa(mut c:Commands,qa:Res<HardwareQa>,mut requested:Local<bool>){
+ if !qa.automatic||!qa.done||*requested{return}
+ *requested=true;
+ let path=std::path::PathBuf::from(std::env::var_os("OCP_QA_CAPTURE").expect("QA capture path"));
+ c.spawn(Screenshot::primary_window()).observe(move |event:On<ScreenshotCaptured>,mut exit:MessageWriter<AppExit>|{
+  let img=event.image.clone().try_into_dynamic().expect("QA screenshot format").to_rgb8();
+  img.save(&path).expect("QA screenshot write");
+  info!("OCP_QA_CAPTURED");exit.write(AppExit::Success);
+ });
+}
+#[cfg(target_arch="wasm32")]
+fn finish_hardware_qa(){}
+
 #[derive(Component)]struct AmbienceBed;
 #[derive(Clone,Debug)]struct AudioCue{id:String,x:f32,y:f32,w:f32,h:f32,max_gain:f32,fade:f32,wind:bool}
 #[derive(Clone,Debug)]struct AudioListener{id:String,x:f32,y:f32}
@@ -247,12 +288,12 @@ fn build_app(auto:bool)->App{
  #[cfg(not(target_arch="wasm32"))]
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"Open City — R01 combined graphics/audio diagnostic".into(),..default()}),..default()});
  let mut app=App::new();
- app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<WetDisplay>().init_resource::<AudioState>().init_resource::<State>()
- .add_systems(Startup,setup).add_systems(Update,(verify,drive,inspect_camera,apply_weather,render_rain,render_wetness,audio_drive,diagnostic_status,finish_combined).chain());
+ app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<WetDisplay>().init_resource::<AudioState>().init_resource::<State>().init_resource::<HardwareQa>()
+ .add_systems(Startup,setup).add_systems(Update,(verify,hardware_qa,drive,inspect_camera,apply_weather,render_rain,render_wetness,audio_drive,diagnostic_status,finish_combined,finish_hardware_qa).chain());
  app
 }
 #[cfg(not(target_arch="wasm32"))]
-pub fn run_native(){let auto=std::env::args().any(|x|x=="--smoke-exit");build_app(auto).run();}
+pub fn run_native(){let auto=std::env::args().any(|x|x=="--smoke-exit");let qa=std::env::args().any(|x|x=="--hardware-qa");assert!(!(auto&&qa));let mut app=build_app(auto);if qa{app.insert_resource(HardwareQa{automatic:true,..default()});}app.run();}
 #[cfg(target_arch="wasm32")]
 #[wasm_bindgen::prelude::wasm_bindgen]
 pub fn begin(){build_app(false).run();}
@@ -448,7 +489,7 @@ fn verify(p:Res<Plan>,mut state:ResMut<State>,roots:Query<(Entity,&Root,&GlobalT
  info!("OCP_STREET_VERIFIED instances=90 primitives={} triangles=292992 footprint_pairs={} seams={}",counts.iter().sum::<usize>(),pairs,seams);
  info!("OCP_COMBINED_SCENE_VERIFIED instances=90 district_boxes=39 residential=5");
 }
-fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>,mut exit:MessageWriter<AppExit>){
+fn drive(mut c:Commands,qa:Res<HardwareQa>,weather:Res<WeatherControl>,mut state:ResMut<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,auto:Res<Auto>,mut cameras:Query<(&mut Transform,&mut Projection),With<ViewCamera>>,mut labels:Query<(&mut Text,&mut Visibility),With<Caption>>,mut exit:MessageWriter<AppExit>){
  if !state.verified{return}
  state.frames+=1;
  if state.frames>12&&state.samples.len()<60{
@@ -457,7 +498,7 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
  }
  if !state.reported {state.reported=true;info!("OCP_STREET_VIEW overview");}
  if auto.0&&weather.transition_done{state.post_transition_frames+=1;}
- let next=if auto.0&&state.post_transition_frames==1{Some(1)}else if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else if keys.just_pressed(KeyCode::Digit7){Some(3)}else if keys.just_pressed(KeyCode::Digit8){Some(4)}else if keys.just_pressed(KeyCode::Digit9){Some(5)}else{None};
+ let next=if qa.selecting{Some(QA_CASES[qa.case].1)}else if auto.0&&state.post_transition_frames==1{Some(1)}else if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else if keys.just_pressed(KeyCode::Digit7){Some(3)}else if keys.just_pressed(KeyCode::Digit8){Some(4)}else if keys.just_pressed(KeyCode::Digit9){Some(5)}else{None};
  if let Some(v)=next{state.inspection=false;state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:410.,min_height:354.},..OrthographicProjection::default_3d()})}else if v==0{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:550.,min_height:550.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{5=>Transform::from_xyz(221.,8.,177.).looking_at(Vec3::new(243.5,3.4,198.),Vec3::Y),3=>Transform::from_xyz(225.,12.,12.).looking_at(Vec3::new(225.,2.8,47.),Vec3::Y),4=>Transform::from_xyz(229.,7.,179.).looking_at(Vec3::new(207.,1.8,198.),Vec3::Y),1=>Transform::from_xyz(65.,3.2,8.).looking_at(Vec3::new(96.,2.,75.),Vec3::Y),2=>Transform::from_xyz(102.,420.,104.).looking_at(Vec3::new(102.,0.,104.),Vec3::NEG_Z),_=>Transform::from_xyz(-260.,410.,-280.).looking_at(Vec3::new(102.,0.,104.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top","courtyard","bungalows","apartment"][v as usize]);}}
  if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 combined | {} | 1 Overview / 2 Street / 3 Top / 7 Court / 8 Bungalows / 9 Apartment / 4 Clear / 5 Overcast / 6 Rain / C Clouds / R Rain layer / U Wet surfaces / T Transition / N Listener / M Mute / H Help",["Overview","Street","Top","Courtyard","Bungalows","Apartment"][state.view as usize]);if l.0!=label{**l=label;}}
  #[cfg(not(target_arch="wasm32"))]
@@ -519,7 +560,7 @@ fn diagnostic_status(scene:Res<State>,weather:Res<WeatherControl>,audio:Res<Audi
  let phase=if let Some(start)=weather.transition_start{format!("transition {:.0}/50s",(time.elapsed_secs_f64()-start).max(0.))}else{weather.presets[weather.selected].id.to_string()};
  let view=if scene.inspection{"free camera"}else{["overview","street","top","courtyard","bungalows","apartment"][scene.view as usize]};
  let gain=audio.last_gain.map(|v|format!("{:.3}",v)).unwrap_or_else(||"pending".into());
- let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3/7/8 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · R rain layer · U wet surfaces · N listener · M mute · H help",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
+ let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3/7/8/9 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · R rain layer · U wet surfaces · N listener · M mute · H help · B benchmark",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
  if label.0!=value{**label=value;}
 }
 // Diagnostic monitoring gain, not a production loudness policy. Preserve spatial fade and silence.
