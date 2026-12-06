@@ -29,7 +29,7 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
  };
  await key("f");await untilLog(/OCP_INSPECTION_MODE active=true/);await evalv("document.querySelector('#lab-canvas').focus();true");await key("w");await untilLog(/OCP_INSPECTION_MOVED/);await key("n");console.log("OCP_INPUT_TRACE",JSON.stringify(await evalv("window.ocpKeyTrace")));await untilLog(/OCP_COMBINED_AUDIO_GAIN listener=promenade/);const audible=await sample("active");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=true/);await wait(1000);const muted=await sample("muted");await key("m");await untilLog(/OCP_COMBINED_AUDIO_MUTE muted=false/);const restored=await sample("restored");need(audible.rms>0.002&&restored.rms>0.002&&muted.rms<Math.min(audible.rms,restored.rms)*0.1&&audible.peak<0.99&&restored.peak<0.99,"browser mixer output signal/mute regression");
  const residentialViews=[];
- for(const [digit,view] of [["7","courtyard"],["8","bungalows"]]){
+ for(const [digit,view] of [["7","courtyard"],["8","bungalows"],["9","apartment"]]){
   const n=digit.charCodeAt(0),code="Digit"+digit;
   await call("Input.dispatchKeyEvent",{type:"rawKeyDown",code,key:digit,windowsVirtualKeyCode:n,nativeVirtualKeyCode:n});
   await untilLog(new RegExp("OCP_STREET_VIEW "+view));
