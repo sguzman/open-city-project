@@ -72,6 +72,25 @@ jobs:
           grep -F "OCP_COMBINED_RUNTIME_VERIFIED" "$RUNNER_TEMP/combined-native/runtime.log"
           test -s "$OCP_COMBINED_CAPTURE"
           sha256sum "$OCP_COMBINED_CAPTURE" > "$RUNNER_TEMP/combined-native/SHA256SUMS"
+      - name: Execute native benchmark on software CI adapter
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/combined-native/qa"
+          mkdir -p "$out"
+          export OCP_QA_CAPTURE="$out/native.png"
+          export OCP_ALSA_DEV="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.dev)"
+          export OCP_ALSA_OUT="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.out)"
+          export ALSA_CONFIG_PATH="$RUNNER_TEMP/ocp-alsa.conf"
+          nix develop .#runtime --no-write-lock-file -c bash -euo pipefail -c '
+            icd=$(find "$OCP_MESA_PATH/share/vulkan/icd.d" -name "lvp_icd*.json" -print -quit)
+            test -n "$icd"
+            export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" WGPU_BACKEND=vulkan
+            export LD_LIBRARY_PATH="$OCP_ALSA_OUT/lib:$LD_LIBRARY_PATH"
+            export BEVY_ASSET_ROOT="$PWD/experiments/combined-runtime/target/stage"
+            timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" experiments/runtime-smoke/target/debug/ocp-combined-runtime --hardware-qa
+          ' 2>&1 | tee "$out/native.log"
+          nix develop .#runtime --no-write-lock-file -c node experiments/combined-runtime/hardware-qa-native.mjs "$out"
+          grep -F "OCP_QA_DONE cases=4" "$out/native.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -117,6 +136,21 @@ jobs:
           trap 'kill "$pid" "$server" 2>/dev/null || true' EXIT
           nix develop .#runtime --no-write-lock-file -c node experiments/combined-runtime/browser-test.mjs 9226 "$RUNNER_TEMP/combined-browser/result.json" "$RUNNER_TEMP/combined-browser/browser.log" 2>&1 | tee "$RUNNER_TEMP/combined-browser/test.log"
           grep -F "OCP_COMBINED_BROWSER_VERIFIED" "$RUNNER_TEMP/combined-browser/test.log"
+      - name: Execute browser benchmark on software CI adapter
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/combined-browser/qa"
+          mkdir -p "$out"
+          python3 -m http.server 8769 --bind 127.0.0.1 --directory "$RUNNER_TEMP/combined-site" > "$out/http.log" 2>&1 & server=$!
+          chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$chrome" --version > "$out/browser-version.txt"
+          export PULSE_SINK=ocp_qa
+          "$chrome" --headless --no-sandbox --disable-dev-shm-usage --no-first-run --autoplay-policy=document-user-activation-required --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --remote-debugging-port=9227 --remote-debugging-address=127.0.0.1 --enable-logging=stderr --user-data-dir="$RUNNER_TEMP/combined-qa-chrome" --window-size=1024,768 http://127.0.0.1:8769/combined/ > "$out/browser.log" 2>&1 & pid=$!
+          trap 'kill "$pid" "$server" 2>/dev/null || true' EXIT
+          nix develop .#runtime --no-write-lock-file -c node experiments/combined-runtime/hardware-qa-browser.mjs 9227 "$out"
+          grep -F "OCP_QA_DONE cases=4" "$out/browser.log"
+          du -sb "$RUNNER_TEMP/combined-site/combined" | cut -f1 > "$out/browser-package-bytes.txt"
+          cp "$RUNNER_TEMP/combined-build.log" "$out/browser-build.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -125,3 +159,35 @@ jobs:
             ${{ runner.temp }}/combined-browser
             ${{ runner.temp }}/combined-build.log
             ${{ runner.temp }}/combined-site
+  qa-bundle:
+    needs: [native, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/download-artifact@v4
+        with:
+          name: combined-runtime-native-evidence
+          path: qa-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: combined-runtime-browser-evidence
+          path: qa-browser
+      - name: Verify complete evidence and pinned Nix packaging entrypoint
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/run-ci"
+          mkdir -p "$out"
+          cp qa-native/qa/{native.log,native-results.json,native.png} "$out/"
+          cp qa-browser/combined-browser/qa/{browser.log,browser-results.json,browser.png,browser-gpu.json,browser-version.txt,browser-package-bytes.txt,browser-build.log} "$out/"
+          printf '%s\n' "$GITHUB_SHA" > "$out/revision.txt"
+          printf '%s\n' "Hosted software-rendering CI; not target hardware." > "$out/hardware.txt"
+          nix run .#r01-hardware-qa -- --package "$out"
+          unzip -t "$HOME/Downloads/ocp-r01-hardware-qa-run-ci.zip"
+          mkdir -p "$RUNNER_TEMP/qa-bundle"
+          cp "$HOME/Downloads/ocp-r01-hardware-qa-run-ci.zip" "$RUNNER_TEMP/qa-bundle/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combined-hardware-qa-software-evidence
+          path: ${{ runner.temp }}/qa-bundle

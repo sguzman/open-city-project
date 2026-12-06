@@ -21,7 +21,7 @@
         type = "app";
         program = "${pkgs.writeShellApplication {
           name = "ocp-r01-hardware-qa";
-          runtimeInputs = with pkgs; [ bash rustc cargo rustfmt clippy pkg-config clang lld nodejs python3 chromium zip unzip coreutils util-linux procps ];
+          runtimeInputs = with pkgs; [ bash rustc cargo rustfmt clippy pkg-config stdenv.cc clang lld nodejs python3 chromium zip unzip coreutils util-linux procps ];
           text = ''
             export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath (with pkgs; [ udev wayland libxkbcommon vulkan-loader mesa libGL xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr xorg.libxcb alsa-lib ])}:${"$"}{LD_LIBRARY_PATH:-}"
             export PKG_CONFIG_PATH="${pkgs.lib.makeSearchPath "lib/pkgconfig" (with pkgs; [ udev.dev wayland.dev libxkbcommon.dev alsa-lib.dev xorg.libX11.dev xorg.libXcursor.dev xorg.libXi.dev xorg.libXrandr.dev xorg.libxcb.dev ])}:${"$"}{PKG_CONFIG_PATH:-}"
