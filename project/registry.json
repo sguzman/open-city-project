@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "workingTitle": "Open City Project",
   "campaigns": [
     {
@@ -211,12 +211,14 @@
         {
           "id": "C07-02",
           "title": "Compare cloud methods",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "experiments/cloud-shape-lab/runtime-comparison.md"
         },
         {
           "id": "C07-03",
           "title": "Render weather demo",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "spec/world/regions/R01/weather-study-v0.md"
         }
       ]
     },
