@@ -7,3 +7,7 @@ Provisional visual design: fixed pool of 384 shared unlit slender cuboids, 0.018
 Acceptance: native unit tests for rate clamp, dry/toggle/overhead suppression, deterministic finite bounded motion. Native smoke ends in rainy street and must log active 384 and motion as well as existing scene/runtime gates. Browser same-camera rain-on/rain-off screenshots with unchanged rain preset, dry return screenshot and active/zero/motion markers. Inspect actual pixels after CI rather than treating markers as proof of aesthetics. Existing audio regression unchanged as part of combined runtime; no audio campaign reopening. No D13 or production claims. Preserve prior commit for rollback.
 
 Implementation and CI pending at this checkpoint.
+
+## First combined CI and correction
+
+Exact run [47665450798](https://github.com/sguzman/open-city-project/actions/runs/47665450798) failed native job 146132246503 and browser job 146132246190 at Rust E0609: tracing's `info!` macro resolved `display` as its formatting helper instead of the rain resource. Rename the local binding to `rain_display` throughout render_rain. No changes to geometry, rate, audio or intended behavior. Specification run 47665450961 succeeded. Exact corrected compile and render gates pending.

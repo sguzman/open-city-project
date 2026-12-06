@@ -80,12 +80,12 @@ fn rain_position(index:usize,seconds:f64,w:&Weather,center:Vec3)->Vec3{
  let v=rain_velocity(w);let wrap=|salt,velocity:f32,extent:f32|((rain_unit(index,salt) as f64*extent as f64+seconds*velocity as f64).rem_euclid(extent as f64)) as f32;
  Vec3::new(center.x-12.+wrap(0x1234,v.x,24.),(center.y-3.).max(0.25)+wrap(0xabcd,v.y,14.),center.z-12.+wrap(0x6789,v.z,24.))
 }
-fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainWeather>,time:Res<Time<Real>>,camera:Query<&Transform,With<ViewCamera>>,mut display:ResMut<RainDisplay>,mut drops:Query<(&RainDrop,&mut Transform,&mut Visibility),Without<ViewCamera>>){
+fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainWeather>,time:Res<Time<Real>>,camera:Query<&Transform,With<ViewCamera>>,mut rain_display:ResMut<RainDisplay>,mut drops:Query<(&RainDrop,&mut Transform,&mut Visibility),Without<ViewCamera>>){
  if !scene.verified{return}
- if keys.just_pressed(KeyCode::KeyR){display.enabled=!display.enabled;info!("OCP_RAIN_TOGGLE enabled={}",display.enabled);}
+ if keys.just_pressed(KeyCode::KeyR){rain_display.enabled=!rain_display.enabled;info!("OCP_RAIN_TOGGLE enabled={}",rain_display.enabled);}
  let perspective=scene.inspection||matches!(scene.view,1|3|4);
- let count=rain_count(weather.0.rain,display.enabled,perspective);
- let changed=display.last_count!=Some(count);
+ let count=rain_count(weather.0.rain,rain_display.enabled,perspective);
+ let changed=rain_display.last_count!=Some(count);
  let cam=camera.single().expect("one rain inspection camera");
  let f=*cam.forward();let horizontal=Vec3::new(f.x,0.,f.z).normalize_or_zero();
  let center=cam.translation+horizontal*5.;
@@ -102,10 +102,10 @@ fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainW
   }
  }
  assert_eq!(visible,count);
- if changed{display.last_count=Some(count);display.last_motion=None;display.motion_reported=false;info!("OCP_RAIN_STATE active={} cap={} rate={:.3} enabled={} perspective={}",count,RAIN_CAP,weather.0.rain,display.enabled,perspective);}
+ if changed{rain_display.last_count=Some(count);rain_display.last_motion=None;rain_display.motion_reported=false;info!("OCP_RAIN_STATE active={} cap={} rate={:.3} enabled={} perspective={}",count,RAIN_CAP,weather.0.rain,rain_display.enabled,perspective);}
  if let Some(pos)=first{
-  if !display.motion_reported&&display.last_motion.is_some_and(|p|p.distance(pos)>0.001){info!("OCP_RAIN_MOTION active={}",count);display.motion_reported=true;}
-  display.last_motion=Some(pos);
+  if !rain_display.motion_reported&&rain_display.last_motion.is_some_and(|p|p.distance(pos)>0.001){info!("OCP_RAIN_MOTION active={}",count);rain_display.motion_reported=true;}
+  rain_display.last_motion=Some(pos);
  }
 }
 #[cfg(test)]mod rain_tests{
