@@ -52,14 +52,67 @@ fn expected(p:Vec3,i:&Item)->Vec3{
 #[derive(Component)]struct ViewCamera;
 #[derive(Component)]struct Caption;
 
-// Immutable data-derived weather fixtures. Only light, background and distance fog
-// are bound in this first renderer; wind, precipitation and wetness are retained
-// as state, not yet simulated.
+// Immutable data-derived weather fixtures. Lighting, fog, clouds and the bounded
+// precipitation visualization consume the same interpolated snapshot. Wetness is
+// retained as state; no accumulation or hydrology is simulated.
 #[derive(Clone,Debug)]
 struct Weather {id:String,elevation:f32,azimuth:f32,cloud:f32,wind_x:f32,wind_z:f32,fog:f32,rain:f32,wetness:f32}
 #[derive(Resource)]
 struct WeatherControl {presets:Vec<Weather>,applied:Option<usize>,selected:usize,transition_start:Option<f64>,transition_done:bool,midpoint:bool,second_stage:bool,clouds:bool,last_visibility:Option<bool>}
 #[derive(Component)]struct CloudLayer(usize);
+#[derive(Resource)]struct RainWeather(Weather);
+#[derive(Component)]struct RainDrop(usize);
+#[derive(Resource)]struct RainDisplay{enabled:bool,last_count:Option<usize>,last_motion:Option<Vec3>,motion_reported:bool}
+impl Default for RainDisplay{fn default()->Self{Self{enabled:true,last_count:None,last_motion:None,motion_reported:false}}}
+const RAIN_CAP:usize=384;
+fn rain_count(rate:f32,enabled:bool,perspective:bool)->usize{
+ if !enabled||!perspective||!rate.is_finite()||rate<=0.{0}else{(rate.clamp(0.,8.)/8.*RAIN_CAP as f32).round() as usize}
+}
+fn rain_unit(index:usize,salt:u32)->f32{
+ let mut x=(index as u32).wrapping_add(1).wrapping_mul(0x9e3779b9)^salt;
+ x^=x>>16;x=x.wrapping_mul(0x7feb352d);x^=x>>15;x=x.wrapping_mul(0x846ca68b);x^=x>>16;
+ (x>>8) as f32/16777216.
+}
+fn rain_velocity(w:&Weather)->Vec3{Vec3::new(w.wind_x,-8.,w.wind_z)}
+// Camera-local inspection volume; positions wrap independently in world axes.
+// Time is reduced in f64 before conversion; no per-frame random state.
+fn rain_position(index:usize,seconds:f64,w:&Weather,center:Vec3)->Vec3{
+ let v=rain_velocity(w);let wrap=|salt,velocity:f32,extent:f32|((rain_unit(index,salt) as f64*extent as f64+seconds*velocity as f64).rem_euclid(extent as f64)) as f32;
+ Vec3::new(center.x-12.+wrap(0x1234,v.x,24.),(center.y-3.).max(0.25)+wrap(0xabcd,v.y,14.),center.z-12.+wrap(0x6789,v.z,24.))
+}
+fn render_rain(keys:Res<ButtonInput<KeyCode>>,scene:Res<State>,weather:Res<RainWeather>,time:Res<Time<Real>>,camera:Query<&Transform,With<ViewCamera>>,mut display:ResMut<RainDisplay>,mut drops:Query<(&RainDrop,&mut Transform,&mut Visibility),Without<ViewCamera>>){
+ if !scene.verified{return}
+ if keys.just_pressed(KeyCode::KeyR){display.enabled=!display.enabled;info!("OCP_RAIN_TOGGLE enabled={}",display.enabled);}
+ let perspective=scene.inspection||matches!(scene.view,1|3|4);
+ let count=rain_count(weather.0.rain,display.enabled,perspective);
+ let changed=display.last_count!=Some(count);
+ let cam=camera.single().expect("one rain inspection camera");
+ let f=*cam.forward();let horizontal=Vec3::new(f.x,0.,f.z).normalize_or_zero();
+ let center=cam.translation+horizontal*5.;
+ let rotation=Quat::from_rotation_arc(Vec3::Y,rain_velocity(&weather.0).normalize());
+ let mut visible=0;let mut first=None;
+ for (drop,mut transform,mut vis) in &mut drops{
+  let active=drop.0<count;
+  if changed{*vis=if active{Visibility::Visible}else{Visibility::Hidden};}
+  if active{
+   let pos=rain_position(drop.0,time.elapsed_secs_f64(),&weather.0,center);
+   assert!(pos.is_finite());
+   transform.translation=pos;transform.rotation=rotation;visible+=1;
+   if drop.0==0{first=Some(pos);}
+  }
+ }
+ assert_eq!(visible,count);
+ if changed{display.last_count=Some(count);display.last_motion=None;display.motion_reported=false;info!("OCP_RAIN_STATE active={} cap={} rate={:.3} enabled={} perspective={}",count,RAIN_CAP,weather.0.rain,display.enabled,perspective);}
+ if let Some(pos)=first{
+  if !display.motion_reported&&display.last_motion.is_some_and(|p|p.distance(pos)>0.001){info!("OCP_RAIN_MOTION active={}",count);display.motion_reported=true;}
+  display.last_motion=Some(pos);
+ }
+}
+#[cfg(test)]mod rain_tests{
+ use super::*;
+ #[test]fn bounded_counts(){assert_eq!(rain_count(0.,true,true),0);assert_eq!(rain_count(4.,true,true),192);assert_eq!(rain_count(8.,true,true),RAIN_CAP);assert_eq!(rain_count(100.,true,true),RAIN_CAP);assert_eq!(rain_count(8.,false,true),0);assert_eq!(rain_count(8.,true,false),0);assert_eq!(rain_count(f32::NAN,true,true),0);}
+ #[test]fn deterministic_bounded_motion(){let w=weather_presets().remove(2);let center=Vec3::new(65.,3.2,8.);let a=rain_position(0,0.,&w,center);assert_eq!(a,rain_position(0,0.,&w,center));assert_ne!(a,rain_position(0,0.01,&w,center));for i in 0..RAIN_CAP{for t in [0.,0.01,1000000.]{let p=rain_position(i,t,&w,center);assert!((53. ..77.).contains(&p.x)&&(0.25..14.25).contains(&p.y)&&(-4. ..20.).contains(&p.z));}}}
+}
 fn transition_durations()->[f64;2]{let v:Vec<f64>=include_str!("plan.tsv.transitions").split_whitespace().map(|x|x.parse().unwrap()).collect();assert_eq!(v.len(),2);assert!(v.iter().all(|x|x.is_finite()&&*x>0.));[v[0],v[1]]}
 fn blend(a:&Weather,b:&Weather,t:f32)->Weather{let t=t.clamp(0.,1.);let l=|a:f32,b:f32|a+(b-a)*t;let arc=(b.azimuth-a.azimuth+540.).rem_euclid(360.)-180.;Weather{id:"transition".into(),elevation:l(a.elevation,b.elevation),azimuth:(a.azimuth+arc*t).rem_euclid(360.),cloud:l(a.cloud,b.cloud),wind_x:l(a.wind_x,b.wind_x),wind_z:l(a.wind_z,b.wind_z),fog:l(a.fog,b.fog),rain:l(a.rain,b.rain),wetness:l(a.wetness,b.wetness)}}
 fn transition_at(p:&[Weather],elapsed:f64,d:[f64;2])->Weather{if elapsed>=d[0]+d[1]{p[2].clone()}else if elapsed<d[0]{blend(&p[0],&p[1],(elapsed/d[0]) as f32)}else{blend(&p[1],&p[2],((elapsed-d[0])/d[1]) as f32)}}
@@ -88,13 +141,13 @@ fn weather_params(w:&Weather)->(f32,f32,Color){
  (illumination,ambient,sky)
 }
 fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,time:Res<Time<Real>>,mut w:ResMut<WeatherControl>,mut mats:ResMut<Assets<StandardMaterial>>,mut layers:Query<(&CloudLayer,&MeshMaterial3d<StandardMaterial>,&mut Visibility),Without<ViewCamera>>,
- mut ambient:ResMut<GlobalAmbientLight>,mut clear:ResMut<ClearColor>,
+ mut rain_weather:ResMut<RainWeather>,mut ambient:ResMut<GlobalAmbientLight>,mut clear:ResMut<ClearColor>,
  mut sun:Query<(&mut DirectionalLight,&mut Transform),Without<ViewCamera>>,mut fog:Query<&mut DistanceFog,With<ViewCamera>>){
  if !state.verified{return}
  let now=time.elapsed_secs_f64();
  if keys.just_pressed(KeyCode::KeyC){w.clouds=!w.clouds;}
  for (key,i) in [(KeyCode::Digit4,0),(KeyCode::Digit5,1),(KeyCode::Digit6,2)]{if keys.just_pressed(key){w.selected=i;w.transition_start=None;w.applied=None;}}
- if auto.0 {match state.frames {1=>w.selected=0,3=>w.selected=1,5=>w.selected=2,9=>w.selected=0,_=>{}}if w.transition_done&&state.post_transition_frames>=1{w.selected=if state.capture_index<2{0}else{1};w.clouds=state.capture_index%2==1;}}
+ if auto.0 {match state.frames {1=>w.selected=0,3=>w.selected=1,5=>w.selected=2,9=>w.selected=0,_=>{}}if w.transition_done&&state.post_transition_frames>=1{if std::env::var_os("OCP_CLOUD_CAPTURE_DIR").is_some(){w.selected=if state.capture_index<2{0}else{1};w.clouds=state.capture_index%2==1;}else{w.selected=2;}}}
  if keys.just_pressed(KeyCode::KeyT)||(auto.0&&state.frames==12){w.transition_start=Some(now);w.transition_done=false;w.midpoint=false;w.second_stage=false;w.applied=None;info!("OCP_TRANSITION_START");}
  let visible=w.clouds&&state.view==1;
  let visibility_changed=w.last_visibility!=Some(visible);
@@ -107,6 +160,7 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,state:Res<State>,auto:Res<Auto>,
   else{transitioning=true;if elapsed>=d[0]/2.&&!w.midpoint{w.midpoint=true;info!("OCP_TRANSITION_MID elapsed={:.3} cloud={:.5} fog={:.6}",elapsed,p.cloud,p.fog);}if elapsed>=d[0]&&!w.second_stage{w.second_stage=true;info!("OCP_TRANSITION_STAGE2 elapsed={:.3}",elapsed);}}
   p
  }else{w.presets[w.selected].clone()};
+ rain_weather.0=p.clone();
  let i=w.selected;
  let opacity=[(0.78+0.18*p.cloud).clamp(0.,1.),((p.cloud-0.12)/0.88).clamp(0.,1.)*0.95];
  let mut count=0;
@@ -156,8 +210,8 @@ fn build_app(auto:bool)->App{
  #[cfg(not(target_arch="wasm32"))]
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"Open City — R01 combined graphics/audio diagnostic".into(),..default()}),..default()});
  let mut app=App::new();
- app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).init_resource::<AudioState>().init_resource::<State>()
- .add_systems(Startup,setup).add_systems(Update,(verify,drive,inspect_camera,apply_weather,audio_drive,diagnostic_status,finish_combined).chain());
+ app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<AudioState>().init_resource::<State>()
+ .add_systems(Startup,setup).add_systems(Update,(verify,drive,inspect_camera,apply_weather,render_rain,audio_drive,diagnostic_status,finish_combined).chain());
  app
 }
 #[cfg(not(target_arch="wasm32"))]
@@ -198,6 +252,10 @@ fn setup(mut c:Commands,p:Res<Plan>,server:Res<AssetServer>,mut meshes:ResMut<As
   surface("commercial parcel base",104.,112.,z,d,-0.005,Color::srgb(0.63,0.58,0.51));
  }
  drop(surface);
+ // Shared, unlit diagnostic rain streak mesh, fixed pool (no per-frame spawn).
+ let rain_mesh=meshes.add(Cuboid::new(0.018,0.38,0.018));
+ let rain_mat=mats.add(StandardMaterial{base_color:Color::srgb(0.70,0.79,0.86),unlit:true,..default()});
+ for i in 0..RAIN_CAP{c.spawn((RainDrop(i),NotShadowCaster,Mesh3d(rain_mesh.clone()),MeshMaterial3d(rain_mat.clone()),Transform::default(),Visibility::Hidden));}
  // Horizontal two-layer alpha textures; visible only from street inspection camera.
  let cloud_geometry:Vec<f32>=include_str!("plan.tsv.clouds").split_whitespace().map(|x|x.parse().unwrap()).collect();
  assert_eq!(cloud_geometry.len(),4);
@@ -362,7 +420,7 @@ fn drive(mut c:Commands,weather:Res<WeatherControl>,mut state:ResMut<State>,keys
  if auto.0&&weather.transition_done{state.post_transition_frames+=1;}
  let next=if auto.0&&state.post_transition_frames==1{Some(1)}else if keys.just_pressed(KeyCode::Digit1){Some(0)}else if keys.just_pressed(KeyCode::Digit2){Some(1)}else if keys.just_pressed(KeyCode::Digit3){Some(2)}else if keys.just_pressed(KeyCode::Digit7){Some(3)}else if keys.just_pressed(KeyCode::Digit8){Some(4)}else{None};
  if let Some(v)=next{state.inspection=false;state.view=v;if let Ok((mut t,mut projection))=cameras.single_mut(){*projection=if v==2{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:410.,min_height:354.},..OrthographicProjection::default_3d()})}else if v==0{Projection::Orthographic(OrthographicProjection{scaling_mode:ScalingMode::AutoMin{min_width:550.,min_height:550.},..OrthographicProjection::default_3d()})}else{Projection::Perspective(PerspectiveProjection::default())};*t=match v{3=>Transform::from_xyz(225.,12.,12.).looking_at(Vec3::new(225.,2.8,47.),Vec3::Y),4=>Transform::from_xyz(229.,7.,179.).looking_at(Vec3::new(207.,1.8,198.),Vec3::Y),1=>Transform::from_xyz(65.,3.2,8.).looking_at(Vec3::new(96.,2.,75.),Vec3::Y),2=>Transform::from_xyz(102.,420.,104.).looking_at(Vec3::new(102.,0.,104.),Vec3::NEG_Z),_=>Transform::from_xyz(-260.,410.,-280.).looking_at(Vec3::new(102.,0.,104.),Vec3::Y)};info!("OCP_STREET_VIEW {}",["overview","street","top","courtyard","bungalows"][v as usize]);}}
- if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 combined | {} | 1 Overview / 2 Street / 3 Top / 7 Court / 8 Bungalows / 4 Clear / 5 Overcast / 6 Rain / C Clouds / T Transition / N Listener / M Mute / H Help",["Overview","Street","Top","Courtyard","Bungalows"][state.view as usize]);if l.0!=label{**l=label;}}
+ if let Ok((mut l,mut vis))=labels.single_mut(){if keys.just_pressed(KeyCode::KeyH){*vis=if *vis==Visibility::Hidden{Visibility::Visible}else{Visibility::Hidden};info!("OCP_STREET_CAPTION visible={}",*vis==Visibility::Visible);}let label=format!("R01 combined | {} | 1 Overview / 2 Street / 3 Top / 7 Court / 8 Bungalows / 4 Clear / 5 Overcast / 6 Rain / C Clouds / R Rain layer / T Transition / N Listener / M Mute / H Help",["Overview","Street","Top","Courtyard","Bungalows"][state.view as usize]);if l.0!=label{**l=label;}}
  #[cfg(not(target_arch="wasm32"))]
  if auto.0&&std::env::var_os("OCP_CLOUD_CAPTURE_DIR").is_some()&&state.samples.len()==60&&weather.transition_done&&state.post_transition_frames>=5&&state.view==1{
   if state.capture_index==4{info!("OCP_NATIVE_CLOUD_COMPARISON_VERIFIED captures=4");info!("OCP_STREET_NATIVE_EXIT");exit.write(AppExit::Success);return;}
@@ -422,7 +480,7 @@ fn diagnostic_status(scene:Res<State>,weather:Res<WeatherControl>,audio:Res<Audi
  let phase=if let Some(start)=weather.transition_start{format!("transition {:.0}/50s",(time.elapsed_secs_f64()-start).max(0.))}else{weather.presets[weather.selected].id.to_string()};
  let view=if scene.inspection{"free camera"}else{["overview","street","top","courtyard","bungalows"][scene.view as usize]};
  let gain=audio.last_gain.map(|v|format!("{:.3}",v)).unwrap_or_else(||"pending".into());
- let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3/7/8 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · N listener · M mute · H help",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
+ let value=format!("R01 | {} | {} | listener {} | audio {} / gain {}\n1/2/3/7/8 presets · F free camera · WASD move · Q/E down/up · arrows look · Shift fast\n4/5/6 weather · T transition · C clouds · R rain layer · N listener · M mute · H help",view,phase,config.listeners[audio.listener].id,if audio.muted{"muted"}else if audio.ready{"ready"}else{"loading"},gain);
  if label.0!=value{**label=value;}
 }
 // Diagnostic monitoring gain, not a production loudness policy. Preserve spatial fade and silence.
