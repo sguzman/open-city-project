@@ -31,3 +31,18 @@ Then stage independently controlled wave/wind playback with the existing two zon
 | C5 review | M02-05 pending consolidated owner QA. M02-04 remains in-progress; audio park does not waive charter acceptance conditions. |
 
 Next bounded non-audio task: audit C2 remaining temporary building envelopes and visible environment gaps using current authored layout and asset readiness. Select only necessary, already authorized representatives or record explicit placeholder limitations; do not invent a new asset campaign. Then prepare reproducible D13 hardware measurement and batched native/browser visual QA handoff with automatic validated Downloads archive if returned files are required. Owner decision required for final D13 and any formal deferral of unresolved sound gate before M02 closure; do not prematurely mark M02 complete. No further cloud/rain tuning without a demonstrated requirement. Registry closes only C07-02 and C07-03 on existing evidence. Registry validation CI pending.
+
+## C2 exact remaining envelope audit — 2026-12-06
+
+Read current region.json, district-b-massing.json, residential parameters.json, commercial parameters.json, asset catalog, combined prepare-plan.mjs and family contract at f54137a. Current stage explicitly excludes B03/B04/B10/B11 from the twelve original masses, leaving:
+
+| Parcel | Remaining IDs | Envelope width × depth × height (m; world X/Z/Y) | Disposition |
+| --- | --- | --- | --- |
+| P01 cafe/corner shop | B01, B02 | 18×14×5; 20×16×5 | Existing 6×8×4.2 storefront prototype not a whole-building replacement; preserve 12 already placed frontage storefronts. |
+| P02 court | none | — | Preserve accepted pair. |
+| P03 restaurant/bicycle rental | B05, B06 | 20×16×5 each | Restaurant type unscoped; keep labeled massing, no arbitrary new shops. |
+| P04 park/toilets | B07 | 10×9×3.2 | Public restroom type unscoped; park already diagnostic green ground. |
+| P05 market/small shops | B08, B09 | 24×18×5.5; 17×15×4.5 | Market unscoped; no storefront stretching. |
+| P06 bungalows/apartments | B12 | 17×32×8 | Existing courtyard wing prototype 30 local width ×15 depth ×7.2 height fits at ±90° (world 15×30×7.2), margins 1 m each horizontal edge and 0.8 m height. Existing parameters explicitly defer B12 pending separate placement review. Candidate centered (243.5,264), facade west toward existing bungalows/open parcel interior; front direction is provisional technical proposal, not owner design approval. |
+
+Existing frontage counts 48 sidewalk, 12 storefront, 6 bench, 12 palm, 12 sedan. No new source assets researched or ingested. Seven non-residential envelopes are explicit placeholder limitations, not a claim of completed commercial/civic families. Commercial/civic work must pass readiness if later necessary; current bounded milestone charter permits temporary envelopes and does not require completion of every asset type. Recommend one minimal B12 review and reuse candidate, then consolidated integration/hardware QA rather than expanding architectural production. Before implementation inspect exact validators and placement/report assumptions; document B12 placement clearance, orientation and compatibility with approved P06 program, preserve prior four residential placements and all frontage data. Update expected counts only from actual verification. No audio or weather work. Final artistic and D13 acceptance still pending.
