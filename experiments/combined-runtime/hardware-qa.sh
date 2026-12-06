@@ -6,7 +6,7 @@ cache="${XDG_CACHE_HOME:-$HOME/.cache}/open-city-project/hardware-qa"
 mkdir -p "$state" "$cache"
 export CARGO_TARGET_DIR="$cache/cargo-target"
 if [[ "${1:-}" == --package ]]; then
-  exec node "$source_root/experiments/combined-runtime/hardware-qa-package.mjs" "$2"
+  exec node "$source_root/experiments/combined-runtime/hardware-qa-package.mjs" "${@:2}"
 fi
 [[ $# == 0 ]] || { echo "Usage: r01-hardware-qa [--package RESULT_DIR]" >&2; exit 2; }
 exec 9>"$state/run.lock"; flock -n 9 || { echo "Another hardware QA is running" >&2; exit 1; }

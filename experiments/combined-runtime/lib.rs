@@ -225,11 +225,11 @@ fn apply_weather(keys:Res<ButtonInput<KeyCode>>,qa:Res<HardwareQa>,state:Res<Sta
 #[derive(Resource,Default)]struct State{verified:bool,inspection:bool,frames:u32,samples:Vec<f64>,view:u8,reported:bool,capture_requested:bool,capture_done:bool,post_transition_frames:u32,capture_index:usize,capture_settle:u32}
 #[derive(Resource)]struct Auto(bool);
 const QA_CASES:[(&str,u8,usize);4]=[("overview",0,0),("street-clear",1,0),("street-rain",1,2),("apartment-clear",5,0)];
-#[derive(Resource,Default)]struct HardwareQa{active:bool,automatic:bool,started:bool,done:bool,selecting:bool,case:usize,warm:u32,samples:Vec<f64>,viewport:Option<(u32,u32)>}
+#[derive(Resource,Default)]struct HardwareQa{active:bool,automatic:bool,ci_short:bool,started:bool,done:bool,selecting:bool,case:usize,warm:u32,samples:Vec<f64>,viewport:Option<(u32,u32)>}
 fn hardware_qa(mut qa:ResMut<HardwareQa>,scene:Res<State>,keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,windows:Query<&Window,With<bevy::window::PrimaryWindow>>){
  if !scene.verified||qa.done{return}
- if !qa.started&&(qa.automatic||keys.just_pressed(KeyCode::KeyB)){
-  qa.started=true;qa.active=true;qa.selecting=true;
+ if !qa.started&&(qa.automatic||keys.just_pressed(KeyCode::KeyB)||keys.just_pressed(KeyCode::KeyJ)){
+  qa.ci_short|=keys.just_pressed(KeyCode::KeyJ);qa.started=true;qa.active=true;qa.selecting=true;
   info!("OCP_QA_START ready_elapsed_s={:.6}",time.elapsed_secs_f64());return
  }
  if !qa.active{return}
@@ -238,13 +238,14 @@ fn hardware_qa(mut qa:ResMut<HardwareQa>,scene:Res<State>,keys:Res<ButtonInput<K
  let viewport=(window.physical_width(),window.physical_height());
  if viewport.0==0||viewport.1==0{return}
  if qa.viewport!=Some(viewport){qa.viewport=Some(viewport);qa.warm=0;qa.samples.clear();}
- if qa.warm<30{qa.warm+=1;return}
+ let (warmup,target)=if qa.ci_short{(3,8)}else{(30,120)};
+ if qa.warm<warmup{qa.warm+=1;return}
  let ms=time.delta_secs_f64()*1000.;
  if !ms.is_finite()||ms<=0.{return}
  qa.samples.push(ms);
- if qa.samples.len()==120{
+ if qa.samples.len()==target{
   let mut sorted=qa.samples.clone();sorted.sort_by(f64::total_cmp);
-  info!("OCP_QA_CASE case={} viewport={}x{} samples=120 median_ms={:.6} p95_ms={:.6} raw_ms={:?}",QA_CASES[qa.case].0,viewport.0,viewport.1,(sorted[59]+sorted[60])/2.,sorted[113],qa.samples);
+  info!("OCP_QA_CASE case={} viewport={}x{} samples={} median_ms={:.6} p95_ms={:.6} raw_ms={:?}",QA_CASES[qa.case].0,viewport.0,viewport.1,target,(sorted[target/2-1]+sorted[target/2])/2.,sorted[(target*95).div_ceil(100)-1],qa.samples);
   qa.case+=1;qa.samples.clear();qa.warm=0;qa.viewport=None;
   if qa.case==QA_CASES.len(){qa.active=false;qa.done=true;info!("OCP_QA_DONE cases=4");}
   else{qa.selecting=true;}
@@ -293,7 +294,7 @@ fn build_app(auto:bool)->App{
  app
 }
 #[cfg(not(target_arch="wasm32"))]
-pub fn run_native(){let auto=std::env::args().any(|x|x=="--smoke-exit");let qa=std::env::args().any(|x|x=="--hardware-qa");assert!(!(auto&&qa));let mut app=build_app(auto);if qa{app.insert_resource(HardwareQa{automatic:true,..default()});}app.run();}
+pub fn run_native(){let auto=std::env::args().any(|x|x=="--smoke-exit");let ci_short=std::env::args().any(|x|x=="--hardware-qa-ci");let qa=ci_short||std::env::args().any(|x|x=="--hardware-qa");assert!(!(auto&&qa));let mut app=build_app(auto);if qa{app.insert_resource(HardwareQa{automatic:true,ci_short,..default()});}app.run();}
 #[cfg(target_arch="wasm32")]
 #[wasm_bindgen::prelude::wasm_bindgen]
 pub fn begin(){build_app(false).run();}
