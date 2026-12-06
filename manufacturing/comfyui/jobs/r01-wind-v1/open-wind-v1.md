@@ -7,3 +7,13 @@ Native template blob 2452ecde47d32d0efd8109b393e7aa336ff0357e, sampler dpmpp_3m_
 Four sequential cases: lossless reference I/O, VAE encode/decode reference, two wind candidates. Same deterministic 24s reference as prior diagnosis. Graph and job configuration committed; shared proven batch runner extended via explicit alternate profile rather than duplicating network/queue handling. Full graph validation before submitting; refresh LoadAudio options after unique local fixture upload. Exact checkpoint and encoder files at acquired package-local names; fail closed if paths/hash or graph options mismatch. Original FLACs (stereo 44100 Hz, 23–25s allowed) and reference WAV, manifest with actual graphs, seeds, hashes and timings; automatic verified six-member ZIP to Downloads, packaging recovery via --package. Mock FLAC header tests do not exercise actual FLAC encoding. No blind retry after queue failure. No public audio publication.
 
 Analysis: verify archive, decoded PCM versus reference for I/O control; compare roundtrip on common aligned length, spectral and periodic phase power at 256/2048 samples and harmonics, inspect 997/2371 Hz tones, clipping, signal variance and spectral balance. Compare both generated outputs with prior rejected wind, not assume model switch fixes perceptual defect. Owner listening gate for promising candidates before integration. If no useful candidate, decide whether to park wind rather than start unbounded model acquisition. No production clearance. CI and actual GPU execution pending.
+
+## Verified CI and owner handoff
+
+Exact implementation a3eb4c628d21a38c1fad8958ec0d36342e61530f passed [specification CI 47588192824](https://github.com/sguzman/open-city-project/actions/runs/47588192824), job 145888096763, including OCP_OPEN_WIND_BATCH_PASSED, existing wind regression and ZIP validation. Native/browser builds passed. Actual GPU inference is untested. Start existing ComfyUI and run from any directory:
+
+```sh
+nix run github:sguzman/open-city-project/a3eb4c628d21a38c1fad8958ec0d36342e61530f#comfyui-open-wind -- --run
+```
+
+Upload the automatically generated six-member ZIP in ~/Downloads or return the exact terminal error. No additional model downloads, installation changes, or manual packaging. Four sequential cases; no listening required until returned audio has been analyzed. Packaging-only recovery supported by the same pinned app with `-- --package BATCH_DIRECTORY`. No production rights or quality clearance yet.
