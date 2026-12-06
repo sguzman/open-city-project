@@ -1,0 +1,36 @@
+name: R01 exact package notice delta
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/r01-notice-delta.yml'
+      - 'experiments/browser-package/r01-notice-delta.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact reviewed stage and current diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15864511558/zip" > "$RUNNER_TEMP/prior.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16011889924/zip" > "$RUNNER_TEMP/current.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15857136864/zip" > "$RUNNER_TEMP/inventory.zip"
+          echo "b32f551116dbb37c83c8cce2c73c50b0022fe522707d9da1c7b7e5555a675b3a  $RUNNER_TEMP/prior.zip" | sha256sum -c -
+          echo "b3dbcc7cf03bcf8473dce27d0f9c9dc48dd7d9e3cf008dab8d741bf65002c73f  $RUNNER_TEMP/current.zip" | sha256sum -c -
+          echo "3daed9c5dc284ec534eb918d280f91ad5efe518ce40c39bfe4ef11df427fff30  $RUNNER_TEMP/inventory.zip" | sha256sum -c -
+      - name: Reconcile pinned manifests and retain review-only notices
+        run: |
+          python3 experiments/browser-package/r01-notice-delta.py "$RUNNER_TEMP/prior.zip" "$RUNNER_TEMP/current.zip" "$RUNNER_TEMP/inventory.zip" "$RUNNER_TEMP/r01-notice-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r01-notice-review-only
+          path: ${{ runner.temp }}/r01-notice-review
+          if-no-files-found: error
