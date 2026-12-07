@@ -2,7 +2,7 @@ name: Living state parity
 on:
   push:
     branches: [main]
-    paths: ['experiments/living-state/**','.github/workflows/living-state-parity.yml','experiments/geometry-fixtures/src/lib.rs','tests/r01-mobility-straight.mjs','tests/r01-mobility-n04.mjs','tests/r01-mobility-n04-vehicle.mjs','spec/world/regions/R01/**','assets/generated/**/manifest.json','spec/assets/families/A08/residential/**']
+    paths: ['experiments/living-state/**','.github/workflows/living-state-parity.yml','experiments/geometry-fixtures/src/lib.rs','tests/r01-mobility-straight.mjs','tests/r01-mobility-n04.mjs','tests/r01-mobility-n04-vehicle.mjs','tests/r01-player-corridor.mjs','spec/world/regions/R01/**','assets/generated/**/manifest.json','spec/assets/families/A08/residential/**']
   workflow_dispatch:
 permissions:
   contents: read

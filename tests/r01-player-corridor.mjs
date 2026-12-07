@@ -17,4 +17,5 @@ assert(end>=swept.y1,'incomplete widened sidewalk coverage');
 assert(!obstacles.some(o=>overlap(swept,o)),'widened player sweep overlaps obstacle');
 assert(swept.y1<138000,'player reaches shared junction');
 writeFileSync(out,'pub(crate) const BOUNDS:[i64;4]=['+bounds.join(',')+'];\n');
-console.log('OCP_PLAYER_CORRIDOR_PASSED',JSON.stringify({bounds,swept,min_gap_mm:Math.floor(Math.min(...obstacles.map(o=>gap(swept,o)))}));
+const minGap=Math.floor(Math.min(...obstacles.map(o=>gap(swept,o))));
+console.log('OCP_PLAYER_CORRIDOR_PASSED',JSON.stringify({bounds,swept,min_gap_mm:minGap}));
