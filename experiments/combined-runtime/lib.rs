@@ -8,6 +8,8 @@ use std::collections::{BTreeMap,BTreeSet};
 mod seed;
 use seed::draw;
 mod living;
+mod player;
+mod player_view;
 use bevy::camera::ScalingMode;
 use bevy::pbr::{DistanceFog,FogFalloff};
 use bevy::light::NotShadowCaster;
@@ -295,8 +297,8 @@ fn build_app(auto:bool)->App{
  #[cfg(not(target_arch="wasm32"))]
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"Open City — R01 combined graphics/audio diagnostic".into(),..default()}),..default()});
  let mut app=App::new();
- app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<WetDisplay>().init_resource::<AudioState>().init_resource::<State>().init_resource::<HardwareQa>().init_resource::<living::LivingDisplay>()
- .add_systems(Startup,setup).add_systems(Update,(verify,hardware_qa,drive,inspect_camera,apply_weather,render_rain,render_wetness,audio_drive,diagnostic_status,finish_combined,finish_hardware_qa).chain()).add_systems(Update,living::update.after(verify).after(inspect_camera));
+ app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<WetDisplay>().init_resource::<AudioState>().init_resource::<State>().init_resource::<HardwareQa>().init_resource::<living::LivingDisplay>().init_resource::<player_view::PlayerDisplay>()
+ .add_systems(Startup,setup).add_systems(Update,(verify,hardware_qa,drive,inspect_camera,apply_weather,render_rain,render_wetness,audio_drive,diagnostic_status,finish_combined,finish_hardware_qa).chain()).add_systems(Update,living::update.after(verify).after(inspect_camera)).add_systems(Update,player_view::update.after(living::update));
  app
 }
 #[cfg(not(target_arch="wasm32"))]

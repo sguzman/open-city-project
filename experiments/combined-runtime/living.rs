@@ -5,6 +5,7 @@ use crate::navigation::{LiveScene,SceneFrame,ActorPose,runtime_xz_mm};
 #[derive(Resource,Default)]pub(super) struct LivingDisplay{
  scene:Option<LiveScene>,previous:Option<SceneFrame>,lag:f64,reported:bool,overloaded:bool,pub(super) ci:bool
 }
+impl LivingDisplay{pub(super) fn active(&self)->bool{self.scene.is_some()} pub(super) fn motion_verified(&self)->bool{self.reported}}
 fn pose(p:ActorPose)->Vec3{
  let (x,z)=runtime_xz_mm(p);
  // Sidewalk manifest top = .0135m; keep pedestrian soles above the
@@ -19,8 +20,7 @@ pub(super) fn update(
  keys:Res<ButtonInput<KeyCode>>,time:Res<Time<Real>>,server:Res<AssetServer>,
  mut meshes:ResMut<Assets<Mesh>>,mut materials:ResMut<Assets<StandardMaterial>>,
  mut actors:Query<(&LivingActor,&mut Transform),Without<ViewCamera>>,
- mut cameras:Query<(&mut Transform,&mut Projection),(With<ViewCamera>,Without<LivingActor>)>,
- mut exit:MessageWriter<AppExit>
+ mut cameras:Query<(&mut Transform,&mut Projection),(With<ViewCamera>,Without<LivingActor>)>
 ){
  if !state.verified{return}
  if living.scene.is_none(){
@@ -71,7 +71,6 @@ pub(super) fn update(
   living.reported=true;
   assert!(current.actors[0].y_mm>134000&&current.actors[1].y_mm>94000);
   info!("OCP_LIVING_TRANSFORMS tick={} actors={} ped_y_mm={} car_y_mm={}",current.tick,count,current.actors[0].y_mm,current.actors[1].y_mm);
-  if living.ci{exit.write(AppExit::Success);}
  }
 }
 #[cfg(test)]

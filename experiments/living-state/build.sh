@@ -14,6 +14,8 @@ node experiments/living-state/compile-graph.mjs "$out/rd01-graph.json" "$out/rd0
 export OCP_RD01_GRAPH_RS="$out/rd01-graph.rs"
 node experiments/living-state/compile-scenario.mjs experiments/living-state/scenario-v0.json "$out/rd01-graph.json" "$out/scenario.rs" | tee "$out/scenario.log"
 export OCP_SCENARIO_RS="$out/scenario.rs"
+node tests/r01-player-corridor.mjs "$out/player-corridor.rs" | tee "$out/player-corridor.log"
+export OCP_PLAYER_CORRIDOR_RS="$out/player-corridor.rs"
 src=experiments/living-state/src/main.rs
 rustc --edition=2024 --test "$src" -o "$out/native-tests"
 "$out/native-tests" | tee "$out/tests.txt"
@@ -27,6 +29,6 @@ done
 rm "$out/repeat.txt"
 grep -h "^OCP_POLICY_PAIR " "$out"/trace-*.txt | tee "$out/policy-summary.txt"
 test "$(wc -l < "$out/policy-summary.txt")" -eq 15
-grep -hE "^OCP_(NAVIGATION_V0|N04_TRAVERSAL|N04_GOAL|N04_SHARED|N04_EXIT|N04_CAR|N04_MIXED|RD01_FOLLOW|LIVE_DONE) " "$out"/trace-*.txt | tee "$out/navigation-summary.txt"
+grep -hE "^OCP_(NAVIGATION_V0|N04_TRAVERSAL|N04_GOAL|N04_SHARED|N04_EXIT|N04_CAR|N04_MIXED|RD01_FOLLOW|LIVE_DONE|PLAYER_DONE) " "$out"/trace-*.txt | tee "$out/navigation-summary.txt"
 (cd "$out"; sha256sum trace-*.txt > trace-sha256.txt)
 cp experiments/living-state/index.html "$out/index.html"

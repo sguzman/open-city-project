@@ -5,9 +5,12 @@ sed "s|path = \"../lunita-probe\"|path = \"$root/experiments/lunita-probe\"|" ex
 printf "%s  %s\n" 2398f37b14d7a58c2c5fffb880f76c537ff0229ab3af058f933b1bee9146466b "$stage/Cargo.lock" | sha256sum -c -;cp experiments/combined-runtime/lib.rs "$stage/src/lib.rs";cp experiments/combined-runtime/main.rs "$stage/src/main.rs";
 # Stage the exact same source modules and verified graph constants as the
 # standalone living-state fixture; no duplicate simulation implementation.
-for src in navigation vehicle seed; do cp "experiments/living-state/src/$src.rs" "$stage/src/$src.rs"; done
+for src in navigation vehicle seed player; do cp "experiments/living-state/src/$src.rs" "$stage/src/$src.rs"; done
 cp experiments/geometry-fixtures/src/lib.rs "$stage/src/geometry.rs"
 cp experiments/combined-runtime/living.rs "$stage/src/living.rs"
+cp experiments/combined-runtime/player_view.rs "$stage/src/player_view.rs"
+node tests/r01-player-corridor.mjs "$stage/player-corridor.rs"
+export OCP_PLAYER_CORRIDOR_RS="$stage/player-corridor.rs"
 node tests/r01-mobility-n04.mjs "$stage/n04-graph.json" > "$stage/n04-mobility.log"
 node tests/r01-mobility-n04-vehicle.mjs "$stage/n04-graph.json" "$stage/n04-vehicle-graph.json" > "$stage/n04-vehicle-mobility.log"
 node experiments/living-state/compile-n04.mjs "$stage/n04-graph.json" "$stage/n04-graph.rs"

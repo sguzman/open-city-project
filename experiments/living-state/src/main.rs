@@ -9,6 +9,7 @@ mod pedestrian;
 mod navigation;
 mod vehicle;
 mod seed;
+mod player;
 use seed::draw;
 use std::cell::RefCell;
 use std::fmt::Write;
@@ -62,6 +63,7 @@ fn trace(root:u64,ticks:u32)->Result<String,&'static str>{
     out.push_str(&vehicle::following_fixture(root));
     out.push_str(&navigation::mixed_fixture(root));
     out.push_str(&navigation::live_fixture(root));
+    out.push_str(&player::fixture());
     Ok(out)
 }
 
