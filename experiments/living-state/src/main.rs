@@ -2,6 +2,7 @@
 #[path = "../../geometry-fixtures/src/lib.rs"]
 #[allow(dead_code)]
 mod geometry;
+mod input;
 use std::cell::RefCell;
 use std::fmt::Write;
 
@@ -53,6 +54,7 @@ fn trace(root:u64,ticks:u32)->Result<String,&'static str>{
             writeln!(&mut out,"{t},{},{},{},{}",a.id,a.activity,a.dwell,a.phase).unwrap();
         }
     }
+    out.push_str(&input::fixture());
     Ok(out)
 }
 
