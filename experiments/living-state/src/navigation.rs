@@ -6,7 +6,7 @@ include!(env!("OCP_N04_GRAPH_RS"));
 #[derive(Clone,Debug,PartialEq,Eq)]
 struct Path{distance:u32,edges:Vec<&'static str>}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-enum Error{UnknownNode,UnknownEdge,Unreachable,Overflow}
+enum Error{UnknownNode,UnknownEdge,Unreachable,Overflow,UnsafeStart}
 fn find(start:&str,goal:&str,closed:&[&str])->Result<Path,Error>{
  let a=NODES.iter().position(|n|*n==start).ok_or(Error::UnknownNode)?;
  let b=NODES.iter().position(|n|*n==goal).ok_or(Error::UnknownNode)?;
@@ -84,6 +84,7 @@ impl Walker{
  fn new(start:&str,goal:&str,closed:&[&str])->Result<Self,Error>{
   let p=find(start,goal,closed)?;
   let at=NODES.iter().position(|n|*n==start).ok_or(Error::UnknownNode)?;
+  if !outside_junction(at){return Err(Error::UnsafeStart);}
   Ok(Self{at,route:p.edges,index:0,progress:0,remainder:0,owns:false,distance:0})
  }
  fn position(&self)->(i64,i64){
@@ -157,5 +158,113 @@ mod traversal_tests{
   let mut w=Walker::new("walk-west/S","N04/east",&[]).unwrap();
   for _ in 0..1000{if w.step(1500,&[],false).unwrap()==WalkEvent::Arrived{break;}}
   assert_eq!(w.position(),(100300,150000));assert!(w.owns);
+ }
+}
+
+// Goal selection is policy; path validation, reservation and motion remain
+// host responsibilities. Only replace a route at a safe unoccupied node.
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+enum GoalState{Seeking,Primary,Fallback,Unreachable,Arrived}
+#[derive(Clone,Debug,PartialEq,Eq)]
+struct GoalWalker{walker:Walker,state:GoalState,goal:Option<&'static str>,tick:u32,plans:u32,unreachable_events:u32,holds:u32}
+impl GoalWalker{
+ fn new()->Self{
+  Self{walker:Walker::new(WEST,WEST,&[]).unwrap(),state:GoalState::Seeking,goal:None,tick:0,plans:0,unreachable_events:0,holds:0}
+ }
+ fn choose(&mut self,closed:&[&str])->Result<(),Error>{
+  let w=&self.walker;
+  if w.owns||w.progress!=0||!outside_junction(w.at){return Err(Error::UnsafeStart);}
+  let start=NODES[w.at];
+  let candidate=match find(start,EAST,closed){
+   Ok(p)=>Ok((EAST,p,GoalState::Primary)),
+   Err(Error::Unreachable)=>match find(start,LOCAL,closed){
+    Ok(p)=>Ok((LOCAL,p,GoalState::Fallback)),
+    Err(e)=>Err(e)
+   },
+   Err(e)=>Err(e)
+  };
+  self.plans+=1;
+  match candidate{
+   Ok((goal,p,state))=>{
+    self.walker.route=p.edges;self.walker.index=0;
+    self.walker.remainder=0;self.goal=Some(goal);self.state=state;
+   }
+   Err(Error::Unreachable)=>{
+    if self.state!=GoalState::Unreachable{self.unreachable_events+=1;}
+    self.walker.route.clear();self.walker.index=0;
+    self.walker.remainder=0;self.goal=None;self.state=GoalState::Unreachable;
+   }
+   Err(e)=>return Err(e)
+  }
+  Ok(())
+ }
+ fn step(&mut self,speed:u32,closed:&[&str],external_owner:bool)->Result<(),&'static str>{
+  if speed>1500{return Err("walking speed range")}
+  if closed.iter().any(|id|!ARCS.iter().any(|e|e.id==*id)){return Err("unknown closure")}
+  if self.walker.owns&&external_owner{return Err("conflicting reservation")}
+  let mut next=self.clone();
+  next.tick=next.tick.checked_add(1).ok_or("tick overflow")?;
+  if next.tick>10000{return Err("fixture horizon")}
+  if next.state==GoalState::Arrived{*self=next;return Ok(());}
+  let safe=!next.walker.owns&&next.walker.progress==0&&outside_junction(next.walker.at);
+  let invalid=next.walker.route[next.walker.index..].iter().any(|e|closed.contains(e));
+  // Replan on first tick, or 5 Hz decisions at safe nodes. Before that
+  // a newly closed edge is held by the movement host, never crossed.
+  if safe&&(next.tick==1||next.tick%4==0)&&(next.goal.is_none()||invalid){
+   next.choose(closed).map_err(|_|"goal selection")?;
+  }
+  if next.goal.is_none(){next.holds+=1;}
+  else{
+   match next.walker.step(speed,closed,external_owner)?{
+    WalkEvent::Hold=>next.holds+=1,
+    WalkEvent::Arrived=>next.state=GoalState::Arrived,
+    WalkEvent::Move=>{}
+   }
+  }
+  *self=next;Ok(())
+ }
+}
+const ALL_EXITS_CLOSED:[&str;1]=["walk-west/N>walk-west/S"];
+fn goal_case(seed:u64,case:u32)->String{
+ let speed=1000+super::draw(seed,"routine/v1","R01/ped/000001","n04-speed",0,501).unwrap() as u32;
+ let mut g=GoalWalker::new();
+ for t in 1..=2400{
+  let closed:&[&str]=match case{1=>&CLOSED,2 if t>=101=>&CLOSED,3=>&ALL_EXITS_CLOSED,4 if t<=100=>&ALL_EXITS_CLOSED,_=>&[]};
+  let before=g.walker.position();
+  g.step(speed,closed,false).unwrap();
+  let after=g.walker.position();
+  assert!((before.0-after.0).abs()+(before.1-after.1).abs()<=75);
+  if g.state==GoalState::Arrived{break;}
+ }
+ match case{
+  0|4=>{assert_eq!(g.state,GoalState::Arrived);assert_eq!(g.goal,Some(EAST));assert_eq!(g.walker.distance,88600);}
+  1|2=>{assert_eq!(g.state,GoalState::Arrived);assert_eq!(g.goal,Some(LOCAL));assert_eq!(g.walker.distance,72000);}
+  3=>{assert_eq!(g.state,GoalState::Unreachable);assert_eq!(g.walker.distance,0);assert_eq!(g.unreachable_events,1);}
+  _=>unreachable!()
+ }
+ assert!(!g.walker.owns);
+ if case==2{assert_eq!(g.plans,2);}
+ if case==4{assert_eq!(g.unreachable_events,1);}
+ format!("OCP_N04_GOAL seed={seed} case={case} state={:?} goal={} ticks={} distance_mm={} plans={} unreachable_events={} held_ticks={}\n",g.state,g.goal.unwrap_or("none"),g.tick,g.walker.distance,g.plans,g.unreachable_events,g.holds)
+}
+pub fn goal_fixture(seed:u64)->String{
+ let mut out=String::new();
+ for case in 0..5{out.push_str(&goal_case(seed,case));}
+ out
+}
+#[cfg(test)]
+mod goal_tests{
+ use super::*;
+ #[test]fn goal_cases(){for seed in [1,2,3]{assert_eq!(goal_fixture(seed),goal_fixture(seed));}}
+ #[test]fn invalid_input_atomic(){
+  let mut g=GoalWalker::new();
+  let before=g.clone();
+  assert!(g.step(1501,&[],false).is_err());assert_eq!(g,before);
+  assert!(g.step(1200,&["bad"],false).is_err());assert_eq!(g,before);
+ }
+ #[test]fn unsafe_spawn_and_reroute(){
+  assert_eq!(Walker::new("N04/west",EAST,&[]),Err(Error::UnsafeStart));
+  let mut g=GoalWalker::new();g.step(1200,&[],false).unwrap();
+  let before=g.clone();assert_eq!(g.choose(&CLOSED),Err(Error::UnsafeStart));assert_eq!(g,before);
  }
 }

@@ -33,3 +33,8 @@ Required cases: nominal round trip with seeded dwell; temporary blockage and rec
 ## Baseline and comparison progression
 
 Initial isolated FSM passed four cases across three seeds, 2400 ticks per case; see [CI evidence](../../experiments/living-state/README.md). Paired utility equivalence control adds long blockage/recovery and shared host full-state comparison. This deliberately tests semantic parity rather than choosing a production AI architecture; alternative routes, full observation validation and general policy integration remain pending. Explicit unreachable diagnostic is currently represented by Replan phase in the isolated fixture, not a general error/event schema.
+
+
+## N04 traversal evidence and destination policy
+
+[CI 47842077158](https://github.com/sguzman/open-city-project/actions/runs/47842077158) at bf294fdcfad07fb73aee858abc30406a8a98a129: 44 native tests passed; exact browser/native traces 623907/625019/622779 bytes (1871705 total). Traversal results per seed: speed 1137/1355/1029 mm/s; arrival ticks 1856/1720/1945; hold ticks 296/409/222. All complete 88600 mm, acquire/release once and complete 72000 mm fallback. Logs inspected. New goal policy prefers east endpoint, selects local fallback if unreachable, replans only at safe unreserved nodes, retries unreachable on 5 Hz cadence with transition-count diagnostic, and preserves distance/position. Five cases x three seeds: open, closed initially, closed mid-travel, both goals unreachable, recovery after reopening. Reject unsafe interior spawn without reservation and invalid commands. CI pending; single walker, injected closures, no general multi-agent conflict resolution, real PL destinations or rendering.
