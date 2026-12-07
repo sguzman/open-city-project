@@ -31,6 +31,17 @@ impl Player{
   *self=n;Ok(())
  }
 }
+// Presentation adapters quantize device axes before authoritative ticks.
+// Reject non-finite samples; rescale an authored 15% deadzone.
+pub(crate) fn stick_axis(raw:f32)->i16{
+ if !raw.is_finite(){return 0}
+ let v=raw.clamp(-1.,1.);
+ if v.abs()<=0.15{return 0}
+ (v.signum()*((v.abs()-0.15)/0.85)*1000.).round().clamp(-1000.,1000.) as i16
+}
+pub(crate) fn movement_axes(keyboard:(i16,i16),stick:(i16,i16))->(i16,i16){
+ if keyboard!=(0,0){keyboard}else{stick}
+}
 pub fn fixture()->String{
  use std::fmt::Write;
  let mut p=Player::new();let mut out=String::from("OCP_PLAYER_TRACE_V0\n");
@@ -49,6 +60,13 @@ pub fn fixture()->String{
 #[cfg(test)]
 mod tests{
  use super::*;
+ #[test]fn device_axis_contract(){
+  for x in [f32::NAN,f32::INFINITY,-f32::INFINITY,0.,0.1,-0.15]{assert_eq!(stick_axis(x),0);}
+  assert_eq!(stick_axis(1.),1000);assert_eq!(stick_axis(-2.),-1000);
+  assert_eq!(stick_axis(0.575),500);assert_eq!(stick_axis(-0.575),-500);
+  assert_eq!(movement_axes((1000,0),(0,500)),(1000,0));
+  assert_eq!(movement_axes((0,0),(0,500)),(0,500));
+ }
  #[test]fn repeat_and_bounds(){assert_eq!(fixture(),fixture());}
  #[test]fn invalid_atomic(){
   let mut p=Player::new();let old=p;

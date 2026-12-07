@@ -5,6 +5,7 @@
 <main><canvas id="lab-canvas" tabindex="0"></canvas></main>
 <script type="module">
 const button=document.querySelector("#activate"),status=document.querySelector("#status");
+document.querySelector("#lab-canvas").addEventListener("contextmenu",event=>event.preventDefault());
 try{const wasm=await import("./combined.js");await wasm.default();window.ocpCombined=wasm;button.disabled=false;status.textContent="Ready — waiting for trusted click";console.info("OCP_COMBINED_WASM_READY");
 button.addEventListener("click",e=>{try{if(!e.isTrusted||!navigator.userActivation.isActive)throw Error("trusted user activation required");button.disabled=true;status.textContent="Starting audio and district…";wasm.begin();status.textContent="Running — use N and M";console.info("OCP_COMBINED_TRUSTED_START")}catch(err){status.textContent=String(err);console.error("OCP_COMBINED_START_FAILED",err)}},{once:true});
 }catch(err){status.textContent=String(err);console.error("OCP_COMBINED_INIT_FAILED",err)}

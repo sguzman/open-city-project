@@ -54,5 +54,10 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
  const shot=await call("Page.captureScreenshot",{format:"png",fromSurface:true});const b=Buffer.from(shot.data,"base64");need(b.length>1000&&b.readUInt32BE(16)>=320,"invalid screenshot");const image=out.replace(/\.json$/,".png");writeFileSync(image,b);const result={trusted_activation:true,scene:true,audio_sink:true,inspection_camera:true,output_signal:{audible,muted,restored},listener_cycle:true,mute_restore:true,district_views:districtViews,residential_views:residentialViews,rain_views:[rainOn,rainOff,dry],wet_views:[wetOff,wetOn],screenshot:image};writeFileSync(out,JSON.stringify(result,null,2)+"\n");console.log("OCP_COMBINED_BROWSER_VERIFIED",JSON.stringify(result));
  await key("l");await untilLog(/OCP_LIVING_STARTED seed=1 actors=2 hz=20/);await untilLog(/OCP_LIVING_TRANSFORMS tick=\d+ actors=2/);
  await key("k");await untilLog(/OCP_LIVING_RESET seed=1/);console.log("OCP_LIVING_BROWSER_VERIFIED");
- await key("p");await untilLog(/OCP_PLAYER_STARTED/);const playerStart=readLog().length;await key("s");await untilLog(/OCP_PLAYER_MOVED tick=\d+ x_mm=\d+ y_mm=\d+ follow=true/,playerStart);await key("k");await untilLog(/OCP_PLAYER_RESET/);console.log("OCP_PLAYER_BROWSER_VERIFIED");
+ await key("p");await untilLog(/OCP_PLAYER_STARTED/);const playerStart=readLog().length;await key("s");await untilLog(/OCP_PLAYER_MOVED tick=\d+ x_mm=\d+ y_mm=\d+ follow=true/,playerStart);const mouseStart=readLog().length;
+ await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:cx,y:cy});
+ await call("Input.dispatchMouseEvent",{type:"mousePressed",x:cx,y:cy,button:"right",buttons:2,clickCount:1});
+ try{await wait(700);await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:cx+60,y:cy+20,button:"none",buttons:2});await untilLog(/OCP_PLAYER_MOUSE_ORBIT/,mouseStart);}finally{await call("Input.dispatchMouseEvent",{type:"mouseReleased",x:cx+60,y:cy+20,button:"right",buttons:0,clickCount:1});}
+ console.log("OCP_PLAYER_MOUSE_BROWSER_VERIFIED");
+ await key("k");await untilLog(/OCP_PLAYER_RESET/);console.log("OCP_PLAYER_BROWSER_VERIFIED");
 }finally{ws.close()}
