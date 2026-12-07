@@ -64,6 +64,7 @@ fn trace(root:u64,ticks:u32)->Result<String,&'static str>{
     out.push_str(&pedestrian::fixture(root)?);
     out.push_str(&navigation::fixture());
     out.push_str(&navigation::goal_fixture(root));
+    out.push_str(&navigation::shared_fixture(root));
     Ok(out)
 }
 

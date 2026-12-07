@@ -298,3 +298,104 @@ mod goal_tests{
   let before=g.clone();assert_eq!(g.choose(&CLOSED),Err(Error::UnsafeStart));assert_eq!(g,before);
  }
 }
+
+// Shared two-agent reservation experiment. Competing routes use distinct
+// approach/exit stubs. One immutable pre-tick snapshot, one atomic commit.
+// FIFO request age with stable actor-ID tie-break; no same-tick handoff.
+#[derive(Clone,Debug,PartialEq,Eq)]
+struct Participant{id:&'static str,walker:Walker,speed:u32,requested:Option<u32>,wait:u32,arrival:Option<u32>}
+#[derive(Clone,Debug,PartialEq,Eq)]
+struct Shared{actors:Vec<Participant>,owner:Option<&'static str>,tick:u32,grants:Vec<&'static str>,releases:u32}
+fn swept_clear(a:(i64,i64),b:(i64,i64),c:(i64,i64),d:(i64,i64))->bool{
+ // Conservative AABB of each cardinal step expanded by 250mm.
+ a.0.max(b.0)+500<c.0.min(d.0)||c.0.max(d.0)+500<a.0.min(b.0)||
+ a.1.max(b.1)+500<c.1.min(d.1)||c.1.max(d.1)+500<a.1.min(b.1)
+}
+impl Shared{
+ fn new(mut actors:Vec<Participant>)->Result<Self,&'static str>{
+  actors.sort_by_key(|a|a.id);
+  if actors.len()!=2||actors[0].id==actors[1].id{return Err("two unique actor IDs required")}
+  if actors.iter().any(|a|a.speed>1500||a.walker.owns||!outside_junction(a.walker.at)){return Err("invalid participant")}
+  let a=actors[0].walker.position();let b=actors[1].walker.position();
+  if !swept_clear(a,a,b,b){return Err("overlapping spawn")}
+  Ok(Self{actors,owner:None,tick:0,grants:vec![],releases:0})
+ }
+ fn step(&mut self,paused:Option<&str>)->Result<(),&'static str>{
+  if self.actors.iter().filter(|a|a.walker.owns).count()!=usize::from(self.owner.is_some())||
+   self.actors.iter().any(|a|a.walker.owns!=(self.owner==Some(a.id))){return Err("reservation invariant")}
+  if paused.is_some_and(|id|!self.actors.iter().any(|a|a.id==id)){return Err("unknown pause actor")}
+  let mut next=self.clone();
+  next.tick=next.tick.checked_add(1).ok_or("tick overflow")?;
+  if next.tick>10000{return Err("fixture horizon")}
+  for a in &mut next.actors{
+   let approaching=a.walker.route.get(a.walker.index).is_some_and(|id|ARCS.iter().any(|e|e.id==*id&&e.exclusive));
+   if approaching&&!a.walker.owns&&a.arrival.is_none(){a.requested.get_or_insert(next.tick);}
+   else{a.requested=None;}
+  }
+  let allowed=self.owner.or_else(||next.actors.iter().filter(|a|a.requested.is_some()&&a.speed>0&&paused!=Some(a.id)).min_by_key(|a|(a.requested.unwrap(),a.id)).map(|a|a.id));
+  for a in &mut next.actors{
+   if a.arrival.is_some(){continue;}
+   let external=allowed.is_some_and(|id|id!=a.id);
+   // No request was eligible: prohibit entry even if the actor is paused.
+   let speed=if paused==Some(a.id){0}else{a.speed};
+   let event=a.walker.step(speed,&[],external)?;
+   if event==WalkEvent::Hold{a.wait+=1;}
+   if event==WalkEvent::Arrived{a.arrival=Some(next.tick);}
+   if a.walker.owns{a.requested=None;}
+  }
+  let owners:Vec<_>=next.actors.iter().filter(|a|a.walker.owns).map(|a|a.id).collect();
+  if owners.len()>1{return Err("multiple owners")}
+  next.owner=owners.first().copied();
+  if self.owner!=next.owner{
+   if self.owner.is_some(){next.releases+=1;}
+   if let Some(id)=next.owner{next.grants.push(id);}
+  }
+  if !swept_clear(self.actors[0].walker.position(),next.actors[0].walker.position(),self.actors[1].walker.position(),next.actors[1].walker.position()){return Err("swept occupancy conflict")}
+  *self=next;Ok(())
+ }
+}
+fn shared_start(seed:u64,reverse:bool,tie:bool)->Shared{
+ let mut actors=vec![];
+ for (id,start,goal) in [("R01/ped/000001",WEST,EAST),("R01/ped/000002","walk-east/N",LOCAL)]{
+  let speed=if tie{1200}else{1000+super::draw(seed,"routine/v1",id,"shared-speed",0,501).unwrap() as u32};
+  actors.push(Participant{id,walker:Walker::new(start,goal,&[]).unwrap(),speed,requested:None,wait:0,arrival:None});
+ }
+ if reverse{actors.reverse();}
+ Shared::new(actors).unwrap()
+}
+fn shared_case(seed:u64,case:u32)->String{
+ let mut w=shared_start(seed,false,case==1);let mut replay=shared_start(seed,true,case==1);
+ let mut pause_left=if case==2{80}else{0};
+ for _ in 0..4000{
+  let pause=if pause_left>0{w.owner}else{None};
+  if pause.is_some(){pause_left-=1;}
+  w.step(pause).unwrap();replay.step(pause).unwrap();assert_eq!(w,replay);
+  if w.actors.iter().all(|a|a.arrival.is_some()){break;}
+ }
+ assert!(w.actors.iter().all(|a|a.arrival.is_some()&&a.walker.distance==88600));
+ assert_eq!(w.grants.len(),2);assert_eq!(w.releases,2);assert_eq!(w.owner,None);
+ if case==1{assert_eq!(w.grants[0],"R01/ped/000001");}
+ assert!(w.actors.iter().any(|a|a.wait>0));
+ format!("OCP_N04_SHARED seed={seed} case={case} ticks={} first={} arrivals={}/{} waits={}/{} grants={} releases={} conflicts=0\n",w.tick,w.grants[0],w.actors[0].arrival.unwrap(),w.actors[1].arrival.unwrap(),w.actors[0].wait,w.actors[1].wait,w.grants.len(),w.releases)
+}
+pub fn shared_fixture(seed:u64)->String{
+ let mut out=String::new();for case in 0..3{out.push_str(&shared_case(seed,case));}out
+}
+#[cfg(test)]
+mod shared_tests{
+ use super::*;
+ #[test]fn contention_and_replay(){for seed in [1,2,3]{shared_fixture(seed);}}
+ #[test]fn invalid_snapshot_atomic(){
+  let mut w=shared_start(1,false,true);
+  let before=w.clone();assert!(w.step(Some("unknown")).is_err());assert_eq!(w,before);
+  w.owner=Some("R01/ped/000001");let before=w.clone();
+  assert!(w.step(None).is_err());assert_eq!(w,before);
+ }
+ #[test]fn overlapping_spawn_and_sweeps(){
+  let w=shared_start(1,false,true);let mut actors=w.actors.clone();
+  actors[1].walker=actors[0].walker.clone();
+  assert_eq!(Shared::new(actors),Err("overlapping spawn"));
+  assert!(!swept_clear((0,0),(75,0),(550,0),(550,0)));
+  assert!(swept_clear((0,0),(75,0),(576,0),(576,0)));
+ }
+}
