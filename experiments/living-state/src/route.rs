@@ -3,13 +3,13 @@
 pub struct Edge {pub id:&'static str,pub x:i64,pub start:i64,pub end:i64,pub vehicle:bool}
 include!(env!("OCP_RD01_GRAPH_RS"));
 #[derive(Clone,Debug,PartialEq,Eq)]
-struct Traveller {edge:usize,progress:i64,remainder:i64}
+pub(crate) struct Traveller {edge:usize,progress:i64,remainder:i64}
 impl Traveller{
- fn new(id:&str,vehicle:bool)->Result<Self,&'static str>{
+ pub(crate) fn new(id:&str,vehicle:bool)->Result<Self,&'static str>{
   let edge=EDGES.iter().position(|e|e.id==id&&e.vehicle==vehicle).ok_or("invalid route or mode")?;
   Ok(Self{edge,progress:0,remainder:0})
  }
- fn advance(&mut self,speed:i64)->Result<(),&'static str>{
+ pub(crate) fn advance(&mut self,speed:i64)->Result<(),&'static str>{
   if !(0..=10000).contains(&speed){return Err("speed range")}
   let e=EDGES[self.edge];let length=(e.end-e.start).abs();
   let total=speed+self.remainder;
@@ -17,7 +17,9 @@ impl Traveller{
   self.remainder=if self.progress==length{0}else{total%20};
   Ok(())
  }
- fn position(&self)->(i64,i64){let e=EDGES[self.edge];(e.x,e.start+(e.end-e.start).signum()*self.progress)}
+ pub(crate) fn position(&self)->(i64,i64){let e=EDGES[self.edge];(e.x,e.start+(e.end-e.start).signum()*self.progress)}
+ pub(crate) fn edge_id(&self)->&'static str{EDGES[self.edge].id}
+ pub(crate) fn remainder(&self)->i64{self.remainder}
 }
 pub fn fixture()->String{
  let mut a=Traveller::new("walk-west/N>walk-west/S",false).unwrap();

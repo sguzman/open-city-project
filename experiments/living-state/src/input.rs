@@ -3,21 +3,27 @@
 pub struct Command { pub tick:u32,pub actor:usize,pub sequence:u32,pub axis:i16 }
 #[derive(Clone,Debug,PartialEq,Eq)]
 pub struct State { pub tick:u32,pub positions:Vec<i64>,pub last_sequence:Vec<u32>,pub remainder:Vec<i64> }
+// Both the synthetic input fixture and the route-bound world use this validation.
+pub fn validate_batch(next:u32,last_sequence:&[u32],commands:&[Command])->Result<Vec<Command>, &'static str>{
+ let mut ordered=commands.to_vec();
+ ordered.sort_by_key(|c|(c.actor,c.sequence));
+ let mut previous=None;
+ for c in &ordered{
+  if c.tick!=next{return Err("wrong tick")}
+  if c.actor>=last_sequence.len(){return Err("unknown actor")}
+  if previous==Some(c.actor){return Err("multiple commands")}
+  if c.sequence<=last_sequence[c.actor]{return Err("stale sequence")}
+  if !(-1000..=1000).contains(&c.axis){return Err("axis range")}
+  previous=Some(c.actor);
+ }
+ Ok(ordered)
+}
 impl State {
  pub fn new(n:usize)->Self { Self{tick:0,positions:vec![0;n],last_sequence:vec![0;n],remainder:vec![0;n]} }
  pub fn step(&mut self,commands:&[Command])->Result<(), &'static str>{
   let next=self.tick.checked_add(1).ok_or("tick overflow")?;
   let mut staged=self.clone();
-  let mut ordered=commands.to_vec();
-  ordered.sort_by_key(|c|(c.actor,c.sequence));
-  let mut previous=None;
-  for c in ordered{
-   if c.tick!=next{return Err("wrong tick")}
-   if c.actor>=self.positions.len(){return Err("unknown actor")}
-   if previous==Some(c.actor){return Err("multiple commands")}
-   if c.sequence<=self.last_sequence[c.actor]{return Err("stale sequence")}
-   if !(-1000..=1000).contains(&c.axis){return Err("axis range")}
-   previous=Some(c.actor);
+  for c in validate_batch(next,&self.last_sequence,commands)?{
    // Synthetic 1 mm/s per axis unit, fixed 20 Hz. Truncation toward zero
    // with signed remainder retained, no motion on missing command.
    let total=i64::from(c.axis)+self.remainder[c.actor];
