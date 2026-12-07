@@ -29,6 +29,38 @@ fn decide(mut p:Policy,o:Observation,dwell:u32)->(Policy,Action){
  p.action=if action==Action::Reverse{Action::Move}else{action};
  (p,action)
 }
+
+// Utility equivalence control: independent scoring of five candidate
+// transitions, with legal-state gates and a stable tie-break by table order.
+// Scores express authored priorities, not calibrated real-world preferences.
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+enum Selector{Fsm,Utility}
+fn utility(mut p:Policy,o:Observation,dwell:u32)->(Policy,Action){
+ p.decisions+=1;
+ if o.blocked{p.last_seen=Some(o.tick);}
+ else if p.last_seen.is_some_and(|t|o.tick.saturating_sub(t)>80){p.last_seen=None;}
+ let travel=p.phase==Phase::Travel;
+ let wait=p.phase==Phase::Wait;
+ let replan=p.phase==Phase::Replan;
+ let dwelling=p.phase==Phase::Dwell;
+ // Default hold remains a legal fallback. Arrival takes priority over
+ // a new obstruction at an endpoint, matching the reference FSM.
+ let candidates=[
+  (if travel&&o.arrived{100}else{-1},Phase::Dwell,Action::Hold),
+  (if dwelling&&o.tick>=p.deadline&&!o.blocked{90}else{-1},Phase::Travel,Action::Reverse),
+  (if wait&&o.blocked&&o.tick-p.since>=80{80}else{-1},Phase::Replan,Action::Hold),
+  (if travel&&o.blocked&&!o.arrived{70}else{-1},Phase::Wait,Action::Hold),
+  (if !o.blocked&&(travel&&!o.arrived||wait||replan){60}else{-1},Phase::Travel,Action::Move),
+ ];
+ let (mut score,mut phase,mut action)=(0,p.phase,Action::Hold);
+ for (candidate,next,intent) in candidates{if candidate>score{score=candidate;phase=next;action=intent;}}
+ if phase==Phase::Dwell&&p.phase!=Phase::Dwell{p.deadline=o.tick+dwell;}
+ if phase==Phase::Wait&&p.phase!=Phase::Wait{p.since=o.tick;}
+ p.phase=phase;
+ p.action=if action==Action::Reverse{Action::Move}else{action};
+ (p,action)
+}
+
 #[derive(Clone,Debug,PartialEq,Eq)]
 struct Ped{path:route::Traveller,policy:Policy,tick:u32,speed:i64,dwell:u32,arrivals:u32,reversals:u32,failures:u32}
 impl Ped{
@@ -36,12 +68,18 @@ impl Ped{
   Ok(Self{path:route::Traveller::new("walk-west/N>walk-west/S",false)?,policy:Policy{phase:Phase::Travel,since:0,deadline:0,action:Action::Move,last_seen:None,decisions:0},tick:0,speed:1000+draw(seed,"routine/v1",ID,"speed",0,501)? as i64,dwell:20+4*draw(seed,"routine/v1",ID,"endpoint-dwell",0,11)? as u32,arrivals:0,reversals:0,failures:0})
  }
  fn step(&mut self,blocked:bool,inject_bad:bool)->Result<(),&'static str>{
+  self.step_with(blocked,inject_bad,Selector::Fsm)
+ }
+ fn step_with(&mut self,blocked:bool,inject_bad:bool,selector:Selector)->Result<(),&'static str>{
   let t=self.tick.checked_add(1).ok_or("tick overflow")?;
   if t>10000{return Err("fixture horizon")}
   let mut next=self.clone();
   next.tick=t;
   let decision=t%4==0;
-  let (policy,mut action)=if decision{decide(self.policy,Observation{tick:t,blocked,arrived:self.path.arrived()},self.dwell)}else{(self.policy,self.policy.action)};
+  let observation=Observation{tick:t,blocked,arrived:self.path.arrived()};
+  let (policy,mut action)=if decision{
+   match selector{Selector::Fsm=>decide(self.policy,observation,self.dwell),Selector::Utility=>utility(self.policy,observation,self.dwell)}
+  }else{(self.policy,self.policy.action)};
   // Inject a deliberately invalid reversal on a decision tick.
   if inject_bad{action=Action::Reverse;}
   let result=(||->Result<(),&'static str>{
@@ -78,15 +116,46 @@ fn run(seed:u64,kind:u32)->Result<(Ped,String),&'static str>{
  match kind{0=>assert!(p.arrivals>=2&&p.reversals>=1),1=>assert!(p.arrivals>=2),2=>{assert_eq!(p.policy.phase,Phase::Replan);assert_eq!(p.arrivals,0)},3=>assert_eq!(p.failures,1),_=>return Err("case")}
  Ok((p,out))
 }
+
+ // Paired equivalence comparison keeps the same host and full authoritative
+ // state (including route progress, memory, deadlines, counters and remainder).
+fn paired(seed:u64,kind:u32)->Result<String,&'static str>{
+ let mut fsm=Ped::new(seed)?;
+ let mut scored=fsm.clone();
+ let mut held=0u32;
+ let mut replanning=0u32;
+ let mut resumed=None;
+ let mut scored_evaluations=0u32;
+ for t in 1..=2400{
+  let blocked=match kind{1=>(101..=160).contains(&t),2=>t>=101,4=>(101..=240).contains(&t),_=>false};
+  let bad=kind==3&&t==40;
+  let before=fsm.clone();
+  fsm.step_with(blocked,bad,Selector::Fsm)?;
+  scored.step_with(blocked,bad,Selector::Utility)?;
+  assert_eq!(fsm,scored,"policy divergence seed={seed} case={kind} tick={t}");
+  if t%4==0{scored_evaluations+=5;}
+  if blocked{assert_eq!(before.path,fsm.path);held+=1;}
+  if fsm.policy.phase==Phase::Replan{replanning+=1;}
+  if ((kind==1&&t>160)||(kind==4&&t>240))&&before.path!=fsm.path&&resumed.is_none(){resumed=Some(t);}
+ }
+ if kind==4{assert!(replanning>0);assert!(fsm.arrivals>=2);}
+ if kind==1{assert!(resumed.is_some_and(|t|t<=164));}
+ if kind==4{assert!(resumed.is_some_and(|t|t<=244));}
+ let resumed=resumed.map_or(0,|t|t);
+ Ok(format!("OCP_POLICY_PAIR seed={seed} case={kind} ticks=2400 equal=1 arrivals={} reversals={} blocked_hold_ticks={held} replan_ticks={replanning} first_resume_tick={resumed} rollbacks={} committed_decisions={} utility_candidate_scores={scored_evaluations}\n",fsm.arrivals,fsm.reversals,fsm.failures,fsm.policy.decisions))
+}
+
 pub fn fixture(seed:u64)->Result<String,&'static str>{
  let mut result=String::new();
  for kind in 0..4{let (_,trace)=run(seed,kind)?;result.push_str(&trace);}
+ for kind in 0..5{result.push_str(&paired(seed,kind)?);}
  Ok(result)
 }
 #[cfg(test)]
 mod tests{
  use super::*;
  #[test]fn scenarios(){for seed in [1,2,3]{for kind in 0..4{run(seed,kind).unwrap();}}}
+ #[test]fn paired_policies(){for seed in [1,2,3]{for kind in 0..5{paired(seed,kind).unwrap();}}}
  #[test]fn replay(){assert_eq!(fixture(1),fixture(1));}
  #[test]fn host_holds_between_decisions(){let mut p=Ped::new(1).unwrap();let before=p.path.clone();p.step(true,false).unwrap();assert_eq!(p.path,before);}
  #[test]fn reverse_constraints(){let mut p=route::Traveller::new("walk-west/N>walk-west/S",false).unwrap();assert!(p.reverse_walk().is_err());for _ in 0..800{p.advance(1000).unwrap();}assert!(p.arrived());let before=p.position();p.reverse_walk().unwrap();assert_eq!(p.position(),before);let mut v=route::Traveller::new("lane-north/S>lane-north/N",true).unwrap();for _ in 0..80{v.advance(10000).unwrap();}assert!(v.arrived());assert!(v.reverse_walk().is_err());}
