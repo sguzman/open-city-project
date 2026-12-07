@@ -13,7 +13,8 @@ Specifications define the game independently of its implementation. Drafts are p
 | Validation | [Schema and invariant checks](schemas/README.md) | Baseline and family extension verified |
 | Provenance | [Source and asset policy](provenance.md) | Baseline |
 | Map | [World and regions](world/README.md) | Baseline |
-| R01 | [Coastal district](world/regions/R01/README.md) | Static district verified; environment pending |
+| R01 | [Coastal district](world/regions/R01/README.md) | Bounded static prototype accepted; production art deferred |
+| M03 | [Living city entry plan](../milestones/M03-living-city/README.md) | Proposed architecture and owner decision gate |
 | Weather | [R01 diagnostic weather state](world/regions/R01/weather-study-v0.md) | Bounded state model verified |
 
 Campaign research is under [campaigns](../campaigns/); progress is in the [registry](../project/registry.json). Do not duplicate normative specifications in those locations.
