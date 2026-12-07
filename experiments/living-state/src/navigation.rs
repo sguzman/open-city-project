@@ -183,6 +183,7 @@ impl GoalWalker{
    },
    Err(e)=>Err(e)
   };
+  if let Err(e)=&candidate{if *e!=Error::Unreachable{return Err(*e);}}
   self.plans+=1;
   match candidate{
    Ok((goal,p,state))=>{
@@ -208,10 +209,17 @@ impl GoalWalker{
   if next.state==GoalState::Arrived{*self=next;return Ok(());}
   let safe=!next.walker.owns&&next.walker.progress==0&&outside_junction(next.walker.at);
   let invalid=next.walker.route[next.walker.index..].iter().any(|e|closed.contains(e));
-  // Replan on first tick, or 5 Hz decisions at safe nodes. Before that
-  // a newly closed edge is held by the movement host, never crossed.
-  if safe&&(next.tick==1||next.tick%4==0)&&(next.goal.is_none()||invalid){
-   next.choose(closed).map_err(|_|"goal selection")?;
+  // Do not depart a safe node along an invalid route while waiting for
+  // the next 5 Hz decision. Otherwise a future closure can strand the
+  // walker inside an exclusive junction before replanning is legal.
+  if safe&&(next.goal.is_none()||invalid){
+   if next.tick==1||next.tick%4==0{
+    next.choose(closed).map_err(|_|"goal selection")?;
+   }else{
+    next.holds+=1;
+    *self=next;
+    return Ok(());
+   }
   }
   if next.goal.is_none(){next.holds+=1;}
   else{
@@ -261,6 +269,28 @@ mod goal_tests{
   let before=g.clone();
   assert!(g.step(1501,&[],false).is_err());assert_eq!(g,before);
   assert!(g.step(1200,&["bad"],false).is_err());assert_eq!(g,before);
+ }
+ #[test]fn safe_waypoint_waits_for_decision(){
+  // A route's downstream crossing closes just after a non-decision
+  // arrival at the last safe node before the reserved junction.
+  let mut g=GoalWalker::new();
+  g.walker=Walker::new("walk-west/S",EAST,&[]).unwrap();
+  g.goal=Some(EAST);g.state=GoalState::Primary;g.tick=1;
+  let before=g.walker.clone();
+  for t in [2,3]{
+   g.step(1200,&CLOSED,false).unwrap();
+   assert_eq!(g.tick,t);assert_eq!(g.walker,before);
+   assert!(!g.walker.owns);assert_eq!(g.plans,0);
+  }
+  g.step(1200,&CLOSED,false).unwrap();
+  assert_eq!(g.tick,4);assert_eq!(g.goal,Some(LOCAL));
+  assert_eq!(g.state,GoalState::Fallback);assert_eq!(g.plans,1);
+  assert!(g.walker.owns);assert!(g.walker.distance>0);
+ }
+ #[test]fn malformed_closure_does_not_mutate_policy(){
+  let mut g=GoalWalker::new();let before=g.clone();
+  assert_eq!(g.choose(&["bad"]),Err(Error::UnknownEdge));
+  assert_eq!(g,before);
  }
  #[test]fn unsafe_spawn_and_reroute(){
   assert_eq!(Walker::new("N04/west",EAST,&[]),Err(Error::UnsafeStart));
