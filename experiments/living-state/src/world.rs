@@ -69,10 +69,7 @@ impl World{
   out.push('\n');
  }
 }
-const ACTORS:[ActorSpec<'static>;2]=[
- ActorSpec{id:"R01/ped/000001",edge:"walk-west/N>walk-west/S"},
- ActorSpec{id:"R01/veh/000001",edge:"lane-north/S>lane-north/N"}
-];
+include!(env!("OCP_SCENARIO_RS"));
 fn scenario<'a>(seed:&'a str,actors:&'a [ActorSpec<'a>])->Scenario<'a>{
  Scenario{schema:1,generator:1,region:"R01",content_revision:CONTENT_REVISION,graph:route::GRAPH_SHA,seed,tick_hz:TICK_HZ,actors}
 }
@@ -82,6 +79,7 @@ fn commands(tick:u32)->[Intent<'static>;2]{
 }
 pub fn fixture(root:u64)->Result<String,&'static str>{
  let seed=root.to_string();
+ assert_eq!(SCENARIO_SEED,"1");assert_eq!(SCENARIO_GRAPH,route::GRAPH_SHA);assert_eq!(SCENARIO_REVISION,CONTENT_REVISION);
  let mut world=World::new(scenario(&seed,&ACTORS))?;
  let mut out=format!("OCP-WORLD-STATE-V0 schema=1 generator=1 region=R01 revision={CONTENT_REVISION} graph={} seed={} hz={TICK_HZ}\n",route::GRAPH_SHA,world.root);
  world.write_state(&mut out);

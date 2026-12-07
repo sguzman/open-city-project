@@ -17,3 +17,7 @@ Input CI [47731711687](https://github.com/sguzman/open-city-project/actions/runs
 ## Integrated world-state verification
 
 [CI 47735422261](https://github.com/sguzman/open-city-project/actions/runs/47735422261) passed at ecef4e192b9be6ee912a53494b6cba240791874e: 31 native tests; exact browser/native bytes 293,872 / 295,000 / 292,662 (881,534 total). Job logs inspected. [Specification validation 47735422459](https://github.com/sguzman/open-city-project/actions/runs/47735422459) passed. Typed scenario identity, seed canonicality, mode/corridor validation, command ordering, rollback and neutral missing input are bounded verified tests. External JSON parser/schema, general graph and full L1 acceptance remain open; no independent archive inspection, production simulation or ECS claimed. Next C02 pedestrian contract and FSM fixture may proceed independently while scenario serialization is completed.
+
+## External scenario authoring increment
+
+Canonical JSON fixture and Draft 2020-12 schema added. Offline Node compiler checks exact keys, identity, canonical u64 seed, route/mode and corridor exclusivity, rejects noncanonical raw JSON (including duplicate members), emits Rust constants for native/WASM, and runs seven semantic negative cases. Existing three-seed replay uses compiled actors with alternate seed overrides. This is a bounded build-time adapter, not arbitrary runtime JSON ingestion; schema document is not independently validated by a JSON Schema engine in this increment. CI pending.
