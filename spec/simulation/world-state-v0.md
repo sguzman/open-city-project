@@ -22,3 +22,5 @@ Identical inputs -> identical initial state and trace in native Rust and actual 
 ## Bounded implementation progression
 
 Initial seed, transaction and isolated route probes have passed native/browser parity (see [living-state evidence](../../experiments/living-state/README.md)). Integrated typed scenario V0 now reuses shared validation and route logic; one actor per physical corridor is a fixture restriction, not a traffic capacity rule. Forward throttle only, seeded nominal speeds, integer speed quantization and no input movement on missing commands are reversible test choices. External JSON schema, general graph topology and policy/perception transactions remain pending. Integrated CI pending.
+
+Integrated typed fixture passed 31 native tests and byte-identical browser traces for three seeds; see evidence above. External JSON contract remains pending, as do general occupancy, policy and perception transactions. Do not mark L1 complete solely from the synthetic typed fixture.

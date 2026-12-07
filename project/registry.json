@@ -76,7 +76,8 @@
         {
           "id": "C02-01",
           "title": "Specify behavior contracts",
-          "status": "pending"
+          "status": "in-progress",
+          "evidence": "spec/intelligence/pedestrian-policy-v0.md"
         },
         {
           "id": "C02-02",
