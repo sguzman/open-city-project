@@ -66,6 +66,17 @@ impl Car{
   *self=next;Ok(event)
  }
 }
+
+// Manual driver uses the same discrete acceleration, braking and stopping
+// envelope as autonomous traffic. Neutral and negative throttle brake.
+pub(crate) fn manual_speed(speed:u32,cap:u32,remaining:u32,throttle:i16)->Result<u32,&'static str>{
+ if cap==0||cap>400||speed>cap||!(-1000..=1000).contains(&throttle){return Err("invalid manual speed input")}
+ let target=cap*u32::from(throttle.max(0) as u16)/1000;
+ let low=speed.saturating_sub(BRAKE);
+ let high=(speed+ACCEL).min(target).max(low);
+ (low..=high).rev().find(|&v|stop_budget(v)<=remaining).ok_or("manual stopping envelope infeasible")
+}
+
 pub(crate) const SOUTH:[&str;2]=["lane-south/N>lane-south/S","lane-south/S>RD02/lane-south/N"];
 pub(crate) const NORTH:[&str;2]=["RD02/lane-north/N>lane-north/S","lane-north/S>lane-north/N"];
 fn run(seed:u64,north:bool)->String{
