@@ -1,6 +1,6 @@
 # D13 — provisional district performance recommendation
 
-Status: proposed, not owner-approved. Scope: bounded R01 diagnostic only, not city-scale production. Evidence: [validated owner hardware QA](hardware-qa.md) at ed9dba97548694bddb29e71f71458d420307f6ee and [M02 charter](README.md).
+Status: provisional targets approved by owner 2026-12-07 UTC; production evidence pending. Scope: bounded R01 diagnostic only, not city-scale production. Evidence: [validated owner hardware QA](hardware-qa.md) at ed9dba97548694bddb29e71f71458d420307f6ee and [M02 charter](README.md).
 
 ## Evidence and guardrails
 
@@ -26,4 +26,4 @@ The pilot ceilings round up the observed worst results, provide modest tolerance
 
 ## Gate
 
-Recommend owner approval of the two 1080p aspirations and provisional pilot regression guardrails, with the remaining production budgets explicitly deferred until relevant evidence. Approval would not certify a production tier, release, or M02 visual acceptance. D13 remains open in the decision register until explicit owner disposition; no registry status change in this record. No audio work or expansion.
+Recommend owner approval of the two 1080p aspirations and provisional pilot regression guardrails, with the remaining production budgets explicitly deferred until relevant evidence. Approval would not certify a production tier, release, or M02 visual acceptance. Owner approved the provisional goals and guardrails at M02 closure; D13 is partially decided, with production budgets open. No audio work or expansion.

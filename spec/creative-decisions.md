@@ -7,16 +7,16 @@ Approved: Original fictional LA-inspired city, not a literal municipal reconstru
 | D01 | Playable footprint | partially decided | R01 300 × 340 m test footprint and six-parcel program approved; later regions and final city boundaries remain open. | Subsequent expansion review |
 | D02 | Map fidelity | decided | Original fictional LA-inspired city; neighborhood identity over coordinate fidelity. | Apply throughout |
 | D03 | Era | decided | Fictional alternate 2026 with contemporary technology and 1990s-inspired gangster/social dynamics. | Apply throughout |
-| D04 | Art direction | partially decided | Richer color is a provisional laboratory preference. Faithful versus stylized rendering explicitly undecided; final fidelity, palette, grading and production visual acceptance remain open. | Before production visual approval and M02 acceptance |
+| D04 | Art direction | partially decided | Expressive realism retained as reversible baseline; bounded R01 prototype accepted. Final palette, grading and production art/renderer approval deferred. | Before production visual approval |
 | D05 | Camera and controls | open | Third person, first person or switchable; keyboard/controller; movement feel. | Before M03 |
 | D06 | Player activities | open | Driving, walking, exploration, social interaction, jobs, combat or other sandbox verbs; none assumed. | Before M05 |
 | D07 | Simulation realism | open | Gradual destruction research C15 approved; fidelity/scope, driving realism, NPC reactions, consequences, time scale and persistence remain open. | Before M03/M05 |
 | D08 | Building access | open | Exterior only, selected interiors, or systematic accessible interiors; fidelity tiers. | Before M02 expansion |
-| D09 | Cultural representation | open | Real vs fictional brands, languages, signs, music, neighborhood tone and depiction guidelines. | Before C14 visual approval |
+| D09 | Cultural representation | partially decided | Fictional brands and places, reference-grounded LA identity, no literal real-world gang/brand copying or demographic stereotyping. Specific language, signage, music and cultural depiction deferred. | Before relevant production content |
 | D10 | World variation | open | Canonical seed value, configurable seeds, fixed geography vs seeded details, customization and save behavior. | Before M03 |
 | D11 | Tone and content | open | Everyday life, drama, satire, crime, peaceful exploration, or mixed; violence and content boundaries. | Before M05 |
 | D12 | Narrative and title | deferred | Characters, missions, story and final title; explicitly not current scope. | After gameplay laboratory |
-| D13 | Performance targets | open | Browser and desktop hardware targets, visual tiers, download and frame budget; technical recommendation for approval. | Before production scaling and M02 acceptance |
+| D13 | Performance targets | partially decided | Provisional 1080p aspirations 60 Hz native/30 Hz browser; matched pilot investigation thresholds 20 ms median/22 ms p95, 60 MiB uncompressed local package. Production 1080p/WAN/memory/scaling tiers unverified and deferred. | Before production scaling |
 | D14 | Support model | open | Voluntary support mechanism and placement; no paid access requirement. | Before support launch |
 | D15 | Asset manufacturing and sourcing | decided | Original procedural/manual, permissively licensed adaptation and hybrid methods allowed; retain structural research, original variants and provenance. | Apply throughout; per-asset rights and family acceptance gates |
 
@@ -91,3 +91,7 @@ Owner explicitly supersedes the procedural-only construction restriction. Contin
 ## Owner-assisted local generation — 2026-12-05
 
 Owner offers existing local ComfyUI, model downloads, execution of agent-maintained workflows/templates/prompts and return of outputs. Adopt this as a bounded manufacturing route under existing provenance and family gates; see [handoff](audio/local-comfyui-handoff.md). No blanket license approval, new asset scope, remote server access or final visual/audio approval. Owner listening feedback: surf resembles waves, wind sounds almost the same. Keep surf provisional and replace wind candidate before selection.
+
+## M02 owner acceptance — 2026-12-07 UTC
+
+Owner explicitly approved all five recommendations in the [consolidated review](../milestones/M02-coastal-district/consolidated-review.md): bounded static R01 prototype accepted; D04 expressive realism retained with final production art deferred; D09 fictional identity and representation guardrails accepted with detailed choices deferred; D13 provisional targets and pilot guardrails approved, production evidence deferred; unresolved audio quality and independent production clips indefinitely parked until explicitly reopened. See [M02 closure](../milestones/M02-coastal-district/closure.md). No approval of final art, public redistribution, expanded geography, gameplay choices or unmeasured performance. D05/D07/D10 remain open before relevant M03 implementation.

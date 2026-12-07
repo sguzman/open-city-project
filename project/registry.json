@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-07",
   "workingTitle": "Open City Project",
   "campaigns": [
     {
@@ -554,12 +554,14 @@
         {
           "id": "M02-04",
           "title": "Integrated environment and weather",
-          "status": "in-progress"
+          "status": "complete",
+          "evidence": "milestones/M02-coastal-district/closure.md"
         },
         {
           "id": "M02-05",
           "title": "Consolidated visual QA",
-          "status": "pending"
+          "status": "complete",
+          "evidence": "milestones/M02-coastal-district/closure.md"
         }
       ]
     },
@@ -737,8 +739,8 @@
       "id": "D04",
       "title": "Art direction",
       "status": "partially-decided",
-      "question": "Richer color remains a provisional laboratory preference. Owner explicitly undecided about faithful versus stylized rendering; final fidelity, palette, grading and production visual acceptance remain open.",
-      "gate": "Before production visual approval and M02 acceptance"
+      "question": "Expressive realism retained as reversible baseline; bounded R01 prototype accepted. Final palette, grading and production art/renderer approval deferred.",
+      "gate": "Before production visual approval"
     },
     {
       "id": "D05",
@@ -771,9 +773,9 @@
     {
       "id": "D09",
       "title": "Cultural representation",
-      "status": "open",
-      "question": "Real vs fictional brands, languages, signs, music, neighborhood tone and depiction guidelines.",
-      "gate": "Before C14 visual approval"
+      "status": "partially-decided",
+      "question": "Fictional brands and places, reference-grounded LA identity, no literal real-world gang/brand copying or demographic stereotyping. Specific language, signage, music and cultural depiction deferred.",
+      "gate": "Before relevant production content"
     },
     {
       "id": "D10",
@@ -799,9 +801,9 @@
     {
       "id": "D13",
       "title": "Performance targets",
-      "status": "open",
-      "question": "Browser and desktop hardware targets, visual tiers, download and frame budget; technical recommendation for approval.",
-      "gate": "Before production scaling and M02 acceptance"
+      "status": "partially-decided",
+      "question": "Provisional 1080p aspirations 60 Hz native/30 Hz browser; matched pilot investigation thresholds 20 ms median/22 ms p95, 60 MiB uncompressed local package. Production 1080p/WAN/memory/scaling tiers unverified and deferred.",
+      "gate": "Before production scaling"
     },
     {
       "id": "D14",

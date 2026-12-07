@@ -1,6 +1,6 @@
 # M02 — Coastal district
 
-Status: active, bounded increment C. Preserve M01 diagnostic v2 and approved R01 increments A/B. [M01 closure](../M01-asset-laboratory/closure.md) is not production approval.
+Status: complete for bounded increment C; [owner-approved closure](closure.md). Preserve M01 diagnostic v2 and approved R01 increments A/B. [M01 closure](../M01-asset-laboratory/closure.md) is not production approval.
 
 ## Fixed scope and existing baseline
 
@@ -16,13 +16,13 @@ Status: active, bounded increment C. Preserve M01 diagnostic v2 and approved R01
 | C4 integration and budgets | Validate parcel/road interfaces, spatial/graph contracts, scene integrity, stable IDs, release provenance and native/browser execution. Establish proposed D13 tiers using reproducible measurements before production scaling; owner approval before M02 acceptance | M02-04; no production-scale expansion before budget decision |
 | C5 consolidated QA | One versioned native/browser build with visual, camera, audio, weather, performance and explicit limitations; owner review of identity and D04/D09/D13 choices; resolve or explicitly defer carried hardware/gallery obligations | M02-05 |
 
-Order C1 first; C2/C3 bounded technical studies may proceed when their prerequisites are met, not production promotion ahead of G1/rights. No repeated licensing investigation of unchanged V2 bytes. D08 remains open; no interiors. D05 and living city C02 work naturally follow M03, not this increment. All implementation uses pinned Rust/Bevy/Nix, existing Lua boundary, no npm. Use GitHub Actions and preserve caches. Keep work packages distinct from registry task status; M02-01 complete, M02-04 in progress, remaining tasks pending until evidence.
+Order C1 first; C2/C3 bounded technical studies may proceed when their prerequisites are met, not production promotion ahead of G1/rights. No repeated licensing investigation of unchanged V2 bytes. D08 remains open; no interiors. D05 and living city C02 work naturally follow M03, not this increment. All implementation uses pinned Rust/Bevy/Nix, existing Lua boundary, no npm. Use GitHub Actions and preserve caches. Keep work packages distinct from registry task status; all five M02 tasks complete for bounded scope with explicit deferrals in the closure.
 
-## D13 recommendation protocol (not approved targets)
+## D13 recommendation protocol (provisional targets approved at closure)
 
 Use existing desktop native and hardware-accelerated desktop browser profiles first. Measure exact adapter, build profile, resolution, load/transfer bytes, update interval median/p95, scene scale and memory where available; compare against V2 under same environment. Target proposals for later owner approval: 60 FPS native aspiration (16.67 ms), 30 FPS browser floor aspiration (33.33 ms) at fixed 1080p workload, not hard guarantees; record p95 and loading behavior separately. Do not extrapolate software CI or old gallery timings to the full district. Transfer budgets need measured WAN and compressed payload evidence. Define quality tiers and concrete device targets after pilot measurements. No new mandatory hardware purchase or GPU use commitment.
 
-Current recommendation: [D13 proposal](d13-recommendation.md), based on [completed owner hardware QA](hardware-qa.md). Provisional only; owner approval and production evidence remain separate.
+Current recommendation: [D13 proposal](d13-recommendation.md), based on [completed owner hardware QA](hardware-qa.md). Owner approved provisional goals at closure; production evidence remains separate.
 
 ## Increment C current execution
 

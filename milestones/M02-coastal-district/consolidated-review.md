@@ -64,3 +64,7 @@ Proposed decision batch, all pending explicit owner approval:
 5. Explicitly defer unresolved sound quality and independent production wave/wind clips to a later owner-reopened effort; no claim of audible acceptance and no automatic audio restart.
 
 Recommend accepting the five bounded dispositions together. If approved, record actual owner decisions in the creative register and registry, reconcile M02-04 and M02-05 acceptance/deferrals and checkpoint the next milestone scope; do not promote any production asset, authorize publication, or infer M03 creative scope beyond approved plan. If any item is rejected, address only identified blockers within scope. No generic Continue as a substitute for explicit approval. Public distribution remains separately gated, unrelated sedan manufacturing failure persists. Technical evidence complete for this review, new documentation CI not run. Await owner disposition.
+
+## Owner disposition — 2026-12-07 UTC
+
+Owner explicitly responded “yes i ok all of that” to the five recommendations. All five accepted within the stated bounded scope; see [closure](closure.md). No additional terminal commands or benchmarks. M02-04/05 complete, audio remains parked, public redistribution gated. M03 entry planning next, not implementation authorization.
