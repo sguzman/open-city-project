@@ -55,9 +55,11 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
  await key("l");await untilLog(/OCP_LIVING_STARTED seed=1 actors=2 hz=20/);await untilLog(/OCP_LIVING_TRANSFORMS tick=\d+ actors=2/);
  await key("k");await untilLog(/OCP_LIVING_RESET seed=1/);console.log("OCP_LIVING_BROWSER_VERIFIED");
  await key("p");await untilLog(/OCP_PLAYER_STARTED/);const playerStart=readLog().length;await key("s");await untilLog(/OCP_PLAYER_MOVED tick=\d+ x_mm=\d+ y_mm=\d+ follow=true/,playerStart);const mouseStart=readLog().length;
+ await evalv("window.ocpMouseTrace=[];for(const kind of ['mousedown','mousemove','mouseup'])document.querySelector('#lab-canvas').addEventListener(kind,e=>window.ocpMouseTrace.push({kind,trusted:e.isTrusted,button:e.button,buttons:e.buttons,x:e.clientX,y:e.clientY}),true);true");
+ need(await evalv("document.activeElement===document.querySelector('#lab-canvas')&&document.hasFocus()"),"player mouse canvas focus missing");
  await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:cx,y:cy});
  await call("Input.dispatchMouseEvent",{type:"mousePressed",x:cx,y:cy,button:"right",buttons:2,clickCount:1});
- try{await wait(700);await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:cx+60,y:cy+20,button:"none",buttons:2});await untilLog(/OCP_PLAYER_MOUSE_ORBIT/,mouseStart);}finally{await call("Input.dispatchMouseEvent",{type:"mouseReleased",x:cx+60,y:cy+20,button:"right",buttons:0,clickCount:1});}
+ try{await wait(700);await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:cx+60,y:cy+20,button:"none",buttons:2});console.log("OCP_PLAYER_MOUSE_INPUT",JSON.stringify(await evalv("window.ocpMouseTrace")));await untilLog(/OCP_PLAYER_MOUSE_ORBIT yaw=\d+\.\d+ pitch=\d+\.\d+/,mouseStart);}finally{await call("Input.dispatchMouseEvent",{type:"mouseReleased",x:cx+60,y:cy+20,button:"right",buttons:0,clickCount:1});}
  console.log("OCP_PLAYER_MOUSE_BROWSER_VERIFIED");
  await key("k");await untilLog(/OCP_PLAYER_RESET/);console.log("OCP_PLAYER_BROWSER_VERIFIED");
 }finally{ws.close()}
