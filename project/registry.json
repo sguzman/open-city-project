@@ -87,7 +87,8 @@
         {
           "id": "C02-03",
           "title": "Test scenario harness",
-          "status": "pending"
+          "status": "in-progress",
+          "evidence": "experiments/living-state/src/pedestrian.rs"
         }
       ]
     },

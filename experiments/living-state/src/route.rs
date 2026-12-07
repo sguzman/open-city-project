@@ -20,6 +20,13 @@ impl Traveller{
  pub(crate) fn position(&self)->(i64,i64){let e=EDGES[self.edge];(e.x,e.start+(e.end-e.start).signum()*self.progress)}
  pub(crate) fn edge_id(&self)->&'static str{EDGES[self.edge].id}
  pub(crate) fn remainder(&self)->i64{self.remainder}
+ pub(crate) fn arrived(&self)->bool{let e=EDGES[self.edge];self.progress==(e.end-e.start).abs()}
+ pub(crate) fn reverse_walk(&mut self)->Result<(),&'static str>{
+  let e=EDGES[self.edge];
+  if e.vehicle||!self.arrived(){return Err("invalid reversal")}
+  let reverse=EDGES.iter().position(|r|!r.vehicle&&r.x==e.x&&r.start==e.end&&r.end==e.start).ok_or("missing reverse edge")?;
+  self.edge=reverse;self.progress=0;self.remainder=0;Ok(())
+ }
 }
 pub fn fixture()->String{
  let mut a=Traveller::new("walk-west/N>walk-west/S",false).unwrap();
