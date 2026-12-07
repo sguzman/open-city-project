@@ -14,23 +14,27 @@ fn stop_budget(mut v:u32)->u32{
  d
 }
 #[derive(Clone,Debug,PartialEq,Eq)]
-struct Car{route:Vec<usize>,index:usize,progress:u32,speed:u32,cap:u32,owns:bool,distance:u32,grants:u32,releases:u32}
+pub(crate) struct Car{route:Vec<usize>,index:usize,progress:u32,speed:u32,cap:u32,owns:bool,distance:u32,grants:u32,releases:u32}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-enum Event{Move,Hold,Arrived}
+pub(crate) enum Event{Move,Hold,Arrived}
 impl Car{
- fn new(ids:&[&str],cap:u32)->Result<Self,&'static str>{
+ pub(crate) fn new(ids:&[&str],cap:u32)->Result<Self,&'static str>{
   if ids.is_empty()||ids.len()>4||!(250..=400).contains(&cap){return Err("invalid route or cap")}
   let route:Vec<_>=ids.iter().map(|id|LANES.iter().position(|e|e.id==*id).ok_or("unknown directed lane")).collect::<Result<_,_>>()?;
   if route.windows(2).any(|p|LANES[p[0]].to!=LANES[p[1]].from){return Err("discontinuous route")}
   Ok(Self{route,index:0,progress:0,speed:0,cap,owns:false,distance:0,grants:0,releases:0})
  }
  fn lane(&self)->&Lane{&LANES[self.route[self.index.min(self.route.len()-1)]]}
- fn position(&self)->(i64,i64){
+ pub(crate) fn position(&self)->(i64,i64){
   let e=self.lane();
   let p=if self.index==self.route.len(){e.length}else{self.progress};
   (e.x,e.y0+(e.y1-e.y0).signum()*i64::from(p))
  }
- fn step(&mut self,external_owner:bool)->Result<Event,&'static str>{
+ pub(crate) fn owns(&self)->bool{self.owns}
+ pub(crate) fn requests(&self)->bool{self.index<self.route.len()&&self.lane().exclusive&&!self.owns}
+ pub(crate) fn distance(&self)->u32{self.distance}
+ pub(crate) fn speed(&self)->u32{self.speed}
+ pub(crate) fn step(&mut self,external_owner:bool)->Result<Event,&'static str>{
   if self.owns&&external_owner{return Err("conflicting reservation")}
   if self.index==self.route.len(){return Ok(Event::Arrived)}
   let e=*self.lane();
@@ -62,8 +66,8 @@ impl Car{
   *self=next;Ok(event)
  }
 }
-const SOUTH:[&str;2]=["lane-south/N>lane-south/S","lane-south/S>RD02/lane-south/N"];
-const NORTH:[&str;2]=["RD02/lane-north/N>lane-north/S","lane-north/S>lane-north/N"];
+pub(crate) const SOUTH:[&str;2]=["lane-south/N>lane-south/S","lane-south/S>RD02/lane-south/N"];
+pub(crate) const NORTH:[&str;2]=["RD02/lane-north/N>lane-north/S","lane-north/S>lane-north/N"];
 fn run(seed:u64,north:bool)->String{
  let id=if north{"R01/veh/000002"}else{"R01/veh/000001"};
  let cap=250+super::draw(seed,"traffic/v1",id,"through-cap",0,151).unwrap() as u32;

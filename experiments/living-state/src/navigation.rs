@@ -471,3 +471,122 @@ mod exit_tests{
   assert_eq!(Shared::new(actors),Err("junction route has no safe exit"));
  }
 }
+
+// Mixed-mode experiment: the existing walker and kinematic car share one
+// exclusive N04 owner. Requests originate in the same pre-tick snapshot.
+// A stationary exit proxy is injected in case 3, not a third live vehicle.
+use super::vehicle::{Car,Event as CarEvent,SOUTH,NORTH};
+#[derive(Clone,Copy,Debug,PartialEq,Eq,PartialOrd,Ord)]
+enum Mode{Pedestrian,Vehicle}
+#[derive(Clone,Debug,PartialEq,Eq)]
+struct Mixed{
+ ped:Walker,car:Car,ped_speed:u32,tick:u32,owner:Option<Mode>,
+ ped_request:Option<u32>,car_request:Option<u32>,
+ ped_arrival:Option<u32>,car_arrival:Option<u32>,
+ ped_wait:u32,car_wait:u32,denials:u32,grants:Vec<Mode>,releases:u32
+}
+fn mixed_clear(p:(i64,i64),q:(i64,i64),a:(i64,i64),b:(i64,i64))->bool{
+ // Walker radius 250mm + conservative car half-width/length 910/2470.
+ p.0.max(q.0)+1160<a.0.min(b.0)||a.0.max(b.0)+1160<p.0.min(q.0)||
+ p.1.max(q.1)+2720<a.1.min(b.1)||a.1.max(b.1)+2720<p.1.min(q.1)
+}
+impl Mixed{
+ fn new(seed:u64,case:u32)->Self{
+  let cap=250+super::draw(seed,"traffic/v1","R01/veh/000001","mixed-cap",0,151).unwrap() as u32;
+  let speed=1000+super::draw(seed,"routine/v1","R01/ped/000001","mixed-speed",0,501).unwrap() as u32;
+  let (start,lanes)=match case{
+   0=>("walk-west/S",&SOUTH[..]),
+   1=>(WEST,&NORTH[..]),
+   2=>("walk-west/S",&SOUTH[1..]),
+   3=>(WEST,&SOUTH[1..]),
+   _=>unreachable!()
+  };
+  Self{ped:Walker::new(start,EAST,&[]).unwrap(),car:Car::new(lanes,cap).unwrap(),ped_speed:speed,tick:0,owner:None,ped_request:None,car_request:None,ped_arrival:None,car_arrival:None,ped_wait:0,car_wait:0,denials:0,grants:vec![],releases:0}
+ }
+ fn step(&mut self,exit_blocked:bool)->Result<(),&'static str>{
+  if self.ped.owns!=(self.owner==Some(Mode::Pedestrian))||self.car.owns()!=(self.owner==Some(Mode::Vehicle)){return Err("mixed reservation invariant")}
+  let mut next=self.clone();
+  next.tick=next.tick.checked_add(1).ok_or("tick overflow")?;
+  if next.tick>10000{return Err("fixture horizon")}
+  let ped_ready=self.ped_arrival.is_none()&&!self.ped.owns&&self.ped.route.get(self.ped.index).is_some_and(|id|ARCS.iter().any(|e|e.id==*id&&e.exclusive));
+  let car_ready=self.car_arrival.is_none()&&self.car.requests();
+  if ped_ready{next.ped_request.get_or_insert(next.tick);}else{next.ped_request=None;}
+  if car_ready{next.car_request.get_or_insert(next.tick);}else{next.car_request=None;}
+  let grant=if let Some(o)=self.owner{Some(o)}else{
+   let mut candidates=vec![];
+   if let Some(t)=next.ped_request{candidates.push((t,Mode::Pedestrian));}
+   if let Some(t)=next.car_request{
+    if exit_blocked{next.denials+=1;}else{candidates.push((t,Mode::Vehicle));}
+   }
+   // Mode ordering is the documented tie-break for the two fixed IDs:
+   // R01/ped/000001 precedes R01/veh/000001.
+   candidates.into_iter().min().map(|(_,m)|m)
+  };
+  if self.ped_arrival.is_none(){
+   match next.ped.step(next.ped_speed,&[],grant!=Some(Mode::Pedestrian))?{
+    WalkEvent::Hold=>next.ped_wait+=1,
+    WalkEvent::Arrived=>next.ped_arrival=Some(next.tick),
+    WalkEvent::Move=>{}
+   }
+  }
+  if self.car_arrival.is_none(){
+   match next.car.step(grant!=Some(Mode::Vehicle))?{
+    CarEvent::Hold=>next.car_wait+=1,
+    CarEvent::Arrived=>next.car_arrival=Some(next.tick),
+    CarEvent::Move=>{}
+   }
+  }
+  next.owner=match(next.ped.owns,next.car.owns()){
+   (true,true)=>return Err("simultaneous mixed ownership"),
+   (true,false)=>Some(Mode::Pedestrian),(false,true)=>Some(Mode::Vehicle),_=>None
+  };
+  if next.owner!=self.owner{
+   if self.owner.is_some(){next.releases+=1;}
+   if let Some(m)=next.owner{next.grants.push(m);}
+  }
+  let p=next.ped.position();let c=next.car.position();
+  if !mixed_clear(self.ped.position(),p,self.car.position(),c){return Err("mixed swept overlap")}
+  if !next.ped.owns&&!(p.1+250<138000||p.1-250>162000){return Err("unreserved pedestrian footprint")}
+  if !next.car.owns()&&!(c.1+2470<138000||c.1-2470>162000){return Err("unreserved car footprint")}
+  // The case-3 proxy occupies the southbound endpoint while active.
+  if exit_blocked&&c.0==90250&&c.1+4940>=166000{return Err("occupied vehicle exit overlap")}
+  *self=next;Ok(())
+ }
+}
+fn mixed_case(seed:u64,case:u32)->String{
+ use std::fmt::Write;
+ let mut m=Mixed::new(seed,case);
+ let mut out=format!("OCP_MIXED_TRACE seed={seed} case={case}\n");
+ for t in 1..=4000{
+  let blocked=case==3&&t<=80;
+  m.step(blocked).unwrap();
+  let p=m.ped.position();let c=m.car.position();
+  if blocked{assert_eq!(m.owner,None);assert_eq!(m.car.distance(),0);assert_eq!(m.denials,t);}
+  writeln!(out,"{t},{},{},{},{},{},{:?}",p.0,p.1,c.0,c.1,m.car.speed(),m.owner).unwrap();
+  if m.ped_arrival.is_some()&&m.car_arrival.is_some(){break;}
+ }
+ assert!(m.ped_arrival.is_some()&&m.car_arrival.is_some());
+ assert_eq!(m.grants.len(),2);assert_eq!(m.releases,2);assert_eq!(m.owner,None);
+ assert_eq!(m.ped.distance,if case==0||case==2{48600}else{88600});
+ assert_eq!(m.car.distance(),if case>=2{32000}else{72000});
+ assert_eq!(m.grants[0],if case==0||case==2{Mode::Pedestrian}else{Mode::Vehicle});
+ if case==3{assert_eq!(m.denials,80);}
+ writeln!(out,"OCP_N04_MIXED seed={seed} case={case} ticks={} first={:?} arrivals={}/{} waits={}/{} exit_denials={} grants={} releases={} conflicts=0",m.tick,m.grants[0],m.ped_arrival.unwrap(),m.car_arrival.unwrap(),m.ped_wait,m.car_wait,m.denials,m.grants.len(),m.releases).unwrap();
+ out
+}
+pub fn mixed_fixture(seed:u64)->String{
+ let mut out=String::new();for case in 0..4{out.push_str(&mixed_case(seed,case));}out
+}
+#[cfg(test)]
+mod mixed_tests{
+ use super::*;
+ #[test]fn mixed_cases(){for seed in [1,2,3]{assert_eq!(mixed_fixture(seed),mixed_fixture(seed));}}
+ #[test]fn mixed_sweep_boundaries(){
+  assert!(!mixed_clear((0,0),(75,0),(1200,0),(1200,0)));
+  assert!(mixed_clear((0,0),(75,0),(1236,0),(1236,0)));
+ }
+ #[test]fn owner_mismatch_atomic(){
+  let mut m=Mixed::new(1,0);m.owner=Some(Mode::Vehicle);
+  let before=m.clone();assert!(m.step(false).is_err());assert_eq!(m,before);
+ }
+}
