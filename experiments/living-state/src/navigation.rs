@@ -590,3 +590,83 @@ mod mixed_tests{
   let before=m.clone();assert!(m.step(false).is_err());assert_eq!(m,before);
  }
 }
+
+// Renderer-facing bounded live scene. The renderer cannot mutate route or
+// reservation state; the verified Mixed host remains authoritative.
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub(crate) struct ActorPose{
+ pub(crate) id:&'static str,pub(crate) x_mm:i64,pub(crate) y_mm:i64,
+ pub(crate) heading_deg:i32,pub(crate) arrived:bool
+}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub(crate) struct SceneFrame{
+ pub(crate) tick:u32,pub(crate) actors:[ActorPose;2],
+ pub(crate) owner:Option<&'static str>,pub(crate) complete:bool
+}
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub(crate) struct LiveScene{state:Mixed,headings:[i32;2]}
+const LIVE_IDS:[&str;2]=["R01/ped/000001","R01/veh/000001"];
+fn heading(a:(i64,i64),b:(i64,i64),previous:i32)->i32{
+ match ((b.0-a.0).signum(),(b.1-a.1).signum()){
+  (0,1)=>0,(1,0)=>90,(0,-1)=>180,(-1,0)=>270,_=>previous
+ }
+}
+impl LiveScene{
+ pub(crate) fn new(seed:u64)->Self{Self{state:Mixed::new(seed,0),headings:[0,0]}}
+ pub(crate) fn frame(&self)->SceneFrame{
+  let m=&self.state;let p=m.ped.position();let c=m.car.position();
+  SceneFrame{tick:m.tick,actors:[
+   ActorPose{id:LIVE_IDS[0],x_mm:p.0,y_mm:p.1,heading_deg:self.headings[0],arrived:m.ped_arrival.is_some()},
+   ActorPose{id:LIVE_IDS[1],x_mm:c.0,y_mm:c.1,heading_deg:self.headings[1],arrived:m.car_arrival.is_some()}
+  ],owner:m.owner.map(|v|if v==Mode::Pedestrian{LIVE_IDS[0]}else{LIVE_IDS[1]}),complete:m.ped_arrival.is_some()&&m.car_arrival.is_some()}
+ }
+ pub(crate) fn step(&mut self)->Result<SceneFrame,&'static str>{
+  if self.frame().complete{return Ok(self.frame());}
+  let before=[self.state.ped.position(),self.state.car.position()];
+  self.state.step(false)?;
+  let after=[self.state.ped.position(),self.state.car.position()];
+  for i in 0..2{self.headings[i]=heading(before[i],after[i],self.headings[i]);}
+  Ok(self.frame())
+ }
+}
+// Exact coordinate conversion lives at the presentation boundary. The
+// authoritative frame uses map millimetres; runtime z is map y - 66m.
+pub(crate) fn runtime_xz_mm(p:ActorPose)->(i64,i64){(p.x_mm,p.y_mm-66000)}
+pub fn live_fixture(seed:u64)->String{
+ use std::fmt::Write;
+ let mut scene=LiveScene::new(seed);
+ let mut independent=Mixed::new(seed,0);
+ let mut out=format!("OCP_LIVE_SCENE_V0 seed={seed} actors=2 hz=20\n");
+ for t in 0..=4000{
+  let f=if t==0{scene.frame()}else{independent.step(false).unwrap();scene.step().unwrap()};
+  assert_eq!(f.tick,t);assert_eq!(scene.state,independent);
+  for a in f.actors{
+   let (x,z)=runtime_xz_mm(a);
+   writeln!(out,"{t},{},{x},{z},{},{}",a.id,a.heading_deg,u8::from(a.arrived)).unwrap();
+  }
+  if f.complete{
+   assert_eq!(f.owner,None);
+   assert_eq!(scene.step().unwrap(),f);
+   assert_eq!(f.actors[0].x_mm,100300);
+   assert_eq!(f.actors[1].x_mm,90250);
+   writeln!(out,"OCP_LIVE_DONE seed={seed} ticks={t} actors=2 arrivals=2 owner=none").unwrap();
+   return out;
+  }
+ }
+ panic!("live fixture did not complete")
+}
+#[cfg(test)]
+mod live_tests{
+ use super::*;
+ #[test]fn live_host_and_reset(){for seed in [1,2,3]{assert_eq!(live_fixture(seed),live_fixture(seed));}}
+ #[test]fn initial_pose_mapping(){
+  let s=LiveScene::new(1);let f=s.frame();
+  assert_eq!(f.tick,0);assert_eq!(f.owner,None);
+  assert_eq!(runtime_xz_mm(f.actors[0]),(83700,68000));
+  assert_eq!(runtime_xz_mm(f.actors[1]),(90250,28000));
+ }
+ #[test]fn cardinal_heading(){
+  for (p,h) in [((0,1),0),((1,0),90),((0,-1),180),((-1,0),270)]{assert_eq!(heading((0,0),p,99),h);}
+  assert_eq!(heading((0,0),(0,0),90),90);
+ }
+}
