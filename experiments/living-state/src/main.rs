@@ -8,6 +8,8 @@ mod world;
 mod pedestrian;
 mod navigation;
 mod vehicle;
+mod seed;
+use seed::draw;
 use std::cell::RefCell;
 use std::fmt::Write;
 
@@ -16,16 +18,6 @@ const MAX_TICKS: u32 = 1200;
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Actor { id: String, activity: u64, dwell: u64, phase: u64 }
 
-fn draw(root: u64, domain: &str, id: &str, purpose: &str, index: u32, bound: u64) -> Result<u64,&'static str> {
-    if bound == 0 { return Err("zero bound"); }
-    let threshold = bound.wrapping_neg() % bound;
-    for attempt in 0..64 {
-        let key = format!("{id}/{purpose}/{index}/{attempt}");
-        let v = geometry::seed_v1(root,domain,&key);
-        if v >= threshold { return Ok(v % bound); }
-    }
-    Err("draw budget exhausted")
-}
 
 fn init(root: u64, ids: &[&str]) -> Result<Vec<Actor>, &'static str> {
     let mut sorted = ids.to_vec();

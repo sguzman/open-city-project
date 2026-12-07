@@ -2,6 +2,12 @@
 use bevy::audio::{AudioPlayer,AudioSink,PlaybackSettings,Volume};
 use bevy::{app::AppExit, core_pipeline::tonemapping::Tonemapping, mesh::VertexAttributeValues, prelude::*};
 use std::collections::{BTreeMap,BTreeSet};
+#[allow(dead_code)] mod geometry;
+#[allow(dead_code)] mod navigation;
+#[allow(dead_code)] mod vehicle;
+mod seed;
+use seed::draw;
+mod living;
 use bevy::camera::ScalingMode;
 use bevy::pbr::{DistanceFog,FogFalloff};
 use bevy::light::NotShadowCaster;
@@ -289,12 +295,12 @@ fn build_app(auto:bool)->App{
  #[cfg(not(target_arch="wasm32"))]
  let plugins=DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"Open City — R01 combined graphics/audio diagnostic".into(),..default()}),..default()});
  let mut app=App::new();
- app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<WetDisplay>().init_resource::<AudioState>().init_resource::<State>().init_resource::<HardwareQa>()
- .add_systems(Startup,setup).add_systems(Update,(verify,hardware_qa,drive,inspect_camera,apply_weather,render_rain,render_wetness,audio_drive,diagnostic_status,finish_combined,finish_hardware_qa).chain());
+ app.add_plugins(plugins).insert_resource(plan()).insert_resource(Auto(auto)).insert_resource(WeatherControl{presets:weather_presets(),applied:None,selected:0,transition_start:None,transition_done:false,midpoint:false,second_stage:false,clouds:true,last_visibility:None}).insert_resource(audio_config()).insert_resource(RainWeather(weather_presets().remove(0))).init_resource::<RainDisplay>().init_resource::<WetDisplay>().init_resource::<AudioState>().init_resource::<State>().init_resource::<HardwareQa>().init_resource::<living::LivingDisplay>()
+ .add_systems(Startup,setup).add_systems(Update,(verify,hardware_qa,drive,inspect_camera,apply_weather,render_rain,render_wetness,audio_drive,diagnostic_status,finish_combined,finish_hardware_qa).chain()).add_systems(Update,living::update.after(verify).after(inspect_camera));
  app
 }
 #[cfg(not(target_arch="wasm32"))]
-pub fn run_native(){let auto=std::env::args().any(|x|x=="--smoke-exit");let ci_short=std::env::args().any(|x|x=="--hardware-qa-ci");let qa=ci_short||std::env::args().any(|x|x=="--hardware-qa");assert!(!(auto&&qa));let mut app=build_app(auto);if qa{app.insert_resource(HardwareQa{automatic:true,ci_short,..default()});}app.run();}
+pub fn run_native(){let auto=std::env::args().any(|x|x=="--smoke-exit");let ci_short=std::env::args().any(|x|x=="--hardware-qa-ci");let qa=ci_short||std::env::args().any(|x|x=="--hardware-qa");assert!(!(auto&&qa));let living_ci=std::env::args().any(|x|x=="--living-ci");assert!(!(living_ci&&(auto||qa)));let mut app=build_app(auto);if living_ci{app.world_mut().resource_mut::<living::LivingDisplay>().ci=true;}if qa{app.insert_resource(HardwareQa{automatic:true,ci_short,..default()});}app.run();}
 #[cfg(target_arch="wasm32")]
 #[wasm_bindgen::prelude::wasm_bindgen]
 pub fn begin(){build_app(false).run();}

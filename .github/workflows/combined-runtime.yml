@@ -6,6 +6,9 @@ on:
       - m02/c06-integrated-runtime
     paths:
       - 'experiments/combined-runtime/**'
+      - 'experiments/living-state/**'
+      - 'experiments/geometry-fixtures/src/lib.rs'
+      - 'tests/r01-mobility-*.mjs'
       - 'experiments/cloud-parity/generate-clouds.mjs'
       - 'experiments/audio-fixture/generate.rs'
       - 'tools/restore-lab-assets.mjs'
@@ -17,6 +20,9 @@ on:
   pull_request:
     paths:
       - 'experiments/combined-runtime/**'
+      - 'experiments/living-state/**'
+      - 'experiments/geometry-fixtures/src/lib.rs'
+      - 'tests/r01-mobility-*.mjs'
       - 'experiments/cloud-parity/generate-clouds.mjs'
       - 'experiments/audio-fixture/generate.rs'
       - 'tools/restore-lab-assets.mjs'
@@ -72,6 +78,20 @@ jobs:
           grep -F "OCP_COMBINED_RUNTIME_VERIFIED" "$RUNNER_TEMP/combined-native/runtime.log"
           test -s "$OCP_COMBINED_CAPTURE"
           sha256sum "$OCP_COMBINED_CAPTURE" > "$RUNNER_TEMP/combined-native/SHA256SUMS"
+      - name: Execute opt-in living scene
+        run: |
+          set -euo pipefail
+          export OCP_ALSA_OUT="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#alsa-lib.out)"
+          export ALSA_CONFIG_PATH="$RUNNER_TEMP/ocp-alsa.conf"
+          nix develop .#runtime --no-write-lock-file -c bash -euo pipefail -c '
+            icd=$(find "$OCP_MESA_PATH/share/vulkan/icd.d" -name "lvp_icd*.json" -print -quit)
+            export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" WGPU_BACKEND=vulkan
+            export LD_LIBRARY_PATH="$OCP_ALSA_OUT/lib:$LD_LIBRARY_PATH"
+            export BEVY_ASSET_ROOT="$PWD/experiments/combined-runtime/target/stage"
+            timeout 180 xvfb-run -a -s "-screen 0 1280x720x24" experiments/runtime-smoke/target/debug/ocp-combined-runtime --living-ci
+          ' 2>&1 | tee "$RUNNER_TEMP/combined-native/living.log"
+          grep -F "OCP_LIVING_STARTED seed=1 actors=2 hz=20" "$RUNNER_TEMP/combined-native/living.log"
+          grep -F "OCP_LIVING_TRANSFORMS" "$RUNNER_TEMP/combined-native/living.log"
       - name: Execute native benchmark on software CI adapter
         run: |
           set -euo pipefail
@@ -136,6 +156,7 @@ jobs:
           trap 'kill "$pid" "$server" 2>/dev/null || true' EXIT
           nix develop .#runtime --no-write-lock-file -c node experiments/combined-runtime/browser-test.mjs 9226 "$RUNNER_TEMP/combined-browser/result.json" "$RUNNER_TEMP/combined-browser/browser.log" 2>&1 | tee "$RUNNER_TEMP/combined-browser/test.log"
           grep -F "OCP_COMBINED_BROWSER_VERIFIED" "$RUNNER_TEMP/combined-browser/test.log"
+          grep -F "OCP_LIVING_BROWSER_VERIFIED" "$RUNNER_TEMP/combined-browser/test.log"
       - name: Execute browser benchmark on software CI adapter
         run: |
           set -euo pipefail
