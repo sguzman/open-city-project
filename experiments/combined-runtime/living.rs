@@ -1,7 +1,7 @@
 //! Opt-in presentation of the bounded, shared Mixed simulation.
 use super::*;
 use crate::navigation::{LiveScene,SceneFrame,ActorPose,runtime_xz_mm};
-#[derive(Component)]struct LivingActor(usize);
+#[derive(Component)]pub(super) struct LivingActor(usize);
 #[derive(Resource,Default)]pub(super) struct LivingDisplay{
  scene:Option<LiveScene>,previous:Option<SceneFrame>,lag:f64,reported:bool,overloaded:bool,pub(super) ci:bool
 }
