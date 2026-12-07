@@ -305,20 +305,34 @@ mod goal_tests{
 #[derive(Clone,Debug,PartialEq,Eq)]
 struct Participant{id:&'static str,walker:Walker,speed:u32,requested:Option<u32>,wait:u32,arrival:Option<u32>}
 #[derive(Clone,Debug,PartialEq,Eq)]
-struct Shared{actors:Vec<Participant>,owner:Option<&'static str>,tick:u32,grants:Vec<&'static str>,releases:u32}
+struct Shared{actors:Vec<Participant>,owner:Option<&'static str>,tick:u32,grants:Vec<&'static str>,releases:u32,exit_denials:u32}
 fn swept_clear(a:(i64,i64),b:(i64,i64),c:(i64,i64),d:(i64,i64))->bool{
  // Conservative AABB of each cardinal step expanded by 250mm.
  a.0.max(b.0)+500<c.0.min(d.0)||c.0.max(d.0)+500<a.0.min(b.0)||
  a.1.max(b.1)+500<c.1.min(d.1)||c.1.max(d.1)+500<a.1.min(b.1)
+}
+// An eligible reservation request must have a clear planned exit from
+// the junction to a safe endpoint. Use the immutable pre-tick snapshot,
+// not the optimistic positions after other agents move.
+fn planned_exit(w:&Walker)->Option<&'static Arc>{
+ w.route[w.index..].iter().filter_map(|id|ARCS.iter().find(|e|e.id==*id)).find(|e|e.exclusive&&outside_junction(e.to))
+}
+fn clear_exit(actor:&Participant,others:&[Participant])->bool{
+ let Some(e)=planned_exit(&actor.walker)else{return false};
+ let (a,b)=(COORDS[e.from],COORDS[e.to]);
+ others.iter().filter(|other|other.id!=actor.id).all(|other|{
+  let p=other.walker.position();swept_clear(a,b,p,p)
+ })
 }
 impl Shared{
  fn new(mut actors:Vec<Participant>)->Result<Self,&'static str>{
   actors.sort_by_key(|a|a.id);
   if actors.len()!=2||actors[0].id==actors[1].id{return Err("two unique actor IDs required")}
   if actors.iter().any(|a|a.speed>1500||a.walker.owns||!outside_junction(a.walker.at)){return Err("invalid participant")}
+  if actors.iter().any(|a|a.walker.route.iter().any(|id|ARCS.iter().any(|e|e.id==*id&&e.exclusive))&&planned_exit(&a.walker).is_none()){return Err("junction route has no safe exit")}
   let a=actors[0].walker.position();let b=actors[1].walker.position();
   if !swept_clear(a,a,b,b){return Err("overlapping spawn")}
-  Ok(Self{actors,owner:None,tick:0,grants:vec![],releases:0})
+  Ok(Self{actors,owner:None,tick:0,grants:vec![],releases:0,exit_denials:0})
  }
  fn step(&mut self,paused:Option<&str>)->Result<(),&'static str>{
   if self.actors.iter().filter(|a|a.walker.owns).count()!=usize::from(self.owner.is_some())||
@@ -332,11 +346,19 @@ impl Shared{
    if approaching&&!a.walker.owns&&a.arrival.is_none(){a.requested.get_or_insert(next.tick);}
    else{a.requested=None;}
   }
-  let allowed=self.owner.or_else(||next.actors.iter().filter(|a|a.requested.is_some()&&a.speed>0&&paused!=Some(a.id)).min_by_key(|a|(a.requested.unwrap(),a.id)).map(|a|a.id));
+  let allowed=if self.owner.is_some(){self.owner}else{
+   let mut eligible=vec![];
+   for a in &next.actors{
+    if a.requested.is_none()||a.speed==0||paused==Some(a.id){continue;}
+    if clear_exit(a,&self.actors){eligible.push((a.requested.unwrap(),a.id));}
+    else{next.exit_denials+=1;}
+   }
+   eligible.into_iter().min().map(|(_,id)|id)
+  };
   for a in &mut next.actors{
    if a.arrival.is_some(){continue;}
-   let external=allowed.is_some_and(|id|id!=a.id);
-   // No request was eligible: prohibit entry even if the actor is paused.
+   let external=allowed!=Some(a.id);
+   // No grant means no new entry; nonexclusive movement remains legal.
    let speed=if paused==Some(a.id){0}else{a.speed};
    let event=a.walker.step(speed,&[],external)?;
    if event==WalkEvent::Hold{a.wait+=1;}
@@ -379,7 +401,7 @@ fn shared_case(seed:u64,case:u32)->String{
  format!("OCP_N04_SHARED seed={seed} case={case} ticks={} first={} arrivals={}/{} waits={}/{} grants={} releases={} conflicts=0\n",w.tick,w.grants[0],w.actors[0].arrival.unwrap(),w.actors[1].arrival.unwrap(),w.actors[0].wait,w.actors[1].wait,w.grants.len(),w.releases)
 }
 pub fn shared_fixture(seed:u64)->String{
- let mut out=String::new();for case in 0..3{out.push_str(&shared_case(seed,case));}out
+ let mut out=String::new();for case in 0..3{out.push_str(&shared_case(seed,case));}out.push_str(&exit_fixture(seed));out
 }
 #[cfg(test)]
 mod shared_tests{
@@ -397,5 +419,55 @@ mod shared_tests{
   assert_eq!(Shared::new(actors),Err("overlapping spawn"));
   assert!(!swept_clear((0,0),(75,0),(550,0),(550,0)));
   assert!(swept_clear((0,0),(75,0),(576,0),(576,0)));
+ }
+}
+
+fn exit_start(seed:u64,reverse:bool)->Shared{
+ let mut actors=vec![];
+ // A needs the east-south exit currently occupied by B. B can leave
+ // northbound on the east sidewalk without meeting A on the west approach.
+ for (id,start,goal) in [("R01/ped/000001","walk-west/S",EAST),("R01/ped/000002",EAST,"walk-east/N")]{
+  let speed=1000+super::draw(seed,"routine/v1",id,"exit-speed",0,501).unwrap() as u32;
+  actors.push(Participant{id,walker:Walker::new(start,goal,&[]).unwrap(),speed,requested:None,wait:0,arrival:None});
+ }
+ if reverse{actors.reverse();}
+ Shared::new(actors).unwrap()
+}
+fn exit_case(seed:u64,permanent:bool)->String{
+ let mut w=exit_start(seed,false);let mut replay=exit_start(seed,true);
+ let before=w.actors[0].walker.clone();
+ let limit=if permanent{400}else{4000};
+ for t in 1..=limit{
+  let pause=if permanent||t<=80{Some("R01/ped/000002")}else{None};
+  w.step(pause).unwrap();replay.step(pause).unwrap();assert_eq!(w,replay);
+  if t<=80||permanent{
+   assert_eq!(w.owner,None);assert_eq!(w.actors[0].walker,before);
+   assert!(w.grants.is_empty());assert_eq!(w.exit_denials,t);
+  }
+  if w.actors.iter().all(|a|a.arrival.is_some()){break;}
+ }
+ if permanent{
+  assert_eq!(w.exit_denials,400);assert_eq!(w.actors[0].wait,400);
+  assert!(w.actors.iter().all(|a|a.arrival.is_none()));assert!(w.grants.is_empty());
+ }else{
+  assert_eq!(w.grants,vec!["R01/ped/000002","R01/ped/000001"]);
+  assert_eq!(w.releases,2);assert_eq!(w.owner,None);
+  assert!(w.actors.iter().all(|a|a.arrival.is_some()));
+  assert_eq!(w.actors[0].walker.distance,48600);
+  assert_eq!(w.actors[1].walker.distance,72000);
+ }
+ format!("OCP_N04_EXIT seed={seed} permanent={} ticks={} denied={} grants={} releases={} arrivals={}/{}\n",u8::from(permanent),w.tick,w.exit_denials,w.grants.len(),w.releases,w.actors[0].arrival.unwrap_or(0),w.actors[1].arrival.unwrap_or(0))
+}
+pub fn exit_fixture(seed:u64)->String{
+ format!("{}{}",exit_case(seed,false),exit_case(seed,true))
+}
+#[cfg(test)]
+mod exit_tests{
+ use super::*;
+ #[test]fn occupied_exit_cases(){for seed in [1,2,3]{assert_eq!(exit_fixture(seed),exit_fixture(seed));}}
+ #[test]fn shared_route_must_exit(){
+  let mut actors=exit_start(1,false).actors;
+  actors[0].walker=Walker::new("walk-west/S","N04/west",&[]).unwrap();
+  assert_eq!(Shared::new(actors),Err("junction route has no safe exit"));
  }
 }

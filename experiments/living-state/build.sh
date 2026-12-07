@@ -24,6 +24,6 @@ done
 rm "$out/repeat.txt"
 grep -h "^OCP_POLICY_PAIR " "$out"/trace-*.txt | tee "$out/policy-summary.txt"
 test "$(wc -l < "$out/policy-summary.txt")" -eq 15
-grep -hE "^OCP_(NAVIGATION_V0|N04_TRAVERSAL|N04_GOAL|N04_SHARED) " "$out"/trace-*.txt | tee "$out/navigation-summary.txt"
+grep -hE "^OCP_(NAVIGATION_V0|N04_TRAVERSAL|N04_GOAL|N04_SHARED|N04_EXIT) " "$out"/trace-*.txt | tee "$out/navigation-summary.txt"
 (cd "$out"; sha256sum trace-*.txt > trace-sha256.txt)
 cp experiments/living-state/index.html "$out/index.html"
