@@ -12,3 +12,17 @@ Protocol: paired seeds 1/2/3, 2400 ticks per case to permit two 40 m legs. Nomin
 ## Verified equivalence control and tree increment
 
 [CI 47737444112](https://github.com/sguzman/open-city-project/actions/runs/47737444112) at 418b2a7702995719df10b20e0fbad78dc084d807: 36 tests passed; all 15 paired cases and 36000 per-architecture ticks passed full-state equality, with zero blocked movement asserted. Native/browser exact trace lengths 623045 / 624157 / 621917 (1869119 total). Per-case summary artifact contents were not independently read; do not invent measured arrival or recovery counts. Next increment adds a static reactive selector/sequence tree with predicate and intent leaves, no running leaf state (long-running actions remain in host), fixed traversal budget, full-state comparison against both prior selectors and CI-visible summary rows. Count tree node visits separately from utility score evaluations; unlike units, not comparable CPU time. The tree intentionally shares decision semantics, not new intelligence. Background: [Colledanchise and Ögren, Behavior Trees in Robotics and AI](https://arxiv.org/abs/1709.00084), and [Iovino et al., A Survey of Behavior Trees in Robotics and AI](https://arxiv.org/abs/2005.05842), abstracts consulted 2026-12-07 UTC. CI pending. Subsequent work should establish meaningful route choice and explicit unreachable diagnostics rather than extending equivalent architecture variants indefinitely.
+
+## Three-selector result
+
+CI [47737841274](https://github.com/sguzman/open-city-project/actions/runs/47737841274) at dc0f60edde3abc2745cded4510a97d4b76744d64 passed 36 native tests and all 15 three-selector cases (36000 ticks per selector). Exact browser/native lengths 623254 / 624366 / 622126 = 1869746 bytes. All seed rows had the same case metrics:
+
+| Case | Arrivals | Reversals | Blocked hold ticks | Replan ticks | First resume tick | Rollbacks | Tree visits |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nominal | 3 | 3 | 0 | 0 | — | 0 | 10731 |
+| Temporary | 3 | 3 | 60 | 0 | 164 | 0 | 10668 |
+| Permanent | 0 | 0 | 2300 | 2217 | — | 0 | 7386 |
+| Invalid | 3 | 3 | 0 | 0 | — | 1 | 10731 |
+| Prolonged | 3 | 3 | 140 | 60 | 244 | 0 | 10556 |
+
+Utility 3000 candidate scores per case; tree max 18 visits per decision; 600 attempted decisions, 599 committed in invalid case. Zero blocked movements and full-state divergences asserted. No performance ranking: work units differ, CPU time unmeasured. End equivalence comparison here; keep simple FSM reference for richer navigation, defer production selector decision. Next N04 candidate adds route choice and explicit disconnected cases before dynamic movement. No new AI family until meaningful capability test.

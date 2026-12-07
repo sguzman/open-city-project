@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
 const base='spec/world/regions/R01/';
 const manifests={
  sidewalk:'A09.road.04/sidewalk-v1', sedan:'A02.car.01/sedan-v1',
@@ -79,6 +80,9 @@ assert.throws(()=>validateSweep(sweeps[0],routes[0],[...obstacles,box('injected'
 assert.throws(()=>validateSweep({...sweeps[2],x1:93000},routes[2],obstacles),/wrong lane/);
 const fixture={schema_version:1,id:'R01-RD01-straight-v0',status:'analytical-only',coordinates:'map east/south mm; runtime z=y-66000 mm',closed_ports:['E01','E02','E03'],nodes,edges,sweeps,obstacle_count:obstacles.length,negative_cases:4};
 const data=JSON.stringify(fixture,null,2)+'\n';
-if(process.argv[2])writeFileSync(process.argv[2],data);
-console.log('OCP_RD01_MOBILITY_ANALYTICAL_PASSED',createHash('sha256').update(data).digest('hex'));
-console.log(data);
+export {fixture,front,obstacles,transformed,m,box,overlap,gap};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ if(process.argv[2])writeFileSync(process.argv[2],data);
+ console.log('OCP_RD01_MOBILITY_ANALYTICAL_PASSED',createHash('sha256').update(data).digest('hex'));
+ console.log(data);
+}

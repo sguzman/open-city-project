@@ -33,3 +33,9 @@ Canonical JSON fixture and Draft 2020-12 schema added. Offline Node compiler che
 ## Utility control verification and behavior tree
 
 CI 47737444112 passed 36 tests, 15 paired scenarios, 36000 ticks per selector, exact browser/native 1869119 bytes. See [comparison evidence](../../campaigns/C02-intelligence/policy-comparison-v0.md). Added reactive behavior-tree selector/sequence traversal and paired full-state check with FSM and utility. Build emits 15 case summaries into CI log and artifact. Tests pending. No runtime timing or production choice.
+
+
+## Three-selector result
+
+CI [47737841274](https://github.com/sguzman/open-city-project/actions/runs/47737841274) at dc0f60edde3abc2745cded4510a97d4b76744d64 passed 36 native tests and all 15 three-selector cases (36000 ticks per selector). Exact browser/native lengths 623254 / 624366 / 622126 = 1869746 bytes. All seed rows had the same case metrics:
+Full case metrics in C02 comparison note. N04 analytical candidate build pending.
