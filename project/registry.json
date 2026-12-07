@@ -230,7 +230,7 @@
         {
           "id": "C08-01",
           "title": "Specify road and vehicle contracts",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C08-02",
@@ -252,12 +252,12 @@
         {
           "id": "C09-01",
           "title": "Specify seed contract",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C09-02",
           "title": "Define world state",
-          "status": "pending"
+          "status": "in-progress"
         },
         {
           "id": "C09-03",
@@ -745,9 +745,9 @@
     {
       "id": "D05",
       "title": "Camera and controls",
-      "status": "open",
-      "question": "Third person, first person or switchable; keyboard/controller; movement feel.",
-      "gate": "Before M03"
+      "status": "partially-decided",
+      "question": "Third-person follow camera; keyboard/mouse and controller-compatible commands, walking, looking and basic vehicle entry/exit/driving prototype. Final camera tuning and production controls deferred.",
+      "gate": "Before production control acceptance"
     },
     {
       "id": "D06",
@@ -759,9 +759,9 @@
     {
       "id": "D07",
       "title": "Simulation realism",
-      "status": "open",
-      "question": "Owner approved gradual structural damage research C15; destruction fidelity and scope, driving, NPC reactions, persistence and time scale remain open.",
-      "gate": "Before M03/M05"
+      "status": "partially-decided",
+      "question": "Plausible bounded kinematic game simulation, collision constraints, yielding, destination routines and local reactions; fixed-step authority and configurable test clock. Full physics, destruction and long-term consequences remain separate.",
+      "gate": "Before M05 and production simulation scaling"
     },
     {
       "id": "D08",
@@ -780,9 +780,9 @@
     {
       "id": "D10",
       "title": "World variation",
-      "status": "open",
-      "question": "Canonical seed value, configurable seeds, fixed geography vs seeded details, customization and save behavior.",
-      "gate": "Before M03"
+      "status": "partially-decided",
+      "question": "Fixed authored geography, seeded population/routines/traffic; canonical development seed 1, alternate test seeds, versioned snapshot and reset/replay first. Production saves/customization deferred.",
+      "gate": "Before production persistence/customization"
     },
     {
       "id": "D11",

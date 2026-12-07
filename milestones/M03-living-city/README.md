@@ -1,6 +1,6 @@
 # M03 — Living city
 
-Status: entry planning; owner decision batch pending. M02 [bounded closure](../M02-coastal-district/closure.md) is the fixed integration baseline. This is a simulation laboratory within the existing 300 × 340 m R01 footprint, not new geography or production gameplay. Existing registry tasks M03-01..05 and dependencies C02/C05/C08/C09/C10/C11/C12 remain authoritative. No narrative, combat, interiors, detailed characters, audio restart, production art or public release.
+Status: active; owner approved D05/D07/D10 entry choices on 2026-12-07 UTC; L1 contracts drafted. M02 [bounded closure](../M02-coastal-district/closure.md) is the fixed integration baseline. This is a simulation laboratory within the existing 300 × 340 m R01 footprint, not new geography or production gameplay. Existing registry tasks M03-01..05 and dependencies C02/C05/C08/C09/C10/C11/C12 remain authoritative. No narrative, combat, interiors, detailed characters, audio restart, production art or public release.
 
 ## Entry constraints
 
@@ -25,4 +25,4 @@ Independent specification work may proceed after owner decisions. No premature c
 
 A single versioned fixture preserves R01 geography and demonstrates autonomous pedestrians traveling to exterior destinations, waiting and re-routing; vehicles following directed paths, yielding and traversing intersections; approved player locomotion/vehicle interactions; identical canonical initialization across targets and repeatable bounded discrete traces. Report divergence where continuous geometry differs. Start tiny, test load incrementally, use native and real browser execution. Compare workload timing, decision counts and queues under named conditions to static M02 baseline; choose actual population ceiling from evidence. Invalid paths, stale commands, blocked destinations and unavailable input must fail safely and observably. No unsupported claims of citywide traffic realism, collision fidelity, NPC intelligence or physics parity.
 
-Read [architecture and research plan](architecture-plan.md) and [owner entry decisions](entry-decisions.md). Stop at approved milestone scope; M04 human showcase and M05 gameplay laboratory remain separate.
+Read [architecture and research plan](architecture-plan.md), [owner entry decisions](entry-decisions.md), [world state contract](../../spec/simulation/world-state-v0.md) and [mobility contract](../../spec/world/regions/R01/schematics/mobility-v0.md). Stop at approved milestone scope; M04 human showcase and M05 gameplay laboratory remain separate.
