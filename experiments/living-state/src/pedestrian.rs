@@ -34,7 +34,7 @@ fn decide(mut p:Policy,o:Observation,dwell:u32)->(Policy,Action){
 // transitions, with legal-state gates and a stable tie-break by table order.
 // Scores express authored priorities, not calibrated real-world preferences.
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-enum Selector{Fsm,Utility}
+enum Selector{Fsm,Utility,Tree}
 fn utility(mut p:Policy,o:Observation,dwell:u32)->(Policy,Action){
  p.decisions+=1;
  if o.blocked{p.last_seen=Some(o.tick);}
@@ -61,6 +61,78 @@ fn utility(mut p:Policy,o:Observation,dwell:u32)->(Policy,Action){
  (p,action)
 }
 
+
+// Reactive, bounded behavior tree. A selector visits branches in priority
+// order; sequences short-circuit at the first failed condition. Action
+// leaves propose state changes only; the shared host owns movement.
+#[derive(Clone,Copy)]
+enum Condition{Travel,Wait,Replan,Dwell,Arrived,Blocked,Clear,Timeout,Deadline,NotArrived}
+#[derive(Clone,Copy)]
+enum Leaf{EnterDwell,EnterWait,EnterReplan,Move,Reverse,Hold}
+enum Node{Selector(&'static [Node]),Sequence(&'static [Node]),Check(Condition),Act(Leaf)}
+use Condition as C;
+use Leaf as L;
+use Node as N;
+static TREE:Node=N::Selector(&[
+ N::Sequence(&[N::Check(C::Travel),N::Check(C::Arrived),N::Act(L::EnterDwell)]),
+ N::Sequence(&[N::Check(C::Dwell),N::Check(C::Deadline),N::Check(C::Clear),N::Act(L::Reverse)]),
+ N::Sequence(&[N::Check(C::Wait),N::Check(C::Blocked),N::Check(C::Timeout),N::Act(L::EnterReplan)]),
+ N::Sequence(&[N::Check(C::Travel),N::Check(C::Blocked),N::Act(L::EnterWait)]),
+ N::Sequence(&[N::Check(C::Clear),N::Selector(&[
+  N::Sequence(&[N::Check(C::Travel),N::Check(C::NotArrived)]),
+  N::Check(C::Wait),N::Check(C::Replan)
+ ]),N::Act(L::Move)]),
+ N::Act(L::Hold)
+]);
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+enum Outcome{Fail,Pass,Propose(LeafResult)}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+struct LeafResult{phase:Phase,action:Action,since:u32,deadline:u32}
+fn evaluate(node:&Node,p:Policy,o:Observation,dwell:u32,visits:&mut u32)->Outcome{
+ *visits+=1;
+ match node{
+  N::Selector(children)=>{
+   for child in *children{let r=evaluate(child,p,o,dwell,visits);if r!=Outcome::Fail{return r;}}
+   Outcome::Fail
+  }
+  N::Sequence(children)=>{
+   for child in *children{let r=evaluate(child,p,o,dwell,visits);if r!=Outcome::Pass{return r;}}
+   Outcome::Pass
+  }
+  N::Check(c)=>{
+   let pass=match c{
+    C::Travel=>p.phase==Phase::Travel,C::Wait=>p.phase==Phase::Wait,
+    C::Replan=>p.phase==Phase::Replan,C::Dwell=>p.phase==Phase::Dwell,
+    C::Arrived=>o.arrived,C::NotArrived=>!o.arrived,C::Blocked=>o.blocked,C::Clear=>!o.blocked,
+    C::Timeout=>o.tick.saturating_sub(p.since)>=80,C::Deadline=>o.tick>=p.deadline
+   };
+   if pass{Outcome::Pass}else{Outcome::Fail}
+  }
+  N::Act(l)=>{
+   let (phase,action,since,deadline)=match l{
+    L::EnterDwell=>(Phase::Dwell,Action::Hold,p.since,o.tick+dwell),
+    L::EnterWait=>(Phase::Wait,Action::Hold,o.tick,p.deadline),
+    L::EnterReplan=>(Phase::Replan,Action::Hold,p.since,p.deadline),
+    L::Move=>(Phase::Travel,Action::Move,p.since,p.deadline),
+    L::Reverse=>(Phase::Travel,Action::Reverse,p.since,p.deadline),
+    L::Hold=>(p.phase,Action::Hold,p.since,p.deadline)
+   };
+   Outcome::Propose(LeafResult{phase,action,since,deadline})
+  }
+ }
+}
+fn tree(mut p:Policy,o:Observation,dwell:u32)->(Policy,Action,u32){
+ p.decisions+=1;
+ if o.blocked{p.last_seen=Some(o.tick);}
+ else if p.last_seen.is_some_and(|t|o.tick.saturating_sub(t)>80){p.last_seen=None;}
+ let mut visits=0;
+ let Outcome::Propose(r)=evaluate(&TREE,p,o,dwell,&mut visits)else{unreachable!("static fallback leaf")};
+ assert!(visits<=32,"fixed tree node budget");
+ p.phase=r.phase;p.since=r.since;p.deadline=r.deadline;
+ p.action=if r.action==Action::Reverse{Action::Move}else{r.action};
+ (p,r.action,visits)
+}
+
 #[derive(Clone,Debug,PartialEq,Eq)]
 struct Ped{path:route::Traveller,policy:Policy,tick:u32,speed:i64,dwell:u32,arrivals:u32,reversals:u32,failures:u32}
 impl Ped{
@@ -78,7 +150,7 @@ impl Ped{
   let decision=t%4==0;
   let observation=Observation{tick:t,blocked,arrived:self.path.arrived()};
   let (policy,mut action)=if decision{
-   match selector{Selector::Fsm=>decide(self.policy,observation,self.dwell),Selector::Utility=>utility(self.policy,observation,self.dwell)}
+   match selector{Selector::Fsm=>decide(self.policy,observation,self.dwell),Selector::Utility=>utility(self.policy,observation,self.dwell),Selector::Tree=>{let(p,a,_)=tree(self.policy,observation,self.dwell);(p,a)}}
   }else{(self.policy,self.policy.action)};
   // Inject a deliberately invalid reversal on a decision tick.
   if inject_bad{action=Action::Reverse;}
@@ -122,6 +194,9 @@ fn run(seed:u64,kind:u32)->Result<(Ped,String),&'static str>{
 fn paired(seed:u64,kind:u32)->Result<String,&'static str>{
  let mut fsm=Ped::new(seed)?;
  let mut scored=fsm.clone();
+ let mut branched=fsm.clone();
+ let mut tree_visits=0u32;
+ let mut tree_max=0u32;
  let mut held=0u32;
  let mut replanning=0u32;
  let mut resumed=None;
@@ -130,8 +205,14 @@ fn paired(seed:u64,kind:u32)->Result<String,&'static str>{
   let blocked=match kind{1=>(101..=160).contains(&t),2=>t>=101,4=>(101..=240).contains(&t),_=>false};
   let bad=kind==3&&t==40;
   let before=fsm.clone();
+  if t%4==0{
+   let (_,_,visits)=tree(branched.policy,Observation{tick:t,blocked,arrived:branched.path.arrived()},branched.dwell);
+   tree_visits+=visits;tree_max=tree_max.max(visits);
+  }
   fsm.step_with(blocked,bad,Selector::Fsm)?;
   scored.step_with(blocked,bad,Selector::Utility)?;
+  branched.step_with(blocked,bad,Selector::Tree)?;
+  assert_eq!(fsm,branched,"tree divergence seed={seed} case={kind} tick={t}");
   assert_eq!(fsm,scored,"policy divergence seed={seed} case={kind} tick={t}");
   if t%4==0{scored_evaluations+=5;}
   if blocked{assert_eq!(before.path,fsm.path);held+=1;}
@@ -142,7 +223,7 @@ fn paired(seed:u64,kind:u32)->Result<String,&'static str>{
  if kind==1{assert!(resumed.is_some_and(|t|t<=164));}
  if kind==4{assert!(resumed.is_some_and(|t|t<=244));}
  let resumed=resumed.map_or(0,|t|t);
- Ok(format!("OCP_POLICY_PAIR seed={seed} case={kind} ticks=2400 equal=1 arrivals={} reversals={} blocked_hold_ticks={held} replan_ticks={replanning} first_resume_tick={resumed} rollbacks={} committed_decisions={} utility_candidate_scores={scored_evaluations}\n",fsm.arrivals,fsm.reversals,fsm.failures,fsm.policy.decisions))
+ Ok(format!("OCP_POLICY_PAIR seed={seed} case={kind} ticks=2400 equal=1 arrivals={} reversals={} blocked_hold_ticks={held} replan_ticks={replanning} first_resume_tick={resumed} rollbacks={} committed_decisions={} utility_candidate_scores={scored_evaluations} tree_node_visits={tree_visits} tree_max_visits={tree_max}\n",fsm.arrivals,fsm.reversals,fsm.failures,fsm.policy.decisions))
 }
 
 pub fn fixture(seed:u64)->Result<String,&'static str>{

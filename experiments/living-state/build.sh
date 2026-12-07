@@ -19,5 +19,7 @@ for seed in 1 2 3; do
   cmp "$out/trace-$seed.txt" "$out/repeat.txt"
 done
 rm "$out/repeat.txt"
+grep -h "^OCP_POLICY_PAIR " "$out"/trace-*.txt | tee "$out/policy-summary.txt"
+test "$(wc -l < "$out/policy-summary.txt")" -eq 15
 (cd "$out"; sha256sum trace-*.txt > trace-sha256.txt)
 cp experiments/living-state/index.html "$out/index.html"

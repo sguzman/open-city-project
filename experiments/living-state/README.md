@@ -29,3 +29,7 @@ Canonical JSON fixture and Draft 2020-12 schema added. Offline Node compiler che
 ## FSM verification and utility equivalence control
 
 [CI 47736477484](https://github.com/sguzman/open-city-project/actions/runs/47736477484) passed at 837f115a475f5ac0ab7bed76b1019f7ac2702383: 35 native tests and browser/native exact trace bytes 622061 / 623173 / 620933 (1866167 total). Four cases across three seeds passed (28800 pedestrian ticks); dashboard and specification checks also passed. New paired FSM/utility control evaluates five cases per seed, 2400 ticks each, checks full state equality each tick and emits summary counters. The fifth case checks recovery after replan timeout. See [research note](../../campaigns/C02-intelligence/policy-comparison-v0.md). No performance or behavioral superiority claim. Pending CI.
+
+## Utility control verification and behavior tree
+
+CI 47737444112 passed 36 tests, 15 paired scenarios, 36000 ticks per selector, exact browser/native 1869119 bytes. See [comparison evidence](../../campaigns/C02-intelligence/policy-comparison-v0.md). Added reactive behavior-tree selector/sequence traversal and paired full-state check with FSM and utility. Build emits 15 case summaries into CI log and artifact. Tests pending. No runtime timing or production choice.
