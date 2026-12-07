@@ -3,6 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 out="$(realpath -m "${1:?output directory}")"
 mkdir -p "$out"
+node tests/r01-mobility-straight.mjs "$out/rd01-graph.json" > "$out/mobility.log"
+node experiments/living-state/compile-graph.mjs "$out/rd01-graph.json" "$out/rd01-graph.rs"
+export OCP_RD01_GRAPH_RS="$out/rd01-graph.rs"
 src=experiments/living-state/src/main.rs
 rustc --edition=2024 --test "$src" -o "$out/native-tests"
 "$out/native-tests" | tee "$out/tests.txt"

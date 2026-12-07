@@ -5,3 +5,7 @@ First narrow implementation of [world state V0](../../spec/simulation/world-stat
 ## Exact-head parity result
 
 [CI 47729508108](https://github.com/sguzman/open-city-project/actions/runs/47729508108), job 146335399800, succeeded at af4e566b4e73124cad8ea980811e4da8ee861bdd. Job logs inspected: 16 native tests passed (including imported geometry tests), actual Chromium matched native UTF-8 traces for seeds 1,2,3: 92,794 / 93,995 / 91,593 bytes; total 278,382. Synthetic fixture only; no full state schema, physical simulation or input transactions. No independent artifact byte audit claimed.
+
+## Input transaction and route-bound increment
+
+Input CI [47731711687](https://github.com/sguzman/open-city-project/actions/runs/47731711687) passed at fa93d573112781bb653ef0be42001ba68658b9b9: 22 tests, exact browser/native trace bytes 95,516 / 96,717 / 94,315. Logs verified, no independent archive download claimed. Next increment regenerates RD01 graph with verified analytical validator, checks exact expected SHA256, compiles six directed edges into Rust and includes digest in traces. Two actors on separate straight paths, integer progress and retained remainder, endpoint clamp, invalid route/mode/speed tests. No dynamic collision, junction, NPC policy, input-to-route integration, stopping dynamics or ECS yet. New CI pending. Graph regenerated from matching source, not downloaded artifact. Existing phase and input fixtures preserved.

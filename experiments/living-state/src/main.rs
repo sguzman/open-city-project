@@ -3,6 +3,7 @@
 #[allow(dead_code)]
 mod geometry;
 mod input;
+mod route;
 use std::cell::RefCell;
 use std::fmt::Write;
 
@@ -55,6 +56,7 @@ fn trace(root:u64,ticks:u32)->Result<String,&'static str>{
         }
     }
     out.push_str(&input::fixture());
+    out.push_str(&route::fixture());
     Ok(out)
 }
 
