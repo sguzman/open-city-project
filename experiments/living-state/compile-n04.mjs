@@ -1,6 +1,6 @@
 // Compile the exact CI-verified N04 pedestrian candidate. No vehicle use.
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const [input,output]=process.argv.slice(2);
 const raw=readFileSync(input);
@@ -22,6 +22,8 @@ const lines=edges.map(e=>{
  const x=nodes[a],y=nodes[b];
  assert(x.x_mm===y.x_mm||x.y_mm===y.y_mm);
  assert.equal(Math.abs(x.x_mm-y.x_mm)+Math.abs(x.y_mm-y.y_mm),e.length_mm);
- return 'Arc { id: '+q(e.id)+', from: '+a+', to: '+b+', length: '+e.length_mm+', crossing: '+(e.kind==='crossing-candidate')+' },';
+ return 'Arc { id: '+q(e.id)+', from: '+a+', to: '+b+', length: '+e.length_mm+', crossing: '+(e.kind==='crossing-candidate')+', exclusive: '+(e.conflict==='N04-exclusive')+' },';
 });
 writeFileSync(output,'const GRAPH_SHA: &str = '+q(sha)+';\nconst NODES: &[&str] = &[\n'+nodes.map(n=>q(n.id)+',').join('\n')+'\n];\nconst ARCS: &[Arc] = &[\n'+lines.join('\n')+'\n];\n');
+
+appendFileSync(output,'const COORDS: &[(i64,i64)] = &[\n'+nodes.map(n=>'('+n.x_mm+','+n.y_mm+'),').join('\n')+'\n];\n');
