@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>OCP living state parity</title>
+<pre id="result">Pending</pre>
+<script type="module">
+try {
+  const {instance}=await WebAssembly.instantiateStreaming(fetch("./living.wasm"),{});
+  const e=instance.exports;
+  const lines=[];
+  for(const seed of [1,2,3]){
+    const response=await fetch("./trace-"+seed+".txt");
+    if(!response.ok)throw new Error("missing native trace");
+    const native=new Uint8Array(await response.arrayBuffer());
+    const count=e.trace_prepare(BigInt(seed),1200);
+    if(count!==native.length)throw new Error("length mismatch "+seed);
+    for(let i=0;i<count;i++)if(e.trace_byte(i)!==native[i])throw new Error("byte mismatch "+seed+" "+i);
+    if(e.trace_byte(count)!==256)throw new Error("trace boundary");
+    lines.push("seed="+seed+" exact_bytes="+count);
+  }
+  if(e.trace_prepare(1n,1201)!==0||e.trace_byte(0)!==256)throw new Error("budget failure");
+  document.querySelector("#result").textContent="OCP_LIVING_STATE_PARITY_PASSED\n"+lines.join("\n");
+}catch(error){document.querySelector("#result").textContent="OCP_LIVING_STATE_PARITY_FAILED: "+error;}
+</script>
