@@ -1,0 +1,19 @@
+name: RD01 mobility analytical fixture
+on:
+  push:
+    branches: [main]
+    paths: ['tests/r01-mobility-straight.mjs','.github/workflows/r01-mobility-straight.yml','spec/world/regions/R01/**','assets/generated/**/manifest.json','spec/assets/families/A08/residential/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clearance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/r01-mobility-straight.mjs "$RUNNER_TEMP/rd01-mobility.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rd01-mobility-analytical
+          path: ${{ runner.temp }}/rd01-mobility.json
+          if-no-files-found: error
