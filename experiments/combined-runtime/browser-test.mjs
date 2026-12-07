@@ -75,11 +75,27 @@ try{await call("Page.bringToFront");for(let i=0;i<80;i++){const s=await evalv("d
   console.log("OCP_PLAYER_RUNTIME_TAIL",readLog().slice(playerStart).split("\n").filter(x=>x.includes("OCP_PLAYER_")).slice(-12).join("\n"));
  }
  const mouseStart=readLog().length;
- await evalv("window.ocpMouseTrace=[];for(const kind of ['mousedown','mousemove','mouseup'])document.querySelector('#lab-canvas').addEventListener(kind,e=>window.ocpMouseTrace.push({kind,trusted:e.isTrusted,button:e.button,buttons:e.buttons,x:e.clientX,y:e.clientY}),true);true");
+ await evalv("window.ocpMouseTrace=[];for(const kind of ['mousedown','mousemove','mouseup'])window.addEventListener(kind,e=>window.ocpMouseTrace.push({kind,trusted:e.isTrusted,button:e.button,buttons:e.buttons,target:e.target.id,x:e.clientX,y:e.clientY}),true);true");
  need(await evalv("document.activeElement===document.querySelector('#lab-canvas')&&document.hasFocus()"),"player mouse canvas focus missing");
- await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:px,y:py});
- await call("Input.dispatchMouseEvent",{type:"mousePressed",x:px,y:py,button:"right",buttons:2,clickCount:1});
- try{await wait(700);await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:px+60,y:py+20,button:"none",buttons:2});console.log("OCP_PLAYER_MOUSE_INPUT",JSON.stringify(await evalv("window.ocpMouseTrace")));await untilLog(/OCP_PLAYER_MOUSE_ORBIT yaw=\d+\.\d+ pitch=\d+\.\d+/,mouseStart);}finally{await call("Input.dispatchMouseEvent",{type:"mouseReleased",x:px+60,y:py+20,button:"right",buttons:0,clickCount:1});}
+ need(await evalv("document.elementFromPoint("+px+","+py+").id==='lab-canvas'"),"mouse target not canvas");
+ const waitEvent=async predicate=>{
+  for(let i=0;i<40;i++){if(await evalv("window.ocpMouseTrace.some("+predicate+")"))return;await wait(250);}
+  throw Error("trusted canvas mouse event missing "+predicate);
+ };
+ await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:px,y:py,button:"none",buttons:0});
+ await call("Input.dispatchMouseEvent",{type:"mousePressed",x:px,y:py,button:"left",buttons:1,clickCount:1});
+ try{
+  await waitEvent("e=>e.kind==='mousedown'&&e.trusted&&e.button===0&&e.target==='lab-canvas'");
+  for(let i=1;i<=4;i++){
+   await call("Input.dispatchMouseEvent",{type:"mouseMoved",x:px+15*i,y:py+5*i,button:"left",buttons:1});
+   await wait(300);
+  }
+  await waitEvent("e=>e.kind==='mousemove'&&e.trusted&&(e.buttons&1)&&e.target==='lab-canvas'");
+  await untilLog(/OCP_PLAYER_MOUSE_ORBIT yaw=\d+\.\d+ pitch=\d+\.\d+/,mouseStart);
+ }finally{
+  await call("Input.dispatchMouseEvent",{type:"mouseReleased",x:px+60,y:py+20,button:"left",buttons:0,clickCount:1});
+  console.log("OCP_PLAYER_MOUSE_INPUT",JSON.stringify(await evalv("window.ocpMouseTrace")));
+ }
  console.log("OCP_PLAYER_MOUSE_BROWSER_VERIFIED");
  const resetStart=readLog().length;await key("k");await untilLog(/OCP_PLAYER_RESET/,resetStart);console.log("OCP_PLAYER_BROWSER_VERIFIED");
 }finally{ws.close()}

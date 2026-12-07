@@ -83,7 +83,7 @@ pub(super) fn update(
   display.pitch=(display.pitch+look_y as f32/1000.*dt*1.2).clamp(0.15,1.1);
   #[cfg(not(target_arch="wasm32"))]
   let delta={
-   let cursor=if focused&&mouse.pressed(MouseButton::Right){window.and_then(|w|w.cursor_position())}else{None};
+   let cursor=if focused&&(mouse.pressed(MouseButton::Left)||mouse.pressed(MouseButton::Right)){window.and_then(|w|w.cursor_position())}else{None};
    let delta=match(display.mouse_prev,cursor){(Some(prev),Some(cur))=>cur-prev,_=>Vec2::ZERO};
    display.mouse_prev=cursor;delta
   };

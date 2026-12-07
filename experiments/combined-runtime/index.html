@@ -10,14 +10,14 @@ canvas.addEventListener("contextmenu",event=>event.preventDefault());
 let drag=null;
 const clearDrag=()=>{drag=null;window.ocpCombined?.player_mouse_clear();};
 canvas.addEventListener("mousedown",event=>{
- if(event.isTrusted&&event.button===2&&document.hasFocus()&&document.activeElement===canvas)drag=[event.clientX,event.clientY];
+ if(event.isTrusted&&(event.button===0||event.button===2)&&document.hasFocus()&&document.activeElement===canvas)drag=[event.clientX,event.clientY];
 });
 canvas.addEventListener("mousemove",event=>{
- if(!event.isTrusted||!(event.buttons&2)||!document.hasFocus()||document.activeElement!==canvas){clearDrag();return;}
+ if(!event.isTrusted||!(event.buttons&3)||!document.hasFocus()||document.activeElement!==canvas){clearDrag();return;}
  if(drag){window.ocpCombined?.player_mouse_drag(event.clientX-drag[0],event.clientY-drag[1]);}
  drag=[event.clientX,event.clientY];
 });
-window.addEventListener("mouseup",event=>{if(event.button===2){drag=null;}});
+window.addEventListener("mouseup",event=>{if(event.button===0||event.button===2){drag=null;}});
 canvas.addEventListener("mouseleave",clearDrag);
 canvas.addEventListener("blur",clearDrag);
 window.addEventListener("blur",clearDrag);
