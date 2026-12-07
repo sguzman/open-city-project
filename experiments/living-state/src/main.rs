@@ -7,6 +7,7 @@ mod route;
 mod world;
 mod pedestrian;
 mod navigation;
+mod vehicle;
 use std::cell::RefCell;
 use std::fmt::Write;
 
@@ -65,6 +66,7 @@ fn trace(root:u64,ticks:u32)->Result<String,&'static str>{
     out.push_str(&navigation::fixture());
     out.push_str(&navigation::goal_fixture(root));
     out.push_str(&navigation::shared_fixture(root));
+    out.push_str(&vehicle::fixture(root));
     Ok(out)
 }
 

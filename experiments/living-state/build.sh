@@ -6,6 +6,8 @@ mkdir -p "$out"
 node tests/r01-mobility-straight.mjs "$out/rd01-graph.json" > "$out/mobility.log"
 node tests/r01-mobility-n04.mjs "$out/n04-graph.json" | tee "$out/n04-mobility.log"
 node tests/r01-mobility-n04-vehicle.mjs "$out/n04-graph.json" "$out/n04-vehicle-graph.json" | tee "$out/n04-vehicle-mobility.log"
+node experiments/living-state/compile-n04-vehicle.mjs "$out/n04-vehicle-graph.json" "$out/n04-vehicle.rs"
+export OCP_N04_VEHICLE_RS="$out/n04-vehicle.rs"
 node experiments/living-state/compile-n04.mjs "$out/n04-graph.json" "$out/n04-graph.rs"
 export OCP_N04_GRAPH_RS="$out/n04-graph.rs"
 node experiments/living-state/compile-graph.mjs "$out/rd01-graph.json" "$out/rd01-graph.rs"
@@ -25,6 +27,6 @@ done
 rm "$out/repeat.txt"
 grep -h "^OCP_POLICY_PAIR " "$out"/trace-*.txt | tee "$out/policy-summary.txt"
 test "$(wc -l < "$out/policy-summary.txt")" -eq 15
-grep -hE "^OCP_(NAVIGATION_V0|N04_TRAVERSAL|N04_GOAL|N04_SHARED|N04_EXIT) " "$out"/trace-*.txt | tee "$out/navigation-summary.txt"
+grep -hE "^OCP_(NAVIGATION_V0|N04_TRAVERSAL|N04_GOAL|N04_SHARED|N04_EXIT|N04_CAR) " "$out"/trace-*.txt | tee "$out/navigation-summary.txt"
 (cd "$out"; sha256sum trace-*.txt > trace-sha256.txt)
 cp experiments/living-state/index.html "$out/index.html"
