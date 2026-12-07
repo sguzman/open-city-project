@@ -25,7 +25,7 @@ fn apply_mouse(yaw:f32,pitch:f32,delta:Vec2)->(f32,f32){
 }
 #[derive(Component)]pub(super) struct PlayerRoot;
 #[derive(Resource,Default)]pub(super) struct PlayerDisplay{
- player:Option<Player>,previous:Option<Player>,follow:bool,lag:f64,yaw:f32,pitch:f32,reported:bool,mouse_prev:Option<Vec2>,mouse_reported:bool
+ player:Option<Player>,previous:Option<Player>,follow:bool,lag:f64,yaw:f32,pitch:f32,reported:bool,mouse_prev:Option<Vec2>,mouse_reported:bool,input_observed:Option<(bool,i16,i16)>
 }
 fn orbit_offset(yaw:f32,pitch:f32)->Vec3{
  let d=5.2;Vec3::new(yaw.sin()*pitch.cos()*d,pitch.sin()*d,yaw.cos()*pitch.cos()*d)
@@ -69,6 +69,13 @@ pub(super) fn update(
  let (east,south)=movement_axes((axis(KeyCode::KeyD,KeyCode::KeyA),axis(KeyCode::KeyS,KeyCode::KeyW)),(read(GamepadAxis::LeftStickX),-read(GamepadAxis::LeftStickY)));
  let look=movement_axes((axis(KeyCode::ArrowRight,KeyCode::ArrowLeft),axis(KeyCode::ArrowUp,KeyCode::ArrowDown)),(read(GamepadAxis::RightStickX),read(GamepadAxis::RightStickY)));
  let (look_x,look_y)=if focused{look}else{ZERO};
+ if display.follow{
+  let observed=(focused,east,south);
+  if display.input_observed!=Some(observed){
+   info!("OCP_PLAYER_INPUT focused={} east={} south={}",focused,east,south);
+   display.input_observed=Some(observed);
+  }
+ }else{display.input_observed=None;}
  if display.follow{
   display.lag+=time.delta_secs_f64();
   let dt=time.delta_secs().min(0.05);
